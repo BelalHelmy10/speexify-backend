@@ -530,3 +530,92 @@ export function reminderEmail({ role, kind, name, sessionTitle, teacherName, lea
     `),
   };
 }
+
+// ── Trial booking alert (to the Speexify team) ──────────────────────────────
+// Always English and left-to-right, so phone numbers and times never flip,
+// even when the learner booked from the Arabic page.
+export function formatTrialPhone(phone) {
+  const digits = String(phone || "").replace(/[^\d+]/g, "");
+  const egypt = digits.match(/^\+20(\d{3})(\d{3})(\d{4})$/);
+  return egypt ? `+20 ${egypt[1]} ${egypt[2]} ${egypt[3]}` : digits;
+}
+const TRIAL_ALERT = {
+  reserved: {
+    subject: "New trial request",
+    title: "A new learner is ready to start speaking",
+    intro: "Someone just chose a time for their free trial. A quick, warm message now is the best first impression we can give, so confirm it while their motivation is fresh.",
+    steps: ["Message the learner to confirm the time.", "Check the trainer, then mark the booking Confirmed.", "Share the joining details before the session."],
+    whatsapp: { en: "Hi {name}, thank you for booking your free Speexify trial on {date} at {time} (Cairo time). We’d love to confirm it with you.", ar: "أهلاً {name}، شكرًا إنك حجزت جلستك التجريبية المجانية يوم {date} الساعة {time} بتوقيت القاهرة. حابين نأكد معاك الميعاد." },
+  },
+  rescheduled: {
+    subject: "Trial moved",
+    title: "A trial moved to a new time",
+    intro: "The learner picked a new time, which means they still want to come. Confirm the change with them and make sure the trainer is free.",
+    steps: ["Message the learner to confirm the new time.", "Check the trainer, then mark the booking Confirmed."],
+    whatsapp: { en: "Hi {name}, we saw your new time for the free Speexify trial: {date} at {time} (Cairo time). We’d love to confirm it with you.", ar: "أهلاً {name}، وصلنا الميعاد الجديد لجلستك التجريبية: يوم {date} الساعة {time} بتوقيت القاهرة. حابين نأكد معاك." },
+  },
+  cancelled: {
+    subject: "Trial cancelled",
+    title: "A trial was cancelled",
+    intro: "The learner cancelled, so this place is open again. A short, friendly message often brings people back, so it is worth offering another time.",
+    steps: ["Send a short message offering another time."],
+    whatsapp: { en: "Hi {name}, we saw you cancelled your free Speexify trial. Would another time suit you better? We’d be happy to find one.", ar: "أهلاً {name}، شفنا إنك لغيت الجلسة التجريبية. يناسبك ميعاد تاني؟ يسعدنا نلاقيلك وقت مناسب." },
+  },
+};
+
+export function adminTrialBookingEmail({ booking, action = "reserved", trainerName, adminUrl }) {
+  const copy = TRIAL_ALERT[action] || TRIAL_ALERT.reserved;
+  const cairo = { timeZone: "Africa/Cairo" };
+  const start = new Date(booking.slot.startAt); const end = new Date(booking.slot.endAt);
+  const date = new Intl.DateTimeFormat("en-GB", { ...cairo, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(start);
+  const clock = (d) => new Intl.DateTimeFormat("en-GB", { ...cairo, hour: "numeric", minute: "2-digit", hourCycle: "h12" }).format(d);
+  const shortDate = new Intl.DateTimeFormat("en-GB", { ...cairo, weekday: "short", day: "numeric", month: "short" }).format(start);
+  const name = String(booking.name || "").replace(/[\r\n]+/g, " ").trim();
+  const firstName = name.split(/\s+/)[0] || name;
+  const learnerLocale = booking.locale === "ar" ? "ar" : "en";
+  const whenForLearner = new Intl.DateTimeFormat(learnerLocale === "ar" ? "ar-EG" : "en-GB", { ...cairo, weekday: "long", day: "numeric", month: "long" }).format(start);
+  const timeForLearner = new Intl.DateTimeFormat(learnerLocale === "ar" ? "ar-EG" : "en-GB", { ...cairo, hour: "numeric", minute: "2-digit", hourCycle: "h12" }).format(start);
+  const message = copy.whatsapp[learnerLocale].replace("{name}", firstName).replace("{date}", whenForLearner).replace("{time}", timeForLearner);
+  const digits = String(booking.phone || "").replace(/\D/g, "");
+  const phone = formatTrialPhone(booking.phone);
+  const bookingsUrl = safeHref(adminUrl || `${siteUrl()}/admin/free-sessions?tab=bookings`);
+  const rows = [
+    ["Learner", `<bdi>${escapeHtml(name)}</bdi>`],
+    ["Phone", `<a href="tel:${escapeHtml(digits ? `+${digits}` : "")}" style="color:#0d1b2a;text-decoration:none;" dir="ltr">${escapeHtml(phone)}</a>`],
+    ["Date", escapeHtml(date)],
+    ["Time", `${escapeHtml(clock(start))} – ${escapeHtml(clock(end))} <span style="color:#5a6a7a;">(Cairo time)</span>`],
+    ...(booking.timezone && booking.timezone !== "Africa/Cairo" ? [["Learner’s time zone", escapeHtml(booking.timezone.replaceAll("_", " "))]] : []),
+    ["Trainer", escapeHtml(trainerName || "Not assigned yet")],
+    ["Booked from", learnerLocale === "ar" ? "Arabic page" : "English page"],
+    ["Reference", escapeHtml(String(booking.id || "").slice(0, 8).toUpperCase())],
+  ];
+  const button = (href, label, primary) => `<a href="${href}" style="display:inline-block;margin:0 8px 10px 0;padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;${primary ? "background:#f25c2e;color:#ffffff;" : "background:#ffffff;color:#0d1b2a;border:1px solid #e8e0d5;"}">${escapeHtml(label)}</a>`;
+  const html = `
+    <div style="background:#f5f0ea;padding:28px 12px;">
+      <div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e8e0d5;border-radius:20px;overflow:hidden;">
+        <div style="padding:22px 28px;border-bottom:1px solid #f0e8de;">
+          <span style="font-size:20px;font-weight:800;color:#0d1b2a;letter-spacing:-0.3px;">Speexify</span>
+          <span style="float:right;font-size:12px;font-weight:700;letter-spacing:1.2px;color:#d94b1f;line-height:28px;">FREE TRIAL</span>
+        </div>
+        <div style="padding:28px;">
+          <h1 style="margin:0 0 12px;font-size:24px;line-height:1.3;color:#0d1b2a;">${escapeHtml(copy.title)}</h1>
+          <p style="margin:0 0 22px;font-size:15px;line-height:1.7;color:#3d4b59;">${escapeHtml(copy.intro)}</p>
+          <table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;background:#fdf0eb;border-radius:14px;">
+            ${rows.map(([label, value], i) => `<tr><td style="padding:${i ? 9 : 16}px 0 ${i === rows.length - 1 ? 16 : 9}px 18px;width:38%;font-size:13px;color:#5a6a7a;vertical-align:top;">${escapeHtml(label)}</td><td style="padding:${i ? 9 : 16}px 18px ${i === rows.length - 1 ? 16 : 9}px 0;font-size:15px;font-weight:600;color:#0d1b2a;">${value}</td></tr>`).join("")}
+          </table>
+          <div style="margin:24px 0 8px;">
+            ${digits ? button(`https://wa.me/${digits}?text=${encodeURIComponent(message)}`, "Message on WhatsApp", true) : ""}
+            ${bookingsUrl ? button(bookingsUrl, "Open trial bookings", false) : ""}
+          </div>
+          <p style="margin:0 0 22px;font-size:12px;color:#8a96a3;">The WhatsApp button opens a chat with a greeting in the learner’s language. Nothing is sent until you press send.</p>
+          <p style="margin:0 0 8px;font-size:14px;font-weight:700;color:#0d1b2a;">Next steps</p>
+          <ol style="margin:0 0 4px;padding-left:20px;font-size:14px;line-height:1.8;color:#3d4b59;">${copy.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        </div>
+        <div style="padding:20px 28px;background:#0d1b2a;color:#ffffff;">
+          <p style="margin:0 0 4px;font-size:14px;line-height:1.6;">Every first conversation can change how someone feels about speaking English. Let’s make this one count.</p>
+          <p style="margin:0;font-size:12px;color:#c9d1d9;">Speexify · Speak it. Don’t study it.</p>
+        </div>
+      </div>
+    </div>`;
+  return { subject: `${copy.subject}: ${name} · ${shortDate}, ${clock(start)} (Cairo)`, html: withEmailDirection(html, "en") };
+}

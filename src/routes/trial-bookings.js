@@ -6,6 +6,7 @@ import { createRedisRateLimiter } from "../services/rateLimitService.js";
 import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
+import { adminTrialBookingEmail, formatTrialPhone } from "../services/emailTemplates.js";
 import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
 
 const router = Router();
@@ -22,11 +23,15 @@ const noStore = (_req, res, next) => { res.set("Cache-Control", "private, no-sto
 router.use(["/trial-bookings", "/admin/trial-bookings"], noStore);
 
 async function notify(booking, action) {
-  const when = new Date(booking.slot.startAt).toLocaleString("en-GB", { timeZone: "Africa/Cairo", dateStyle: "medium", timeStyle: "short" });
-  const body = `${booking.name} · ${booking.phone} · ${when} (Cairo) · ${action}`;
+  const trainer = await prisma.trialBooking.findUnique({ where: { id: booking.id }, select: { trainer: { select: { name: true } } } }).then((row) => row?.trainer?.name).catch(() => null);
+  const email = adminTrialBookingEmail({ booking, action, trainerName: trainer });
+  const when = new Date(booking.slot.startAt).toLocaleString("en-GB", { timeZone: "Africa/Cairo", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hourCycle: "h12" });
+  // Time and number first, name last: a right-to-left name cannot reorder the rest.
+  const body = `${when} (Cairo) · ${formatTrialPhone(booking.phone)} · ${booking.name}`;
+  const title = { reserved: "New trial request", rescheduled: "Trial moved", cancelled: "Trial cancelled" }[action] || "Trial update";
   const results = await Promise.allSettled([
-    notifyAdmins({ type: ADMIN_ALERT_TYPES.LEAD, title: `Trial ${action}`, body, adminPath: "/admin/free-sessions?tab=bookings", data: { trialBookingId: booking.id }, email: "none" }),
-    enqueueEmail(process.env.ADMIN_NOTIFICATION_EMAIL || "support@speexify.com", `Trial ${action}`, `<p>${body.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]))}</p><p>Open the Trial bookings tab in your Speexify admin dashboard.</p>`, { eventType: `trial_${action}`, locale: booking.locale }),
+    notifyAdmins({ type: ADMIN_ALERT_TYPES.LEAD, title, body, adminPath: "/admin/free-sessions?tab=bookings", data: { trialBookingId: booking.id }, email: "none" }),
+    enqueueEmail(process.env.ADMIN_NOTIFICATION_EMAIL || "support@speexify.com", email.subject, email.html, { eventType: `trial_${action}`, locale: "en" }),
   ]);
   for (const result of results) if (result.status === "rejected") logger.error({ err: result.reason, bookingId: booking.id }, "Trial notification failed; booking remains saved");
 }
