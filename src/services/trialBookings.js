@@ -175,6 +175,11 @@ export function generateSlots(input) {
   return slots;
 }
 
+// Compares numbers however they were typed: 01001234567, +20 100 123 4567, 0020…
+export function samePhone(a, b) {
+  const tail = (value) => String(value || "").replace(/\D/g, "").slice(-10);
+  return tail(a).length === 10 && tail(a) === tail(b);
+}
 export async function updateAdminBooking(id, data, db = prisma) {
   return mutateTrial(async (tx) => {
     const row = await tx.trialBooking.findUnique({ where: { id }, include: { slot: true } });
@@ -190,8 +195,11 @@ export async function updateAdminBooking(id, data, db = prisma) {
       const end = new Date(row.slot.endAt.getTime() + row.slot.bufferMin * 60000);
       const other = await tx.trialBooking.findMany({ where: { id: { not: id }, trainerId, status: { in: ACTIVE_STATUSES }, slot: { startAt: { lt: end }, endAt: { gt: new Date(row.slot.startAt.getTime() - 60 * 60000) } } }, include: { slot: true } });
       const conflict = other.some((b) => b.slot.endAt.getTime() + b.slot.bufferMin * 60000 > row.slot.startAt.getTime());
-      const sessions = await tx.session.findMany({ where: { teacherId: trainerId, status: { not: "canceled" }, startAt: { lt: end }, OR: [{ endAt: { gt: new Date(row.slot.startAt.getTime() - row.slot.bufferMin * 60000) } }, { endAt: null }] }, select: { startAt: true, endAt: true } });
-      const sessionConflict = sessions.some((s) => (s.endAt?.getTime() ?? s.startAt.getTime() + 3600000) + row.slot.bufferMin * 60000 > row.slot.startAt.getTime());
+      const sessions = await tx.session.findMany({ where: { teacherId: trainerId, status: { not: "canceled" }, startAt: { lt: end }, OR: [{ endAt: { gt: new Date(row.slot.startAt.getTime() - row.slot.bufferMin * 60000) } }, { endAt: null }] }, select: { startAt: true, endAt: true, user: { select: { phone: true } }, participants: { select: { user: { select: { phone: true } } } } } });
+      // A classroom session already scheduled for this same learner is the
+      // trial itself, not a clash.
+      const sameLearner = (session) => [session.user?.phone, ...session.participants.map((p) => p.user?.phone)].some((phone) => samePhone(phone, row.phone));
+      const sessionConflict = sessions.some((s) => !sameLearner(s) && (s.endAt?.getTime() ?? s.startAt.getTime() + 3600000) + row.slot.bufferMin * 60000 > row.slot.startAt.getTime());
       if (conflict || sessionConflict) fail("TRAINER_CONFLICT");
     }
     if (status === "CANCELLED" && row.status !== "CANCELLED") await tx.trialSlot.update({ where: { id: row.slotId }, data: { reservedCount: { decrement: 1 } } });
