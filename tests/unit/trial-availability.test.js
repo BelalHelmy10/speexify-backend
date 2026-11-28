@@ -129,3 +129,11 @@ test("copying a day carries trainers and refuses clashes; editing can change the
   const unassigned = await editTrialSlot(slot.id, { trainerId: null, capacity: 3 }, db);
   assert.equal(unassigned.capacity, 3);
 });
+
+test("learners never receive trainer details", async () => {
+  const { publicBooking } = await import("../../src/services/trialBookings.js");
+  const trainer = { id: 7, name: "Ahmed Yasser" };
+  const slot = { id: 1, startAt: new Date(), endAt: new Date(), enabled: true, capacity: 1, reservedCount: 0, trainerId: 7, trainer };
+  const shown = JSON.stringify([publicTimes([slot]), publicBooking({ id: "b", name: "L", phone: "+201", locale: "en", timezone: "Africa/Cairo", status: "CONFIRMED", trainerId: 7, trainer, slot })]);
+  assert.ok(!/trainer|Ahmed/i.test(shown), shown);
+});
