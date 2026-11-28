@@ -38,6 +38,7 @@ model Package {
 
 model User {
   trialBookings TrialBooking[] @relation("TrialTrainer")
+  trialSlots    TrialSlot[]    @relation("TrialSlotTrainer")
   id                        Int                    @id @default(autoincrement())
   email                     String                 @unique
   name                      String?
@@ -1076,9 +1077,14 @@ model TrialBookingSettings {
   bufferMin    Int @default(0)
 }
 
+// One row per trainer (or one unassigned row) at a start time. A trainer's
+// time is exactly one place; unassigned rows can hold several places. The
+// public page shows each start time once and books any row with room.
 model TrialSlot {
   id            Int @id @default(autoincrement())
-  startAt       DateTime @unique
+  startAt       DateTime
+  trainerId     Int?
+  trainer       User? @relation("TrialSlotTrainer", fields: [trainerId], references: [id], onDelete: Restrict)
   endAt         DateTime
   bufferMin     Int @default(0)
   capacity      Int @default(1)
@@ -1086,6 +1092,8 @@ model TrialSlot {
   enabled       Boolean @default(true)
   bookings      TrialBooking[]
   createdAt     DateTime @default(now())
+  @@unique([startAt, trainerId])
+  @@index([startAt])
   @@index([enabled, startAt])
 }
 

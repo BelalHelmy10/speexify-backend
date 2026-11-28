@@ -6,7 +6,7 @@ import { createRedisRateLimiter } from "../services/rateLimitService.js";
 import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
-import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite } from "../services/trialBookings.js";
+import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
 
 const router = Router();
 const token = z.string().regex(/^[a-f0-9]{64}$/);
@@ -35,7 +35,7 @@ router.get("/trial-bookings/availability", readLimiter, async (_req, res) => {
   const config = await settings();
   const now = Date.now();
   const slots = await prisma.trialSlot.findMany({ where: { enabled: true, startAt: { gte: new Date(now + config.leadHours * 3600000), lte: new Date(now + config.horizonDays * 86400000) } }, orderBy: { startAt: "asc" }, take: 10000 });
-  res.json({ settings: config, slots: slots.filter((s) => s.reservedCount < s.capacity).map((s) => ({ id: s.id, startAt: s.startAt, endAt: s.endAt })) });
+  res.json({ settings: config, slots: publicTimes(slots) });
 });
 router.post("/trial-bookings", writeLimiter, async (req, res) => {
   const result = await reserveTrial(parse(bookingSchema, req.body));
@@ -96,52 +96,35 @@ router.patch("/admin/trial-bookings/invites/:id", async (req, res) => {
   res.json(await setInviteActive(inviteId, input.active));
 });
 router.get("/admin/trial-bookings/setup", async (_req, res) => {
-  const [config, slots, trainers] = await Promise.all([settings(), prisma.trialSlot.findMany({ where: { startAt: { gte: new Date(Date.now() - 86400000), lte: new Date(Date.now() + 90 * 86400000) } }, orderBy: { startAt: "asc" }, take: 10000 }), prisma.user.findMany({ where: { role: "teacher", isDisabled: false }, select: { id: true, name: true }, orderBy: { name: "asc" } })]);
+  const [config, slots, trainers] = await Promise.all([settings(), prisma.trialSlot.findMany({ where: { startAt: { gte: new Date(Date.now() - 86400000), lte: new Date(Date.now() + 90 * 86400000) } }, orderBy: [{ startAt: "asc" }, { trainerId: "asc" }], take: 10000, include: { trainer: { select: { id: true, name: true } }, bookings: { where: { status: { not: "CANCELLED" } }, select: { id: true, name: true, status: true } }, _count: { select: { bookings: true } } } }), prisma.user.findMany({ where: { role: "teacher", isDisabled: false }, select: { id: true, name: true }, orderBy: { name: "asc" } })]);
   res.json({ settings: config, slots, trainers });
 });
 router.put("/admin/trial-bookings/settings", async (req, res) => {
   const data = parse(configSchema, req.body);
   res.json(await mutateTrial((tx) => tx.trialBookingSettings.upsert({ where: { id: 1 }, update: data, create: { id: 1, ...data } })));
 });
+const dates = z.array(generateSchema.shape.date).min(1).max(92);
+const trainerIds = z.array(id).max(20);
 router.post("/admin/trial-bookings/slots", async (req, res) => {
-  const input = parse(generateSchema, req.body);
-  const slots = generateSlots(input);
-  if (slots.at(-1).startAt > new Date(Date.now() + 90 * 86400000)) fail("INVALID_DATE", 400);
-  await mutateTrial(async (tx) => {
-    for (const slot of slots) {
-      const existing = await tx.trialSlot.findUnique({ where: { startAt: slot.startAt } });
-      if (existing && (existing.endAt.getTime() !== slot.endAt.getTime() || existing.bufferMin !== slot.bufferMin)) fail("SLOT_DURATION_CONFLICT");
-      if (existing && existing.capacity + slot.capacity > 100) fail("CAPACITY_LIMIT");
-      await tx.trialSlot.upsert({ where: { startAt: slot.startAt }, create: slot, update: { capacity: { increment: slot.capacity }, enabled: true } });
-    }
-  });
-  res.status(201).json({ added: slots.length });
+  // `date` is accepted too, so a page loaded before this release keeps working.
+  const { date, dates: list, trainerIds: trainers = [], ...rest } = parse(generateSchema.omit({ date: true }).extend({ date: generateSchema.shape.date.optional(), dates: dates.optional(), trainerIds: trainerIds.optional() }).strict(), req.body);
+  if (!date && !list) fail("INVALID_INPUT", 400);
+  res.status(201).json(await addSlots({ ...rest, dates: list || [date], trainerIds: trainers }));
 });
 router.post("/admin/trial-bookings/copy-day", async (req, res) => {
-  const input = parse(z.object({ source: generateSchema.shape.date, target: generateSchema.shape.date }).strict(), req.body);
-  if (input.source === input.target) fail("INVALID_DATE", 400);
-  const { localToInstant } = await import("../services/trialBookings.js");
-  const start = new Date(localToInstant(input.source, "12:00").getTime() - 14 * 3600000);
-  const end = new Date(start.getTime() + 28 * 3600000);
-  const fmtDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" });
-  const fmtTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-  const added = await mutateTrial(async (tx) => {
-    const source = (await tx.trialSlot.findMany({ where: { startAt: { gte: start, lt: end }, enabled: true } })).filter((s) => fmtDate.format(s.startAt) === input.source);
-    if (!source.length) fail("NO_SOURCE_SLOTS", 400);
-    for (const s of source) {
-      const at = localToInstant(input.target, fmtTime.format(s.startAt));
-      if (at <= new Date() || at > new Date(Date.now() + 90 * 86400000)) fail("INVALID_DATE", 400);
-      if (await tx.trialSlot.findUnique({ where: { startAt: at } })) fail("TARGET_DAY_CONFLICT");
-      await tx.trialSlot.create({ data: { startAt: at, endAt: new Date(at.getTime() + s.endAt.getTime() - s.startAt.getTime()), capacity: s.capacity, bufferMin: s.bufferMin } });
-    }
-    return source.length;
-  });
-  res.json({ added });
+  const input = parse(z.object({ source: generateSchema.shape.date, target: generateSchema.shape.date.optional(), targets: dates.optional() }).strict(), req.body);
+  const targets = input.targets || (input.target ? [input.target] : []);
+  if (!targets.length) fail("INVALID_DATE", 400);
+  res.json({ added: await copyDays({ source: input.source, targets }) });
+});
+router.post("/admin/trial-bookings/slots/bulk", async (req, res) => {
+  const input = parse(z.object({ ids: z.array(id).min(1).max(2000), action: z.enum(["delete", "close", "open"]) }).strict(), req.body);
+  res.json(await bulkSlots(input));
 });
 router.patch("/admin/trial-bookings/slots/:id", async (req, res) => {
   const slotId = parse(id, Number(req.params.id));
   const data = parse(z.object({
-    capacity: z.number().int().min(1).max(100).optional(), enabled: z.boolean().optional(),
+    capacity: z.number().int().min(1).max(100).optional(), enabled: z.boolean().optional(), trainerId: id.nullable().optional(),
     acknowledgeBookings: z.boolean().optional(),
     schedule: z.object({ date: generateSchema.shape.date, startTime: generateSchema.shape.startTime, durationMin: configSchema.shape.durationMin, bufferMin: configSchema.shape.bufferMin }).strict().optional(),
   }).strict(), req.body);

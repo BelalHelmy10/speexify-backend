@@ -30,12 +30,30 @@ export async function findManaged(tx, token) {
   if (!row || new Date(row.slot.endAt).getTime() + 30 * 86400000 < Date.now()) fail("BOOKING_NOT_FOUND", 404);
   return row;
 }
+// The learner picks a time, not a trainer. If the row they were shown has just
+// filled, any other open row at the same time (another trainer) is used.
 export async function availableSlot(tx, id) {
-  const slot = await tx.trialSlot.findUnique({ where: { id } });
+  const requested = await tx.trialSlot.findUnique({ where: { id } });
+  if (!requested) fail("SLOT_UNAVAILABLE");
   const config = await settings(tx);
-  const now = Date.now();
-  if (!slot || !slot.enabled || slot.startAt.getTime() < now + config.leadHours * 3600000 || slot.startAt.getTime() > now + config.horizonDays * 86400000 || slot.reservedCount >= slot.capacity) fail("SLOT_UNAVAILABLE");
-  return slot;
+  const now = Date.now(); const at = requested.startAt.getTime();
+  if (at < now + config.leadHours * 3600000 || at > now + config.horizonDays * 86400000) fail("SLOT_UNAVAILABLE");
+  const open = (s) => s.enabled && s.reservedCount < s.capacity && +s.endAt === +requested.endAt;
+  if (open(requested)) return requested;
+  const siblings = await tx.trialSlot.findMany({ where: { startAt: requested.startAt, enabled: true }, orderBy: [{ reservedCount: "asc" }, { id: "asc" }] });
+  const pick = siblings.find(open);
+  if (!pick) fail("SLOT_UNAVAILABLE");
+  return pick;
+}
+// One entry per start time with room, so the page never shows 5:00 pm twice.
+export function publicTimes(slots) {
+  const byStart = new Map();
+  for (const s of slots) {
+    if (!s.enabled || s.reservedCount >= s.capacity) continue;
+    const key = +s.startAt; const seen = byStart.get(key);
+    if (!seen || s.reservedCount < seen.reservedCount) byStart.set(key, s);
+  }
+  return [...byStart.values()].sort((a, b) => a.startAt - b.startAt).map((s) => ({ id: s.id, startAt: s.startAt, endAt: s.endAt }));
 }
 export async function reserveTrial(input, db = prisma) {
   return mutateTrial((tx) => reserveInTransaction(tx, input), db);
@@ -52,7 +70,7 @@ async function reserveInTransaction(tx, input) {
   await tx.trialSlot.update({ where: { id: slot.id }, data: { reservedCount: { increment: 1 } } });
   const row = await tx.trialBooking.create({ data: {
     tokenHash: hash, slotId: slot.id, name: input.name, phone: input.phone,
-    activePhone: input.phone, locale: input.locale, timezone: input.timezone,
+    activePhone: input.phone, locale: input.locale, timezone: input.timezone, trainerId: slot.trainerId,
   }, include: { slot: true } });
   return { booking: publicBooking(row), created: true };
 }
@@ -114,12 +132,15 @@ export async function changeTrial(input, db = prisma) {
     const row = await findManaged(tx, input.token);
     if (input.action === "cancel" && row.status === "CANCELLED") return unchanged(publicBooking(row));
     if (!ACTIVE_STATUSES.includes(row.status) || row.slot.startAt <= new Date()) fail("BOOKING_CLOSED");
-    if (input.action === "reschedule" && input.slotId === row.slotId) return unchanged(publicBooking(row));
+    if (input.action === "reschedule") {
+      const requested = await tx.trialSlot.findUnique({ where: { id: input.slotId } });
+      if (input.slotId === row.slotId || (requested && +requested.startAt === +row.slot.startAt)) return unchanged(publicBooking(row));
+    }
     const next = input.action === "reschedule" ? await availableSlot(tx, input.slotId) : null;
     if (next) await tx.trialSlot.update({ where: { id: next.id }, data: { reservedCount: { increment: 1 } } });
     await tx.trialSlot.update({ where: { id: row.slotId }, data: { reservedCount: { decrement: 1 } } });
     return publicBooking(await tx.trialBooking.update({ where: { id: row.id }, data: next
-      ? { slotId: next.id, trainerId: null, status: "RESERVED" }
+      ? { slotId: next.id, trainerId: next.trainerId, status: "RESERVED" }
       : { status: "CANCELLED", activePhone: null, trainerId: null }, include: { slot: true } }));
   }, db);
 }
@@ -179,29 +200,146 @@ export async function updateAdminBooking(id, data, db = prisma) {
 }
 
 
+// ── Availability (admin) ────────────────────────────────────────────────────
+const MAX_ROWS_PER_CHANGE = 1500;
+const HOUR = 3600000;
+async function activeTrainers(tx, ids) {
+  if (!ids.length) return;
+  const found = await tx.user.findMany({ where: { id: { in: ids }, role: "teacher", isDisabled: false }, select: { id: true } });
+  if (found.length !== new Set(ids).size) fail("INVALID_TRAINER", 400);
+}
+// Rows that start together must share length and buffer, because the public
+// page shows that start time once.
+function sameShape(rows, slot) {
+  if (rows.some((r) => +r.endAt !== +slot.endAt || r.bufferMin !== slot.bufferMin)) fail("SLOT_DURATION_CONFLICT");
+}
+// A trainer cannot be in two trial times at once (buffers included).
+function overlaps(rows, trainerId, slot, exceptId) {
+  return rows.some((r) => r.trainerId === trainerId && r.id !== exceptId
+    && +r.startAt < +slot.endAt + slot.bufferMin * 60000 && +r.endAt + r.bufferMin * 60000 > +slot.startAt);
+}
+async function nearby(tx, from, to) {
+  return tx.trialSlot.findMany({ where: { startAt: { gte: new Date(+from - 3 * HOUR), lte: new Date(+to + 3 * HOUR) } } });
+}
+function within90Days(slots) {
+  if (slots.some((s) => s.startAt <= new Date() || s.startAt > new Date(Date.now() + 90 * 86400000))) fail("INVALID_DATE", 400);
+}
+
+// Adds the same hours on one or more dates, either with no trainer (places as
+// given) or once per chosen trainer (one place each). A trainer who already has
+// that exact time is skipped instead of failing the whole request.
+export async function addSlots(input, db = prisma) {
+  const trainerIds = [...new Set(input.trainerIds || [])];
+  const generated = [...new Set(input.dates)].flatMap((date) => generateSlots({ ...input, date }));
+  within90Days(generated);
+  if (generated.length * Math.max(1, trainerIds.length) > MAX_ROWS_PER_CHANGE) fail("TOO_MANY_TIMES", 400);
+  return mutateTrial(async (tx) => {
+    await activeTrainers(tx, trainerIds);
+    const starts = generated.map((g) => +g.startAt);
+    const rows = await nearby(tx, Math.min(...starts), Math.max(...starts));
+    const creates = [], increments = new Map(), reopen = new Set(); let skipped = 0;
+    for (const slot of generated) {
+      const same = rows.filter((r) => +r.startAt === +slot.startAt);
+      sameShape(same, slot);
+      if (!trainerIds.length) {
+        const existing = same.find((r) => r.trainerId === null);
+        if (!existing) { const row = { ...slot, trainerId: null, id: -creates.length - 1 }; creates.push(row); rows.push(row); continue; }
+        const extra = (increments.get(existing.id) || 0) + slot.capacity;
+        if (existing.capacity + extra > 100) fail("CAPACITY_LIMIT");
+        increments.set(existing.id, extra);
+        continue;
+      }
+      for (const trainerId of trainerIds) {
+        const existing = same.find((r) => r.trainerId === trainerId);
+        if (existing) { skipped++; if (existing.enabled === false) reopen.add(existing.id); continue; }
+        if (overlaps(rows, trainerId, slot)) fail("TRAINER_SLOT_OVERLAP");
+        const row = { ...slot, capacity: 1, trainerId, id: -creates.length - 1 }; creates.push(row); rows.push(row);
+      }
+    }
+    if (creates.length) await tx.trialSlot.createMany({ data: creates.map(({ id: _id, ...row }) => row) });
+    for (const [id, by] of increments) await tx.trialSlot.update({ where: { id }, data: { capacity: { increment: by }, enabled: true } });
+    if (reopen.size) await tx.trialSlot.updateMany({ where: { id: { in: [...reopen] } }, data: { enabled: true } });
+    return { added: creates.length + increments.size, skipped };
+  }, db);
+}
+
+// Copies a day's open times (with their trainers and places) to other dates.
+// Any clash on a target date cancels the whole copy.
+export async function copyDays({ source, targets }, db = prisma) {
+  const fmtDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit" });
+  const fmtTime = new Intl.DateTimeFormat("en-GB", { timeZone: "Africa/Cairo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+  const dayStart = new Date(+localToInstant(source, "12:00") - 14 * HOUR);
+  return mutateTrial(async (tx) => {
+    const sources = (await tx.trialSlot.findMany({ where: { startAt: { gte: dayStart, lt: new Date(+dayStart + 28 * HOUR) }, enabled: true } }))
+      .filter((s) => fmtDate.format(s.startAt) === source);
+    if (!sources.length) fail("NO_SOURCE_SLOTS", 400);
+    const planned = [...new Set(targets)].filter((t) => t !== source).flatMap((target) => sources.map((s) => {
+      const startAt = localToInstant(target, fmtTime.format(s.startAt));
+      return { startAt, endAt: new Date(+startAt + (+s.endAt - +s.startAt)), bufferMin: s.bufferMin, capacity: s.capacity, trainerId: s.trainerId };
+    }));
+    if (!planned.length) fail("INVALID_DATE", 400);
+    within90Days(planned);
+    if (planned.length > MAX_ROWS_PER_CHANGE) fail("TOO_MANY_TIMES", 400);
+    const starts = planned.map((p) => +p.startAt);
+    const rows = await nearby(tx, Math.min(...starts), Math.max(...starts));
+    for (const slot of planned) {
+      const same = rows.filter((r) => +r.startAt === +slot.startAt);
+      if (same.some((r) => r.trainerId === slot.trainerId)) fail("TARGET_DAY_CONFLICT");
+      sameShape(same, slot);
+      if (slot.trainerId && overlaps(rows, slot.trainerId, slot)) fail("TRAINER_SLOT_OVERLAP");
+      rows.push({ ...slot, id: -rows.length - 1 });
+    }
+    await tx.trialSlot.createMany({ data: planned });
+    return planned.length;
+  }, db);
+}
+
+// Delete, close or reopen many times at once. A time that has ever had a
+// booking is kept, because the booking history points to it; close it instead.
+export async function bulkSlots({ ids, action }, db = prisma) {
+  return mutateTrial(async (tx) => {
+    if (action !== "delete") {
+      const result = await tx.trialSlot.updateMany({ where: { id: { in: ids } }, data: { enabled: action === "open" } });
+      return { changed: result.count, kept: 0 };
+    }
+    const rows = await tx.trialSlot.findMany({ where: { id: { in: ids } }, select: { id: true, _count: { select: { bookings: true } } } });
+    const free = rows.filter((r) => r._count.bookings === 0).map((r) => r.id);
+    if (free.length) await tx.trialSlot.deleteMany({ where: { id: { in: free } } });
+    return { changed: free.length, kept: rows.length - free.length };
+  }, db);
+}
+
 export async function editTrialSlot(slotId, input, db = prisma) {
   return mutateTrial(async (tx) => {
     const slot = await tx.trialSlot.findUnique({ where: { id: slotId } });
     if (!slot) fail("SLOT_UNAVAILABLE", 404);
-    if (input.capacity !== undefined && input.capacity < slot.reservedCount) fail("CAPACITY_BELOW_BOOKINGS");
-    const data = { ...(input.capacity !== undefined ? { capacity: input.capacity } : {}), ...(input.enabled !== undefined ? { enabled: input.enabled } : {}) };
+    const trainerId = input.trainerId === undefined ? slot.trainerId : input.trainerId;
+    const capacity = input.capacity ?? (trainerId && !slot.trainerId ? 1 : slot.capacity);
+    if (capacity < slot.reservedCount) fail("CAPACITY_BELOW_BOOKINGS");
+    if (trainerId && capacity !== 1) fail("TRAINER_ONE_PLACE", 400);
+    const data = { capacity, trainerId, ...(input.enabled !== undefined ? { enabled: input.enabled } : {}) };
+    let next = { startAt: slot.startAt, endAt: slot.endAt, bufferMin: slot.bufferMin };
     if (input.schedule) {
       const { date, startTime, durationMin, bufferMin } = input.schedule;
       const startAt = localToInstant(date, startTime);
-      const endAt = new Date(startAt.getTime() + durationMin * 60000);
-      const changed = +startAt !== +slot.startAt || +endAt !== +slot.endAt || bufferMin !== slot.bufferMin;
-      if (changed) {
-        if (startAt <= new Date() || startAt > new Date(Date.now() + 90 * 86400000)) fail("INVALID_DATE", 400);
-        const occupied = await tx.trialBooking.findMany({ where: { slotId, status: { not: "CANCELLED" } } });
-        if (occupied.some((b) => !ACTIVE_STATUSES.includes(b.status)) || (occupied.length && slot.startAt <= new Date())) fail("PAST_SLOT_LOCKED");
-        if (occupied.length && !input.acknowledgeBookings) fail("BOOKED_SLOT_CONFIRMATION_REQUIRED");
-        const duplicate = await tx.trialSlot.findUnique({ where: { startAt } });
-        if (duplicate && duplicate.id !== slotId) fail("SLOT_TIME_EXISTS");
-        // Moving an occupied time is an explicit admin operation. Clear its
-        // assignments so no trainer is silently moved into a conflicting time.
-        if (occupied.length) await tx.trialBooking.updateMany({ where: { slotId, status: { in: ACTIVE_STATUSES } }, data: { status: "RESERVED", trainerId: null } });
-        Object.assign(data, { startAt, endAt, bufferMin });
-      }
+      next = { startAt, endAt: new Date(+startAt + durationMin * 60000), bufferMin };
+    }
+    const moved = +next.startAt !== +slot.startAt || +next.endAt !== +slot.endAt || next.bufferMin !== slot.bufferMin;
+    if (moved || trainerId !== slot.trainerId) {
+      if (trainerId !== slot.trainerId) await activeTrainers(tx, trainerId ? [trainerId] : []);
+      if (moved && (next.startAt <= new Date() || next.startAt > new Date(Date.now() + 90 * 86400000))) fail("INVALID_DATE", 400);
+      const occupied = await tx.trialBooking.findMany({ where: { slotId, status: { not: "CANCELLED" } } });
+      if (occupied.some((b) => !ACTIVE_STATUSES.includes(b.status)) || (occupied.length && slot.startAt <= new Date())) fail("PAST_SLOT_LOCKED");
+      if (occupied.length && !input.acknowledgeBookings) fail("BOOKED_SLOT_CONFIRMATION_REQUIRED");
+      const rows = await nearby(tx, next.startAt, next.startAt);
+      const same = rows.filter((r) => r.id !== slotId && +r.startAt === +next.startAt);
+      if (same.some((r) => r.trainerId === trainerId)) fail("SLOT_TIME_EXISTS");
+      sameShape(same, next);
+      if (trainerId && overlaps(rows, trainerId, next, slotId)) fail("TRAINER_SLOT_OVERLAP");
+      // Changing an occupied time is an explicit admin step: its bookings move
+      // with it, go back to Reserved and take the time's trainer.
+      if (occupied.length) await tx.trialBooking.updateMany({ where: { slotId, status: { in: ACTIVE_STATUSES } }, data: { status: "RESERVED", trainerId } });
+      Object.assign(data, next);
     }
     return tx.trialSlot.update({ where: { id: slotId }, data });
   }, db);
