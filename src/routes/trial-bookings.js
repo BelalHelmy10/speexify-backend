@@ -6,7 +6,7 @@ import { createRedisRateLimiter } from "../services/rateLimitService.js";
 import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
-import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, editTrialSlot } from "../services/trialBookings.js";
+import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite } from "../services/trialBookings.js";
 
 const router = Router();
 const token = z.string().regex(/^[a-f0-9]{64}$/);
@@ -46,10 +46,20 @@ router.post("/trial-bookings/lookup", readLimiter, async (req, res) => {
   const input = parse(z.object({ token }).strict(), req.body);
   res.json(publicBooking(await findManaged(prisma, input.token)));
 });
+router.post("/trial-bookings/invite", readLimiter, async (req, res) => {
+  const input = parse(z.object({ token }).strict(), req.body);
+  res.json(await lookupInvite(input.token));
+});
+router.post("/trial-bookings/invite/reserve", writeLimiter, async (req, res) => {
+  const input = parse(z.object({ token, slotId: id, timezone }).strict(), req.body);
+  const result = await reserveInvite(input);
+  if (result.created) await notify(result.booking, "reserved");
+  res.status(result.created ? 201 : 200).json(result.booking);
+});
 router.post("/trial-bookings/change", writeLimiter, async (req, res) => {
   const input = parse(z.discriminatedUnion("action", [z.object({ token, action: z.literal("cancel") }).strict(), z.object({ token, action: z.literal("reschedule"), slotId: id }).strict()]), req.body);
   const booking = await changeTrial(input);
-  await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled");
+  if (!booking[UNCHANGED]) await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled");
   res.json(booking);
 });
 router.use("/admin/trial-bookings", requireAuth, requireAdmin);
@@ -68,6 +78,22 @@ router.get("/admin/trial-bookings", async (req, res) => {
     return res.type("text/csv").attachment("trial-bookings.csv").send("\uFEFF" + rows.map((row) => row.map(cell).join(",")).join("\r\n"));
   }
   res.json({ items, total });
+});
+router.get("/admin/trial-bookings/invites", async (req, res) => {
+  const query = parse(z.object({ q: z.string().max(120).default("") }), req.query);
+  const where = query.q ? { OR: [{ name: { contains: query.q, mode: "insensitive" } }, { phone: { contains: query.q } }] } : {};
+  const rows = await prisma.trialInvite.findMany({ where, orderBy: { createdAt: "desc" }, take: 200, include: { booking: { include: { slot: true } } } });
+  const now = new Date();
+  res.json({ items: rows.map((row) => adminInvite(row, now)) });
+});
+router.post("/admin/trial-bookings/invites", async (req, res) => {
+  const input = parse(z.object({ name: z.string().trim().min(2).max(120), phone: bookingSchema.shape.phone, locale: z.enum(["en", "ar"]), days: z.number().int().min(1).max(60).optional() }).strict(), req.body);
+  res.status(201).json(await createInvite(input));
+});
+router.patch("/admin/trial-bookings/invites/:id", async (req, res) => {
+  const inviteId = parse(z.string().uuid(), req.params.id);
+  const input = parse(z.object({ active: z.boolean() }).strict(), req.body);
+  res.json(await setInviteActive(inviteId, input.active));
 });
 router.get("/admin/trial-bookings/setup", async (_req, res) => {
   const [config, slots, trainers] = await Promise.all([settings(), prisma.trialSlot.findMany({ where: { startAt: { gte: new Date(Date.now() - 86400000), lte: new Date(Date.now() + 90 * 86400000) } }, orderBy: { startAt: "asc" }, take: 10000 }), prisma.user.findMany({ where: { role: "teacher", isDisabled: false }, select: { id: true, name: true }, orderBy: { name: "asc" } })]);

@@ -1105,7 +1105,26 @@ model TrialBooking {
   notes       String @default("")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
+  invite      TrialInvite?
   @@index([slotId, status])
   @@index([trainerId, status])
   @@index([phone])
+}
+
+// A personal booking link made by an admin for someone they already know.
+// The person only picks a time; name and phone come from here. The same token
+// then manages the booking (its hash is the booking's tokenHash). The token is
+// kept readable so admins can copy the link again.
+model TrialInvite {
+  id        String @id @default(uuid())
+  token     String @unique
+  name      String
+  phone     String
+  locale    String @default("ar")
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  revokedAt DateTime?
+  bookingId String? @unique
+  booking   TrialBooking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
+  @@index([createdAt])
 }
