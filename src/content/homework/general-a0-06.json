@@ -1,0 +1,456 @@
+{
+  "id": "general-a0-06",
+  "version": 1,
+  "topic": "Speexify General · Unit 06",
+  "title": "My Day",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-06-lesson",
+    "resource-speexify-general-a0-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "get up · have a shower · have breakfast · go to work · start work · have lunch",
+      "example": "I get up at six o'clock."
+    },
+    {
+      "term": "finish work · get home · make dinner · watch TV · check my phone · go to bed",
+      "example": "I go to bed at eleven."
+    },
+    {
+      "term": "seven o'clock · quarter past seven · half past seven · quarter to eight",
+      "example": "It's half past seven."
+    },
+    {
+      "term": "Sunday · Monday · Tuesday · Wednesday · Thursday · Friday · Saturday",
+      "example": "I don't work on Friday."
+    },
+    {
+      "term": "What time do you…? · Do you…? — Yes, I do. / No, I don't.",
+      "example": "What time do you start work? — At nine."
+    },
+    {
+      "term": "she gets up · he watches · she goes · she has · she doesn't work",
+      "example": "Nour gets up at six."
+    },
+    {
+      "term": "always · usually · sometimes · never",
+      "example": "I always have coffee in the morning."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the activity",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Which activity is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "get up"
+        },
+        {
+          "key": "b",
+          "label": "have a shower"
+        },
+        {
+          "key": "c",
+          "label": "have breakfast"
+        },
+        {
+          "key": "d",
+          "label": "go to work"
+        },
+        {
+          "key": "e",
+          "label": "make dinner"
+        },
+        {
+          "key": "f",
+          "label": "go to bed"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The first thing in the morning: you leave your bed.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You wash with water.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Your first meal of the day.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You take the bus to your job.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "You cook in the evening.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The last thing at night.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What time is it?",
+      "skill": "Telling the time",
+      "minutes": 5,
+      "instructions": "Write the time in words, for example: half past six.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "6:30",
+          "text": "It's ___ .",
+          "answers": [
+            [
+              "half past six"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "8:15",
+          "text": "It's ___ .",
+          "answers": [
+            [
+              "quarter past eight",
+              "a quarter past eight"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "12:00",
+          "text": "It's ___ .",
+          "answers": [
+            [
+              "twelve o'clock",
+              "twelve"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "3:45",
+          "text": "It's ___ .",
+          "answers": [
+            [
+              "quarter to four",
+              "a quarter to four"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "6:00",
+          "text": "It's ___ .",
+          "answers": [
+            [
+              "six o'clock",
+              "six"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "10:30",
+          "text": "It's ___ .",
+          "answers": [
+            [
+              "half past ten"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "I or she?",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Write the verb in the right form.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "get up",
+          "text": "I ___ at seven.",
+          "answers": [
+            [
+              "get up"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "get up",
+          "text": "My brother ___ at ten.",
+          "answers": [
+            [
+              "gets up"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "have",
+          "text": "Nour ___ lunch at one.",
+          "answers": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "watch",
+          "text": "We ___ TV in the evening.",
+          "answers": [
+            [
+              "watch"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "watch",
+          "text": "My father ___ the news at nine.",
+          "answers": [
+            [
+              "watches"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "go",
+          "text": "Omar ___ to work by metro.",
+          "answers": [
+            [
+              "goes"
+            ]
+          ]
+        },
+        {
+          "id": "i7",
+          "lead": "not work",
+          "text": "She ___ on Friday.",
+          "answers": [
+            [
+              "doesn't work",
+              "does not work"
+            ]
+          ]
+        },
+        {
+          "id": "i8",
+          "lead": "not have",
+          "text": "I ___ breakfast.",
+          "answers": [
+            [
+              "don't have",
+              "do not have"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Make the question",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the question. Then say the answer about you.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "Do you…? / What time do you…?",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "you / get up / early",
+          "answer": [
+            "Do you get up early?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "What time / you / start work",
+          "answer": [
+            "What time do you start work?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "you / work / on Saturday",
+          "answer": [
+            "Do you work on Saturday?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "What time / you / have lunch",
+          "answer": [
+            "What time do you have lunch?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "you / watch TV / in the evening",
+          "answer": [
+            "Do you watch TV in the evening?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "What time / you / go to bed",
+          "answer": [
+            "What time do you go to bed?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I get up in seven o'clock.",
+          "answer": [
+            "I get up at seven o'clock.",
+            "I get up at seven."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "What time you have breakfast?",
+          "answer": [
+            "What time do you have breakfast?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She get up at six.",
+          "answer": [
+            "She gets up at six."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I no work on Friday.",
+          "answer": [
+            "I don't work on Friday.",
+            "I do not work on Friday."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He watchs TV every evening.",
+          "answer": [
+            "He watches TV every evening."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It's seven and a half.",
+          "answer": [
+            "It's half past seven.",
+            "It is half past seven."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My day",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about your day.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "In the morning",
+          "hint": "I get up at … Then I …"
+        },
+        {
+          "id": "p2",
+          "label": "In the afternoon",
+          "hint": "I have lunch at … I finish work at …"
+        },
+        {
+          "id": "p3",
+          "label": "In the evening",
+          "hint": "I usually … I go to bed at …"
+        },
+        {
+          "id": "p4",
+          "label": "At the weekend",
+          "hint": "On Friday I … I never / always …"
+        }
+      ],
+      "checklist": [
+        "at + time, on + day",
+        "I don't…, not I no…",
+        "always · usually · sometimes · never before the verb"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "A day in my life",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note or a short video. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say six things you do every day, with the times: “I get up at half past six.”",
+        "Say what you do at the weekend: “On Friday I visit my family.”",
+        "Use always, usually, sometimes and never one time each.",
+        "This week, ask someone in English: “What time do you get up?” Record your voice note again and send it to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Who did you ask this week? What time do they get up?"
+    }
+  ],
+  "minutes": 49
+}

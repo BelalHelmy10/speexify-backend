@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -176,4 +176,15 @@ test("general-a0-05 marks rooms, prepositions and there is / there are", () => {
   assert.equal(markTask(thereIs, { "i1.0": "There is", "i3.0": "There isn’t", "i5.0": "There aren't" }).correct, 2, "There aren't any needs any");
   assert.equal(markTask(questions, { i2: "Are there any shops near your home?", i6: "How many bedrooms are there" }).correct, 2);
   assert.equal(markTask(fix, { i2: "There are two bathrooms.", i6: "Yes, there is." , i3: "There aren't some chairs." }).correct, 2);
+});
+
+test("general-a0-06 marks routines, times and the third person -s", () => {
+  const t = getHomeworkTemplate("general-a0-06");
+  assert.equal(t.tasks.length, 7);
+  const [activities, times, iOrShe, questions, fix] = t.tasks;
+  assert.equal(markTask(activities, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(times, { "i1.0": "half past six", "i2.0": "a quarter past eight", "i6.0": "ten and a half" }).correct, 2, "not ten and a half");
+  assert.equal(markTask(iOrShe, { "i1.0": "get up", "i2.0": "get up", "i5.0": "watches", "i7.0": "doesn’t work" }).correct, 3, "my brother gets up, with -s");
+  assert.equal(markTask(questions, { i1: "Do you get up early", i2: "What time you start work?" }).correct, 1);
+  assert.equal(markTask(fix, { i3: "She gets up at six.", i6: "It is half past seven", i5: "He watchs TV every evening." }).correct, 2);
 });
