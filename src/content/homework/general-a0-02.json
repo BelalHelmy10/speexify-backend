@@ -1,0 +1,414 @@
+{
+  "id": "general-a0-02",
+  "version": 1,
+  "topic": "Speexify General · Unit 02",
+  "title": "Letters, Numbers & Spelling",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-02-lesson",
+    "resource-speexify-general-a0-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "How do you spell…?",
+      "example": "How do you spell your surname? — A-D-E-L."
+    },
+    {
+      "term": "first name · surname",
+      "example": "First name: Youssef. Surname: Adel."
+    },
+    {
+      "term": "What's your phone number? — It's…",
+      "example": "It's oh-one-oh, two-seven-four…"
+    },
+    {
+      "term": "Can you repeat that, please?",
+      "example": "Sorry, can you repeat that, please?"
+    },
+    {
+      "term": "double…",
+      "example": "Y-O-U-double S-E-F."
+    },
+    {
+      "term": "at (@) · dot (.)",
+      "example": "nour at gmail dot com"
+    },
+    {
+      "term": "Just a moment.",
+      "example": "Just a moment. A-D-E-L?"
+    },
+    {
+      "term": "That's right. / Perfect.",
+      "example": "A-D-E-L? — That's right!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Same sound",
+      "skill": "Pronunciation",
+      "minutes": 6,
+      "instructions": "Say each letter out loud. Which word has the same sound?",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "name"
+        },
+        {
+          "key": "b",
+          "label": "three"
+        },
+        {
+          "key": "c",
+          "label": "ten"
+        },
+        {
+          "key": "d",
+          "label": "nine"
+        },
+        {
+          "key": "e",
+          "label": "no"
+        },
+        {
+          "key": "f",
+          "label": "you"
+        },
+        {
+          "key": "g",
+          "label": "car"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The letter H",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The letter G",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The letter X",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The letter Y",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The letter W",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The letter R",
+          "answer": [
+            "g"
+          ]
+        },
+        {
+          "id": "i7",
+          "prompt": "The letter K",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i8",
+          "prompt": "The letter P",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Write the numbers",
+      "skill": "Numbers",
+      "minutes": 5,
+      "instructions": "Write the number in digits (14, not fourteen). Then say it out loud.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "fourteen = ___",
+          "answers": [
+            [
+              "14"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "eleven = ___",
+          "answers": [
+            [
+              "11"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "twenty = ___",
+          "answers": [
+            [
+              "20"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "nine = ___",
+          "answers": [
+            [
+              "9"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "seventeen = ___",
+          "answers": [
+            [
+              "17"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "thirteen = ___",
+          "answers": [
+            [
+              "13"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "At the clinic",
+      "skill": "Useful language",
+      "minutes": 6,
+      "instructions": "Karim is at a clinic. Complete the conversation with the words in the box.",
+      "type": "gaps",
+      "bank": [
+        "name",
+        "spell",
+        "number",
+        "repeat",
+        "first",
+        "Perfect"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "A: Good morning. What's your ___, please?   B: Karim Fathy.",
+          "answers": [
+            [
+              "name"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "A: How do you ___ Fathy?   B: F-A-T-H-Y.",
+          "answers": [
+            [
+              "spell"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "A: And your phone ___?   B: It's 011 5820 3396.",
+          "answers": [
+            [
+              "number"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "A: Sorry, can you ___ that, please?   B: 011 5820 3396.",
+          "answers": [
+            [
+              "repeat"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "A: And your ___ name is Karim, K-A-R-I-M?   B: That's right.",
+          "answers": [
+            [
+              "first"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "A: ___! Please sit down.",
+          "answers": [
+            [
+              "Perfect"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "What your phone number?",
+          "answer": [
+            "What's your phone number?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "How you spell it?",
+          "answer": [
+            "How do you spell it?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My surname Adel.",
+          "answer": [
+            "My surname is Adel.",
+            "My surname's Adel."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Can you repeat, please?",
+          "answer": [
+            "Can you repeat that, please?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "What's you name?",
+          "answer": [
+            "What's your name?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Is it 010 2749? — Yes, that right.",
+          "answer": [
+            "Yes, that's right.",
+            "Yes, that is right."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Join an online English club",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Fill in the form. Then write a short message to the group.",
+      "type": "writing",
+      "minWords": 15,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "First name",
+          "hint": ""
+        },
+        {
+          "id": "p2",
+          "label": "Surname",
+          "hint": ""
+        },
+        {
+          "id": "p3",
+          "label": "Phone number",
+          "hint": "010 …"
+        },
+        {
+          "id": "p4",
+          "label": "Email",
+          "hint": "…@…"
+        },
+        {
+          "id": "p5",
+          "label": "Your message (2–3 sentences)",
+          "hint": "Hi everyone! I'm … My name is spelled …"
+        },
+        {
+          "id": "p6",
+          "label": "Write how you say your email",
+          "hint": "… at … dot com"
+        }
+      ],
+      "checklist": [
+        "Capital letters for names",
+        "Numbers in groups: 010 2749 5138",
+        "A question mark after questions"
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Spell it, say it, use it",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note on your phone. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Spell your full name, slowly and clearly.",
+        "Say your phone number, one number at a time.",
+        "Say your email address with “at” and “dot”.",
+        "Find three things at home with letters on them (TV, AC, USB…) and say them.",
+        "This week, when a café asks your name, spell it in English!"
+      ],
+      "checklist": [],
+      "reflection": "Where did you spell your name this week? Was it easy?"
+    }
+  ],
+  "minutes": 43
+}
