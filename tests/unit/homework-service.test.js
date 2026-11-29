@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -144,4 +144,14 @@ test("General A0 Unit 02 homework marks sounds, numbers, the clinic dialogue and
   assert.equal(markTask(clinic, { "i6.0": "perfect" }).fields["i6.0"], true);
   const f = markTask(fix, { i3: "My surname's Adel", i6: "Yes, that is right." });
   assert.deepEqual([f.fields.i3, f.fields.i6], [true, true]);
+});
+
+test("General A0 Unit 03 homework marks family words, he/she, the reading and corrections", () => {
+  const t = getHomeworkTemplate("general-a0-03");
+  const [family, pronouns, reading, fix] = t.tasks;
+  assert.equal(markTask(family, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(pronouns, { "i1.0": "he", "i3.0": "Her" }).correct, 1);
+  assert.equal(markTask(reading, { i1: "t", i2: "f", i3: "f", i4: "t", i5: "t", i6: "t" }).correct, 6);
+  const f = markTask(fix, { i1: "She's my sister", i2: "His name is Ali.", i4: "My son is ten." });
+  assert.deepEqual([f.fields.i1, f.fields.i2, f.fields.i4], [true, true, true]);
 });

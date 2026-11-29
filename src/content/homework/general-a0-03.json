@@ -1,0 +1,367 @@
+{
+  "id": "general-a0-03",
+  "version": 1,
+  "topic": "Speexify General · Unit 03",
+  "title": "People Around Me",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-03-lesson",
+    "resource-speexify-general-a0-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "grandmother · father · mother · brother · sister",
+      "example": "This is my brother, Ahmed."
+    },
+    {
+      "term": "son · daughter · husband · wife",
+      "example": "My daughter is six."
+    },
+    {
+      "term": "friend · best friend · colleague · neighbour · classmate",
+      "example": "Omar is my colleague."
+    },
+    {
+      "term": "Who's this? — This is my…",
+      "example": "Who's this? — This is my sister, Salma."
+    },
+    {
+      "term": "How old is he? — He's 25.",
+      "example": "How old is she? — She's sixteen."
+    },
+    {
+      "term": "he · she · they — his · her · their",
+      "example": "This is my father. His name is Hassan."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Who is it?",
+      "skill": "Family words",
+      "minutes": 5,
+      "instructions": "Choose the family word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "grandmother"
+        },
+        {
+          "key": "b",
+          "label": "brother"
+        },
+        {
+          "key": "c",
+          "label": "mother"
+        },
+        {
+          "key": "d",
+          "label": "sister"
+        },
+        {
+          "key": "e",
+          "label": "parents"
+        },
+        {
+          "key": "f",
+          "label": "father"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Your father's mother is your…",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Your mother's son is your…",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Your father's wife is your…",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Your mother's daughter is your…",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Your mother and father are your…",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Your mother's husband is your…",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "he, she, his, her…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write one word in each gap: He, She, His, Her, Their or Our.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "This is Karim. ___'s my colleague.",
+          "answers": [
+            [
+              "He"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "This is Hana. ___ is my best friend.",
+          "answers": [
+            [
+              "She"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "My father is a doctor. ___ name is Hassan.",
+          "answers": [
+            [
+              "His"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My sister is twenty. ___ name is Salma.",
+          "answers": [
+            [
+              "Her"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My parents are in Aswan. ___ house is big.",
+          "answers": [
+            [
+              "Their"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We're students. ___ teacher is Ms Mona.",
+          "answers": [
+            [
+              "Our"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "My best friend",
+      "skill": "Reading",
+      "minutes": 8,
+      "instructions": "Salma writes: “My best friend is Mariam. She's sixteen and she's from Tanta, but her family is in Cairo now. Her father is a doctor and her mother is a teacher. Mariam has two brothers, Ali and Omar. They're students at university. Mariam and I are classmates. Our teacher is Ms Hoda. She's great!” Read and choose True or False.",
+      "type": "match",
+      "options": [
+        {
+          "key": "t",
+          "label": "True"
+        },
+        {
+          "key": "f",
+          "label": "False"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Mariam is sixteen.",
+          "answer": [
+            "t"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Mariam's family is in Tanta now.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Her mother is a doctor.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Mariam has two brothers.",
+          "answer": [
+            "t"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Mariam and Salma are classmates.",
+          "answer": [
+            "t"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Ms Hoda is their teacher.",
+          "answer": [
+            "t"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each line has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "He is my sister.",
+          "answer": [
+            "She is my sister.",
+            "She's my sister."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "This is my brother. Her name is Ali.",
+          "answer": [
+            "This is my brother. His name is Ali.",
+            "His name is Ali."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "They is my parents.",
+          "answer": [
+            "They're my parents.",
+            "They are my parents."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "My son 10.",
+          "answer": [
+            "My son is 10.",
+            "My son's 10.",
+            "My son is ten."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Who this?",
+          "answer": [
+            "Who's this?",
+            "Who is this?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "This is my friend Hana. His name is beautiful.",
+          "answer": [
+            "This is my friend Hana. Her name is beautiful.",
+            "Her name is beautiful."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "My people",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about three people in your life.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Person 1",
+          "hint": "This is my … His / Her name is … He's / She's …"
+        },
+        {
+          "id": "p2",
+          "label": "Person 2",
+          "hint": "My … is … He's / She's … years old."
+        },
+        {
+          "id": "p3",
+          "label": "Person 3",
+          "hint": "… is my friend / colleague. He's / She's a …"
+        },
+        {
+          "id": "p4",
+          "label": "One more sentence",
+          "hint": "They're … / We're …"
+        }
+      ],
+      "checklist": [
+        "He for a man, she for a woman",
+        "His for a man, her for a woman",
+        "Ages with be: She's 16"
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Show a photo, say who it is",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note on your phone. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Choose a photo of your family or friends.",
+        "Say who each person is: “This is my… His name is…”",
+        "Say one more thing about each person: age, job or city.",
+        "Listen. Did you use he/his and she/her correctly? Record it again and send it to your trainer.",
+        "This week, introduce someone in English: “This is my…”"
+      ],
+      "checklist": [],
+      "reflection": "Who did you introduce this week? What did you say?"
+    }
+  ],
+  "minutes": 45
+}
