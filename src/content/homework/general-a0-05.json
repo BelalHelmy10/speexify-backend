@@ -1,0 +1,447 @@
+{
+  "id": "general-a0-05",
+  "version": 1,
+  "topic": "Speexify General · Unit 05",
+  "title": "My Home",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-05-lesson",
+    "resource-speexify-general-a0-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a flat · a house · a living room · a bedroom · a kitchen · a bathroom",
+      "example": "I live in a flat in Nasr City."
+    },
+    {
+      "term": "a balcony · a floor · a lift",
+      "example": "My flat is on the third floor."
+    },
+    {
+      "term": "a sofa · a bed · a table · a chair · a TV · a remote control",
+      "example": "Where's the remote control?"
+    },
+    {
+      "term": "a fridge · a cooker · a wardrobe · a window · a door · a lamp",
+      "example": "There's a lamp next to the sofa."
+    },
+    {
+      "term": "There's… · There are some… · There isn't… · There aren't any…",
+      "example": "There aren't any shops near the hotel."
+    },
+    {
+      "term": "Is there…? — Yes, there is. · Are there any…? — No, there aren't.",
+      "example": "Is there a lift? — No, there isn't."
+    },
+    {
+      "term": "in · on · under · next to",
+      "example": "The cat is under the bed."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the room or thing",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "kitchen"
+        },
+        {
+          "key": "b",
+          "label": "bathroom"
+        },
+        {
+          "key": "c",
+          "label": "sofa"
+        },
+        {
+          "key": "d",
+          "label": "fridge"
+        },
+        {
+          "key": "e",
+          "label": "wardrobe"
+        },
+        {
+          "key": "f",
+          "label": "lamp"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You cook here.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You have a shower here.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You sit on it and watch TV.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It keeps food cold.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Your clothes are in it.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It gives light at night.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Where is it?",
+      "skill": "in · on · under · next to",
+      "minutes": 5,
+      "instructions": "Read the clue. Write in, on, under or next to.",
+      "type": "gaps",
+      "bank": [
+        "in",
+        "on",
+        "under",
+        "next to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "Clue: below the table.",
+          "text": "The cat is ___ the table.",
+          "answers": [
+            [
+              "under"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "Clue: on top of the sofa.",
+          "text": "The remote control is ___ the sofa.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "Clue: inside the bag.",
+          "text": "My phone is ___ my bag.",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "Clue: inside the box.",
+          "text": "The cat is ___ the box.",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "Clue: at the side of the TV.",
+          "text": "The keys are ___ the TV.",
+          "answers": [
+            [
+              "next to"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "Clue: on top of the chair.",
+          "text": "The phone is ___ the chair.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "There's or there are?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Karim's flat. Complete with There's, There are, There isn't or There aren't any. ✓ = yes, ✗ = no.",
+      "type": "gaps",
+      "bank": [
+        "There's",
+        "There are",
+        "There isn't",
+        "There aren't any"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "✓",
+          "text": "___ a big living room.",
+          "answers": [
+            [
+              "There's",
+              "There is"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "✓",
+          "text": "___ three bedrooms.",
+          "answers": [
+            [
+              "There are"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "✗",
+          "text": "___ a balcony.",
+          "answers": [
+            [
+              "There isn't",
+              "There is not"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "✓",
+          "text": "___ some plants in the kitchen.",
+          "answers": [
+            [
+              "There are"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "✗",
+          "text": "___ chairs in the living room.",
+          "answers": [
+            [
+              "There aren't any",
+              "There are not any"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "✓",
+          "text": "___ a lift in the building.",
+          "answers": [
+            [
+              "There's",
+              "There is"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Is there…? Are there any…?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the question with Is there…?, Are there any…? or How many…? Then say the answer about your home.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "Is there…? / Are there any…?",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "a balcony",
+          "answer": [
+            "Is there a balcony?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "shops near your home",
+          "answer": [
+            "Are there any shops near your home?",
+            "Are there shops near your home?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "a TV in your bedroom",
+          "answer": [
+            "Is there a TV in your bedroom?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "pictures in your living room",
+          "answer": [
+            "Are there any pictures in your living room?",
+            "Are there pictures in your living room?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "a lift in your building",
+          "answer": [
+            "Is there a lift in your building?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "How many / bedrooms",
+          "answer": [
+            "How many bedrooms are there?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "There are a sofa in the living room.",
+          "answer": [
+            "There's a sofa in the living room.",
+            "There is a sofa in the living room."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "There is two bathrooms.",
+          "answer": [
+            "There are two bathrooms."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "There aren't some chairs.",
+          "answer": [
+            "There aren't any chairs.",
+            "There are not any chairs."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "There is a lift? — Yes, there is.",
+          "answer": [
+            "Is there a lift? — Yes, there is.",
+            "Is there a lift?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Are there any shop near here?",
+          "answer": [
+            "Are there any shops near here?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Is there a balcony? — Yes, there's.",
+          "answer": [
+            "Is there a balcony? — Yes, there is.",
+            "Yes, there is."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My home",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about your home.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My home",
+          "hint": "I live in a flat / a house in … It's on the … floor."
+        },
+        {
+          "id": "p2",
+          "label": "The rooms",
+          "hint": "There are … bedrooms. There's a …"
+        },
+        {
+          "id": "p3",
+          "label": "There isn't / aren't",
+          "hint": "There isn't a … There aren't any …"
+        },
+        {
+          "id": "p4",
+          "label": "My favourite room",
+          "hint": "My favourite room is the … There's a … next to the …"
+        }
+      ],
+      "checklist": [
+        "There's + one thing, There are + two or more",
+        "some in ✓ sentences, any in ✗ sentences and questions",
+        "in · on · under · next to"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "A video tour of your home",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video (or a voice note). Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Walk around your home. Say the name of each room: “This is the kitchen.”",
+        "In each room, say two things: “There's a fridge. There are two chairs.”",
+        "Choose three things and say where they are: “The remote control is on the sofa.”",
+        "Watch it again. Did you use there's / there are correctly? Record it again and send it to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which room was easy to describe? Which words were new for you?"
+    }
+  ],
+  "minutes": 48
+}

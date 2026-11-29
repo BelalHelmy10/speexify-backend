@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -165,4 +165,15 @@ test("General A0 Unit 04 homework marks things, a/an, plurals, have and correcti
   assert.equal(markTask(plurals, { "i2.0": "watches", "i5.0": "persons" }).correct, 1);
   assert.equal(markTask(have, { "i2.0": "don’t" }).fields["i2.0"], true, "curly apostrophe accepted");
   assert.equal(markTask(fix, { i3: "I do not have a car", i4: "Yes, I do." }).correct, 2);
+});
+
+test("general-a0-05 marks rooms, prepositions and there is / there are", () => {
+  const t = getHomeworkTemplate("general-a0-05");
+  assert.equal(t.tasks.length, 7);
+  const [rooms, where, thereIs, questions, fix] = t.tasks;
+  assert.equal(markTask(rooms, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(where, { "i1.0": "under", "i5.0": "Next to", "i6.0": "in" }).correct, 2, "next to is case-insensitive, the phone is on the chair");
+  assert.equal(markTask(thereIs, { "i1.0": "There is", "i3.0": "There isn’t", "i5.0": "There aren't" }).correct, 2, "There aren't any needs any");
+  assert.equal(markTask(questions, { i2: "Are there any shops near your home?", i6: "How many bedrooms are there" }).correct, 2);
+  assert.equal(markTask(fix, { i2: "There are two bathrooms.", i6: "Yes, there is." , i3: "There aren't some chairs." }).correct, 2);
 });
