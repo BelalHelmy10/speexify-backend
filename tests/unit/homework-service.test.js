@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -198,4 +198,15 @@ test("general-a0-07 marks food words, likes and polite café orders", () => {
   assert.equal(markTask(cafe, { "i1.0": "help", "i2.0": "can i have", "i6.0": "check" }).correct, 2);
   assert.equal(markTask(polite, { i3: "Can I have a bottle of water, please?", i1: "I want a coffee, please." }).correct, 1);
   assert.equal(markTask(fix, { i1: "I like coffee very much.", i6: "Tea, please.", i3: "I no like milk." }).correct, 2);
+});
+
+test("general-a0-08 marks places, positions and directions", () => {
+  const t = getHomeworkTemplate("general-a0-08");
+  assert.equal(t.tasks.length, 7);
+  const [places, positions, thereIs, way, fix] = t.tasks;
+  assert.equal(markTask(places, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(positions, { i1: "a", i2: "b", i4: "c" }).correct, 2, "where two streets meet is on the corner");
+  assert.equal(markTask(thereIs, { "i1.0": "Is", "i3.0": "isn’t", "i4.0": "Is" }).correct, 2, "Are there any shops");
+  assert.equal(markTask(way, { "i3.0": "straight", "i4.0": "Left", "i5.0": "left" }).correct, 2, "the arrow points right");
+  assert.equal(markTask(fix, { i2: "It's in front of the cinema.", i3: "It's opposite of the school.", i5: "Are there any shops near here" }).correct, 2);
 });

@@ -1,0 +1,459 @@
+{
+  "id": "general-a0-08",
+  "version": 1,
+  "topic": "Speexify General · Unit 08",
+  "title": "Around Town",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-08-lesson",
+    "resource-speexify-general-a0-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a supermarket · a pharmacy · a bank · an ATM · a café · a restaurant · a park",
+      "example": "There's a supermarket near my flat."
+    },
+    {
+      "term": "a hospital · a school · a cinema · a gym · a shopping centre · a post office",
+      "example": "The hospital is opposite the school."
+    },
+    {
+      "term": "a bus stop · a metro station · a train station · a museum · a bookshop",
+      "example": "The metro station is on the left."
+    },
+    {
+      "term": "next to · opposite · between · on the corner · in front of · near",
+      "example": "The café is next to the bank."
+    },
+    {
+      "term": "Is there a … near here? · Are there any …?",
+      "example": "Is there a pharmacy near here? — Yes, there's one on Main Street."
+    },
+    {
+      "term": "How do I get there? · Go straight on. · Turn left. · Turn right.",
+      "example": "Go straight on and turn left at the bank."
+    },
+    {
+      "term": "on the left · on the right · Is it far?",
+      "example": "It's on the right. It's about five minutes."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the place",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Which place is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "pharmacy"
+        },
+        {
+          "key": "b",
+          "label": "bank"
+        },
+        {
+          "key": "c",
+          "label": "supermarket"
+        },
+        {
+          "key": "d",
+          "label": "cinema"
+        },
+        {
+          "key": "e",
+          "label": "post office"
+        },
+        {
+          "key": "f",
+          "label": "park"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You buy medicine here.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Your money is here.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You buy food here.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You watch films here.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "You send letters here.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "A green place with trees.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Where is it?",
+      "skill": "Positions",
+      "minutes": 5,
+      "instructions": "What does it mean? Choose the position.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "next to"
+        },
+        {
+          "key": "b",
+          "label": "opposite"
+        },
+        {
+          "key": "c",
+          "label": "between"
+        },
+        {
+          "key": "d",
+          "label": "on the corner"
+        },
+        {
+          "key": "e",
+          "label": "in front of"
+        },
+        {
+          "key": "f",
+          "label": "near"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "At the side of another building.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "On the other side of the street.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "In the middle of two places.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Where two streets meet.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Before the front of a building.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Not far.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Is there…? Are there any…?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with Is, Are, any, is or isn't.",
+      "type": "gaps",
+      "bank": [
+        "Is",
+        "Are",
+        "any",
+        "is",
+        "isn't"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ there a bank near here? — Yes, there is.",
+          "answers": [
+            [
+              "Is"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Are there ___ cafés on your street? — Yes, there are two.",
+          "answers": [
+            [
+              "any"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Is there a hospital near the park? — No, there ___ .",
+          "answers": [
+            [
+              "isn't",
+              "is not"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ there any shops near the metro? — Yes, there are.",
+          "answers": [
+            [
+              "Are"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Is there a cinema in your area? — No, there ___ .",
+          "answers": [
+            [
+              "isn't",
+              "is not"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Is there a mosque near your home? — Yes, there ___ .",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Asking the way",
+      "skill": "Directions",
+      "minutes": 7,
+      "instructions": "Complete the conversation. Look at the arrows.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "A",
+          "text": "Excuse me, I'm ___ . Can you help me?",
+          "answers": [
+            [
+              "lost"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "A",
+          "text": "How do I ___ to the pharmacy?",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "B · ↑",
+          "text": "Go ___ on.",
+          "answers": [
+            [
+              "straight"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "B · ←",
+          "text": "Turn ___ at the bank.",
+          "answers": [
+            [
+              "left"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "B · →",
+          "text": "It's on the ___ , next to the café.",
+          "answers": [
+            [
+              "right"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "A",
+          "text": "Is it ___ ? — No, it's about five minutes.",
+          "answers": [
+            [
+              "far"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Where is bank?",
+          "answer": [
+            "Where's the bank?",
+            "Where is the bank?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It's in front the cinema.",
+          "answer": [
+            "It's in front of the cinema."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It's opposite of the school.",
+          "answer": [
+            "It's opposite the school."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Go straight and turn to right.",
+          "answer": [
+            "Go straight on and turn right."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Is there any shops near here?",
+          "answer": [
+            "Are there any shops near here?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "There is a pharmacy near here?",
+          "answer": [
+            "Is there a pharmacy near here?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My area",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about your area.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My area",
+          "hint": "I live in … It's a … area."
+        },
+        {
+          "id": "p2",
+          "label": "Places",
+          "hint": "There's a … There are some … There isn't a …"
+        },
+        {
+          "id": "p3",
+          "label": "Where",
+          "hint": "The … is next to / opposite the …"
+        },
+        {
+          "id": "p4",
+          "label": "My favourite place",
+          "hint": "My favourite place is … It's near …"
+        }
+      ],
+      "checklist": [
+        "Is there a…? / Are there any…?",
+        "in front of, but opposite (no of)",
+        "next to · opposite · on the corner"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Give directions",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Choose a place near your home: a café, a pharmacy or a supermarket.",
+        "Record the directions from your door: “Go straight on. Turn left at the … It's on the right, next to the …”",
+        "Say three things about your area: “There's a … There are some … There isn't a …”",
+        "Listen again. Did you say to, of and the short and weak? Record it again and send it to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which place did you choose? Was it easy to give the directions?"
+    }
+  ],
+  "minutes": 49
+}
