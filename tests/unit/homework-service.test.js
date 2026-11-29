@@ -18,11 +18,11 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
-    assert.equal(t.tasks.length, 6, `${t.id} has 6 tasks`);
+    assert.ok(t.tasks.length >= 6, `${t.id} has at least 6 tasks`);
     for (const task of t.tasks) {
       assert.ok(taskFields(task).length > 0, `${t.id} ${task.id} has fields`);
       if (task.type === "gaps") {
@@ -154,4 +154,15 @@ test("General A0 Unit 03 homework marks family words, he/she, the reading and co
   assert.equal(markTask(reading, { i1: "t", i2: "f", i3: "f", i4: "t", i5: "t", i6: "t" }).correct, 6);
   const f = markTask(fix, { i1: "She's my sister", i2: "His name is Ali.", i4: "My son is ten." });
   assert.deepEqual([f.fields.i1, f.fields.i2, f.fields.i4], [true, true, true]);
+});
+
+test("General A0 Unit 04 homework marks things, a/an, plurals, have and corrections", () => {
+  const t = getHomeworkTemplate("general-a0-04");
+  assert.equal(t.tasks.length, 7);
+  const [things, aan, plurals, have, fix] = t.tasks;
+  assert.equal(markTask(things, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(aan, { "i1.0": "an", "i2.0": "a", "i6.0": "a" }).correct, 2, "an ATM, not a ATM");
+  assert.equal(markTask(plurals, { "i2.0": "watches", "i5.0": "persons" }).correct, 1);
+  assert.equal(markTask(have, { "i2.0": "don’t" }).fields["i2.0"], true, "curly apostrophe accepted");
+  assert.equal(markTask(fix, { i3: "I do not have a car", i4: "Yes, I do." }).correct, 2);
 });

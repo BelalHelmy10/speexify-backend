@@ -1,0 +1,468 @@
+{
+  "id": "general-a0-04",
+  "version": 1,
+  "topic": "Speexify General · Unit 04",
+  "title": "My Things",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-04-lesson",
+    "resource-speexify-general-a0-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a bag · keys · a wallet · a phone · a charger",
+      "example": "My ID card is in my wallet."
+    },
+    {
+      "term": "glasses · an ID card · an umbrella · a bottle of water",
+      "example": "I don't have an umbrella."
+    },
+    {
+      "term": "a laptop · a notebook · a pen · headphones · a watch",
+      "example": "I have two notebooks."
+    },
+    {
+      "term": "a + consonant sound · an + vowel sound",
+      "example": "a bag · an ID card"
+    },
+    {
+      "term": "one bag → two bags · a watch → two watches",
+      "example": "a person → two people"
+    },
+    {
+      "term": "Do you have…? — Yes, I do. / No, I don't.",
+      "example": "Do you have a charger? — No, I don't."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the thing",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "keys"
+        },
+        {
+          "key": "b",
+          "label": "wallet"
+        },
+        {
+          "key": "c",
+          "label": "umbrella"
+        },
+        {
+          "key": "d",
+          "label": "glasses"
+        },
+        {
+          "key": "e",
+          "label": "charger"
+        },
+        {
+          "key": "f",
+          "label": "headphones"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You open the door with these.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Your money is in it.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You need it when it rains.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You wear these to read.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Your phone needs it.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You listen to music with these.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "a or an?",
+      "skill": "Grammar",
+      "minutes": 4,
+      "instructions": "Write a or an.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ orange",
+          "answers": [
+            [
+              "an"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ phone",
+          "answers": [
+            [
+              "a"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ egg",
+          "answers": [
+            [
+              "an"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ office",
+          "answers": [
+            [
+              "an"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ book",
+          "answers": [
+            [
+              "a"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ ATM",
+          "answers": [
+            [
+              "an"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "One or more?",
+      "skill": "Plurals",
+      "minutes": 6,
+      "instructions": "Write the plural.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "one bag → two ___",
+          "answers": [
+            [
+              "bags"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "one watch → two ___",
+          "answers": [
+            [
+              "watches"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "one box → two ___",
+          "answers": [
+            [
+              "boxes"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "one laptop → two ___",
+          "answers": [
+            [
+              "laptops"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "one person → two ___",
+          "answers": [
+            [
+              "people"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "one key → two ___",
+          "answers": [
+            [
+              "keys"
+            ]
+          ]
+        },
+        {
+          "id": "i7",
+          "lead": "",
+          "text": "one bus → two ___",
+          "answers": [
+            [
+              "buses"
+            ]
+          ]
+        },
+        {
+          "id": "i8",
+          "lead": "",
+          "text": "one phone → two ___",
+          "answers": [
+            [
+              "phones"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Do you have…?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with do, don't, have or Do.",
+      "type": "gaps",
+      "bank": [
+        "Do",
+        "don't",
+        "have",
+        "do",
+        "have",
+        "Do"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "A: ___ you have a bottle of water?   B: Yes, I do.",
+          "answers": [
+            [
+              "Do"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "A: Do you have an umbrella?   B: No, I ___.",
+          "answers": [
+            [
+              "don't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "A: I ___ two phones: one for work and one for me.",
+          "answers": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "A: Do your parents have a car?   B: Yes, they ___.",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "A: We don't ___ a printer at home.",
+          "answers": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "A: ___ they have a laptop?   B: No, they don't.",
+          "answers": [
+            [
+              "Do"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I have one keys.",
+          "answer": [
+            "I have one key."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I have a umbrella.",
+          "answer": [
+            "I have an umbrella."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I no have a car.",
+          "answer": [
+            "I don't have a car.",
+            "I do not have a car."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Do you have a pen? — Yes, I have.",
+          "answer": [
+            "Yes, I do.",
+            "Do you have a pen? — Yes, I do."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I have two phone.",
+          "answer": [
+            "I have two phones."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You have a charger?",
+          "answer": [
+            "Do you have a charger?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "What's in your bag?",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about your things.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "In my bag",
+          "hint": "In my bag I have …"
+        },
+        {
+          "id": "p2",
+          "label": "I don't have",
+          "hint": "I don't have …"
+        },
+        {
+          "id": "p3",
+          "label": "On my desk",
+          "hint": "On my desk I have …"
+        },
+        {
+          "id": "p4",
+          "label": "My favourite thing",
+          "hint": "My favourite thing is my … It's from …"
+        }
+      ],
+      "checklist": [
+        "a or an before one thing",
+        "-s or -es for two or more",
+        "I don't have, not I no have"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Show and tell",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note or short video. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Take five things out of your bag. Say each one: “This is my phone. These are my keys.”",
+        "Say three things you don't have today.",
+        "Listen. Did you say a, an and the -s endings? Record it again and send it to your trainer.",
+        "This week, ask someone in English: “Do you have a pen / a charger?”"
+      ],
+      "checklist": [],
+      "reflection": "What did you ask for this week? What did they say?"
+    }
+  ],
+  "minutes": 47
+}
