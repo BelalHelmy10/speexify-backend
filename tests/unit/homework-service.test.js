@@ -14,11 +14,11 @@ import {
   taskFields,
 } from "../../src/services/homeworkService.js";
 
-test("all five First Impressions templates load with consistent tasks", () => {
+test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -120,4 +120,17 @@ test("suggestTemplateId matches the lesson opened in class", () => {
   );
   assert.equal(suggestTemplateId(["something-else"]), null);
   assert.equal(suggestTemplateId(null), null);
+});
+
+test("General A0 Unit 01 homework marks greetings, gaps, order and corrections", () => {
+  const t = getHomeworkTemplate("general-a0-01");
+  assert.equal(t.level, "A0");
+  const [greet, gaps, order, fix] = t.tasks;
+  assert.equal(markTask(greet, { i1: "a", i2: "b", i3: "c", i4: "a" }).correct, 3);
+  const g = markTask(gaps, { "i1.0": "are", "i2.0": "am", "i4.0": "’re", "i6.0": "am" });
+  assert.deepEqual([g.fields["i1.0"], g.fields["i2.0"], g.fields["i4.0"], g.fields["i6.0"]], [true, true, true, true]);
+  assert.equal(markTask(order, { i1: "b", i2: "d", i3: "a", i4: "e", i5: "c", i6: "f" }).correct, 6);
+  const f = markTask(fix, { i1: "I am from Cairo", i5: "No, I'm not.", i6: "Where you are from?" });
+  assert.deepEqual([f.fields.i1, f.fields.i5, f.fields.i6], [true, true, false]);
+  assert.equal(suggestTemplateId([{ id: "resource-speexify-general-a0-01-lesson" }]), "general-a0-01");
 });

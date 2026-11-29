@@ -1,0 +1,374 @@
+{
+  "id": "general-a0-01",
+  "version": 1,
+  "topic": "Speexify General · Unit 01",
+  "title": "Hello, I'm…",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-01-lesson",
+    "resource-speexify-general-a0-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "Good morning / afternoon / evening / night",
+      "example": "Good evening! I'm Omar."
+    },
+    {
+      "term": "Hello. / Hi.",
+      "example": "Hi! I'm Nour."
+    },
+    {
+      "term": "I'm…",
+      "example": "I'm Omar."
+    },
+    {
+      "term": "Nice to meet you. — Nice to meet you too.",
+      "example": "Nice to meet you, Omar."
+    },
+    {
+      "term": "Are you…?",
+      "example": "Are you Karim?"
+    },
+    {
+      "term": "Yes, I am. / No, I'm not.",
+      "example": "Are you Nour? Yes, I am."
+    },
+    {
+      "term": "Where are you from? — I'm from…",
+      "example": "I'm from Alexandria."
+    },
+    {
+      "term": "Bye. / See you tomorrow.",
+      "example": "Bye, Omar. See you tomorrow!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Which greeting?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Choose the right greeting for each time and place.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "Good morning"
+        },
+        {
+          "key": "b",
+          "label": "Good afternoon"
+        },
+        {
+          "key": "c",
+          "label": "Good evening"
+        },
+        {
+          "key": "d",
+          "label": "Good night"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "9:00 a.m. Your English class starts.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "1:30 p.m. You meet a friend for lunch.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "8:00 p.m. You arrive at a wedding.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "10:30 p.m. You go to bed.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "am, 'm, are, 're or not",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write one word in each gap.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "A: ___ you Mariam?   B: Yes, I am.",
+          "answers": [
+            [
+              "Are"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "A: Hi, I ___ Ali.   B: Hi, Ali. I'm Hana.",
+          "answers": [
+            [
+              "'m",
+              "am"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "A: Are you from Giza?   B: No, I'm ___. I'm from Luxor.",
+          "answers": [
+            [
+              "not"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "A: You ___ my new teacher!   B: Yes, I am. Nice to meet you.",
+          "answers": [
+            [
+              "'re",
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "A: Where ___ you from?   B: I'm from Aswan.",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "A: Are you Karim?   B: Yes, I ___.",
+          "answers": [
+            [
+              "am"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Put the conversation in order",
+      "skill": "Reading",
+      "minutes": 6,
+      "instructions": "Hana and Youssef meet at work. Which line comes 1st, 2nd, 3rd…? Then read it out loud.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "Nice to meet you too."
+        },
+        {
+          "key": "b",
+          "label": "Good morning! I'm Hana."
+        },
+        {
+          "key": "c",
+          "label": "I'm from Tanta. And you?"
+        },
+        {
+          "key": "d",
+          "label": "Hi, Hana. I'm Youssef. Nice to meet you."
+        },
+        {
+          "key": "e",
+          "label": "Where are you from, Youssef?"
+        },
+        {
+          "key": "f",
+          "label": "I'm from Port Said. Bye! See you tomorrow."
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "1st line",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "2nd line",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "3rd line",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "4th line",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "5th line",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "6th line",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I from Cairo.",
+          "answer": [
+            "I'm from Cairo."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Yes, I'm.",
+          "answer": [
+            "Yes, I am."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Nice meet you.",
+          "answer": [
+            "Nice to meet you."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You is Omar?",
+          "answer": [
+            "Are you Omar?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "No, I not.",
+          "answer": [
+            "No, I'm not."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Where you are from?",
+          "answer": [
+            "Where are you from?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Write a chat message",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "You are in a new English class WhatsApp group. Write a message to say hello.",
+      "type": "writing",
+      "minWords": 15,
+      "maxWords": 60,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "1 · Greeting",
+          "hint": "Hi everyone! / Good evening!"
+        },
+        {
+          "id": "p2",
+          "label": "2 · Your name",
+          "hint": "I'm …"
+        },
+        {
+          "id": "p3",
+          "label": "3 · Where you're from",
+          "hint": "I'm from …"
+        },
+        {
+          "id": "p4",
+          "label": "4 · Nice to meet you",
+          "hint": "Nice to meet you all!"
+        },
+        {
+          "id": "p5",
+          "label": "5 · A question",
+          "hint": "Are you … ? / Where are you from?"
+        },
+        {
+          "id": "p6",
+          "label": "6 · Goodbye",
+          "hint": "See you on …!"
+        }
+      ],
+      "checklist": [
+        "Capital letter at the start",
+        "I'm and you're with an apostrophe (')",
+        "A question mark after questions"
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Say it, record it, use it",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note on your phone. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say the right greeting for now (morning, afternoon or evening).",
+        "Say your name and where you're from.",
+        "Listen. Is your voice friendly, going up and down?",
+        "Record it again. Send the best one to your trainer.",
+        "This week, say “Nice to meet you” to someone new, in person or online."
+      ],
+      "checklist": [],
+      "reflection": "Who did you meet? What did you say?"
+    }
+  ],
+  "minutes": 43
+}
