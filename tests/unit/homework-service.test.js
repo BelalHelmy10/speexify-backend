@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -187,4 +187,15 @@ test("general-a0-06 marks routines, times and the third person -s", () => {
   assert.equal(markTask(iOrShe, { "i1.0": "get up", "i2.0": "get up", "i5.0": "watches", "i7.0": "doesn’t work" }).correct, 3, "my brother gets up, with -s");
   assert.equal(markTask(questions, { i1: "Do you get up early", i2: "What time you start work?" }).correct, 1);
   assert.equal(markTask(fix, { i3: "She gets up at six.", i6: "It is half past seven", i5: "He watchs TV every evening." }).correct, 2);
+});
+
+test("general-a0-07 marks food words, likes and polite café orders", () => {
+  const t = getHomeworkTemplate("general-a0-07");
+  assert.equal(t.tasks.length, 7);
+  const [food, likes, cafe, polite, fix] = t.tasks;
+  assert.equal(markTask(food, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(likes, { "i1.0": "love", "i5.0": "like", "i6.0": "doesn’t like" }).correct, 2, "my sister likes, with -s");
+  assert.equal(markTask(cafe, { "i1.0": "help", "i2.0": "can i have", "i6.0": "check" }).correct, 2);
+  assert.equal(markTask(polite, { i3: "Can I have a bottle of water, please?", i1: "I want a coffee, please." }).correct, 1);
+  assert.equal(markTask(fix, { i1: "I like coffee very much.", i6: "Tea, please.", i3: "I no like milk." }).correct, 2);
 });

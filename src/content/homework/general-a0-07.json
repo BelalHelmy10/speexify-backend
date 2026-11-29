@@ -1,0 +1,451 @@
+{
+  "id": "general-a0-07",
+  "version": 1,
+  "topic": "Speexify General · Unit 07",
+  "title": "Food & Drink",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-07-lesson",
+    "resource-speexify-general-a0-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "bread · eggs · cheese · rice · chicken · meat · fish · vegetables · fruit",
+      "example": "I have bread and cheese for breakfast."
+    },
+    {
+      "term": "tea · coffee · water (still / sparkling) · juice · milk · sugar",
+      "example": "Tea with milk, no sugar, please."
+    },
+    {
+      "term": "a sandwich · a croissant · a cake · a cup · a glass",
+      "example": "A croissant and a coffee, please."
+    },
+    {
+      "term": "I love… · I like… · I don't like… · I hate…",
+      "example": "I love coffee, but I hate milk."
+    },
+    {
+      "term": "She likes… · He doesn't like… · Do you like…? — Yes, I do. / No, I don't.",
+      "example": "My sister likes rice."
+    },
+    {
+      "term": "Can I help you? · Can I have…, please? · Small or large? · Anything else?",
+      "example": "Can I have an orange juice, please?"
+    },
+    {
+      "term": "Here you are. · Can we have the bill, please?",
+      "example": "Can we have the bill, please? Thank you!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the food or drink",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "bread"
+        },
+        {
+          "key": "b",
+          "label": "cheese"
+        },
+        {
+          "key": "c",
+          "label": "rice"
+        },
+        {
+          "key": "d",
+          "label": "fish"
+        },
+        {
+          "key": "e",
+          "label": "juice"
+        },
+        {
+          "key": "f",
+          "label": "croissant"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "We eat it with almost every meal.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It's made from milk: white or yellow.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Small white grains. We cook it in water.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It lives in the sea.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "A cold drink from fruit.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Sweet, for breakfast with coffee.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "love, like, don't like, hate",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Look at the symbols. Write love, like, don't like or hate. Be careful with he and she!",
+      "type": "gaps",
+      "bank": [
+        "love",
+        "like",
+        "don't like",
+        "hate",
+        "likes",
+        "doesn't like"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "♥ ♥",
+          "text": "I ___ coffee.",
+          "answers": [
+            [
+              "love"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "♥",
+          "text": "I ___ fish.",
+          "answers": [
+            [
+              "like"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "✗",
+          "text": "I ___ milk.",
+          "answers": [
+            [
+              "don't like",
+              "do not like"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "✗ ✗",
+          "text": "I ___ eggs.",
+          "answers": [
+            [
+              "hate"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "♥",
+          "text": "My sister ___ rice.",
+          "answers": [
+            [
+              "likes"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "✗",
+          "text": "My father ___ pasta.",
+          "answers": [
+            [
+              "doesn't like",
+              "does not like"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Order in a café",
+      "skill": "Café English",
+      "minutes": 6,
+      "instructions": "Complete the conversation with the words in the box.",
+      "type": "gaps",
+      "bank": [
+        "help",
+        "Can I have",
+        "or",
+        "else",
+        "Here",
+        "bill"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "Waiter",
+          "text": "Good morning. Can I ___ you?",
+          "answers": [
+            [
+              "help"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "You",
+          "text": "Yes. ___ a coffee, please?",
+          "answers": [
+            [
+              "Can I have"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "Waiter",
+          "text": "Small ___ large? — Small, please.",
+          "answers": [
+            [
+              "or"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "Waiter",
+          "text": "Anything ___? — A croissant, please.",
+          "answers": [
+            [
+              "else"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "Waiter",
+          "text": "___ you are. — Thank you.",
+          "answers": [
+            [
+              "Here"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "You",
+          "text": "Can I have the ___, please?",
+          "answers": [
+            [
+              "bill"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Make it polite",
+      "skill": "Café English",
+      "minutes": 6,
+      "instructions": "These sentences are not polite. Write them with Can I have…, please?",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "Can I have …, please?",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I want a coffee.",
+          "answer": [
+            "Can I have a coffee, please?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Give me an orange juice.",
+          "answer": [
+            "Can I have an orange juice, please?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Water!",
+          "answer": [
+            "Can I have a water, please?",
+            "Can I have a bottle of water, please?",
+            "Can I have some water, please?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I want the bill.",
+          "answer": [
+            "Can I have the bill, please?",
+            "Can we have the bill, please?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Give me a fork.",
+          "answer": [
+            "Can I have a fork, please?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Two teas!",
+          "answer": [
+            "Can I have two teas, please?",
+            "Can we have two teas, please?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I like very much coffee.",
+          "answer": [
+            "I like coffee very much."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She like tea.",
+          "answer": [
+            "She likes tea."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I no like milk.",
+          "answer": [
+            "I don't like milk.",
+            "I do not like milk."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Do you like banana?",
+          "answer": [
+            "Do you like bananas?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I am love pasta.",
+          "answer": [
+            "I love pasta."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Coffee or tea? — Yes, please.",
+          "answer": [
+            "Coffee, please.",
+            "Tea, please.",
+            "Coffee or tea? — Coffee, please.",
+            "Coffee or tea? — Tea, please."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My food",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about your food.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Breakfast",
+          "hint": "For breakfast I usually have …"
+        },
+        {
+          "id": "p2",
+          "label": "Lunch and dinner",
+          "hint": "For lunch I … For dinner my family …"
+        },
+        {
+          "id": "p3",
+          "label": "I love",
+          "hint": "I love … My favourite food is …"
+        },
+        {
+          "id": "p4",
+          "label": "I don't like",
+          "hint": "I don't like … I hate …"
+        }
+      ],
+      "checklist": [
+        "like + -s with he and she",
+        "I don't like…, not I no like…",
+        "bananas, tomatoes, but rice, milk, bread"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Order in English",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Café Nile menu: tea (with milk or mint), coffee or latte (small or large), fresh juice (orange or mango), water (still or sparkling), cheese sandwich, chicken sandwich, croissant, chocolate cake. Record your order: a drink, food, and the bill.",
+        "Say three things you love and two things you hate.",
+        "Listen. Did you say please? Did your voice go up and down in or questions? Record it again.",
+        "This week, order a drink in English in a café, or at home with your family. Send your voice note to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Where did you order in English this week? What did you order?"
+    }
+  ],
+  "minutes": 49
+}
