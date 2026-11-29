@@ -9,6 +9,7 @@ import crudRouter from "./crud.js";
 import teacherRouter from "./teacher.js";
 import feedbackRouter from "./feedback.js";
 import attendanceRouter from "./attendance.js";
+import activityRouter from "./activity.js";
 import lifecycleRouter from "./lifecycle.js";
 import learnerRouter from "./learner.js";
 import adminRouter from "./admin.js";
@@ -28,6 +29,7 @@ router.use(bulkCreateRouter); // Bulk create before admin (more specific)
 router.use(teacherRouter);
 router.use(feedbackRouter);
 router.use(attendanceRouter);
+router.use(activityRouter);
 router.use(lifecycleRouter);
 router.use(learnerRouter);
 router.use(adminRouter);

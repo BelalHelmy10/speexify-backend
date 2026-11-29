@@ -333,12 +333,6 @@ bulkCreateRouter.post(
 
       const creditOverride = normalizeAllowNoCredit(allowNoCredit);
       const overrideReason = String(allowNoCreditReason || "").trim();
-      if (creditOverride && overrideReason.length < 6) {
-        throw httpError(400, {
-          error: "credit_override_reason_required",
-          message: "A no-credit override reason must be at least 6 characters",
-        });
-      }
 
       await ensureTeacher(finalTeacherId);
       const learners = await ensureLearners(finalLearnerIds);
@@ -471,7 +465,7 @@ bulkCreateRouter.post(
         await notifyAdmins({
           type: ADMIN_ALERT_TYPES.CREDIT_ATTENTION,
           title: "Session series created without credits",
-          body: `${createdSessions.length} session(s) for ${finalLearnerIds.length} learner(s) used an admin credit override: ${overrideReason}.`,
+          body: `${createdSessions.length} session(s) for ${finalLearnerIds.length} learner(s) were scheduled without using learner credits.${overrideReason ? ` Note: ${overrideReason}` : ""}`,
           severity: "warning",
           adminPath: `/admin?section=sessions&sessionId=${createdSessions[0]?.id || ""}`,
           data: {

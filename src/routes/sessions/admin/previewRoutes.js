@@ -499,11 +499,7 @@ router.post(
       }
 
       if (credit.requiresOverride && schedule.allowNoCredit) {
-        if (schedule.allowNoCreditReason.length < 6) {
-          blockers.push("No-credit override reason must be at least 6 characters.");
-        } else {
-          warnings.push("Credit override will be audited with the provided reason.");
-        }
+        warnings.push("This session will be scheduled without using learner credits. Your approval will be recorded.");
       }
 
       if (["not_set", "partial", "unavailable"].includes(availability.status)) {

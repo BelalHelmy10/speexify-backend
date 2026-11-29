@@ -271,12 +271,6 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
     if (isTraining && trainingTeacherIds.some((id) => trainingLearnerIds.includes(id))) {
       return res.status(400).json({ error: "A person cannot be both teacher and learner" });
     }
-    if (!isTraining && allowCreditOverride && overrideReason.length < 6) {
-      return res.status(400).json({
-        error: "credit_override_reason_required",
-        message: "No-credit override reason must be at least 6 characters.",
-      });
-    }
 
     const teacher = await ensureTeacher(finalTeacherId);
     if (isTraining && finalTeacherId && teacher?.role !== "teacher") return res.status(400).json({ error: "Training teachers must have the teacher role" });
@@ -443,7 +437,7 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       await notifyAdmins({
         type: ADMIN_ALERT_TYPES.CREDIT_ATTENTION,
         title: "Session created without available credits",
-        body: `Session #${session.id} used an admin credit override: ${overrideReason}.`,
+        body: `Session #${session.id} was scheduled without using learner credits.${overrideReason ? ` Note: ${overrideReason}` : ""}`,
         severity: "warning",
         adminPath: `/admin?section=sessions&sessionId=${session.id}`,
         data: { sessionId: session.id, learnerIds: finalLearnerIds, reason: overrideReason, actorId: req.user.id },

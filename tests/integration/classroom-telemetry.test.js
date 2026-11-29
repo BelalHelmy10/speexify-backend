@@ -9,7 +9,11 @@ test("classroom connection telemetry accepts members and rejects outsiders", asy
   const originals = {
     user: prisma.user.findUnique,
     session: prisma.session.findUnique,
+    execute: prisma.$executeRaw,
   };
+
+  const writes = [];
+  prisma.$executeRaw = async (strings, ...values) => { writes.push({ sql: strings.join("?"), values }); return 1; };
 
   prisma.user.findUnique = async ({ where }) => ({
     id: where.id,
@@ -36,6 +40,8 @@ test("classroom connection telemetry accepts members and rejects outsiders", asy
   try {
     const payload = {
       event: "conference_joined",
+      clientId: "test-client-1234",
+      sequence: 1,
       details: { elapsedMs: 1250, retryAttempt: 0, participantId: "b6aae412" },
       userAgent: "Test Browser",
       viewport: { width: 390, height: 844, devicePixelRatio: 3 },
@@ -50,6 +56,7 @@ test("classroom connection telemetry accepts members and rejects outsiders", asy
       .send(payload);
     assert.equal(learner.statusCode, 200);
     assert.equal(learner.body.ok, true);
+    assert.ok(writes.some((write) => write.sql.includes('INSERT INTO "ClassroomMonitorSignal"') && write.values.includes(10)));
 
     const teacher = await request(app)
       .post("/sessions/42/classroom-event")
@@ -62,6 +69,7 @@ test("classroom connection telemetry accepts members and rejects outsiders", asy
       .set("x-test-user", "30")
       .send(payload);
     assert.equal(outsider.statusCode, 403);
+    assert.equal(writes.some((write) => write.values.includes(30)), false);
 
     const invalidSession = await request(app)
       .post("/sessions/not-a-session/classroom-event")
@@ -71,5 +79,6 @@ test("classroom connection telemetry accepts members and rejects outsiders", asy
   } finally {
     prisma.user.findUnique = originals.user;
     prisma.session.findUnique = originals.session;
+    prisma.$executeRaw = originals.execute;
   }
 });

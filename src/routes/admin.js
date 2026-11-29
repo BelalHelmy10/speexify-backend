@@ -7,6 +7,7 @@ import userAttendanceRoutes from "./admin/userAttendanceRoutes.js";
 import paymentsRoutes from "./admin/paymentsRoutes.js";
 import registrationsRoutes from "./admin/registrationsRoutes.js";
 import recordingsRoutes from "./admin/recordingsRoutes.js";
+import classroomMonitorRoutes from "./admin/classroomMonitorRoutes.js";
 
 const router = Router();
 
@@ -18,5 +19,6 @@ router.use(userAttendanceRoutes);
 router.use(paymentsRoutes);
 router.use(registrationsRoutes);
 router.use(recordingsRoutes);
+router.use(classroomMonitorRoutes);
 
 export default router;

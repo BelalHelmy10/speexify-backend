@@ -96,6 +96,8 @@ model User {
   classroomMessagesReceived ClassroomMessage[] @relation("ClassroomMessageRecipient")
   classroomAnnotations ClassroomAnnotation[]
   classroomLobbyEntries ClassroomLobbyEntry[]
+  classroomMonitorSignals ClassroomMonitorSignal[]
+  sessionActivityEvents SessionActivityEvent[]
 
   // ✨ Support ticket assignment (admin can assign tickets to staff)
   assignedSupportTickets SupportTicket[] @relation("AssignedSupportTickets")
@@ -472,6 +474,8 @@ model Session {
   classroomAnnotations ClassroomAnnotation[]
   classroomMaterials   ClassroomMaterial[]
   classroomLobbyEntries ClassroomLobbyEntry[]
+  classroomMonitorSignals ClassroomMonitorSignal[]
+  sessionActivityEvents SessionActivityEvent[]
   recordings           ClassRecording[]
 
   createdAt                       DateTime      @default(now())
@@ -534,6 +538,35 @@ model ClassroomLobbyEntry {
   @@id([sessionId, userId])
   @@index([sessionId, status, joinedAt])
   @@index([userId])
+}
+
+model ClassroomMonitorSignal {
+  sessionId Int
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  clientId String @db.VarChar(80)
+  sequence Int
+  state String @db.VarChar(24)
+  issue String? @db.VarChar(80)
+  issueAt DateTime?
+  updatedAt DateTime @default(now())
+
+  @@id([sessionId, userId, clientId])
+  @@index([updatedAt])
+}
+
+model SessionActivityEvent {
+  eventId String @id @db.VarChar(80)
+  sessionId Int
+  session Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action String @db.VarChar(12)
+  occurredAt DateTime
+  receivedAt DateTime @default(now())
+
+  @@index([sessionId, occurredAt])
 }
 
 // EGP teacher earnings are stored in piastres (the smallest EGP unit).

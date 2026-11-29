@@ -3,6 +3,7 @@
 
 import { Router, prisma, requireAuth, logger } from "./_shared.js";
 import { consumeRateLimit } from "../../services/rateLimitService.js";
+import { recordClassroomSignal } from "../../services/classroomMonitorService.js";
 import {
     parseSessionResources,
     sanitizeReviewResourceSnapshot,
@@ -201,6 +202,10 @@ const CLASSROOM_CLIENT_EVENT_NAMES = new Set([
     "connection_failed",
     "camera_error",
     "microphone_error",
+    "presence_heartbeat",
+    "conference_left",
+    "camera_recovered",
+    "microphone_recovered",
 ]);
 
 function sanitizeClassroomClientEvent(input) {
@@ -709,6 +714,21 @@ router.post("/sessions/:id/classroom-event", requireAuth, async (req, res) => {
         }
 
         const report = sanitizeClassroomClientEvent(req.body || {});
+        // A staff impersonation must not appear as the learner's presence.
+        if (req.user?.role !== "admin" && Number(req.viewUserId) === Number(req.user?.id)) {
+            try {
+                await recordClassroomSignal(prisma, {
+                    sessionId, userId: req.user.id,
+                    clientId: req.body?.clientId,
+                    sequence: req.body?.sequence,
+                    event: report.event,
+                    reason: report.details.reason,
+                });
+            } catch (err) {
+                // Monitoring must never interrupt a lesson.
+                logger.error({ err, sessionId }, "Failed to save classroom monitor signal");
+            }
+        }
         const logContext = {
             sessionId,
             userId: req.user?.id,
@@ -716,7 +736,9 @@ router.post("/sessions/:id/classroom-event", requireAuth, async (req, res) => {
             report,
         };
 
-        if (["connection_failed", "join_delayed", "prejoin_media_failed", "camera_error", "microphone_error"].includes(report.event)) {
+        if (report.event === "presence_heartbeat") {
+            return res.json({ ok: true });
+        } else if (["connection_failed", "join_delayed", "prejoin_media_failed", "camera_error", "microphone_error"].includes(report.event)) {
             logger.warn(logContext, "Classroom client connection event");
         } else {
             logger.info(logContext, "Classroom client connection event");
