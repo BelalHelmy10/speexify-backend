@@ -1,0 +1,468 @@
+{
+  "id": "general-a0-11",
+  "version": 1,
+  "topic": "Speexify General · Unit 11",
+  "title": "Weather & Clothes",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-11-lesson",
+    "resource-speexify-general-a0-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "sunny · hot · warm · cloudy · windy · raining · cold · cool · a sandstorm",
+      "example": "It's raining in Alexandria."
+    },
+    {
+      "term": "spring · summer · autumn · winter",
+      "example": "It's very hot in summer."
+    },
+    {
+      "term": "What's the weather like? — It's … · It's 35 degrees.",
+      "example": "What's the weather like today? — It's sunny."
+    },
+    {
+      "term": "a coat · a hat · a cap · sunglasses · an umbrella",
+      "example": "Take an umbrella!"
+    },
+    {
+      "term": "boots · shorts · sandals",
+      "example": "I wear sandals in summer."
+    },
+    {
+      "term": "I'm wearing… · She's wearing… · It's raining.",
+      "example": "I'm wearing my winter coat."
+    },
+    {
+      "term": "What are you doing? — I'm working. · Are you…? — Yes, I am. / No, I'm not.",
+      "example": "What are you doing now? — I'm drinking tea."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the weather",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the weather like? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "sunny"
+        },
+        {
+          "key": "b",
+          "label": "raining"
+        },
+        {
+          "key": "c",
+          "label": "cloudy"
+        },
+        {
+          "key": "d",
+          "label": "windy"
+        },
+        {
+          "key": "e",
+          "label": "cold"
+        },
+        {
+          "key": "f",
+          "label": "hot"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "There's a lot of sun.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Water falls from the sky.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "There are a lot of clouds.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "There's a lot of wind.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Not warm at all. Wear a coat!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Over 30 degrees!",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What's the weather like?",
+      "skill": "Weather words",
+      "minutes": 5,
+      "instructions": "Change the word in brackets: sun → sunny, rain → raining.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "sun",
+          "text": "In Luxor it's ___ .",
+          "answers": [
+            [
+              "sunny"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "rain",
+          "text": "In Alexandria it's ___ .",
+          "answers": [
+            [
+              "raining",
+              "rainy"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "cloud",
+          "text": "In Cairo it's ___ .",
+          "answers": [
+            [
+              "cloudy"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "wind",
+          "text": "In Hurghada it's ___ .",
+          "answers": [
+            [
+              "windy"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "36°",
+          "text": "In Aswan it's very ___ .",
+          "answers": [
+            [
+              "hot"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "5°",
+          "text": "In London it's ___ .",
+          "answers": [
+            [
+              "cold"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Clothes for the weather",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "coat"
+        },
+        {
+          "key": "b",
+          "label": "hat"
+        },
+        {
+          "key": "c",
+          "label": "sunglasses"
+        },
+        {
+          "key": "d",
+          "label": "umbrella"
+        },
+        {
+          "key": "e",
+          "label": "boots"
+        },
+        {
+          "key": "f",
+          "label": "shorts"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "A long, warm jacket for winter.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You wear it on your head when it's cold.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Dark glasses for the sun.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You hold it when it's raining.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Big shoes for rain or cold.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Short trousers for hot weather.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "What are you doing?",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Write the verb in the present continuous: am / is / are + -ing.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "wear",
+          "text": "I ___ a coat today.",
+          "answers": [
+            [
+              "'m wearing",
+              "am wearing"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "rain",
+          "text": "Look! It ___ .",
+          "answers": [
+            [
+              "'s raining",
+              "is raining"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "not work",
+          "text": "She ___ today.",
+          "answers": [
+            [
+              "isn't working",
+              "is not working",
+              "'s not working"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "do",
+          "text": "What ___ you ___ ?",
+          "answers": [
+            [
+              "are"
+            ],
+            [
+              "doing"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "watch",
+          "text": "They ___ TV.",
+          "answers": [
+            [
+              "'re watching",
+              "are watching"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "sleep",
+          "text": "___ he ___ ?",
+          "answers": [
+            [
+              "Is"
+            ],
+            [
+              "sleeping"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I wearing a jacket.",
+          "answer": [
+            "I'm wearing a jacket.",
+            "I am wearing a jacket."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It's rain now.",
+          "answer": [
+            "It's raining now.",
+            "It is raining now."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The weather is sun.",
+          "answer": [
+            "It's sunny.",
+            "The weather is sunny.",
+            "It is sunny."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "What you are doing?",
+          "answer": [
+            "What are you doing?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "She is wear a dress.",
+          "answer": [
+            "She's wearing a dress.",
+            "She is wearing a dress."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Is very hot today.",
+          "answer": [
+            "It's very hot today.",
+            "It is very hot today."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Today",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about today.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The weather",
+          "hint": "Today it's … It's about … degrees."
+        },
+        {
+          "id": "p2",
+          "label": "I'm wearing",
+          "hint": "I'm wearing a … and …"
+        },
+        {
+          "id": "p3",
+          "label": "I'm doing",
+          "hint": "Right now I'm … Today I'm …"
+        },
+        {
+          "id": "p4",
+          "label": "My season",
+          "hint": "My favourite season is … because …"
+        }
+      ],
+      "checklist": [
+        "It's + weather word",
+        "am / is / are + -ing for now",
+        "in summer, in January"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My weather report",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note, like a TV weather report. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Weather today: Alexandria raining 18°, Cairo cloudy 22°, Hurghada windy 25°, Luxor sunny 30°, Aswan hot 36°, London cold 5°. Say the weather in four cities: “In Alexandria it's raining. It's 18 degrees.”",
+        "Say what people need: “Take an umbrella. Wear sunglasses.”",
+        "Look out of your window. Say the weather now, and what you're wearing.",
+        "Listen. Did you say It's every time? Record it again and send it to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What's the weather like where you are today?"
+    }
+  ],
+  "minutes": 48
+}

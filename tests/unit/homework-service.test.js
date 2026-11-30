@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -231,4 +231,15 @@ test("general-a0-10 marks transport, the departures board and ticket questions",
   assert.equal(markTask(board, { "i1.0": "9:45", "i2.0": "3", "i3.0": "port said", "i5.0": "Aswan" }).correct, 3, "platform six is Tanta");
   assert.equal(markTask(ticket, { "i1.0": "return", "i3.0": "next", "i6.0": "Thanks" }).correct, 2);
   assert.equal(markTask(fix, { i1: "I go by metro.", i3: "I walk", i6: "I go to work by the car." }).correct, 2);
+});
+
+test("general-a0-11 marks weather words, clothes and the present continuous", () => {
+  const t = getHomeworkTemplate("general-a0-11");
+  assert.equal(t.tasks.length, 7);
+  const [weather, words, clothes, now, fix] = t.tasks;
+  assert.equal(markTask(weather, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(words, { "i1.0": "sunny", "i2.0": "rain", "i3.0": "cloudy" }).correct, 2, "rain must become raining");
+  assert.equal(markTask(clothes, { i4: "d", i5: "e" }).correct, 2);
+  assert.equal(markTask(now, { "i1.0": "am wearing", "i4.0": "are", "i4.1": "doing", "i6.0": "Is", "i6.1": "sleep" }).correct, 4, "each gap counts; sleep needs -ing");
+  assert.equal(markTask(fix, { i1: "I'm wearing a jacket.", i3: "The weather is sun.", i6: "It is very hot today" }).correct, 2);
 });
