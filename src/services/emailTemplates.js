@@ -56,6 +56,11 @@ const COPY = {
     homeworkReviewedTitle: "💬 Your homework has been reviewed",
     homeworkReviewedIntro: (teacher, title) => `${teacher} reviewed “${title}” and left you comments.`,
     homeworkSeeComments: "See the comments",
+    placementReportSubject: (band) => `Speexify: your placement report is ready (${band})`,
+    placementReportTitle: "Your placement report is ready",
+    placementReportIntro: (band) => `Your coach has published your placement report. Your Speexify level is ${band}.`,
+    placementReportBody: "It shows your skills, what you can do now, and your learning path. You can download it in English or Arabic.",
+    placementReportButton: "See my report",
     reminderTitle: { "24h": "Session reminder (tomorrow)", "6h": "Session reminder (today)", "1h": "Session starting soon!" },
     reminderSubject: (title) => `Speexify — ${title}`,
     reminderLearnerIntro: (time) => `Your session is coming up in ${time}!`,
@@ -125,6 +130,11 @@ const COPY = {
     homeworkReviewedTitle: "💬 تمت مراجعة واجبك",
     homeworkReviewedIntro: (teacher, title) => `راجع ${teacher} واجب “${title}” وترك لك تعليقات.`,
     homeworkSeeComments: "اطّلع على التعليقات",
+    placementReportSubject: (band) => `Speexify: تقرير تحديد مستواك جاهز (${band})`,
+    placementReportTitle: "تقرير تحديد مستواك جاهز",
+    placementReportIntro: (band) => `نشر مدرّبك تقرير تحديد مستواك. مستواك في Speexify هو ${band}.`,
+    placementReportBody: "يعرض التقرير مهاراتك، وما يمكنك فعله الآن، وخطتك للتعلّم. ويمكنك تحميله بالعربية أو بالإنجليزية.",
+    placementReportButton: "عرض التقرير",
     reminderTitle: { "24h": "تذكير بالحصة (غدًا)", "6h": "تذكير بالحصة (اليوم)", "1h": "الحصة ستبدأ قريبًا!" },
     reminderSubject: (title) => `Speexify — ${title}`,
     reminderLearnerIntro: (time) => `موعد حصتك سيبدأ خلال ${time}!`,
@@ -506,6 +516,24 @@ export function homeworkReviewedEmail({ name, teacherName, title, overall, assig
       <p>${escapeHtml(emailCopy(l, "homeworkReviewedIntro", teacherName, title))}</p>
       ${overall ? `<div style="background:#e7f3f1;border-left:4px solid #0f766e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#0f766e;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p style="font-style:italic;">“${escapeHtml(overall)}”</p></div>` : ""}
       ${emailButton(`${homeworkUrl()}/${encodeURIComponent(assignmentId)}`, emailCopy(l, "homeworkSeeComments"))}
+    `),
+  };
+}
+
+export function placementReportUrl(locale) {
+  const prefix = normalizeEmailLocale(locale) === "ar" ? "/ar" : "";
+  return `${siteUrl()}${prefix}/dashboard/level`;
+}
+
+export function placementReportEmail({ name, band, locale }) {
+  const l = normalizeEmailLocale(locale);
+  return {
+    subject: emailCopy(l, "placementReportSubject", band),
+    html: layout(l, emailCopy(l, "placementReportTitle"), `
+      <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
+      <p>${escapeHtml(emailCopy(l, "placementReportIntro", band))}</p>
+      <p>${escapeHtml(emailCopy(l, "placementReportBody"))}</p>
+      ${emailButton(placementReportUrl(l), emailCopy(l, "placementReportButton"))}
     `),
   };
 }

@@ -412,6 +412,8 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       supportMessagesSanitized,
       supportTicketsSanitized,
       supportInternalNotesSanitized,
+      placementReportsDeleted,
+      placementReportsUnassigned,
     ] = await Promise.all([
       alreadyRedacted
         ? Promise.resolve({ count: 0 })
@@ -465,6 +467,13 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
           body: PRIVACY_REDACTED_TEXT,
         },
       }),
+      tx.placementReport.deleteMany({
+        where: { learnerId: uid },
+      }),
+      tx.placementReport.updateMany({
+        where: { authorId: uid },
+        data: { authorId: null },
+      }),
     ]);
 
     return {
@@ -484,6 +493,8 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
         supportMessagesSanitized: supportMessagesSanitized.count,
         supportTicketsSanitized: supportTicketsSanitized.count,
         supportInternalNotesSanitized: supportInternalNotesSanitized.count,
+        placementReportsDeleted: placementReportsDeleted.count,
+        placementReportsUnassigned: placementReportsUnassigned.count,
       },
     };
   });
@@ -525,6 +536,7 @@ export async function buildUserPrivacyExport(userId) {
     assessments,
     supportTickets,
     supportMessages,
+    placementReports,
   ] = await Promise.all([
     prisma.userPackage.findMany({
       where: { userId: uid },
@@ -630,6 +642,11 @@ export async function buildUserPrivacyExport(userId) {
         attachments: true,
       },
     }),
+    prisma.placementReport.findMany({
+      where: { learnerId: uid, status: "published" },
+      orderBy: { publishedAt: "desc" },
+      select: { id: true, band: true, content: true, publishedAt: true },
+    }),
   ]);
 
   return {
@@ -647,6 +664,7 @@ export async function buildUserPrivacyExport(userId) {
       assessments,
       supportTickets,
       supportMessages,
+      placementReports,
     },
   };
 }

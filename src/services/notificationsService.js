@@ -14,6 +14,7 @@ import {
   homeworkReviewedEmail,
   homeworkSubmittedEmail,
   normalizeEmailLocale,
+  placementReportEmail,
   sessionUpdatedLearnerEmail,
   sessionUpdatedTeacherEmail,
 } from "./emailTemplates.js";
@@ -967,6 +968,20 @@ async function deliverHomeworkNotice({ recipient, type, title, body, data, email
   } catch (e) {
     logger.error({ err: e, userId: recipient.id, type }, "[notifications] homework email failed");
   }
+}
+
+/** The learner hears that their placement report is published. */
+export async function sendPlacementReportNotification({ report, learner }) {
+  if (!learner) return;
+  await deliverHomeworkNotice({
+    recipient: learner,
+    type: "placement_report_published",
+    title: "Your placement report is ready",
+    body: `Your Speexify level is ${report.band}. Open your report to see your skills and learning path.`,
+    data: { placementReportId: report.id },
+    eventType: "placement_report_published",
+    email: placementReportEmail({ name: learner.name, band: report.band, locale: learner.language }),
+  });
 }
 
 /** Learner(s) get a notice that new homework is waiting. */

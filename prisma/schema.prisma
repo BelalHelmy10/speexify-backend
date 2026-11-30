@@ -114,6 +114,8 @@ model User {
 
   // Lesson recap: when this learner reviewed and practised each lesson
   lessonProgress LessonProgress[] @relation("LessonProgressLearner")
+  placementReports         PlacementReport[] @relation("PlacementReportLearner")
+  placementReportsAuthored PlacementReport[] @relation("PlacementReportAuthor")
 
   // ✨ NEW: User availability for scheduling
   availabilities                   Availability[]
@@ -883,6 +885,27 @@ model LessonProgress {
 
   @@unique([sessionId, learnerId])
   @@index([learnerId, updatedAt])
+}
+
+// ─── Placement reports ───
+// The level report a coach publishes to a learner after placement. `content`
+// holds the full English and Arabic wording (see placementReportService.js);
+// the learner sees their latest published report.
+model PlacementReport {
+  id          Int       @id @default(autoincrement())
+  learnerId   Int
+  learner     User      @relation("PlacementReportLearner", fields: [learnerId], references: [id], onDelete: Cascade)
+  authorId    Int?
+  author      User?     @relation("PlacementReportAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  status      String    @default("draft")
+  band        String
+  content     Json
+  publishedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([learnerId, status, publishedAt])
+  @@index([authorId])
 }
 
 // ─── Learner Session Feedback (post-session ratings/surveys) ───
