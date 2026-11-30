@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -307,4 +307,15 @@ test("general-a1-1-04 marks home words, this / these, positions and a lot of / m
   assert.equal(markTask(where, { "i1.0": "above", "i2.0": "below", "i5.0": "next to" }).correct, 2, "the window is between");
   assert.equal(markTask(area, { "i4.0": "a lot of", "i5.0": "much", "i6.0": "much" }).correct, 2, "not many parks");
   assert.equal(markTask(fix, { i1: "These keys are for the door.", i4: "There are a lot of traffic.", i6: "My area is very safe" }).correct, 2);
+});
+
+test("general-a1-1-05 marks food words, a / an / some / any, much / many and ordering", () => {
+  const t = getHomeworkTemplate("general-a1-1-05");
+  assert.equal(t.tasks.length, 7);
+  const [food, articles, muchMany, restaurant, fix] = t.tasks;
+  assert.equal(markTask(food, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(articles, { "i1.0": "an", "i2.0": "some", "i4.0": "some" }).correct, 2, "there aren't any eggs");
+  assert.equal(markTask(muchMany, { "i1.0": "much", "i2.0": "much", "i3.0": "much" }).correct, 2, "how many potatoes");
+  assert.equal(markTask(restaurant, { "i1.0": "reservation", "i4.0": "Can", "i6.0": "bill" }).correct, 3);
+  assert.equal(markTask(fix, { i1: "I'd like some bread, please.", i2: "Is there any eggs?", i6: "How much is the soup?" }).correct, 2);
 });

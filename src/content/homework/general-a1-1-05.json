@@ -1,0 +1,464 @@
+{
+  "id": "general-a1-1-05",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 05",
+  "title": "Food I Love",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-05-lesson",
+    "resource-speexify-general-a1-1-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "meat · potatoes · tomatoes · onions · beans · pasta · yogurt · sugar",
+      "example": "Koshari has rice, pasta and fried onions."
+    },
+    {
+      "term": "a, an, some, any",
+      "example": "There's some milk, but there aren't any eggs."
+    },
+    {
+      "term": "How much…? · How many…?",
+      "example": "How many onions do we need? How much is the soup?"
+    },
+    {
+      "term": "a table for two · a reservation · the menu",
+      "example": "Good evening. We have a reservation for 8 pm."
+    },
+    {
+      "term": "a starter · a main course · a side dish · a dessert · the bill",
+      "example": "For a starter, I'd like the lentil soup."
+    },
+    {
+      "term": "Would you like…? · I'd like… · Could I have…? · I'll have…",
+      "example": "Could I have some water, please?"
+    },
+    {
+      "term": "koshari · ful · ta'meya · molokhia · mahshi · om ali",
+      "example": "Ful is beans with oil and lemon."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Food words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "meat"
+        },
+        {
+          "key": "b",
+          "label": "potatoes"
+        },
+        {
+          "key": "c",
+          "label": "tomatoes"
+        },
+        {
+          "key": "d",
+          "label": "onions"
+        },
+        {
+          "key": "e",
+          "label": "beans"
+        },
+        {
+          "key": "f",
+          "label": "yogurt"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Beef or lamb.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You make chips from them.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Small, red and round.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You cut them, and you cry!",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Egyptian ful is made from them.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "White, from milk. You eat it with a spoon.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "a, an, some or any?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with a, an, some or any.",
+      "type": "gaps",
+      "bank": [
+        "a",
+        "an",
+        "some",
+        "any"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "There's ___ apple on the table.",
+          "answers": [
+            [
+              "an"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'd like ___ water, please.",
+          "answers": [
+            [
+              "some"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Is there ___ sugar in my tea?",
+          "answers": [
+            [
+              "any"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "There aren't ___ eggs in the fridge.",
+          "answers": [
+            [
+              "any"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We have ___ tomato and two onions.",
+          "answers": [
+            [
+              "a"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Are there ___ good restaurants near you?",
+          "answers": [
+            [
+              "any"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "How much or How many?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write much or many.",
+      "type": "gaps",
+      "bank": [
+        "much",
+        "many"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "How ___ bread do we need?",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "How ___ potatoes are there?",
+          "answers": [
+            [
+              "many"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "How ___ is the ice cream?",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "How ___ cups of tea do you drink a day?",
+          "answers": [
+            [
+              "many"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "How ___ milk is in the fridge?",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "How ___ people are there in your family?",
+          "answers": [
+            [
+              "many"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "In the restaurant",
+      "skill": "Ordering",
+      "minutes": 6,
+      "instructions": "Complete the conversation with the words in the box.",
+      "type": "gaps",
+      "bank": [
+        "reservation",
+        "ready",
+        "like",
+        "Could",
+        "delicious",
+        "bill"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "Waiter",
+          "text": "Good evening. Do you have a ___ ?",
+          "answers": [
+            [
+              "reservation"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "Waiter",
+          "text": "Are you ___ to order?",
+          "answers": [
+            [
+              "ready"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "You",
+          "text": "Yes. I'd ___ the lentil soup, please.",
+          "answers": [
+            [
+              "like"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "You",
+          "text": "___ I have some water, please?",
+          "answers": [
+            [
+              "Could",
+              "Can"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "You",
+          "text": "How is your meal? It's ___ , thank you!",
+          "answers": [
+            [
+              "delicious"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "You",
+          "text": "Could we have the ___ , please?",
+          "answers": [
+            [
+              "bill"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'd like a bread, please.",
+          "answer": [
+            "I'd like some bread, please.",
+            "I would like some bread, please."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Is there any eggs?",
+          "answer": [
+            "Are there any eggs?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "How many rice do we need?",
+          "answer": [
+            "How much rice do we need?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "There aren't some tomatoes.",
+          "answer": [
+            "There aren't any tomatoes.",
+            "There are not any tomatoes.",
+            "There are no tomatoes."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I like the fish, please.",
+          "answer": [
+            "I'd like the fish, please.",
+            "I would like the fish, please."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "How much cost the soup?",
+          "answer": [
+            "How much is the soup?",
+            "How much does the soup cost?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My favourite Egyptian dish",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "A friend from abroad wants to try Egyptian food. Write about your favourite dish.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The dish",
+          "hint": "My favourite dish is … It's a kind of …"
+        },
+        {
+          "id": "p2",
+          "label": "What's in it",
+          "hint": "It has … and … in it. There isn't any …"
+        },
+        {
+          "id": "p3",
+          "label": "When and where",
+          "hint": "I eat it on / at … with …"
+        },
+        {
+          "id": "p4",
+          "label": "Why",
+          "hint": "I love it because it's … (delicious / healthy / hot / sweet)."
+        }
+      ],
+      "checklist": [
+        "a, an, some, any",
+        "no -s on rice, bread, milk, pasta",
+        "I like… (in general) / I'd like… (now, please)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Order a meal",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Look in your fridge and say: “There's some milk, but there aren't any eggs.”",
+        "Order a meal from the Nile Kitchen menu: a starter, a main course, a dessert and a drink.",
+        "Explain an Egyptian dish to a visitor: “Ful is beans with oil and lemon.”",
+        "Say and listen: juice / orange / vegetables, sugar / yogurt / eggs. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Next time you are in a café or restaurant, order in English. What do you say?"
+    }
+  ],
+  "minutes": 47
+}
