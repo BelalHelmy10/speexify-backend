@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -285,4 +285,15 @@ test("general-a1-1-02 marks family words, possessives and object pronouns", () =
   assert.equal(markTask(apostrophe, { i1: "Dina's husband", i5: "my parents's flat", i6: "the children's school" }).correct, 2);
   assert.equal(markTask(pronouns, { "i1.0": "them", "i2.0": "he", "i6.0": "her" }).correct, 2, "likes him, not he");
   assert.equal(markTask(fix, { i1: "I like her.", i2: "This is the car of my father.", i5: "Omar and his wife live in Giza" }).correct, 2);
+});
+
+test("general-a1-1-03 marks jobs and the present simple with he / she", () => {
+  const t = getHomeworkTemplate("general-a1-1-03");
+  assert.equal(t.tasks.length, 7);
+  const [jobs, verbs, questions, short, fix] = t.tasks;
+  assert.equal(markTask(jobs, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(verbs, { "i1.0": "works", "i2.0": "teachs", "i3.0": "doesn’t like" }).correct, 2, "teaches, not teachs");
+  assert.equal(markTask(questions, { i1: "What does she do?", i3: "Does she likes her job?" }).correct, 1);
+  assert.equal(markTask(short, { "i3.0": "doesn't", "i4.0": "doesn't", "i5.0": "is" }).correct, 2, "they don't");
+  assert.equal(markTask(fix, { i1: "What does she do", i4: "He don't like his job.", i6: "She works in a hotel." }).correct, 2);
 });

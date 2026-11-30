@@ -1,0 +1,442 @@
+{
+  "id": "general-a1-1-03",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 03",
+  "title": "Everyday Routines",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-03-lesson",
+    "resource-speexify-general-a1-1-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a teacher · a doctor · a nurse · a taxi driver · a receptionist",
+      "example": "She's a receptionist in a hotel."
+    },
+    {
+      "term": "an engineer · an accountant · a shop assistant · a waiter",
+      "example": "He's an engineer."
+    },
+    {
+      "term": "in an office · a hospital · a school · a hotel · a factory · from home",
+      "example": "She works from home."
+    },
+    {
+      "term": "She works. · He teaches. · She finishes. · He has.",
+      "example": "She teaches English in Giza."
+    },
+    {
+      "term": "He doesn't work. · Does she…? — Yes, she does. / No, she doesn't.",
+      "example": "Does he like his job? — Yes, he does."
+    },
+    {
+      "term": "What does she do? · Where does he work?",
+      "example": "What does your sister do? — She's a nurse."
+    },
+    {
+      "term": "Why…? — Because…",
+      "example": "Why does he speak English? — Because a lot of guests come from Europe."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the job",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What do they do? Choose the job.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a teacher"
+        },
+        {
+          "key": "b",
+          "label": "a doctor"
+        },
+        {
+          "key": "c",
+          "label": "a taxi driver"
+        },
+        {
+          "key": "d",
+          "label": "a receptionist"
+        },
+        {
+          "key": "e",
+          "label": "an engineer"
+        },
+        {
+          "key": "f",
+          "label": "a waiter"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Teaches in a school.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Helps sick people in a hospital.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Drives people in a car.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Works at the front desk of a hotel.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Plans and builds things.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Brings food to tables.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "He works, she doesn't…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the verb in the right form.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "work",
+          "text": "She ___ in a hospital.",
+          "answers": [
+            [
+              "works"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "teach",
+          "text": "He ___ English.",
+          "answers": [
+            [
+              "teaches"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "not like",
+          "text": "My father ___ his job.",
+          "answers": [
+            [
+              "doesn't like",
+              "does not like"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "finish",
+          "text": "She ___ at five.",
+          "answers": [
+            [
+              "finishes"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "have",
+          "text": "He ___ two jobs.",
+          "answers": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "not speak",
+          "text": "She ___ English at work.",
+          "answers": [
+            [
+              "doesn't speak",
+              "does not speak"
+            ]
+          ]
+        },
+        {
+          "id": "i7",
+          "lead": "go",
+          "text": "He ___ to work by metro.",
+          "answers": [
+            [
+              "goes"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Make the question",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the question with does.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "What does…? / Does…?",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "What / she / do?",
+          "answer": [
+            "What does she do?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Where / he / work?",
+          "answer": [
+            "Where does he work?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "she / like her job?",
+          "answer": [
+            "Does she like her job?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "he / speak English at work?",
+          "answer": [
+            "Does he speak English at work?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "What time / your brother / start work?",
+          "answer": [
+            "What time does your brother start work?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "your mother / work at the weekend?",
+          "answer": [
+            "Does your mother work at the weekend?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Short answers",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the short answers. Careful: some are do / does and some are be!",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Does Heba work in Cairo? — Yes, she ___ .",
+          "answers": [
+            [
+              "does"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Does Ahmed like football? — Yes, he ___ .",
+          "answers": [
+            [
+              "does"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Does your sister speak French? — No, she ___ .",
+          "answers": [
+            [
+              "doesn't",
+              "does not"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Do your parents work? — No, they ___ .",
+          "answers": [
+            [
+              "don't",
+              "do not"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Is your brother a doctor? — Yes, he ___ .",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Are you a teacher? — No, I'm ___ .",
+          "answers": [
+            [
+              "not"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "What does she does?",
+          "answer": [
+            "What does she do?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Does he works in a bank?",
+          "answer": [
+            "Does he work in a bank?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Where she works?",
+          "answer": [
+            "Where does she work?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "He don't like his job.",
+          "answer": [
+            "He doesn't like his job.",
+            "He does not like his job."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My sister teachs French.",
+          "answer": [
+            "My sister teaches French."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "She is work in a hotel.",
+          "answer": [
+            "She works in a hotel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Two people I know",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about two people you know with jobs.",
+      "type": "writing",
+      "minWords": 50,
+      "maxWords": 90,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Person 1: job and day",
+          "hint": "My … is a / an … He / She works in … and starts at …"
+        },
+        {
+          "id": "p2",
+          "label": "Person 1: English and the job",
+          "hint": "He / She speaks / doesn't speak English at work. He / She loves the job because …"
+        },
+        {
+          "id": "p3",
+          "label": "Person 2: job and day",
+          "hint": "My … is a / an … He / She works for …"
+        },
+        {
+          "id": "p4",
+          "label": "Person 2: English and the job",
+          "hint": "He / She doesn't like the job because …"
+        }
+      ],
+      "checklist": [
+        "-s with he / she: works, teaches, has",
+        "doesn't + verb (no -s)",
+        "a / an before jobs"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Interview someone",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Interview a family member or friend (in Arabic is OK!). Ask: What do you do? Where do you work? Do you use English?",
+        "Record a report in English: “My uncle is a … He works in … He starts at …”",
+        "Say these and listen to the -es: teaches, finishes, watches, goes, lives.",
+        "Send your report to your trainer. Your trainer will ask you two questions about the person."
+      ],
+      "checklist": [],
+      "reflection": "Who did you interview? What was the most interesting thing?"
+    }
+  ],
+  "minutes": 48
+}
