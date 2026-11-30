@@ -1,0 +1,461 @@
+{
+  "id": "general-a1-2-06",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 06",
+  "title": "Journeys & Holidays",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-06-lesson",
+    "resource-speexify-general-a1-2-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "take photos · visit famous places · try the local food · go on a guided tour",
+      "example": "We went on a guided tour of Karnak Temple."
+    },
+    {
+      "term": "look around the town · go snorkelling · ride a camel · relax on the beach",
+      "example": "I rode a camel in the desert."
+    },
+    {
+      "term": "on the coast · in the mountains · in the desert · lovely · quiet · crowded",
+      "example": "Dahab is on the coast, between the mountains and the sea."
+    },
+    {
+      "term": "fly – flew · drive – drove · ride – rode · swim – swam",
+      "example": "We flew to Aswan and swam in the Nile."
+    },
+    {
+      "term": "sleep – slept · spend – spent · sit – sat · send – sent",
+      "example": "We spent a week there."
+    },
+    {
+      "term": "Where did you go? · How did you get there? · What did you do?",
+      "example": "“How did you get there?” “By train.”"
+    },
+    {
+      "term": "Was it…? · Were the people…? · Did you…? Yes, I did. / No, I didn't.",
+      "example": "“Were the people friendly?” “Yes, they were.”"
+    },
+    {
+      "term": "The best thing was… · The worst thing was… · In the end…",
+      "example": "The best thing was the sea. In the end, I loved it."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Holiday activities",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the activity? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "go snorkelling"
+        },
+        {
+          "key": "b",
+          "label": "relax on the beach"
+        },
+        {
+          "key": "c",
+          "label": "ride a camel"
+        },
+        {
+          "key": "d",
+          "label": "take photos"
+        },
+        {
+          "key": "e",
+          "label": "try the local food"
+        },
+        {
+          "key": "f",
+          "label": "visit famous places"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "In the desert.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "With a camera.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Sun and sand.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Under the sea.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Like Karnak.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Eat like a local.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Travel verbs",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the past form of the verb.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ (fly) to Aswan.",
+          "answers": [
+            [
+              "flew"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She ___ (drive) to Fayoum.",
+          "answers": [
+            [
+              "drove"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "They ___ (ride) camels in Siwa.",
+          "answers": [
+            [
+              "rode"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I ___ (sleep) on the bus.",
+          "answers": [
+            [
+              "slept"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "He ___ (send) me a postcard.",
+          "answers": [
+            [
+              "sent"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We ___ (spend) a week in Hurghada.",
+          "answers": [
+            [
+              "spent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Ask about a trip",
+      "skill": "Questions",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "Did",
+        "How",
+        "What",
+        "When",
+        "Where",
+        "Who"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“___ did you go?” “To Dahab.”",
+          "answers": [
+            [
+              "Where"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“___ did you go with?” “My cousins.”",
+          "answers": [
+            [
+              "Who"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“___ did you get there?” “By bus.”",
+          "answers": [
+            [
+              "How"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“___ did you go?” “Last August.”",
+          "answers": [
+            [
+              "When"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“___ did you do there?” “We went snorkelling.”",
+          "answers": [
+            [
+              "What"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“___ you take a lot of photos?” “Yes, I did.”",
+          "answers": [
+            [
+              "Did"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "was, were, did",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "did",
+        "Did",
+        "didn't",
+        "was",
+        "wasn't",
+        "were"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The hotel ___ very nice. I loved it.",
+          "answers": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The beaches ___ beautiful.",
+          "answers": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It ___ cold. It was very hot!",
+          "answers": [
+            [
+              "wasn't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We ___ go on a tour. We looked around alone.",
+          "answers": [
+            [
+              "didn't"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“___ you try the local food?”",
+          "answers": [
+            [
+              "Did"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Yes, I ___ . It was delicious!”",
+          "answers": [
+            [
+              "did"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Where you went last summer?",
+          "answer": [
+            "Where did you go last summer?",
+            "Last summer, where did you go?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "How did you got there?",
+          "answer": [
+            "How did you get there?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We flied to Aswan.",
+          "answer": [
+            "We flew to Aswan."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Did you swam in the sea?",
+          "answer": [
+            "Did you swim in the sea?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Was the people friendly?",
+          "answer": [
+            "Were the people friendly?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "We spended a week there.",
+          "answer": [
+            "We spent a week there."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A postcard from my trip",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a postcard to a friend about a trip you took.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "When and where",
+          "hint": "Hi …! Last … , I went to … It's on the coast / in the …"
+        },
+        {
+          "id": "p2",
+          "label": "How and who with",
+          "hint": "We went by … with … We stayed in …"
+        },
+        {
+          "id": "p3",
+          "label": "What we did",
+          "hint": "We visited … / tried … / went …"
+        },
+        {
+          "id": "p4",
+          "label": "Best and worst",
+          "hint": "The best thing was … The worst thing was … See you soon!"
+        }
+      ],
+      "checklist": [
+        "past forms: flew, drove, swam, spent",
+        "was / were + adjective: It was lovely.",
+        "time words: last summer, two years ago"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My best trip",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Tell the story of your best trip in one minute: when, where, who with, and what you did.",
+        "Answer: How did you get there? Where did you stay? What was the best thing?",
+        "Ask a friend or someone in your family five questions about their last trip, in English.",
+        "Say these past forms: flew, drove, rode, swam, slept, spent, sat, sent. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Where would you like to go next? Why?"
+    }
+  ],
+  "minutes": 46
+}
