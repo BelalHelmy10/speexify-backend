@@ -1,0 +1,474 @@
+{
+  "id": "general-a1-2-07",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 07",
+  "title": "Everyday Services",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-07-lesson",
+    "resource-speexify-general-a1-2-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "the hairdresser's · a phone repair shop · the dry cleaner's · the optician's",
+      "example": "My suit is at the dry cleaner's."
+    },
+    {
+      "term": "the post office · the bank · the gym · the ticket office",
+      "example": "The bank is closed on Fridays."
+    },
+    {
+      "term": "Can I + verb? · Could you + verb?",
+      "example": "Can I pay by card? Could you tell me the price?"
+    },
+    {
+      "term": "Do you sell…? · Have you got…?",
+      "example": "Have you got it in a different colour?"
+    },
+    {
+      "term": "I'm calling about + noun · I'm calling to + verb",
+      "example": "I'm calling about my phone. The screen is broken."
+    },
+    {
+      "term": "call / ring · call back · leave a message · hold on · make an appointment",
+      "example": "Could you hold on a minute, please?"
+    },
+    {
+      "term": "How can I help you? · Thank you for waiting. · Is there anything else?",
+      "example": "“Is there anything else?” “No, that's all. Thank you for your help.”"
+    },
+    {
+      "term": "Sorry, did you say…?",
+      "example": "Sorry, did you say four?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Places for services",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Where is it? Choose the place.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "bank"
+        },
+        {
+          "key": "b",
+          "label": "dry cleaner's"
+        },
+        {
+          "key": "c",
+          "label": "gym"
+        },
+        {
+          "key": "d",
+          "label": "hairdresser's"
+        },
+        {
+          "key": "e",
+          "label": "optician's"
+        },
+        {
+          "key": "f",
+          "label": "post office"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Get a haircut.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Send a parcel.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Test your eyes.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Do exercise.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Clean a suit.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Change money.",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Can I…? Could you…?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write Can I, Could you, Do you or Have you got.",
+      "type": "gaps",
+      "bank": [
+        "Can I",
+        "Could you",
+        "Do you",
+        "Have you got"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“___ pay by card?”",
+          "answers": [
+            [
+              "Can I"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“___ tell me the price, please?”",
+          "answers": [
+            [
+              "Could you",
+              "Can you"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“___ sell phone chargers?”",
+          "answers": [
+            [
+              "Do you"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“___ this jacket in a bigger size?”",
+          "answers": [
+            [
+              "Have you got"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“___ try it on?”",
+          "answers": [
+            [
+              "Can I"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“___ help me, please?”",
+          "answers": [
+            [
+              "Could you",
+              "Can you"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "On the phone",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "appointment",
+        "back",
+        "hold",
+        "leave",
+        "press",
+        "ring"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "For the gym, ___ 2.",
+          "answers": [
+            [
+              "press"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She's busy. Would you like to ___ a message?",
+          "answers": [
+            [
+              "leave"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Could you ___ on a minute, please?",
+          "answers": [
+            [
+              "hold"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm busy now. I'll call you ___ in ten minutes.",
+          "answers": [
+            [
+              "back"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I'd like to make an ___ for Monday.",
+          "answers": [
+            [
+              "appointment"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My card doesn't work. I need to ___ the bank.",
+          "answers": [
+            [
+              "ring",
+              "call",
+              "phone"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "A phone call",
+      "skill": "Useful phrases",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "calling",
+        "help",
+        "say",
+        "speaking",
+        "that's",
+        "waiting"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“Good morning, Star Gym. You're ___ to Hana.”",
+          "answers": [
+            [
+              "speaking"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“Hi. I'm ___ to ask about your classes.”",
+          "answers": [
+            [
+              "calling"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“Could you hold on a minute? … Thank you for ___ .”",
+          "answers": [
+            [
+              "waiting"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“There's a class at six.” “Sorry, did you ___ six?”",
+          "answers": [
+            [
+              "say"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“Is there anything else?” “No, ___ all.”",
+          "answers": [
+            [
+              "that's"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Thank you for your ___ !”",
+          "answers": [
+            [
+              "help"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Could you to help me?",
+          "answer": [
+            "Could you help me?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Can I paying by card?",
+          "answer": [
+            "Can I pay by card?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Do you have got this in blue?",
+          "answer": [
+            "Have you got this in blue?",
+            "Do you have this in blue?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm calling for ask about the price.",
+          "answer": [
+            "I'm calling to ask about the price."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Can you hold in a minute?",
+          "answer": [
+            "Can you hold on a minute?",
+            "Could you hold on a minute?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I want make an appointment.",
+          "answer": [
+            "I want to make an appointment.",
+            "I'd like to make an appointment.",
+            "I would like to make an appointment."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A message to a service",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a message to a repair shop, a gym or a dry cleaner's.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Hello",
+          "hint": "Hi, I'm writing about …"
+        },
+        {
+          "id": "p2",
+          "label": "The problem or question",
+          "hint": "My … is broken. / I'd like to …"
+        },
+        {
+          "id": "p3",
+          "label": "Ask",
+          "hint": "Could you tell me …? Do you …? How much …?"
+        },
+        {
+          "id": "p4",
+          "label": "The end",
+          "hint": "Thank you for your help. My number is …"
+        }
+      ],
+      "checklist": [
+        "Can I…? / Could you…? / Do you…?",
+        "I'm writing about… / I'd like to…",
+        "please and thank you"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Call in English",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Role-play a call to a gym or a hairdresser's: ask about the times and the price, and make an appointment.",
+        "Leave a voicemail message: say your name, why you're calling and your number.",
+        "Say these with links: How much is it? Can I pay by card? Have you got it in a different colour?",
+        "Say these in a friendly voice: How can I help you? Thank you for waiting. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which service do you want to call in English first? Why?"
+    }
+  ],
+  "minutes": 46
+}
