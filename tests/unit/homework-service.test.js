@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -242,4 +242,15 @@ test("general-a0-11 marks weather words, clothes and the present continuous", ()
   assert.equal(markTask(clothes, { i4: "d", i5: "e" }).correct, 2);
   assert.equal(markTask(now, { "i1.0": "am wearing", "i4.0": "are", "i4.1": "doing", "i6.0": "Is", "i6.1": "sleep" }).correct, 4, "each gap counts; sleep needs -ing");
   assert.equal(markTask(fix, { i1: "I'm wearing a jacket.", i3: "The weather is sun.", i6: "It is very hot today" }).correct, 2);
+});
+
+test("general-a0-12 marks the body, illness and asking for help", () => {
+  const t = getHomeworkTemplate("general-a0-12");
+  assert.equal(t.tasks.length, 7);
+  const [body, wrong, feel, advice, fix] = t.tasks;
+  assert.equal(markTask(body, { "i1.0": "head", "i2.0": "eyes", "i8.0": "foots" }).correct, 2, "feet, not foots");
+  assert.equal(markTask(wrong, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(feel, { "i4.0": "hurts", "i5.0": "hurts", "i2.0": "don’t feel" }).correct, 2, "my eyes hurt, no -s");
+  assert.equal(markTask(advice, { "i1.0": "take", "i4.0": "Go" }).correct, 2);
+  assert.equal(markTask(fix, { i1: "I have a headache.", i2: "My head is hurt.", i4: "Can you help me" }).correct, 2);
 });

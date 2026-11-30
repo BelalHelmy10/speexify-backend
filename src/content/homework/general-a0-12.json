@@ -1,0 +1,485 @@
+{
+  "id": "general-a0-12",
+  "version": 1,
+  "topic": "Speexify General · Unit 12",
+  "title": "I Need Help",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-12-lesson",
+    "resource-speexify-general-a0-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "head · eye · ear · nose · mouth · arm · hand · stomach · leg · foot (feet) · tooth (teeth) · back",
+      "example": "My back hurts."
+    },
+    {
+      "term": "a headache · toothache · earache · backache · a stomachache",
+      "example": "I've got a headache."
+    },
+    {
+      "term": "a cold · a temperature",
+      "example": "My son has got a cold."
+    },
+    {
+      "term": "What's wrong? — I don't feel well. · My … hurts / hurt",
+      "example": "What's wrong? — My eyes hurt."
+    },
+    {
+      "term": "Oh no! Poor you! · Get well soon!",
+      "example": "Poor you! Get well soon."
+    },
+    {
+      "term": "Take a painkiller. · Drink a lot of water. · Stay in bed. · Go to the doctor.",
+      "example": "Stay in bed and drink a lot of water."
+    },
+    {
+      "term": "Can you help me? · Could you…, please? · Can I help? — Sure. / Of course.",
+      "example": "Could you open the window, please? — Of course."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Parts of the body",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Which part of the body is it? Write the word.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "You think with it. → ___",
+          "answers": [
+            [
+              "head",
+              "my head"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "You see with them. → ___",
+          "answers": [
+            [
+              "eyes"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "You hear with them. → ___",
+          "answers": [
+            [
+              "ears"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "You eat and speak with it. → ___",
+          "answers": [
+            [
+              "mouth"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You write with it. → ___",
+          "answers": [
+            [
+              "hand"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Your food goes here. → ___",
+          "answers": [
+            [
+              "stomach"
+            ]
+          ]
+        },
+        {
+          "id": "i7",
+          "lead": "",
+          "text": "You walk with them. → ___",
+          "answers": [
+            [
+              "legs"
+            ]
+          ]
+        },
+        {
+          "id": "i8",
+          "lead": "",
+          "text": "You wear shoes on them. → ___",
+          "answers": [
+            [
+              "feet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What's wrong?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's wrong? Choose the problem: I've got …",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a headache"
+        },
+        {
+          "key": "b",
+          "label": "toothache"
+        },
+        {
+          "key": "c",
+          "label": "earache"
+        },
+        {
+          "key": "d",
+          "label": "backache"
+        },
+        {
+          "key": "e",
+          "label": "a cold"
+        },
+        {
+          "key": "f",
+          "label": "a temperature"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "My head hurts.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "My tooth hurts.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My ear hurts.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "My back hurts.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My nose is red and I feel tired.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm very hot. It's 39 degrees!",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "I don't feel well",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with What's, don't feel, 've got, hurts, hurt or Poor.",
+      "type": "gaps",
+      "bank": [
+        "What's",
+        "don't feel",
+        "'ve got",
+        "hurts",
+        "hurt",
+        "Poor"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "A",
+          "text": "___ wrong?",
+          "answers": [
+            [
+              "What's",
+              "What is"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "B",
+          "text": "I ___ well.",
+          "answers": [
+            [
+              "don't feel",
+              "do not feel"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "B",
+          "text": "I ___ a bad cold.",
+          "answers": [
+            [
+              "'ve got",
+              "have got"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "B",
+          "text": "And my back ___ .",
+          "answers": [
+            [
+              "hurts"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "B",
+          "text": "My eyes ___ too.",
+          "answers": [
+            [
+              "hurt"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "A",
+          "text": "Oh no! ___ you! Get well soon.",
+          "answers": [
+            [
+              "Poor"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Give advice",
+      "skill": "Advice",
+      "minutes": 6,
+      "instructions": "Complete the advice with Take, Drink, Stay, Go, look or Sleep.",
+      "type": "gaps",
+      "bank": [
+        "Take",
+        "Drink",
+        "Stay",
+        "Go",
+        "look",
+        "Sleep"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "I've got a headache.",
+          "text": "___ a painkiller.",
+          "answers": [
+            [
+              "Take"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "I've got a cold.",
+          "text": "___ hot tea with lemon.",
+          "answers": [
+            [
+              "Drink"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "I've got a temperature.",
+          "text": "___ in bed.",
+          "answers": [
+            [
+              "Stay"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "I've got toothache.",
+          "text": "___ to the dentist.",
+          "answers": [
+            [
+              "Go"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "My eyes hurt.",
+          "text": "Don't ___ at your phone!",
+          "answers": [
+            [
+              "look"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "I feel very tired.",
+          "text": "___ a lot tonight.",
+          "answers": [
+            [
+              "Sleep"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I have headache.",
+          "answer": [
+            "I've got a headache.",
+            "I have a headache.",
+            "I have got a headache."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "My head is hurt.",
+          "answer": [
+            "My head hurts."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My eyes hurts.",
+          "answer": [
+            "My eyes hurt."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You can help me?",
+          "answer": [
+            "Can you help me?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I not feel well.",
+          "answer": [
+            "I don't feel well.",
+            "I do not feel well."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Thank you very much so.",
+          "answer": [
+            "Thank you so much.",
+            "Thank you very much."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A message to your manager",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "You're ill. Write a message to your manager.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Hello",
+          "hint": "Hello Mr / Ms …,"
+        },
+        {
+          "id": "p2",
+          "label": "The problem",
+          "hint": "I'm sorry, but I can't come to work today. I don't feel well."
+        },
+        {
+          "id": "p3",
+          "label": "What's wrong",
+          "hint": "I've got … and my … hurts."
+        },
+        {
+          "id": "p4",
+          "label": "Next",
+          "hint": "I'm going to the doctor. I hope to come back on … Thank you."
+        }
+      ],
+      "checklist": [
+        "I've got a … / My … hurts",
+        "I don't feel well, not I not feel well",
+        "polite: I'm sorry, Thank you"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Ask for help",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Call a friend (in English!) to say you can't meet: “I'm really sorry, but I can't come tonight. I don't feel well. I've got…”",
+        "Record the pharmacy conversation: say what's wrong and ask for something.",
+        "Ask for help three times: “Could you…, please?” “Can you help me with…?”",
+        "Listen. Did you say ache like “ake”? Record it again and send it to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which phrase from this unit do you think is the most useful? Why?"
+    }
+  ],
+  "minutes": 48
+}
