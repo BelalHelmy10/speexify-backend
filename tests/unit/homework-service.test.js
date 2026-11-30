@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -467,5 +467,18 @@ test("general-a1-2-03 marks personality words, What's she like?, life verbs and 
   for (const answer of ["When I was ten we moved.", "When I was ten years old, we moved."]) {
     assert.equal(markTask(fix, { i4: answer }).correct, 1, answer);
   }
+  assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
+});
+
+test("general-a1-2-04 marks skills, can / could, verbs with to and learning words", () => {
+  const t = getHomeworkTemplate("general-a1-2-04");
+  assert.equal(t.topic, "Speexify General · A1.2 · Unit 04");
+  assert.equal(t.tasks.length, 7);
+  const [skills, can, verbs, words, fix, writing] = t.tasks;
+  assert.equal(markTask(skills, { i1: "e", i2: "f", i3: "a", i4: "b", i5: "d", i6: "c" }).correct, 6);
+  assert.equal(markTask(can, { "i1.0": "can", "i2.0": "can", "i3.0": "could not", "i4.0": "cannot", "i5.0": "could", "i6.0": "Could" }).correct, 4, "he could read, can you bake");
+  assert.equal(markTask(verbs, { "i1.0": "hope", "i2.0": "decide", "i3.0": "need", "i4.0": "to", "i5.0": "would", "i6.0": "practise" }).correct, 4, "decided, needs");
+  assert.equal(markTask(words, { "i1.0": "lesson", "i2.0": "course", "i3.0": "Mistakes", "i4.0": "taught", "i5.0": "better", "i6.0": "passed" }).correct, 4, "course and lesson");
+  assert.equal(markTask(fix, { i1: "At six I could swim", i2: "She could not drive.", i3: "could you read at five", i4: "I hope learn English", i5: "He decided to learn the piano", i6: "My aunt teached me to bake." }).correct, 4);
   assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
 });

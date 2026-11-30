@@ -1,0 +1,471 @@
+{
+  "id": "general-a1-2-04",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 04",
+  "title": "Learning Something New",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-04-lesson",
+    "resource-speexify-general-a1-2-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "play the piano · bake a cake · make videos · design a website",
+      "example": "My sister can play the piano."
+    },
+    {
+      "term": "fix a bike · sew clothes · type fast · speak in public",
+      "example": "I need to type fast at work."
+    },
+    {
+      "term": "could · couldn't",
+      "example": "I could read at five, but I couldn't swim."
+    },
+    {
+      "term": "do a course · have a lesson · practise · make a mistake",
+      "example": "She practises English every day."
+    },
+    {
+      "term": "get better (got better) · give up (gave up)",
+      "example": "I practised a lot, and I got better."
+    },
+    {
+      "term": "pass a test · teach (taught)",
+      "example": "My uncle taught me to drive, and I passed my test."
+    },
+    {
+      "term": "need to · hope to · plan to · decided to · would like to",
+      "example": "I decided to learn Spanish. I hope to travel."
+    },
+    {
+      "term": "Could you show me how to do it? · Like this? · Is this right?",
+      "example": "I'd like to learn. Could you show me how to do it?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "New skills",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the skill? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "bake a cake"
+        },
+        {
+          "key": "b",
+          "label": "design a website"
+        },
+        {
+          "key": "c",
+          "label": "fix a bike"
+        },
+        {
+          "key": "d",
+          "label": "make videos"
+        },
+        {
+          "key": "e",
+          "label": "play the piano"
+        },
+        {
+          "key": "f",
+          "label": "sew clothes"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You make music.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "A new shirt!",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Eggs and sugar.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Internet pages.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Use your camera.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It doesn't work.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "can and could",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "can",
+        "can't",
+        "Can",
+        "could",
+        "couldn't",
+        "Could"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ swim now, but I couldn't swim when I was a child.",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My son was very clever. He ___ read when he was four.",
+          "answers": [
+            [
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I ___ ride a bike when I was five. I learned when I was ten.",
+          "answers": [
+            [
+              "couldn't",
+              "could not"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm sorry, I ___ fix your bike. I don't know how.",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“___ you draw well when you were a child?” “Yes, I could.”",
+          "answers": [
+            [
+              "Could"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“___ you bake?” “Yes, I can. I make a cake every week.”",
+          "answers": [
+            [
+              "Can"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Verbs with to",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "decided",
+        "hope",
+        "needs",
+        "practise",
+        "to",
+        "Would"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "One day, I ___ to have my own business.",
+          "answers": [
+            [
+              "hope"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Last month, we ___ to do an online course.",
+          "answers": [
+            [
+              "decided"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "He can't type fast, so he ___ to practise.",
+          "answers": [
+            [
+              "needs"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They want ___ learn Spanish.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ you like to try a piano lesson?",
+          "answers": [
+            [
+              "Would"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I need to ___ every day.",
+          "answers": [
+            [
+              "practise"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Learning words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "better",
+        "course",
+        "lesson",
+        "mistakes",
+        "passed",
+        "taught"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The English ___ is six months long.",
+          "answers": [
+            [
+              "course"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My piano ___ is at five o'clock today.",
+          "answers": [
+            [
+              "lesson"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Everybody makes ___ when they learn.",
+          "answers": [
+            [
+              "mistakes"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My uncle ___ me to drive.",
+          "answers": [
+            [
+              "taught"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I practised a lot, and I got ___ .",
+          "answers": [
+            [
+              "better"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "She studied hard, and she ___ the test.",
+          "answers": [
+            [
+              "passed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I could to swim at six.",
+          "answer": [
+            "I could swim at six.",
+            "At six, I could swim."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She didn't could drive.",
+          "answer": [
+            "She couldn't drive.",
+            "She could not drive."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Did you could read at five?",
+          "answer": [
+            "Could you read at five?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I hope learn English.",
+          "answer": [
+            "I hope to learn English."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He decided to learned the piano.",
+          "answer": [
+            "He decided to learn the piano."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "My aunt teached me to bake.",
+          "answer": [
+            "My aunt taught me to bake."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Something I'd like to learn",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about something you'd like to learn.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "In the past",
+          "hint": "When I was …, I could … I couldn't …"
+        },
+        {
+          "id": "p2",
+          "label": "Now",
+          "hint": "Now I can … quite / very well. I can't …"
+        },
+        {
+          "id": "p3",
+          "label": "My plan",
+          "hint": "I'd like to learn to … because … I plan to …"
+        },
+        {
+          "id": "p4",
+          "label": "To get better",
+          "hint": "I need to … One day, I hope to …"
+        }
+      ],
+      "checklist": [
+        "could or couldn't + verb",
+        "I'd like to + verb",
+        "need to, plan to or hope to"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about learning",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say three things you could do at ten and two things you couldn't do: “I couldn't drive.”",
+        "Talk about something you learned: “My dad taught me to… I practised… I got better.”",
+        "Ask a friend to teach you a small skill. Use English: “Could you show me how to do it?”",
+        "Say your plan: “I'd like to learn to… I need to… I hope to…” Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What would you like to learn first? How can you start?"
+    }
+  ],
+  "minutes": 46
+}
