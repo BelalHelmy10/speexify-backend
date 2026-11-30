@@ -1,0 +1,469 @@
+{
+  "id": "general-a1-1-07",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 07",
+  "title": "Shopping Smart",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-07-lesson",
+    "resource-speexify-general-a1-1-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a mug · a key ring · a plate · a lantern · a magnet · a bracelet · a papyrus picture · a gift",
+      "example": "It's a gift for my mum."
+    },
+    {
+      "term": "this · that · these · those",
+      "example": "How much is this mug? What are those?"
+    },
+    {
+      "term": "one · ones",
+      "example": "I like the blue one. Do you have small ones?"
+    },
+    {
+      "term": "Which one…? · Which ones…?",
+      "example": "Which one do you like?"
+    },
+    {
+      "term": "cheap · expensive · heavy · light · beautiful · useful · modern · traditional",
+      "example": "Papyrus pictures are light."
+    },
+    {
+      "term": "What do you think of…? · I think… · I don't think…",
+      "example": "What do you think of this mug? I think it's useful."
+    },
+    {
+      "term": "very · too",
+      "example": "It's very beautiful, but it's too expensive."
+    },
+    {
+      "term": "I agree. · Me too.",
+      "example": "I love this shop! Me too."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Gifts and souvenirs",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "bracelet"
+        },
+        {
+          "key": "b",
+          "label": "key ring"
+        },
+        {
+          "key": "c",
+          "label": "lantern"
+        },
+        {
+          "key": "d",
+          "label": "magnet"
+        },
+        {
+          "key": "e",
+          "label": "mug"
+        },
+        {
+          "key": "f",
+          "label": "plate"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "It's a light.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "For tea or coffee.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "For your fridge.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "For food.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "For your arm.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "For your keys.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "this, that, these, those",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "here = near. over there = far. Write this, that, these or those.",
+      "type": "gaps",
+      "bank": [
+        "this",
+        "that",
+        "these",
+        "those"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "How much is ___ lantern here?",
+          "answers": [
+            [
+              "this"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "What are ___ things over there?",
+          "answers": [
+            [
+              "those"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I'd like ___ two mugs here, please.",
+          "answers": [
+            [
+              "these"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What's ___ , over there? Is it a key ring?",
+          "answers": [
+            [
+              "that"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Do you like ___ bracelets here?",
+          "answers": [
+            [
+              "these"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Can I see ___ plate over there, please?",
+          "answers": [
+            [
+              "that"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "one or ones?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write one or ones.",
+      "type": "gaps",
+      "bank": [
+        "one",
+        "ones"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I don't like this cap. I like that ___ .",
+          "answers": [
+            [
+              "one"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Which shoes do you like? The black ___ .",
+          "answers": [
+            [
+              "ones"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "My bag is old. I'd like a new ___ .",
+          "answers": [
+            [
+              "one"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Those mugs are big. Do you have small ___ ?",
+          "answers": [
+            [
+              "ones"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "There are two cars. Which ___ is your car?",
+          "answers": [
+            [
+              "one"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "These plates are nice, but the green ___ are beautiful!",
+          "answers": [
+            [
+              "ones"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "What do you think?",
+      "skill": "Opinions",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "agree",
+        "don't",
+        "of",
+        "think",
+        "too",
+        "very"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "What do you think ___ this bag?",
+          "answers": [
+            [
+              "of"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I ___ it's useful. I can take it to work.",
+          "answers": [
+            [
+              "think"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It's 4,000 pounds, so I can't buy it. It's ___ expensive for me.",
+          "answers": [
+            [
+              "too"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I love this lantern! It's ___ beautiful.",
+          "answers": [
+            [
+              "very"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“This is a great shop!” “I ___ . I love it!”",
+          "answers": [
+            [
+              "agree"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I don't like this colour. I ___ think it's nice.",
+          "answers": [
+            [
+              "don't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "How much are this mugs?",
+          "answer": [
+            "How much are these mugs?",
+            "How much is this mug?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Look at that lanterns!",
+          "answer": [
+            "Look at those lanterns!",
+            "Look at that lantern!"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I like the blues ones.",
+          "answer": [
+            "I like the blue ones.",
+            "I like the blue one."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I think is beautiful.",
+          "answer": [
+            "I think it's beautiful.",
+            "I think it is beautiful.",
+            "I think that it's beautiful."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's too much expensive.",
+          "answer": [
+            "It's too expensive.",
+            "It's much too expensive."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "How do you think of this bag?",
+          "answer": [
+            "What do you think of this bag?",
+            "What do you think about this bag?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My review",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write an online review of something you have.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What is it?",
+          "hint": "This is my … / These are my … I use it / them for …"
+        },
+        {
+          "id": "p2",
+          "label": "What's it like?",
+          "hint": "It's … and … / They're … and …"
+        },
+        {
+          "id": "p3",
+          "label": "Your opinion",
+          "hint": "I think it's very … I don't think it's …"
+        },
+        {
+          "id": "p4",
+          "label": "One problem",
+          "hint": "It's too … / They're too … (for example: small, heavy)"
+        }
+      ],
+      "checklist": [
+        "it's for one, they're for more",
+        "very (really) / too (a problem)",
+        "one / ones, for example: the blue one"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Shop and choose",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Show two things near you and two things far away: “This is my mug. Those are my books.”",
+        "Find two gifts in a shop or online. Say which one you like and why: “I like the small one because it's light.”",
+        "Say what you don't like: “I don't like this one. It's too expensive.”",
+        "Say and listen: this / these, that / those, good / too. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What is the best gift you have? Why do you like it?"
+    }
+  ],
+  "minutes": 46
+}
