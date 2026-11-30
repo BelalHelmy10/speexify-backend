@@ -1,0 +1,476 @@
+{
+  "id": "general-a1-1-12",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 12",
+  "title": "My World in English",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-12-lesson",
+    "resource-speexify-general-a1-1-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "learn a language · learn to drive · get a new job · start a business",
+      "example": "She wants to start a business."
+    },
+    {
+      "term": "travel abroad · buy a flat · save money · try something new",
+      "example": "I need to save money for my trip."
+    },
+    {
+      "term": "want to · wants to · don't want to",
+      "example": "My sister wants to get a new job."
+    },
+    {
+      "term": "I'd like to… · Would you like to…?",
+      "example": "I'd like to visit Japan."
+    },
+    {
+      "term": "and · but · because · so",
+      "example": "I walk because it's good for me."
+    },
+    {
+      "term": "Today, I'd like to talk about… · First, … Next, … Finally, …",
+      "example": "First, I live in Mansoura with my family."
+    },
+    {
+      "term": "Thank you for listening. · Do you have any questions?",
+      "example": "Thank you for listening. Do you have any questions?"
+    },
+    {
+      "term": "Let me think. · Good question! · Sorry, can you repeat that, please?",
+      "example": "Good question! Let me think."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Goals",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the goal? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "buy a flat"
+        },
+        {
+          "key": "b",
+          "label": "get a new job"
+        },
+        {
+          "key": "c",
+          "label": "learn to drive"
+        },
+        {
+          "key": "d",
+          "label": "save money"
+        },
+        {
+          "key": "e",
+          "label": "start a business"
+        },
+        {
+          "key": "f",
+          "label": "travel abroad"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Don't spend it!",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "New work.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "A new country.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "A new home.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Your own shop.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You have classes.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "want to and would like to",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "don't",
+        "I'd",
+        "to",
+        "want",
+        "wants",
+        "Would"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ to learn French. It's a beautiful language.",
+          "answers": [
+            [
+              "want"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My sister ___ to get a new job.",
+          "answers": [
+            [
+              "wants"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ like to visit Italy one day.",
+          "answers": [
+            [
+              "I'd",
+              "I would"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ you like to try this cake?",
+          "answers": [
+            [
+              "Would"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We ___ want to stay at home. Let's go out!",
+          "answers": [
+            [
+              "don't"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He'd like ___ start a business.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Review: Units 1–5",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "any",
+        "are",
+        "doesn't",
+        "her",
+        "much",
+        "those"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ from Egypt.",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I love my mum. I call ___ every day.",
+          "answers": [
+            [
+              "her"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She ___ work on Fridays.",
+          "answers": [
+            [
+              "doesn't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What are ___ , over there?",
+          "answers": [
+            [
+              "those"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "How ___ sugar do you have in your tea?",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "There aren't ___ eggs in the fridge.",
+          "answers": [
+            [
+              "any"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Review: Units 6–11",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "can",
+        "on",
+        "once",
+        "one",
+        "swimming",
+        "to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I love ___ in the sea.",
+          "answers": [
+            [
+              "swimming"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I don't like the big lantern. I like the small ___ .",
+          "answers": [
+            [
+              "one"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Excuse me. Where ___ I park?",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Do I need ___ show my passport?",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We eat fast food only ___ a month.",
+          "answers": [
+            [
+              "once"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The class is ___ 9 March.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I want learn English.",
+          "answer": [
+            "I want to learn English."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She want to travel.",
+          "answer": [
+            "She wants to travel."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I'd like learn to drive.",
+          "answer": [
+            "I'd like to learn to drive.",
+            "I would like to learn to drive."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "He cans swim.",
+          "answer": [
+            "He can swim."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "How much bags do you have?",
+          "answer": [
+            "How many bags do you have?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "My birthday is in 5 May.",
+          "answer": [
+            "My birthday is on 5 May.",
+            "My birthday is on 5th May.",
+            "My birthday is on the fifth of May.",
+            "My birthday is on the 5th of May.",
+            "My birthday is on May 5.",
+            "My birthday is on May 5th.",
+            "My birthday is 5 May."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My presentation",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write your presentation, “My World in English”. Use your trainer's feedback.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Start",
+          "hint": "Hello, everyone. My name's … Today, I'd like to talk about …"
+        },
+        {
+          "id": "p2",
+          "label": "First: my life",
+          "hint": "First, I live in … I'm a … / I study … because …"
+        },
+        {
+          "id": "p3",
+          "label": "Next: my free time",
+          "hint": "Next, I like … -ing. I can … , but I can't …"
+        },
+        {
+          "id": "p4",
+          "label": "Finally: my goals",
+          "hint": "Finally, I want to … and I'd like to … Thank you for listening."
+        }
+      ],
+      "checklist": [
+        "First, Next and Finally",
+        "want to / I'd like to + verb",
+        "and, but, because or so"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Record your presentation",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Practise your presentation two times. Don't read every word. Use short notes.",
+        "Record your presentation. Speak slowly, and stop after First, Next and Finally.",
+        "Ask a friend to listen and ask you a question. Use: “Good question! Let me think.”",
+        "Listen to a recording from Unit 1. What's better now? Send your presentation to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What can you do in English now? What do you want to learn in A1.2?"
+    }
+  ],
+  "minutes": 51
+}

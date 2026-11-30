@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -411,4 +411,18 @@ test("general-a1-1-11 marks online words, dates, in / on / at and invitations", 
   for (const answer of ["My birthday is on 3 April.", "My birthday is on 3rd April.", "My birthday is on April 3rd."]) {
     assert.equal(markTask(fix, { i3: answer }).correct, 1, answer);
   }
+});
+
+test("general-a1-1-12 marks goals, want to / would like to and the A1.1 review", () => {
+  const t = getHomeworkTemplate("general-a1-1-12");
+  assert.equal(t.tasks.length, 7);
+  const [goals, want, review1, review2, fix, writing] = t.tasks;
+  assert.equal(markTask(goals, { i1: "d", i2: "b", i3: "f", i4: "a", i5: "e", i6: "c" }).correct, 6);
+  assert.equal(markTask(want, { "i1.0": "want", "i2.0": "want", "i3.0": "I’d", "i4.0": "would", "i5.0": "do not", "i6.0": "to" }).correct, 5, "my sister wants");
+  assert.equal(markTask(want, { "i3.0": "I would" }).correct, 1);
+  assert.equal(markTask(review1, { "i1.0": "are", "i2.0": "her", "i3.0": "does not", "i4.0": "those", "i5.0": "any", "i6.0": "any" }).correct, 5, "how much sugar");
+  assert.equal(markTask(review2, { "i1.0": "swimming", "i2.0": "one", "i3.0": "can", "i4.0": "to", "i5.0": "once", "i6.0": "to" }).correct, 5, "on 9 March");
+  assert.equal(markTask(fix, { i1: "I want learn English.", i2: "she wants to travel", i3: "I would like to learn to drive.", i4: "He can swim.", i5: "How much bag do you have?", i6: "My birthday is on the 5th of May." }).correct, 4);
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+  assert.equal(markTask(writing, { p1: "Hello, everyone." }), null, "the trainer marks the presentation");
 });
