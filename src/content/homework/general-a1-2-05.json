@@ -1,0 +1,469 @@
+{
+  "id": "general-a1-2-05",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 05",
+  "title": "Plans & Invitations",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-05-lesson",
+    "resource-speexify-general-a1-2-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "have a picnic · go on a day trip · have a barbecue · go to a concert",
+      "example": "We're going to have a picnic on Friday."
+    },
+    {
+      "term": "go camping · go on a boat trip · play a board game · try a new restaurant",
+      "example": "Why don't we try a new restaurant?"
+    },
+    {
+      "term": "be + going to + verb",
+      "example": "I'm going to cook. She isn't going to come."
+    },
+    {
+      "term": "tomorrow evening · tonight · this weekend · next Friday · in two days",
+      "example": "They're going to travel in two days."
+    },
+    {
+      "term": "Why don't we + verb? · How about + noun / -ing?",
+      "example": "Why don't we go out? How about going to a concert?"
+    },
+    {
+      "term": "Great idea! · That sounds good. · Yes, I'd love to!",
+      "example": "“Let's go camping!” “Great idea!”"
+    },
+    {
+      "term": "I'm sorry, I can't. I'm going to…",
+      "example": "I'm sorry, I can't. I'm going to work late. How about Sunday?"
+    },
+    {
+      "term": "Come in! · These are for you. · Let me take your coat. · That was delicious!",
+      "example": "“These are for you.” “Thank you! Come in!”"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Fun plans",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the plan? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "go camping"
+        },
+        {
+          "key": "b",
+          "label": "go on a boat trip"
+        },
+        {
+          "key": "c",
+          "label": "go to a concert"
+        },
+        {
+          "key": "d",
+          "label": "have a barbecue"
+        },
+        {
+          "key": "e",
+          "label": "have a picnic"
+        },
+        {
+          "key": "f",
+          "label": "play a board game"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Hear a singer.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Lunch in a park.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "On the Nile.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Sleep outside.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Chess is one.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Cook outside.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "going to",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "am",
+        "Are",
+        "aren't",
+        "going",
+        "is",
+        "to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ going to call you tomorrow.",
+          "answers": [
+            [
+              "am"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My sister ___ going to start a new job next week.",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "We're ___ to have a picnic on Friday.",
+          "answers": [
+            [
+              "going"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They ___ going to come because they're very busy.",
+          "answers": [
+            [
+              "aren't"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“___ you going to cook tonight?” “Yes, I am.”",
+          "answers": [
+            [
+              "Are"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He's going ___ stay at home.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "When is it?",
+      "skill": "Time phrases",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "evening",
+        "in",
+        "next",
+        "this",
+        "tomorrow",
+        "tonight"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "It's Monday now. I'm going to see her ___ , on Tuesday.",
+          "answers": [
+            [
+              "tomorrow"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "They're going to move to a new flat ___ two weeks.",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It's April now. We're going to travel ___ month, in May.",
+          "answers": [
+            [
+              "next"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "It's noon now. I'm going to watch a film ___ , at nine.",
+          "answers": [
+            [
+              "tonight"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It's Thursday. What are you going to do ___ weekend?",
+          "answers": [
+            [
+              "this"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I'm going to study tomorrow ___ , at seven.",
+          "answers": [
+            [
+              "evening"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Yes, no and new ideas",
+      "skill": "Useful phrases",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "about",
+        "can't",
+        "don't",
+        "idea",
+        "love",
+        "take"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“Would you like to come?” “Yes, I'd ___ to!”",
+          "answers": [
+            [
+              "love"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“I'm sorry, I ___ . I'm going to work late.”",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“Why ___ we have a barbecue?”",
+          "answers": [
+            [
+              "don't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“I'm busy today.” “How ___ next Friday?”",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“Let's go camping!” “Great ___ !”",
+          "answers": [
+            [
+              "idea"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Come in! Let me ___ your coat.”",
+          "answers": [
+            [
+              "take"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I going to cook dinner.",
+          "answer": [
+            "I'm going to cook dinner."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She's going to works late.",
+          "answer": [
+            "She's going to work late."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We don't going to go.",
+          "answer": [
+            "We aren't going to go."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Why don't we to go out?",
+          "answer": [
+            "Why don't we go out?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "How about go to the beach?",
+          "answer": [
+            "How about going to the beach?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm going to travel after two days.",
+          "answer": [
+            "I'm going to travel in two days.",
+            "In two days, I'm going to travel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Come to my party!",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a message to your friends. Invite them to a party.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The plan",
+          "hint": "Hi everyone! I'm going to have a … on … because …"
+        },
+        {
+          "id": "p2",
+          "label": "The invitation",
+          "hint": "Would you like to come? It's at … It's going to start at …"
+        },
+        {
+          "id": "p3",
+          "label": "More information",
+          "hint": "We're going to … Could you bring …?"
+        },
+        {
+          "id": "p4",
+          "label": "The end",
+          "hint": "Are you busy? Why don't we …? See you …!"
+        }
+      ],
+      "checklist": [
+        "going to + verb",
+        "Would you like to…?",
+        "a day, a time and a place"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about your plans",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say three things you're going to do this week and one thing you aren't going to do.",
+        "Invite a friend in English: “Would you like to…? How about…?” Agree a day and a time.",
+        "Say no nicely to three invitations: “I'm sorry, I can't. I'm going to… How about…?”",
+        "Talk about a big plan for next year: “I'm going to…” Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which plan are you happy about? Why?"
+    }
+  ],
+  "minutes": 46
+}
