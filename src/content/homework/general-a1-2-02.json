@@ -1,0 +1,462 @@
+{
+  "id": "general-a1-2-02",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 02",
+  "title": "Special Days & Celebrations",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-02-lesson",
+    "resource-speexify-general-a1-2-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "birthday · wedding · graduation · anniversary",
+      "example": "My cousin's wedding was on 10 June."
+    },
+    {
+      "term": "Eid · New Year · Mother's Day · surprise party",
+      "example": "We visit my family at Eid."
+    },
+    {
+      "term": "went · had · got · did · made · bought",
+      "example": "We went to a wedding and had a big meal."
+    },
+    {
+      "term": "came · ate · gave · saw · took · wore",
+      "example": "She wore a blue dress and took a lot of photos."
+    },
+    {
+      "term": "didn't + verb · Did you + verb?",
+      "example": "I didn't go. Did you have fun?"
+    },
+    {
+      "term": "decorate the house · wear new clothes · give presents · have a big meal",
+      "example": "We gave her a lot of presents."
+    },
+    {
+      "term": "make biscuits · take photos · see relatives · watch the fireworks",
+      "example": "We made biscuits for Eid."
+    },
+    {
+      "term": "on 3 May · in May · in 2015 · two years ago",
+      "example": "I was born in 1998. They got married in 2015."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Special days",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What can you see? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "birthday"
+        },
+        {
+          "key": "b",
+          "label": "give presents"
+        },
+        {
+          "key": "c",
+          "label": "graduation"
+        },
+        {
+          "key": "d",
+          "label": "make biscuits"
+        },
+        {
+          "key": "e",
+          "label": "watch the fireworks"
+        },
+        {
+          "key": "f",
+          "label": "wedding"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Lights in the sky.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Two rings.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "For your friends.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm 25 today!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Small and sweet.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "After university.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Write the past",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the verb in the past. These verbs don't add -ed.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ to the park on Monday. (go)",
+          "answers": [
+            [
+              "went"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My aunt ___ a big cake. (make)",
+          "answers": [
+            [
+              "made"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "He ___ a new shirt to the party. (wear)",
+          "answers": [
+            [
+              "wore"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We ___ fish for lunch. (eat)",
+          "answers": [
+            [
+              "ate"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "They ___ me a beautiful watch. (give)",
+          "answers": [
+            [
+              "gave"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I ___ my cousins last week. (see)",
+          "answers": [
+            [
+              "saw"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "did, didn't or past?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "came",
+        "Did",
+        "didn't",
+        "eat",
+        "get",
+        "had"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“___ you go to the party?” “Yes, I did.”",
+          "answers": [
+            [
+              "Did"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We ___ a big meal at two o'clock.",
+          "answers": [
+            [
+              "had"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I ___ take photos because my phone was at home.",
+          "answers": [
+            [
+              "didn't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "When did your sister ___ married?",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My relatives ___ to our home yesterday.",
+          "answers": [
+            [
+              "came"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "What did you ___ at the wedding?",
+          "answers": [
+            [
+              "eat"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Dates and times",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "ago",
+        "born",
+        "in",
+        "last",
+        "on",
+        "second"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I was ___ in 1998.",
+          "answers": [
+            [
+              "born"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Her birthday is ___ 10 June.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "They got married ___ 2018.",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We bought this flat two years ___ .",
+          "answers": [
+            [
+              "ago"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I went to a wedding ___ week.",
+          "answers": [
+            [
+              "last"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The party was on the ___ of March.",
+          "answers": [
+            [
+              "second"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I goed to a wedding.",
+          "answer": [
+            "I went to a wedding."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We didn't went home.",
+          "answer": [
+            "We didn't go home."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Did you had fun?",
+          "answer": [
+            "Did you have fun?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She buyed a cake.",
+          "answer": [
+            "She bought a cake."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I saw him before two years.",
+          "answer": [
+            "I saw him two years ago.",
+            "Two years ago, I saw him."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "They got married on 2018.",
+          "answer": [
+            "They got married in 2018.",
+            "In 2018, they got married."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My special day",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a post about a special day.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What and when?",
+          "hint": "Last year, I went to … / we had … It was on …"
+        },
+        {
+          "id": "p2",
+          "label": "Who came?",
+          "hint": "My … came. I saw … There were about … people."
+        },
+        {
+          "id": "p3",
+          "label": "What did you do?",
+          "hint": "I wore … We ate … I gave … I took …"
+        },
+        {
+          "id": "p4",
+          "label": "How was it?",
+          "hint": "It was really … I didn't … because …"
+        }
+      ],
+      "checklist": [
+        "five past verbs (went, had, wore…)",
+        "a date with on",
+        "didn't + verb (didn't go)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about celebrations",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Show a photo of a special day. Talk about it: “It was on 10 June. My cousin got married.”",
+        "Say three things you did and two things you didn't do: “I took photos. I didn't dance.”",
+        "Explain a celebration to a visitor: “In Egypt, we usually…” Ask a friend to listen.",
+        "Say three important dates with the year: “I was born on…” Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which special day did you like talking about? Why?"
+    }
+  ],
+  "minutes": 46
+}
