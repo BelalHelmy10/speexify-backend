@@ -3,6 +3,7 @@
 import { prisma } from "../lib/prisma.js";
 import {
   CLASSROOM_LOBBY_STATUS,
+  isClassroomLobbyEnabled,
   isLearnerLobbyBlocked,
   recordDirectAdmission,
 } from "../services/classroomStateService.js";
@@ -156,7 +157,7 @@ export function createClassroomJoinAuthorizer({
       return { allowed: false, reason: "classroom_locked" };
     }
 
-    const lobbyEnabled = session?.classroomState?.moderation?.lobbyEnabled !== false;
+    const lobbyEnabled = isClassroomLobbyEnabled(session?.classroomState);
 
     if (learnerOnly && isLearnerLobbyBlocked({ lobbyEnabled, status: lobbyEntry?.status })) {
       return { allowed: false, reason: "classroom_admission_required" };

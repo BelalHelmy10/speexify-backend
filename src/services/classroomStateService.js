@@ -8,6 +8,14 @@ export const CLASSROOM_LOBBY_STATUS = Object.freeze({
 });
 
 /**
+ * The waiting room is off unless a teacher explicitly turns it on: learners
+ * who click Join go straight into the lesson.
+ */
+export function isClassroomLobbyEnabled(classroomState) {
+  return classroomState?.moderation?.lobbyEnabled === true;
+}
+
+/**
  * Whether a learner (not teacher/admin) must stay out of the live classroom.
  * With the lobby on, only ADMITTED learners are in. With it off, everyone is
  * in except learners the teacher removed (DENIED) and removed learners who
@@ -88,7 +96,7 @@ export async function updateClassroomStateAtomic({
 export function toWaitingLearner(entry) {
   return {
     id: entry.userId,
-    name: entry.displayName || "Learner",
+    name: entry.displayName || entry.email?.split("@")[0] || "Learner",
     email: entry.email || null,
     joinedAt: entry.joinedAt instanceof Date
       ? entry.joinedAt.toISOString()

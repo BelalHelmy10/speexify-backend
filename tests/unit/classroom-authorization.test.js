@@ -249,3 +249,18 @@ test("with the lobby off, a learner's first join is recorded so a later lock let
   };
   assert.equal((await authorize({ roomId: "42", userId: "10" })).allowed, true);
 });
+
+test("a learner joins straight away when the teacher never turned the waiting room on", async () => {
+  for (const classroomState of [null, {}, { moderation: {} }, { moderation: { locked: false } }]) {
+    const result = await createClassroomJoinAuthorizer({
+      prismaClient: createFakePrisma({
+        user: { id: 10, role: "learner", isDisabled: false },
+        session: createSession({ classroomState }),
+        lobbyEntry: null,
+      }),
+      authEnabled: true,
+    })({ roomId: "42", userId: "10" });
+    assert.equal(result.allowed, true, JSON.stringify(classroomState));
+    assert.equal(result.role, "learner");
+  }
+});

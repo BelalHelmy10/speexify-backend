@@ -14,6 +14,7 @@ import {
     decideLobbyEntry,
     findLobbyEntry,
     getWaitingLobbyPosition,
+    isClassroomLobbyEnabled,
     isLearnerLobbyBlocked,
     listWaitingLobbyEntries,
     recordDirectAdmission,
@@ -467,7 +468,7 @@ async function requireAdmittedClassroomAccess(req, res, sessionId) {
     const { access, session } = context;
     if (access.isLearner && !access.isTeacher && !access.isAdmin) {
         const state = getStoredClassroomState(session.classroomState);
-        const lobbyEnabled = state?.moderation?.lobbyEnabled !== false;
+        const lobbyEnabled = isClassroomLobbyEnabled(state);
         const entry = await findLobbyEntry(prisma, sessionId, Number(req.viewUserId || req.user?.id));
         if (isLearnerLobbyBlocked({ lobbyEnabled, status: entry?.status })) {
             res.status(403).json({ error: "Waiting for classroom admission", code: "classroom_admission_required" });
@@ -576,7 +577,7 @@ router.get("/sessions/:id/annotations", requireAuth, async (req, res) => {
 
         const viewerId = Number(req.viewUserId || req.user?.id);
         const state = getStoredClassroomState(context.session.classroomState);
-        const lobbyEnabled = state?.moderation?.lobbyEnabled !== false;
+        const lobbyEnabled = isClassroomLobbyEnabled(state);
         const lobbyEntry = await findLobbyEntry(prisma, sessionId, viewerId);
         if (
             context.access.isLearner && !context.access.isTeacher && !context.access.isAdmin &&
@@ -629,7 +630,7 @@ router.put("/sessions/:id/annotations", requireAuth, async (req, res) => {
         if (!context) return null;
 
         const state = getStoredClassroomState(context.session.classroomState);
-        const lobbyEnabled = state?.moderation?.lobbyEnabled !== false;
+        const lobbyEnabled = isClassroomLobbyEnabled(state);
         const lobbyViewerId = Number(req.viewUserId || req.user?.id);
         const lobbyEntry = await findLobbyEntry(prisma, sessionId, lobbyViewerId);
         if (
@@ -1644,11 +1645,11 @@ router.post("/sessions/:id/lobby/join", requireAuth, async (req, res) => {
 
         // Teachers skip the lobby and the lock.
         if (isTeacher) {
-            return res.json({ ok: true, status: "admitted", lobbyEnabled: classroomState?.moderation?.lobbyEnabled !== false });
+            return res.json({ ok: true, status: "admitted", lobbyEnabled: isClassroomLobbyEnabled(classroomState) });
         }
 
-        // Check if lobby is enabled (enabled by default for all session types)
-        const lobbyEnabled = classroomState?.moderation?.lobbyEnabled !== false;
+        // The waiting room is off unless the teacher turned it on
+        const lobbyEnabled = isClassroomLobbyEnabled(classroomState);
         const priorEntry = await findLobbyEntry(prisma, sessionId, viewerId);
 
         // Learners who were already let in may come back, even after a lock:
@@ -1684,7 +1685,10 @@ router.post("/sessions/:id/lobby/join", requireAuth, async (req, res) => {
         const lobbyEntry = await requestLobbyAdmission(prisma, {
             sessionId,
             userId: viewerId,
-            displayName: sender?.name || req.body?.name || "Learner",
+            displayName: sender?.name?.trim() ||
+                sender?.email?.split("@")[0] ||
+                (req.body?.name && req.body.name !== "Learner" ? req.body.name : null) ||
+                "Learner",
             email: sender?.email || null,
         });
 
@@ -2067,7 +2071,7 @@ router.get("/sessions/:id/lobby/status", requireAuth, async (req, res) => {
         // removed learner goes through the waiting room again, so report the
         // lobby as active for them.
         if (
-            classroomState?.moderation?.lobbyEnabled === false &&
+            !isClassroomLobbyEnabled(classroomState) &&
             !isLearnerLobbyBlocked({ lobbyEnabled: false, status: lobbyEntry?.status })
         ) {
             return res.json({ ok: true, status: "admitted", lobbyEnabled: false });
