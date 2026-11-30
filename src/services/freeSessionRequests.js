@@ -22,13 +22,12 @@ const TrialDetails = z.object({
 function requireAvailability(schema) {
   return schema.refine((data) => data.availabilitySlots.length || (data.preferredDays?.length && data.preferredTimes?.length), {
     path: ["availabilitySlots"],
-    message: "Choose at least one availability hour",
+    message: "Choose at least one day and time",
   });
 }
 
-const RequiredTrialDetails = TrialDetails.extend({ notes: z.string().trim().min(1).max(1200) });
-export const TrialDetailsSchema = requireAvailability(RequiredTrialDetails);
-export const AccountFreeSessionRequestSchema = requireAvailability(RequiredTrialDetails.extend({
+export const TrialDetailsSchema = requireAvailability(TrialDetails);
+export const AccountFreeSessionRequestSchema = requireAvailability(TrialDetails.extend({
   name: z.string().trim().min(2).max(120),
   phone: z.string().trim().min(8).max(40).refine(isValidPhone),
   email: z.string().trim().toLowerCase().email(),
@@ -68,9 +67,9 @@ function slotLabel(slot, locale = "en") {
     weekday_morning: { en: "Weekdays · Morning", ar: "أيام الأسبوع · الصبح" },
     weekday_afternoon: { en: "Weekdays · Afternoon", ar: "أيام الأسبوع · بعد الظهر" },
     weekday_evening: { en: "Weekdays · Evening", ar: "أيام الأسبوع · بالليل" },
-    weekend_morning: { en: "Weekend · Morning", ar: "الويك إند · الصبح" },
-    weekend_afternoon: { en: "Weekend · Afternoon", ar: "الويك إند · بعد الظهر" },
-    weekend_evening: { en: "Weekend · Evening", ar: "الويك إند · بالليل" },
+    weekend_morning: { en: "Weekend · Morning", ar: "نهاية الأسبوع · الصبح" },
+    weekend_afternoon: { en: "Weekend · Afternoon", ar: "نهاية الأسبوع · بعد الظهر" },
+    weekend_evening: { en: "Weekend · Evening", ar: "نهاية الأسبوع · بالليل" },
   };
   return labels[slot]?.[locale] || slot;
 }
@@ -122,7 +121,7 @@ function goalLabel(goal, locale = "en") {
     work: { en: "Work and career", ar: "الشغل والتطور المهني" },
     travel: { en: "Travel", ar: "السفر" },
     conversation: { en: "Everyday conversation", ar: "الكلام اليومي" },
-    interviews: { en: "Interviews", ar: "الإنترفيوهات" },
+    interviews: { en: "Interviews", ar: "مقابلات العمل" },
     exams: { en: "Exams", ar: "الامتحانات" },
     other: { en: "Something else", ar: "حاجة تانية" },
   };

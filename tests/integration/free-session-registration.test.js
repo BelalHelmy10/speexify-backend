@@ -162,8 +162,17 @@ test("trial signup verifies an email and links account and booking in one transa
   assert.equal(regular.body.requestId, undefined);
   assert.equal(trialRequests.size, 1);
 
-  const requested = await client.post(existingEndpoint).set("existing-session", "yes").send({ ...loggedInBody, locale: "en" }).expect(201);
+  // The short form sends day/time preferences and leaves the note optional.
+  const shortBody = {
+    goal: "work", name: payload.name, phone: payload.phone, locale: "en",
+    preferredDays: ["sunday", "tuesday"], preferredTimes: ["evening"],
+  };
+  await client.post(existingEndpoint).set("existing-session", "yes").send({ ...shortBody, preferredTimes: undefined }).expect(400);
+  const requested = await client.post(existingEndpoint).set("existing-session", "yes").send(shortBody).expect(201);
   const secondTrial = trialRequests.get(regular.body.user.id);
+  assert.deepEqual(secondTrial.preferredDays, shortBody.preferredDays);
+  assert.deepEqual(secondTrial.preferredTimes, shortBody.preferredTimes);
+  assert.equal(secondTrial.notes, "");
   assert.equal(secondTrial.email, standard.email);
   assert.equal(secondTrial.locale, "en");
   assert.equal(requested.body.requestId, secondTrial.id);
