@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -363,4 +363,15 @@ test("general-a1-1-09 marks travel words, travel questions, need / need to and h
   assert.equal(markTask(need, { "i1.0": "need to", "i2.0": "need to", "i3.0": "needs", "i4.0": "needs", "i5.0": "need", "i6.0": "Need to" }).correct, 4, "need a taxi, needs to get up");
   assert.equal(markTask(reception, { "i1.0": "booking", "i2.0": "single", "i3.0": "include", "i4.0": "card", "i5.0": "Can", "i6.0": "course" }).correct, 5, "is breakfast included");
   assert.equal(markTask(fix, { i1: "what time does the flight leave", i2: "How many bags can I take?", i3: "I need check in.", i4: "She needs to a taxi.", i5: "Is breakfast included?", i6: "Could you help me?" }).correct, 4);
+});
+
+test("general-a1-1-10 marks habits, advice, how often and more / less", () => {
+  const t = getHomeworkTemplate("general-a1-1-10");
+  assert.equal(t.tasks.length, 7);
+  const [habits, advice, often, moreLess, fix] = t.tasks;
+  assert.equal(markTask(habits, { i1: "d", i2: "b", i3: "a", i4: "e", i5: "c", i6: "f" }).correct, 6);
+  assert.equal(markTask(advice, { "i1.0": "drink", "i2.0": "Do not", "i3.0": "to", "i4.0": "to", "i5.0": "Take", "i6.0": "be" }).correct, 5, "try not to work late");
+  assert.equal(markTask(often, { "i1.0": "often", "i2.0": "one", "i3.0": "twice", "i4.0": "times", "i5.0": "every", "i6.0": "a" }).correct, 5, "once a week");
+  assert.equal(markTask(moreLess, { "i1.0": "more", "i2.0": "less", "i3.0": "More", "i4.0": "more", "i5.0": "more", "i6.0": "less" }).correct, 5, "less sugar");
+  assert.equal(markTask(fix, { i1: "never eat late at night", i2: "Don't to sit all day.", i3: "Try to go for a walk.", i4: "I swim two times a week.", i5: "How often you walk?", i6: "Always be active." }).correct, 4);
 });

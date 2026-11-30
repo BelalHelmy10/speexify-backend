@@ -1,0 +1,470 @@
+{
+  "id": "general-a1-1-10",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 10",
+  "title": "Healthy Habits",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-10-lesson",
+    "resource-speexify-general-a1-1-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "get enough sleep · eat fresh food · go for a walk · stretch",
+      "example": "I go for a walk after dinner."
+    },
+    {
+      "term": "take the stairs · take a break · relax · spend time with friends",
+      "example": "I always take the stairs at work."
+    },
+    {
+      "term": "eat fast food · have soft drinks · eat sweets · skip breakfast",
+      "example": "I sometimes skip breakfast."
+    },
+    {
+      "term": "stay up late · sit all day · use your phone in bed · feel stressed",
+      "example": "I feel stressed before meetings."
+    },
+    {
+      "term": "Drink… · Don't… · Always… · Never…",
+      "example": "Always take a break. Don't skip breakfast."
+    },
+    {
+      "term": "Try to… · Try not to…",
+      "example": "Try to walk every day. Try not to work late."
+    },
+    {
+      "term": "once a week · twice a day · three times a month · every day",
+      "example": "How often do you swim? Twice a week."
+    },
+    {
+      "term": "more · less",
+      "example": "Drink more water and less coffee."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Good and bad habits",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the habit? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "eat fast food"
+        },
+        {
+          "key": "b",
+          "label": "go for a walk"
+        },
+        {
+          "key": "c",
+          "label": "skip breakfast"
+        },
+        {
+          "key": "d",
+          "label": "stay up late"
+        },
+        {
+          "key": "e",
+          "label": "stretch"
+        },
+        {
+          "key": "f",
+          "label": "take a break"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "It's 2 am!",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You go outside.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "A burger.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Arms and legs.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "You don't eat.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You stop work.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Give good advice",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "Be",
+        "Don't",
+        "Drink",
+        "not",
+        "Take",
+        "to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ more water and less coffee.",
+          "answers": [
+            [
+              "Drink"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ sit all day. Get up and walk!",
+          "answers": [
+            [
+              "Don't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Try ___ sleep for eight hours.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Try ___ to work late at night.",
+          "answers": [
+            [
+              "not"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ a break every hour.",
+          "answers": [
+            [
+              "Take"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ active! Walk, swim or dance.",
+          "answers": [
+            [
+              "Be"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "How often?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "a",
+        "every",
+        "often",
+        "once",
+        "times",
+        "twice"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "How ___ do you swim?",
+          "answers": [
+            [
+              "often"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I swim only on Mondays. I swim ___ a week.",
+          "answers": [
+            [
+              "once"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She walks on Sundays and Thursdays. She walks ___ a week.",
+          "answers": [
+            [
+              "twice"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We cook on Saturday, Sunday and Monday. We cook three ___ a week.",
+          "answers": [
+            [
+              "times"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I walk seven days a week. I walk ___ day.",
+          "answers": [
+            [
+              "every"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He eats fast food only once ___ month.",
+          "answers": [
+            [
+              "a"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "more or less?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Give good advice. Write more or less.",
+      "type": "gaps",
+      "bank": [
+        "more",
+        "less"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "It's very hot today. Drink ___ water.",
+          "answers": [
+            [
+              "more"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "You have six coffees a day. Drink ___ coffee.",
+          "answers": [
+            [
+              "less"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "You're always tired. Get ___ sleep.",
+          "answers": [
+            [
+              "more"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "You put four sugars in your tea. Use ___ sugar.",
+          "answers": [
+            [
+              "less"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You never eat fruit. Eat ___ fruit.",
+          "answers": [
+            [
+              "more"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "You're on your phone all day. Spend ___ time on it.",
+          "answers": [
+            [
+              "less"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "No eat late at night.",
+          "answer": [
+            "Don't eat late at night.",
+            "Never eat late at night.",
+            "Try not to eat late at night."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Don't to sit all day.",
+          "answer": [
+            "Don't sit all day.",
+            "Never sit all day.",
+            "Try not to sit all day."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Try go for a walk.",
+          "answer": [
+            "Try to go for a walk.",
+            "Try going for a walk."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I swim two times the week.",
+          "answer": [
+            "I swim twice a week.",
+            "I swim two times a week."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "How many often do you walk?",
+          "answer": [
+            "How often do you walk?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Be always active.",
+          "answer": [
+            "Always be active."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My top tips",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write tips for a healthy week.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Food and drink",
+          "hint": "Eat more … Drink … Try to eat less …"
+        },
+        {
+          "id": "p2",
+          "label": "Exercise",
+          "hint": "Try to … once / twice / three times a week."
+        },
+        {
+          "id": "p3",
+          "label": "Sleep and rest",
+          "hint": "Always … Never … Don't … in bed."
+        },
+        {
+          "id": "p4",
+          "label": "My habit",
+          "hint": "I … every day, and I feel …"
+        }
+      ],
+      "checklist": [
+        "advice: no you before the verb",
+        "Don't + verb, Try to + verb",
+        "once, twice or three times a week"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "One new habit",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Choose one new habit for this week. Say what it is and how often you do it.",
+        "Ask two people: “How often do you…?” Say the answers: “My sister walks twice a week.”",
+        "Give a friend three pieces of advice: “Drink more water. Try to… Don't…”",
+        "Say and listen: WHERE do you WALK? HOW do you reLAX? Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What new habit do you want to start this week? How often can you do it?"
+    }
+  ],
+  "minutes": 46
+}
