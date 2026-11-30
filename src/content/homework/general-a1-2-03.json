@@ -1,0 +1,464 @@
+{
+  "id": "general-a1-2-03",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 03",
+  "title": "People & Personalities",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-03-lesson",
+    "resource-speexify-general-a1-2-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "clever · hard-working · shy · confident",
+      "example": "She's clever, but she's a bit shy."
+    },
+    {
+      "term": "patient · generous · brave · positive",
+      "example": "My uncle is a very generous person."
+    },
+    {
+      "term": "rich · poor · strong · weak · fast · slow",
+      "example": "They were poor, but they were happy."
+    },
+    {
+      "term": "famous · amazing · the best",
+      "example": "He's a famous singer. He's the best!"
+    },
+    {
+      "term": "What's she like? · What does she like?",
+      "example": "What's she like? She's kind. What does she like? She likes tennis."
+    },
+    {
+      "term": "be born · grow up (grew up) · leave (left)",
+      "example": "I was born in Tanta, but I grew up in Cairo."
+    },
+    {
+      "term": "graduate · get a job · meet (met) · become (became)",
+      "example": "She got a job in a bank and became a manager."
+    },
+    {
+      "term": "When I was ten · two years later · now",
+      "example": "When I was ten, we moved. Now I live in Giza."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Personality words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's this person like? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "clever"
+        },
+        {
+          "key": "b",
+          "label": "confident"
+        },
+        {
+          "key": "c",
+          "label": "generous"
+        },
+        {
+          "key": "d",
+          "label": "hard-working"
+        },
+        {
+          "key": "e",
+          "label": "patient"
+        },
+        {
+          "key": "f",
+          "label": "shy"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Can wait.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Isn't confident.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Learns fast.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Gives presents.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "“I can do it!”",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Works a lot.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What's she like?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "a",
+        "does",
+        "kind",
+        "like",
+        "person",
+        "What's"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“___ your brother like?” “He's funny.”",
+          "answers": [
+            [
+              "What's"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“What ___ your sister like?” “Music and films.”",
+          "answers": [
+            [
+              "does"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“What was your teacher ___ ?” “She was patient.”",
+          "answers": [
+            [
+              "like"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "He's ___ clever boy.",
+          "answers": [
+            [
+              "a"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "They're very ___ people.",
+          "answers": [
+            [
+              "kind"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My uncle is a brave ___ .",
+          "answers": [
+            [
+              "person"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Write the past",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the verb in the past.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ up in Alexandria. (grow)",
+          "answers": [
+            [
+              "grew"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She ___ school at 18. (leave)",
+          "answers": [
+            [
+              "left"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "We ___ at university. (meet)",
+          "answers": [
+            [
+              "met"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "He ___ a manager last year. (become)",
+          "answers": [
+            [
+              "became"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My sister ___ a job in a bank. (get)",
+          "answers": [
+            [
+              "got"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "They ___ abroad in 2019. (move)",
+          "answers": [
+            [
+              "moved"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "A life story",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Read about Laila. Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "born",
+        "in",
+        "later",
+        "Now",
+        "was",
+        "When"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Laila was ___ in Aswan.",
+          "answers": [
+            [
+              "born"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She grew up ___ Cairo.",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ she was 18, she left school.",
+          "answers": [
+            [
+              "When"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Four years ___ , she graduated.",
+          "answers": [
+            [
+              "later"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "She ___ very hard-working at university.",
+          "answers": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ she's a doctor, and she loves her job.",
+          "answers": [
+            [
+              "Now"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "He's a man brave.",
+          "answer": [
+            "He's a brave man."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "They're kinds people.",
+          "answer": [
+            "They're kind people."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "How is your sister like?",
+          "answer": [
+            "What's your sister like?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "When I had ten years, we moved.",
+          "answer": [
+            "When I was ten, we moved.",
+            "When I was ten years old, we moved.",
+            "We moved when I was ten.",
+            "We moved when I was ten years old."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He was graduated in 2015.",
+          "answer": [
+            "He graduated in 2015.",
+            "In 2015, he graduated."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "They meeted at work.",
+          "answer": [
+            "They met at work."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A person I know well",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about a person you know well.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What's he / she like?",
+          "hint": "My … is a very … person. He's / She's a bit …"
+        },
+        {
+          "id": "p2",
+          "label": "The start",
+          "hint": "He / She was born in … He / She grew up in …"
+        },
+        {
+          "id": "p3",
+          "label": "Life story",
+          "hint": "When he / she was …, … Two years later, …"
+        },
+        {
+          "id": "p4",
+          "label": "Now",
+          "hint": "Now he / she … I like him / her because …"
+        }
+      ],
+      "checklist": [
+        "two personality words",
+        "was born and grew up",
+        "three past verbs (met, left, became…)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about people",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Describe yourself: “I'm quite shy, but I'm very hard-working.” What were you like at school?",
+        "Tell your life story in five sentences: “I was born in… I grew up in… When I was…”",
+        "Ask a relative: “Where were you born? Where did you grow up?” Say the answers in English.",
+        "Talk about your hero: “What's he / she like? What did he / she do?” Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Who did you talk about? Why do you like this person?"
+    }
+  ],
+  "minutes": 46
+}

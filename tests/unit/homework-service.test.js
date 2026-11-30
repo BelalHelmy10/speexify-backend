@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -451,5 +451,21 @@ test("general-a1-2-02 marks special days, irregular past verbs, did / didn't and
   assert.equal(markTask(dates, { "i1.0": "born", "i2.0": "in", "i3.0": "on", "i4.0": "ago", "i5.0": "last", "i6.0": "second" }).correct, 4, "on 10 June, in 2018");
   assert.equal(markTask(fix, { i1: "I went to a wedding", i2: "We did not go home.", i3: "Did you had fun?", i4: "she bought a cake", i5: "Two years ago I saw him.", i6: "They got married at 2018." }).correct, 4);
   assert.equal(markTask(fix, { i5: "I saw him before two years." }).correct, 0, "two years ago");
+  assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
+});
+
+test("general-a1-2-03 marks personality words, What's she like?, life verbs and life stories", () => {
+  const t = getHomeworkTemplate("general-a1-2-03");
+  assert.equal(t.topic, "Speexify General · A1.2 · Unit 03");
+  assert.equal(t.tasks.length, 7);
+  const [personality, like, past, story, fix, writing] = t.tasks;
+  assert.equal(markTask(personality, { i1: "e", i2: "f", i3: "a", i4: "c", i5: "b", i6: "d" }).correct, 6);
+  assert.equal(markTask(like, { "i1.0": "What is", "i2.0": "is", "i3.0": "like", "i4.0": "A", "i5.0": "kinds", "i6.0": "person" }).correct, 4, "what does she like, kind people");
+  assert.equal(markTask(past, { "i1.0": "growed", "i2.0": "left", "i3.0": "Met", "i4.0": "become", "i5.0": "got", "i6.0": "moved" }).correct, 4, "grew, became");
+  assert.equal(markTask(story, { "i1.0": "born", "i2.0": "at", "i3.0": "when", "i4.0": "later", "i5.0": "was", "i6.0": "now" }).correct, 5, "in Cairo");
+  assert.equal(markTask(fix, { i1: "He is a brave man", i2: "They are kind people.", i3: "How is your sister?", i4: "We moved when I was ten", i5: "He was graduated in 2015", i6: "they met at work" }).correct, 4);
+  for (const answer of ["When I was ten we moved.", "When I was ten years old, we moved."]) {
+    assert.equal(markTask(fix, { i4: answer }).correct, 1, answer);
+  }
   assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
 });
