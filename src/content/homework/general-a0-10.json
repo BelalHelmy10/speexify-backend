@@ -1,0 +1,463 @@
+{
+  "id": "general-a0-10",
+  "version": 1,
+  "topic": "Speexify General · Unit 10",
+  "title": "Getting Around",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-10-lesson",
+    "resource-speexify-general-a0-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "by bus · by metro · by train · by car · by taxi · by microbus · by bike · on foot",
+      "example": "I go to work by metro."
+    },
+    {
+      "term": "a ticket · single · return · a ticket office · a ticket machine",
+      "example": "A return ticket to Alexandria, please."
+    },
+    {
+      "term": "a platform · a gate · a passenger · a monthly pass · the departures board",
+      "example": "The train leaves from platform eight."
+    },
+    {
+      "term": "How do you get to…? · How long does it take? — It takes…",
+      "example": "How long does it take? — It takes twenty minutes."
+    },
+    {
+      "term": "What time do you leave / arrive?",
+      "example": "I leave home at half past seven."
+    },
+    {
+      "term": "When's the next train? — There's one at… · What platform is it?",
+      "example": "When's the next train? — There's one at quarter to ten."
+    },
+    {
+      "term": "What time does it arrive?",
+      "example": "It arrives at half past twelve."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the transport",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "How do they travel? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "by bus"
+        },
+        {
+          "key": "b",
+          "label": "by metro"
+        },
+        {
+          "key": "c",
+          "label": "by train"
+        },
+        {
+          "key": "d",
+          "label": "by taxi"
+        },
+        {
+          "key": "e",
+          "label": "by bike"
+        },
+        {
+          "key": "f",
+          "label": "on foot"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "A big car for a lot of people.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "A train under the city.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You take it to another city.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You pay a driver to take you.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Two wheels, no engine.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "No transport. You walk.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "How do you get there?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with by, on, How, does or takes.",
+      "type": "gaps",
+      "bank": [
+        "by",
+        "on",
+        "How",
+        "does",
+        "takes"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I go to work ___ bus.",
+          "answers": [
+            [
+              "by"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My daughter walks. She goes ___ foot.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ do you get to the airport? — By taxi.",
+          "answers": [
+            [
+              "How"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "How long ___ it take? — Twenty minutes.",
+          "answers": [
+            [
+              "does"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It ___ two hours by train.",
+          "answers": [
+            [
+              "takes"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I go to Alexandria ___ train.",
+          "answers": [
+            [
+              "by"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Read the departures board",
+      "skill": "Reading",
+      "minutes": 6,
+      "instructions": "Read the departures board. Complete the sentences. Board: Alexandria 09:45 platform 8 · Luxor 10:30 platform 3 · Aswan 11:15 platform 5 · Port Said 12:00 platform 2 · Tanta 12:20 platform 6",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The train to Alexandria leaves at ___ .",
+          "answers": [
+            [
+              "quarter to ten",
+              "09:45",
+              "9:45"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The Luxor train leaves from platform ___ .",
+          "answers": [
+            [
+              "three",
+              "3"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The train at 12:00 goes to ___ .",
+          "answers": [
+            [
+              "Port Said"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The Aswan train leaves at ___ .",
+          "answers": [
+            [
+              "quarter past eleven",
+              "11:15"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Platform six is for the train to ___ .",
+          "answers": [
+            [
+              "Tanta"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The train to Port Said leaves from platform ___ .",
+          "answers": [
+            [
+              "two",
+              "2"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "At the ticket office",
+      "skill": "Travel English",
+      "minutes": 6,
+      "instructions": "Complete the passenger's questions with the words in the box.",
+      "type": "gaps",
+      "bank": [
+        "return",
+        "much",
+        "next",
+        "platform",
+        "arrive",
+        "Thank"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "A ___ ticket to Luxor, please.",
+          "answers": [
+            [
+              "return"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "How ___ is it?",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "When's the ___ train?",
+          "answers": [
+            [
+              "next"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What ___ is it?",
+          "answers": [
+            [
+              "platform"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "What time does it ___ in Luxor?",
+          "answers": [
+            [
+              "arrive"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Great. ___ you!",
+          "answers": [
+            [
+              "Thank"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I go with the metro.",
+          "answer": [
+            "I go by metro."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It take 20 minutes.",
+          "answer": [
+            "It takes 20 minutes."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I go by foot.",
+          "answer": [
+            "I go on foot.",
+            "I walk."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "When is next train?",
+          "answer": [
+            "When's the next train?",
+            "When is the next train?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "What time it arrives?",
+          "answer": [
+            "What time does it arrive?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I go to work by the car.",
+          "answer": [
+            "I go to work by car."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My journey",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about how you travel.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Every day",
+          "hint": "I go to work / university by … It takes …"
+        },
+        {
+          "id": "p2",
+          "label": "Leave and arrive",
+          "hint": "I leave home at … I arrive at …"
+        },
+        {
+          "id": "p3",
+          "label": "At the weekend",
+          "hint": "At the weekend I go to … by …"
+        },
+        {
+          "id": "p4",
+          "label": "My favourite trip",
+          "hint": "I love going to … It takes … hours."
+        }
+      ],
+      "checklist": [
+        "by + transport (no the), but on foot",
+        "It takes…, with -s",
+        "What time does it…?"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Buy a ticket in English",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say how you get to work or university, and how long it takes.",
+        "Choose a train from the board (Alexandria 09:45 platform 8 · Luxor 10:30 platform 3 · Aswan 11:15 platform 5 · Port Said 12:00 platform 2 · Tanta 12:20 platform 6). Record the passenger's part: ask for a ticket, the price, the next train, the platform and the time it arrives.",
+        "Listen. Do you say fifteen and fifty clearly? Record it again.",
+        "This week, ask someone in English: “How do you get to work?” Send your voice note to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Who did you ask this week? How do they get to work?"
+    }
+  ],
+  "minutes": 49
+}

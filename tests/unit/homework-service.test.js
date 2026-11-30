@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -220,4 +220,15 @@ test("general-a0-09 marks clothes, prices and this / these", () => {
   assert.equal(markTask(thisThese, { "i1.0": "is", "i2.0": "this", "i4.0": "They’re" }).correct, 2, "these shoes");
   assert.equal(markTask(shop, { "i3.0": "try it on", "i6.0": "cash" }).correct, 1, "trousers are plural: try them on");
   assert.equal(markTask(fix, { i1: "How much is this bag?", i4: "Can I try?", i6: "Thirty pounds" }).correct, 2);
+});
+
+test("general-a0-10 marks transport, the departures board and ticket questions", () => {
+  const t = getHomeworkTemplate("general-a0-10");
+  assert.equal(t.tasks.length, 7);
+  const [transport, getThere, board, ticket, fix] = t.tasks;
+  assert.equal(markTask(transport, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(getThere, { "i1.0": "by", "i2.0": "by", "i5.0": "takes" }).correct, 2, "on foot, not by foot");
+  assert.equal(markTask(board, { "i1.0": "9:45", "i2.0": "3", "i3.0": "port said", "i5.0": "Aswan" }).correct, 3, "platform six is Tanta");
+  assert.equal(markTask(ticket, { "i1.0": "return", "i3.0": "next", "i6.0": "Thanks" }).correct, 2);
+  assert.equal(markTask(fix, { i1: "I go by metro.", i3: "I walk", i6: "I go to work by the car." }).correct, 2);
 });
