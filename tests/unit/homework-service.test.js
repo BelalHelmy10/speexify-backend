@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -274,4 +274,15 @@ test("a rewrite answer copied unchanged from the prompt is wrong, even if only a
   const a05 = getHomeworkTemplate("general-a0-05").tasks.find((t) => t.id === "t5");
   assert.equal(markTask(a05, { i6: "Is there a balcony? — Yes, there's." }).fields.i6, false);
   assert.equal(markTask(a05, { i6: "Yes, there is." }).fields.i6, true);
+});
+
+test("general-a1-1-02 marks family words, possessives and object pronouns", () => {
+  const t = getHomeworkTemplate("general-a1-1-02");
+  assert.equal(t.tasks.length, 7);
+  const [family, possessive, apostrophe, pronouns, fix] = t.tasks;
+  assert.equal(markTask(family, { "i1.0": "aunt", "i4.0": "niece", "i5.0": "niece" }).correct, 2, "a sister's son is a nephew");
+  assert.equal(markTask(possessive, { "i3.0": "her", "i4.0": "her" }).correct, 1, "Omar loves his job");
+  assert.equal(markTask(apostrophe, { i1: "Dina's husband", i5: "my parents's flat", i6: "the children's school" }).correct, 2);
+  assert.equal(markTask(pronouns, { "i1.0": "them", "i2.0": "he", "i6.0": "her" }).correct, 2, "likes him, not he");
+  assert.equal(markTask(fix, { i1: "I like her.", i2: "This is the car of my father.", i5: "Omar and his wife live in Giza" }).correct, 2);
 });

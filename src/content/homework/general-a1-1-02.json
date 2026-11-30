@@ -1,0 +1,450 @@
+{
+  "id": "general-a1-1-02",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 02",
+  "title": "Family & Friends",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-02-lesson",
+    "resource-speexify-general-a1-1-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "husband · wife · son · daughter · parents · grandparents",
+      "example": "Hassan is Laila's husband."
+    },
+    {
+      "term": "aunt · uncle · cousin · nephew · niece",
+      "example": "Dina is my cousin. She's my aunt's daughter."
+    },
+    {
+      "term": "a friend · my best friend · a colleague · a classmate · a neighbour",
+      "example": "Mariam is my best friend."
+    },
+    {
+      "term": "friendly · kind · funny · helpful · chatty · quiet",
+      "example": "My grandmother is very kind."
+    },
+    {
+      "term": "my · your · his · her · its · our · their",
+      "example": "Omar loves his job. Dina loves her job."
+    },
+    {
+      "term": "Dina's husband · my sister's son · my parents' flat",
+      "example": "That's my mother's brother."
+    },
+    {
+      "term": "me · you · him · her · it · us · them",
+      "example": "I see them every Friday."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Family words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Write the family word.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My mother's sister is my ___ .",
+          "answers": [
+            [
+              "aunt"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My father's brother is my ___ .",
+          "answers": [
+            [
+              "uncle"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "My aunt's daughter is my ___ .",
+          "answers": [
+            [
+              "cousin"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My sister's son is my ___ .",
+          "answers": [
+            [
+              "nephew"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My brother's daughter is my ___ .",
+          "answers": [
+            [
+              "niece"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My mother's mother is my ___ .",
+          "answers": [
+            [
+              "grandmother",
+              "grandma"
+            ]
+          ]
+        },
+        {
+          "id": "i7",
+          "lead": "",
+          "text": "My mother and father are my ___ .",
+          "answers": [
+            [
+              "parents"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "my, your, his, her…",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the possessive word for the person in brackets.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "I",
+          "text": "This is ___ brother, Ahmed.",
+          "answers": [
+            [
+              "my"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "you",
+          "text": "Is that ___ car?",
+          "answers": [
+            [
+              "your"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "she",
+          "text": "Dina and ___ husband live in Giza.",
+          "answers": [
+            [
+              "her"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "he",
+          "text": "Omar loves ___ new job.",
+          "answers": [
+            [
+              "his"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "we",
+          "text": "We love ___ new flat.",
+          "answers": [
+            [
+              "our"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "they",
+          "text": "The children are with ___ grandmother.",
+          "answers": [
+            [
+              "their"
+            ]
+          ]
+        },
+        {
+          "id": "i7",
+          "lead": "it",
+          "text": "The cat is in ___ bed.",
+          "answers": [
+            [
+              "its"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Dina's husband",
+      "skill": "Possessive 's",
+      "minutes": 6,
+      "instructions": "Write it with 's. Example: the car of my father → my father's car",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "…'s …",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "the husband of Dina",
+          "answer": [
+            "Dina's husband"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "the phone of Omar",
+          "answer": [
+            "Omar's phone"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "the name of my sister",
+          "answer": [
+            "my sister's name"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "the birthday of my mother",
+          "answer": [
+            "my mother's birthday"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "the flat of my parents",
+          "answer": [
+            "my parents' flat"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "the school of the children",
+          "answer": [
+            "the children's school"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "me, him, her, us, them",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with me, you, him, her, it, us or them.",
+      "type": "gaps",
+      "bank": [
+        "me",
+        "you",
+        "him",
+        "her",
+        "it",
+        "us",
+        "them"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My cousins live in Dubai. I call ___ every week.",
+          "answers": [
+            [
+              "them"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Karim is very funny. Everybody likes ___ .",
+          "answers": [
+            [
+              "him"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Can you help ___ ? I'm lost.",
+          "answers": [
+            [
+              "me"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "This is my new bag. Do you like ___ ?",
+          "answers": [
+            [
+              "it"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Our neighbour is very kind. She often visits ___ .",
+          "answers": [
+            [
+              "us"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My grandmother is ninety! I visit ___ on Fridays.",
+          "answers": [
+            [
+              "her"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I like she.",
+          "answer": [
+            "I like her."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "This is the car of my father.",
+          "answer": [
+            "This is my father's car."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She's my cousin. His name is Dina.",
+          "answer": [
+            "She's my cousin. Her name is Dina.",
+            "Her name is Dina."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "We see they every day.",
+          "answer": [
+            "We see them every day."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Omar and her wife live in Giza.",
+          "answer": [
+            "Omar and his wife live in Giza."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "My grandmother she is very kind.",
+          "answer": [
+            "My grandmother is very kind."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A post about a family photo",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Choose a family photo. Write a post about it.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The photo",
+          "hint": "This is a photo of my family at … in …"
+        },
+        {
+          "id": "p2",
+          "label": "Who's in it",
+          "hint": "On the left is my … His / Her name's … Next to him / her is my …"
+        },
+        {
+          "id": "p3",
+          "label": "What they're like",
+          "hint": "My … is really … He / She always …"
+        },
+        {
+          "id": "p4",
+          "label": "Why I love it",
+          "hint": "I love this photo because …"
+        }
+      ],
+      "checklist": [
+        "his for a man, her for a woman",
+        "'s: my sister's husband",
+        "him / her / them after verbs"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My people",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Open a family photo. Say who five people are: “That's my uncle. He's my mother's brother.”",
+        "Describe your best friend: who, from where, what they're like, and why you love them.",
+        "Say these and listen to the sounds: husband, family, mother, sister.",
+        "This week, tell a friend or colleague about your family in English. Send your voice note to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Who did you tell about your family this week?"
+    }
+  ],
+  "minutes": 48
+}
