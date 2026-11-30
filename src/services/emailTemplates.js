@@ -569,7 +569,9 @@ export function adminTrialBookingEmail({ booking, action = "reserved", trainerNa
   const start = new Date(booking.slot.startAt); const end = new Date(booking.slot.endAt);
   const date = new Intl.DateTimeFormat("en-GB", { ...cairo, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(start);
   const clock = (d) => new Intl.DateTimeFormat("en-GB", { ...cairo, hour: "numeric", minute: "2-digit", hourCycle: "h12" }).format(d);
-  const shortDate = new Intl.DateTimeFormat("en-GB", { ...cairo, weekday: "short", day: "numeric", month: "short" }).format(start);
+  // Built from parts: whether Node puts a comma after the weekday depends on its ICU version.
+  const short = Object.fromEntries(new Intl.DateTimeFormat("en-GB", { ...cairo, weekday: "short", day: "numeric", month: "short" }).formatToParts(start).map(({ type, value }) => [type, value]));
+  const shortDate = `${short.weekday}, ${short.day} ${short.month}`;
   const name = String(booking.name || "").replace(/[\r\n]+/g, " ").trim();
   const firstName = name.split(/\s+/)[0] || name;
   const learnerLocale = booking.locale === "ar" ? "ar" : "en";
