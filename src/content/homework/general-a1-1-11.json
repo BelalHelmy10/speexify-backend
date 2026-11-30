@@ -1,0 +1,475 @@
+{
+  "id": "general-a1-1-11",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 11",
+  "title": "Messages & Online Life",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-11-lesson",
+    "resource-speexify-general-a1-1-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "send a message · reply · make a video call · post a photo",
+      "example": "Please reply before Monday."
+    },
+    {
+      "term": "share a link · join a group · attach a file · a password",
+      "example": "Never share your password."
+    },
+    {
+      "term": "January · February · March · April · May · June · July · August · September · October · November · December",
+      "example": "My birthday is in August."
+    },
+    {
+      "term": "first · second · third · fifth · twelfth · twentieth",
+      "example": "You write 5 May. You say the fifth of May."
+    },
+    {
+      "term": "What's the date today? · When's your birthday?",
+      "example": "It's the twentieth of June."
+    },
+    {
+      "term": "in · on · at",
+      "example": "in May, on 5 June, at six o'clock, at night"
+    },
+    {
+      "term": "Are you free on…? · Would you like to…? · Yes, I'd love to! · I'm sorry, I can't.",
+      "example": "Would you like to come to my party?"
+    },
+    {
+      "term": "Hi … See you! · Dear … Kind regards,",
+      "example": "Dear Ms Adel, I'm writing about the class. Kind regards, Omar"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Online words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "attach a file"
+        },
+        {
+          "key": "b",
+          "label": "join a group"
+        },
+        {
+          "key": "c",
+          "label": "make a video call"
+        },
+        {
+          "key": "d",
+          "label": "password"
+        },
+        {
+          "key": "e",
+          "label": "post a photo"
+        },
+        {
+          "key": "f",
+          "label": "share a link"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "It's a secret.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You see a friend.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You send a page.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "With an email.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "With more people.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "A picture online.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Say the date",
+      "skill": "Dates",
+      "minutes": 5,
+      "instructions": "How do you say these dates? Write the missing word, not a number.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "1 January = the ___ of January",
+          "answers": [
+            [
+              "first"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "2 June = the ___ of June",
+          "answers": [
+            [
+              "second"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "3 April = the ___ of April",
+          "answers": [
+            [
+              "third"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "5 May = the ___ of May",
+          "answers": [
+            [
+              "fifth"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "12 August = the ___ of August",
+          "answers": [
+            [
+              "twelfth"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "20 October = the ___ of October",
+          "answers": [
+            [
+              "twentieth"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "in, on or at?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write in, on or at. Use each word twice.",
+      "type": "gaps",
+      "bank": [
+        "in",
+        "on",
+        "at"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My birthday is ___ 4 June.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It's very hot ___ July.",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The class starts ___ nine o'clock.",
+          "answers": [
+            [
+              "at"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Let's meet ___ Thursday.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I check my emails ___ the morning.",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Please don't call me ___ night.",
+          "answers": [
+            [
+              "at"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "An invitation",
+      "skill": "Useful phrases",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "busy",
+        "come",
+        "free",
+        "Let's",
+        "love",
+        "sorry"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Are you ___ on 10 June, or do you have a class?",
+          "answers": [
+            [
+              "free"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It's my birthday. Would you like to ___ to my party?",
+          "answers": [
+            [
+              "come"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Yes, I'd ___ to! Thank you.",
+          "answers": [
+            [
+              "love"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Oh, I'm ___ , but I can't come on Friday.",
+          "answers": [
+            [
+              "sorry"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I can't meet today. I'm very ___ at work.",
+          "answers": [
+            [
+              "busy"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ meet at six o'clock, in front of the cinema.",
+          "answers": [
+            [
+              "Let's"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "What's the history today?",
+          "answer": [
+            "What's the date today?",
+            "What is the date today?",
+            "What's today's date?",
+            "What is today's date?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It's the five of June.",
+          "answer": [
+            "It's the fifth of June.",
+            "It's the 5th of June.",
+            "It's 5 June.",
+            "It's 5th June.",
+            "It's June 5.",
+            "It's June 5th."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My birthday is in 3 April.",
+          "answer": [
+            "My birthday is on 3 April.",
+            "My birthday is on 3rd April.",
+            "My birthday is on the third of April.",
+            "My birthday is on the 3rd of April.",
+            "My birthday is on April 3.",
+            "My birthday is on April 3rd.",
+            "My birthday is 3 April."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Would you like come to my party?",
+          "answer": [
+            "Would you like to come to my party?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Yes, I'd love.",
+          "answer": [
+            "Yes, I'd love to.",
+            "Yes I'd love to.",
+            "Yes, I would love to.",
+            "Yes I would love to."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Let's to meet at six.",
+          "answer": [
+            "Let's meet at six.",
+            "Let's meet at 6."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Invite a friend",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a message to invite a friend.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Start",
+          "hint": "Hi … ! How are you? Are you free on … ?"
+        },
+        {
+          "id": "p2",
+          "label": "The plan",
+          "hint": "It's … Would you like to … ?"
+        },
+        {
+          "id": "p3",
+          "label": "Time and place",
+          "hint": "Let's meet at … The place is near / next to …"
+        },
+        {
+          "id": "p4",
+          "label": "Finish",
+          "hint": "You can bring … Please reply before … See you!"
+        }
+      ],
+      "checklist": [
+        "on + date, at + time",
+        "Would you like to + verb",
+        "a capital letter for days and months"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Dates and plans",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say today's date and three important dates: “My mum's birthday is on the fifth of May.”",
+        "Invite a friend: “Are you free on…? Would you like to…?”",
+        "Say no politely, and give a new idea: “I'm sorry, I can't. I'm busy. What about…?”",
+        "Say and listen: third, Thursday, seventh, ninth, thirteenth. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What dates are important for you this year? Why?"
+    }
+  ],
+  "minutes": 46
+}

@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -374,4 +374,18 @@ test("general-a1-1-10 marks habits, advice, how often and more / less", () => {
   assert.equal(markTask(often, { "i1.0": "often", "i2.0": "one", "i3.0": "twice", "i4.0": "times", "i5.0": "every", "i6.0": "a" }).correct, 5, "once a week");
   assert.equal(markTask(moreLess, { "i1.0": "more", "i2.0": "less", "i3.0": "More", "i4.0": "more", "i5.0": "more", "i6.0": "less" }).correct, 5, "less sugar");
   assert.equal(markTask(fix, { i1: "never eat late at night", i2: "Don't to sit all day.", i3: "Try to go for a walk.", i4: "I swim two times a week.", i5: "How often you walk?", i6: "Always be active." }).correct, 4);
+});
+
+test("general-a1-1-11 marks online words, dates, in / on / at and invitations", () => {
+  const t = getHomeworkTemplate("general-a1-1-11");
+  assert.equal(t.tasks.length, 7);
+  const [words, dates, prepositions, invitation, fix] = t.tasks;
+  assert.equal(markTask(words, { i1: "d", i2: "c", i3: "f", i4: "a", i5: "b", i6: "e" }).correct, 6);
+  assert.equal(markTask(dates, { "i1.0": "First", "i2.0": "two", "i3.0": "third", "i4.0": "fiveth", "i5.0": "twelfth", "i6.0": "twentieth" }).correct, 4, "second and fifth");
+  assert.equal(markTask(prepositions, { "i1.0": "on", "i2.0": "in", "i3.0": "at", "i4.0": "at", "i5.0": "in", "i6.0": "at" }).correct, 5, "on Thursday");
+  assert.equal(markTask(invitation, { "i1.0": "free", "i2.0": "come", "i3.0": "love", "i4.0": "busy", "i5.0": "busy", "i6.0": "Let’s" }).correct, 5, "I'm sorry");
+  assert.equal(markTask(fix, { i1: "What is the date today?", i2: "It's the 5th of June.", i3: "My birthday is on the third of April", i4: "Would you like come to my party?", i5: "yes I would love to", i6: "Let's to meet at six." }).correct, 4);
+  for (const answer of ["My birthday is on 3 April.", "My birthday is on 3rd April.", "My birthday is on April 3rd."]) {
+    assert.equal(markTask(fix, { i3: answer }).correct, 1, answer);
+  }
 });
