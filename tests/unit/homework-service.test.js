@@ -47,6 +47,29 @@ test("normalizeAnswer forgives case, curly quotes, final punctuation and contrac
   assert.ok(!isAcceptedAnswer("I'm from in Cairo.", ["I'm from Cairo."]));
 });
 
+test("a missing, extra or Arabic comma never makes a right answer wrong", () => {
+  for (const given of ["Yes I do", "Yes, I do.", "Yes,I do", "yes , I do", "Yes، I do"]) {
+    assert.ok(isAcceptedAnswer(given, ["Yes, I do."]), given);
+  }
+  assert.ok(isAcceptedAnswer("Can I have a coffee please", ["Can I have a coffee, please?"]));
+  assert.ok(isAcceptedAnswer("She can swim, very well.", ["She can swim very well."]), "an extra comma");
+  assert.equal(normalizeAnswer("It's 1,000 pounds."), normalizeAnswer("It's 1000 pounds"));
+  assert.notEqual(normalizeAnswer("1,5"), normalizeAnswer("15"), "not a thousands comma");
+  for (const wrong of ["Yes I does", "Yes do I", "No I don't", "I do", ",", "، ,"]) {
+    assert.ok(!isAcceptedAnswer(wrong, ["Yes, I do."]), wrong);
+  }
+});
+
+test("changing only the commas in a rewrite prompt still counts as unchanged", () => {
+  const a01 = getHomeworkTemplate("general-a0-01").tasks.find((t) => t.id === "t4");
+  const prompt = a01.items.find((i) => i.id === "i2").prompt;
+  assert.ok(prompt.includes(","), "this prompt has a comma");
+  for (const copy of [prompt.replaceAll(",", ""), prompt.replaceAll(",", "،"), `${prompt},`]) {
+    assert.equal(markTask(a01, { i2: copy }).fields.i2, false, copy);
+  }
+  assert.equal(markTask(a01, { i2: "Yes I am" }).fields.i2, true, "fixed, without the comma");
+});
+
 test("markTask marks match, gaps and keyed rewrite tasks; open tasks return null", () => {
   const a1 = getHomeworkTemplate("first-impressions-a1");
   const [match, gaps, rewrite, writing] = a1.tasks;

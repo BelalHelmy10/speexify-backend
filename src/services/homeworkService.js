@@ -152,8 +152,16 @@ const CONTRACTIONS = [
   [/\b(i|you|we|they|he|she)'ll\b/g, "$1 will"],
 ];
 
+/**
+ * Commas never make an answer wrong: "Yes I do" = "Yes, I do". Also covers the
+ * Arabic comma, and keeps 1,000 as one number.
+ */
+function ignoreCommas(text) {
+  return text.replace(/(\d)[,،](?=\d{3}(?!\d))/g, "$1").replace(/[,،]/g, " ");
+}
+
 export function normalizeAnswer(value) {
-  let s = String(value ?? "")
+  let s = ignoreCommas(String(value ?? ""))
     .toLowerCase()
     .replace(/[‘’‛′`]/g, "'")
     .replace(/[“”]/g, '"')
@@ -166,9 +174,12 @@ export function normalizeAnswer(value) {
   return s;
 }
 
-/** Light normalisation that keeps contractions, so "Yes, I'm" and "Yes, I am" stay different. */
+/**
+ * Light normalisation that keeps contractions, so "Yes, I'm" and "Yes, I am" stay different.
+ * It ignores commas too: an unchanged prompt with a comma added or removed is still unchanged.
+ */
 function plainText(value) {
-  return String(value ?? "")
+  return ignoreCommas(String(value ?? ""))
     .toLowerCase()
     .replace(/[‘’‛′`]/g, "'")
     .replace(/\s+/g, " ")
