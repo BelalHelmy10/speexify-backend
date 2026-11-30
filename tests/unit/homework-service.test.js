@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -318,4 +318,15 @@ test("general-a1-1-05 marks food words, a / an / some / any, much / many and ord
   assert.equal(markTask(muchMany, { "i1.0": "much", "i2.0": "much", "i3.0": "much" }).correct, 2, "how many potatoes");
   assert.equal(markTask(restaurant, { "i1.0": "reservation", "i4.0": "Can", "i6.0": "bill" }).correct, 3);
   assert.equal(markTask(fix, { i1: "I'd like some bread, please.", i2: "Is there any eggs?", i6: "How much is the soup?" }).correct, 2);
+});
+
+test("general-a1-1-06 marks free-time words, play / go / do, like + -ing and can / can't", () => {
+  const t = getHomeworkTemplate("general-a1-1-06");
+  assert.equal(t.tasks.length, 7);
+  const [words, verbs, ing, can, fix] = t.tasks;
+  assert.equal(markTask(words, { i1: "b", i2: "d", i3: "a", i4: "f", i5: "c", i6: "e" }).correct, 6);
+  assert.equal(markTask(verbs, { "i1.0": "do", "i2.0": "play", "i3.0": "do", "i4.0": "play", "i5.0": "do", "i6.0": "go" }).correct, 5, "go shopping");
+  assert.equal(markTask(ing, { "i1.0": "swiming", "i2.0": "danceing", "i3.0": "Cooking", "i4.0": "running", "i5.0": "taking", "i6.0": "playing" }).correct, 4, "swimming and dancing");
+  assert.equal(markTask(can, { "i1.0": "can", "i2.0": "cannot", "i3.0": "can’t", "i4.0": "can't", "i5.0": "can't", "i6.0": "can" }).correct, 5, "a singer can sing");
+  assert.equal(markTask(fix, { i1: "I like to play football.", i2: "She cans swim.", i3: "can you drive", i4: "I like music very much.", i5: "He can sings.", i6: "They go swimming on Fridays." }).correct, 4);
 });

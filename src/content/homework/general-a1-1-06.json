@@ -1,0 +1,454 @@
+{
+  "id": "general-a1-1-06",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 06",
+  "title": "Free Time & Hobbies",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-06-lesson",
+    "resource-speexify-general-a1-1-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "playing football · swimming · drawing · taking photos · playing video games · reading · listening to music · meeting friends",
+      "example": "I like taking photos of old streets."
+    },
+    {
+      "term": "play + games and music · go + -ing · do + exercise",
+      "example": "We play chess, go swimming and do yoga."
+    },
+    {
+      "term": "love / like / don't like + -ing",
+      "example": "She loves drawing, but she doesn't like cooking."
+    },
+    {
+      "term": "What do you like doing?",
+      "example": "What do you like doing in your free time?"
+    },
+    {
+      "term": "can · can't",
+      "example": "I can swim, but I can't drive."
+    },
+    {
+      "term": "Can you…? Yes, I can. / No, I can't.",
+      "example": "Can you play chess? Yes, I can, but not very well."
+    },
+    {
+      "term": "play the guitar · sing · dance · ride a bike · drive · make a cake · speak two languages",
+      "example": "She can sing in Arabic and English."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Free-time words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "playing football"
+        },
+        {
+          "key": "b",
+          "label": "swimming"
+        },
+        {
+          "key": "c",
+          "label": "drawing"
+        },
+        {
+          "key": "d",
+          "label": "taking photos"
+        },
+        {
+          "key": "e",
+          "label": "playing video games"
+        },
+        {
+          "key": "f",
+          "label": "listening to music"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "In a pool or the sea.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "With a camera.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "With a ball.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You hear songs.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "With a pencil.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Games on a screen.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "play, go or do?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Write play, go or do.",
+      "type": "gaps",
+      "bank": [
+        "play",
+        "go",
+        "do"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ yoga at home.",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We ___ chess on Fridays.",
+          "answers": [
+            [
+              "play"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "They ___ shopping on Saturdays.",
+          "answers": [
+            [
+              "go"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I can ___ the guitar.",
+          "answers": [
+            [
+              "play"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You can ___ exercise in the park.",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Let's ___ swimming today!",
+          "answers": [
+            [
+              "go"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "like + -ing",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the verb with -ing. Be careful with the spelling.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I love ___ in the sea. (swim)",
+          "answers": [
+            [
+              "swimming"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She likes ___ to Arabic music. (dance)",
+          "answers": [
+            [
+              "dancing"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Do you like ___ ? (cook)",
+          "answers": [
+            [
+              "cooking"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "He doesn't like ___ in the morning. (run)",
+          "answers": [
+            [
+              "running"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We like ___ photos. (take)",
+          "answers": [
+            [
+              "taking"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "They love ___ video games. (play)",
+          "answers": [
+            [
+              "playing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "can or can't?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with can or can't.",
+      "type": "gaps",
+      "bank": [
+        "can",
+        "can't"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Can you swim? Yes, I ___ .",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Can she dance? No, she ___ .",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I ___ drive, so I always take the bus.",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "He's a singer. He ___ sing very well.",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Sorry, I ___ speak French. I only speak Arabic and English.",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My son has a new bike. He ___ ride it very well!",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I like play football.",
+          "answer": [
+            "I like playing football.",
+            "I like to play football."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She cans swim.",
+          "answer": [
+            "She can swim."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Do you can drive?",
+          "answer": [
+            "Can you drive?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I very like music.",
+          "answer": [
+            "I really like music.",
+            "I like music very much.",
+            "I like music a lot.",
+            "I very much like music.",
+            "I love music."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He can to sing.",
+          "answer": [
+            "He can sing."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "They go to swimming on Fridays.",
+          "answer": [
+            "They go swimming on Fridays."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My free time",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a profile for the Lotus Club.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "About you",
+          "hint": "Hi, I'm … I have free time on / in the …"
+        },
+        {
+          "id": "p2",
+          "label": "You love",
+          "hint": "I love … -ing and I like … -ing."
+        },
+        {
+          "id": "p3",
+          "label": "You don't like",
+          "hint": "I don't like … -ing because it's …"
+        },
+        {
+          "id": "p4",
+          "label": "You can / can't",
+          "hint": "I can … (very well). I can't … , but I'd like a class."
+        }
+      ],
+      "checklist": [
+        "like / love + -ing",
+        "can + verb: no to, no -s",
+        "play / go / do + activity"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "What can you do?",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say three things you love doing: “I love taking photos.”",
+        "Say three things you can do, and two things you can't do.",
+        "Ask a friend or someone in your family: “Can you…?” Say the answers: “My brother can drive.”",
+        "Say and listen: I can swim. / I can't swim. / Yes, I can. / No, I can't. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What new hobby would you like to try? Why?"
+    }
+  ],
+  "minutes": 46
+}
