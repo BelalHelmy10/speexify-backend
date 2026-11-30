@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -425,4 +425,17 @@ test("general-a1-1-12 marks goals, want to / would like to and the A1.1 review",
   assert.equal(markTask(fix, { i1: "I want learn English.", i2: "she wants to travel", i3: "I would like to learn to drive.", i4: "He can swim.", i5: "How much bag do you have?", i6: "My birthday is on the 5th of May." }).correct, 4);
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
   assert.equal(markTask(writing, { p1: "Hello, everyone." }), null, "the trainer marks the presentation");
+});
+
+test("general-a1-2-01 marks weekend activities, was / were, regular past verbs and did / didn't", () => {
+  const t = getHomeworkTemplate("general-a1-2-01");
+  assert.equal(t.topic, "Speexify General · A1.2 · Unit 01");
+  assert.equal(t.tasks.length, 7);
+  const [activities, be, past, did, fix] = t.tasks;
+  assert.equal(markTask(activities, { i1: "f", i2: "c", i3: "b", i4: "e", i5: "a", i6: "d" }).correct, 6);
+  assert.equal(markTask(be, { "i1.0": "was", "i2.0": "was", "i3.0": "was not", "i4.0": "weren’t", "i5.0": "were", "i6.0": "Was" }).correct, 5, "my parents were");
+  assert.equal(markTask(past, { "i1.0": "watched", "i2.0": "studyed", "i3.0": "Cleaned", "i4.0": "inviteed", "i5.0": "stoped", "i6.0": "tried" }).correct, 3, "studied, invited, stopped");
+  assert.equal(markTask(did, { "i1.0": "did", "i2.0": "did not", "i3.0": "did", "i4.0": "visited", "i5.0": "call", "i6.0": "finished" }).correct, 5, "did they visit");
+  assert.equal(markTask(fix, { i1: "I was at home last night", i2: "We were very tired.", i3: "Yesterday I worked late", i4: "She studyed for her test.", i5: "I did not watch the match.", i6: "Did you cooked dinner" }).correct, 4);
+  assert.equal(markTask(fix, { i3: "Yesterday I work late." }).correct, 0, "unchanged apart from the comma");
 });

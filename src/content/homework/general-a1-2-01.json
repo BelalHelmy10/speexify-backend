@@ -1,0 +1,461 @@
+{
+  "id": "general-a1-2-01",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 01",
+  "title": "Life Last Weekend",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-01-lesson",
+    "resource-speexify-general-a1-2-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "stay at home · clean the flat · visit my parents · invite friends",
+      "example": "I visited my parents last weekend."
+    },
+    {
+      "term": "watch a match · study for a test · paint a room · call a friend",
+      "example": "We watched a match on Friday."
+    },
+    {
+      "term": "was · wasn't · were · weren't",
+      "example": "I was at home. They weren't at work."
+    },
+    {
+      "term": "-ed · -d · -ied",
+      "example": "watched, invited, studied, stopped"
+    },
+    {
+      "term": "didn't + verb · Did you + verb?",
+      "example": "I didn't watch TV. Did you visit your parents?"
+    },
+    {
+      "term": "yesterday · last night · last weekend · two days ago",
+      "example": "I called her two days ago."
+    },
+    {
+      "term": "amazing · fun · relaxing · quiet · busy · tiring · crowded · boring",
+      "example": "How was your weekend? It was fun."
+    },
+    {
+      "term": "really · very · quite · a bit",
+      "example": "It was really good, but a bit tiring."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Weekend activities",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the activity? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "clean the flat"
+        },
+        {
+          "key": "b",
+          "label": "paint a room"
+        },
+        {
+          "key": "c",
+          "label": "stay at home"
+        },
+        {
+          "key": "d",
+          "label": "study for a test"
+        },
+        {
+          "key": "e",
+          "label": "visit my parents"
+        },
+        {
+          "key": "f",
+          "label": "watch a match"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Football on TV.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You don't go out.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "A new colour.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Mum and Dad.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's very dirty!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "With your book.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "was or were?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "was",
+        "Was",
+        "wasn't",
+        "were",
+        "Were",
+        "weren't"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I was very tired, so I ___ in bed at nine.",
+          "answers": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My parents ___ very happy. They loved the gift!",
+          "answers": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The film ___ good. I didn't like it.",
+          "answers": [
+            [
+              "wasn't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They ___ at work on Friday. They were at the beach.",
+          "answers": [
+            [
+              "weren't"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“___ you at home last night?” “Yes, I was.”",
+          "answers": [
+            [
+              "Were"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“___ the food good?” “Yes, it was.”",
+          "answers": [
+            [
+              "Was"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Write the past",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the verb in the past. Be careful with the spelling.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ a match on Friday. (watch)",
+          "answers": [
+            [
+              "watched"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I ___ for my test last night. (study)",
+          "answers": [
+            [
+              "studied"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She ___ the kitchen yesterday. (clean)",
+          "answers": [
+            [
+              "cleaned"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They ___ us to dinner. (invite)",
+          "answers": [
+            [
+              "invited"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The bus ___ near my home. (stop)",
+          "answers": [
+            [
+              "stopped"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He ___ to call you. (try)",
+          "answers": [
+            [
+              "tried"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "did and didn't",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once. Be careful with the capital letters.",
+      "type": "gaps",
+      "bank": [
+        "call",
+        "did",
+        "Did",
+        "didn't",
+        "finished",
+        "visit"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ you watch TV last night?",
+          "answers": [
+            [
+              "Did"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I ___ work yesterday. It was a holiday.",
+          "answers": [
+            [
+              "didn't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "What ___ you cook for dinner?",
+          "answers": [
+            [
+              "did"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Did they ___ the museum last week?",
+          "answers": [
+            [
+              "visit"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I didn't ___ my mum because my phone was at home.",
+          "answers": [
+            [
+              "call"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "She ___ work at six yesterday.",
+          "answers": [
+            [
+              "finished"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I were at home last night.",
+          "answer": [
+            "I was at home last night."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We was very tired.",
+          "answer": [
+            "We were very tired."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Yesterday, I work late.",
+          "answer": [
+            "Yesterday, I worked late.",
+            "I worked late yesterday."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She studyed for her test.",
+          "answer": [
+            "She studied for her test."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I didn't watched the match.",
+          "answer": [
+            "I didn't watch the match."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Did you cooked dinner?",
+          "answer": [
+            "Did you cook dinner?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My last weekend",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a post about your last weekend.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "How was it?",
+          "hint": "My weekend was really / quite / a bit …"
+        },
+        {
+          "id": "p2",
+          "label": "Where were you?",
+          "hint": "On Friday, I was … with … There was / were …"
+        },
+        {
+          "id": "p3",
+          "label": "What did you do?",
+          "hint": "In the morning, I … After that, we … (verbs with -ed)"
+        },
+        {
+          "id": "p4",
+          "label": "What didn't you do?",
+          "hint": "I didn't … because … At the end, I was …"
+        }
+      ],
+      "checklist": [
+        "was / were",
+        "verbs with -ed (worked, studied)",
+        "didn't + verb (no -ed)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about the past",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say where you were yesterday at 9 am, 2 pm and 9 pm: “At 9 am, I was at work.”",
+        "Say three things you did and two things you didn't do: “I cooked dinner. I didn't watch TV.”",
+        "Ask a friend: “How was your weekend? Did you…?” Say the answers in English.",
+        "Say and listen: walked, cleaned, wanted, stopped, lived, started. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What was the best part of your last weekend? Why?"
+    }
+  ],
+  "minutes": 46
+}
