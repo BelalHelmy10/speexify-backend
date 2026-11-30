@@ -1,0 +1,467 @@
+{
+  "id": "general-a1-1-09",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 09",
+  "title": "Travel Basics",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-09-lesson",
+    "resource-speexify-general-a1-1-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a flight · a passport · a boarding pass · a suitcase · hand luggage",
+      "example": "I only have hand luggage."
+    },
+    {
+      "term": "the check-in desk · security · a window seat · an aisle seat",
+      "example": "I'd like a window seat, please."
+    },
+    {
+      "term": "on time · boarding · delayed · cancelled",
+      "example": "The flight to Istanbul is delayed."
+    },
+    {
+      "term": "What time…? · Which gate…? · How long…? · How many…?",
+      "example": "What time does the flight leave?"
+    },
+    {
+      "term": "need + a thing",
+      "example": "I need a taxi. She needs a passport."
+    },
+    {
+      "term": "need to + a verb",
+      "example": "I need to check in. You don't need to pay."
+    },
+    {
+      "term": "a booking · a single room · a double room · a key card · a safe · air conditioning",
+      "example": "I have a booking for two nights."
+    },
+    {
+      "term": "check in · check out · Is breakfast included? · Could you help me?",
+      "example": "Could you help me with my suitcase, please?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Travel words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "boarding pass"
+        },
+        {
+          "key": "b",
+          "label": "double room"
+        },
+        {
+          "key": "c",
+          "label": "key card"
+        },
+        {
+          "key": "d",
+          "label": "passport"
+        },
+        {
+          "key": "e",
+          "label": "safe"
+        },
+        {
+          "key": "f",
+          "label": "suitcase"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "For clothes.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It opens a door.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Has your photo.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "For two people.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "For the plane.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "For your money.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Travel questions",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "does",
+        "How",
+        "long",
+        "many",
+        "time",
+        "Which"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“What ___ does the flight leave?” “At 9.20.”",
+          "answers": [
+            [
+              "time"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“___ gate is it?” “It's gate B13.”",
+          "answers": [
+            [
+              "Which"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“How ___ is the flight?” “About four hours.”",
+          "answers": [
+            [
+              "long"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“How ___ bags can I take?” “Two.”",
+          "answers": [
+            [
+              "many"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“What time ___ the bus arrive?” “At six.”",
+          "answers": [
+            [
+              "does"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“___ much is a ticket?” “It's 60 pounds.”",
+          "answers": [
+            [
+              "How"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "need or need to?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write need, need to, needs or needs to. You can use them more than once.",
+      "type": "gaps",
+      "bank": [
+        "need",
+        "need to",
+        "needs",
+        "needs to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ a taxi, please.",
+          "answers": [
+            [
+              "need"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "You ___ show your passport here.",
+          "answers": [
+            [
+              "need to"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "He ___ a new suitcase.",
+          "answers": [
+            [
+              "needs"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She ___ get up at four for her flight.",
+          "answers": [
+            [
+              "needs to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We don't ___ a double room.",
+          "answers": [
+            [
+              "need"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Do I ___ pay now?",
+          "answers": [
+            [
+              "need to"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "At reception",
+      "skill": "Hotel English",
+      "minutes": 5,
+      "instructions": "Complete the conversation. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "booking",
+        "card",
+        "Could",
+        "course",
+        "included",
+        "single"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Guest: Good evening. I have a ___ .",
+          "answers": [
+            [
+              "booking"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Receptionist: Is it a ___ room or a double room?",
+          "answers": [
+            [
+              "single"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Guest: It's for one person. Is breakfast ___ ?",
+          "answers": [
+            [
+              "included"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Receptionist: Yes, it is. Here's your key ___ .",
+          "answers": [
+            [
+              "card"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Guest: ___ you help me with my bags, please?",
+          "answers": [
+            [
+              "Could",
+              "Can"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Receptionist: Yes, of ___ .",
+          "answers": [
+            [
+              "course"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "What time the flight leaves?",
+          "answer": [
+            "What time does the flight leave?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "How much bags can I take?",
+          "answer": [
+            "How many bags can I take?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I need check in.",
+          "answer": [
+            "I need to check in."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She need a taxi.",
+          "answer": [
+            "She needs a taxi."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Is breakfast include?",
+          "answer": [
+            "Is breakfast included?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Could you to help me?",
+          "answer": [
+            "Could you help me?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Travel tips for a friend",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "A friend wants to visit your city. Write them a message.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Before the trip",
+          "hint": "Hi … ! You need a … You need to …"
+        },
+        {
+          "id": "p2",
+          "label": "From the airport",
+          "hint": "You can take … It's … pounds. You don't need …"
+        },
+        {
+          "id": "p3",
+          "label": "The hotel",
+          "hint": "The … Hotel is good. It has … Breakfast is / isn't included."
+        },
+        {
+          "id": "p4",
+          "label": "Finish",
+          "hint": "You can also … Have a great trip!"
+        }
+      ],
+      "checklist": [
+        "need + a thing",
+        "need to + verb",
+        "don't need / don't need to"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Ready to travel",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Find a flight online. Say where it goes, what time it leaves, and how long it is.",
+        "Say three things you need and three things you need to do before a trip.",
+        "Check in at a hotel. Say four sentences: “Good evening. I have a booking. …”",
+        "Say and listen: 13 / 30, 14 / 40, 15 / 50, very / where. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Where would you like to travel next? What do you need to do before the trip?"
+    }
+  ],
+  "minutes": 46
+}
