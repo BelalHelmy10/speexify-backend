@@ -1,0 +1,487 @@
+{
+  "id": "general-a1-1-01",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 01",
+  "title": "First Conversations",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-01-lesson",
+    "resource-speexify-general-a1-1-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "How are you? — Great! · Good, thanks. · Fine. · OK. · Not bad. · Not very well.",
+      "example": "Not bad, thanks. And you?"
+    },
+    {
+      "term": "tired · busy · hungry",
+      "example": "I'm really busy this week."
+    },
+    {
+      "term": "Egyptian · Italian · American · British · Spanish · Chinese · Japanese · French",
+      "example": "Marco is Italian, and Sofia is Spanish."
+    },
+    {
+      "term": "I'm · you're / we're / they're · he's / she's / it's · isn't · aren't",
+      "example": "We're from Alexandria. They aren't here."
+    },
+    {
+      "term": "Are you…? — Yes, I am. / No, I'm not. · Is he…? — Yes, he is.",
+      "example": "Are you on holiday? — No, we aren't."
+    },
+    {
+      "term": "How are things? · How's work? · How are your children? · And you?",
+      "example": "How's work? — It's OK. Busy!"
+    },
+    {
+      "term": "Oh, look at the time! · Thanks for the coffee. · Nice to meet you, too. · See you later!",
+      "example": "Oh, look at the time! See you later!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "How are you?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "How are they? Choose the answer.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "great"
+        },
+        {
+          "key": "b",
+          "label": "good"
+        },
+        {
+          "key": "c",
+          "label": "OK"
+        },
+        {
+          "key": "d",
+          "label": "tired"
+        },
+        {
+          "key": "e",
+          "label": "busy"
+        },
+        {
+          "key": "f",
+          "label": "not very good"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Very, very good!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Fine, thanks.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Not good, not bad.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I want to sleep.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "A lot of work today!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Not happy, not well.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Countries and nationalities",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Write the nationality.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "Egypt",
+          "text": "___",
+          "answers": [
+            [
+              "Egyptian"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "Italy",
+          "text": "___",
+          "answers": [
+            [
+              "Italian"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "the UK",
+          "text": "___",
+          "answers": [
+            [
+              "British"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "Japan",
+          "text": "___",
+          "answers": [
+            [
+              "Japanese"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "Spain",
+          "text": "___",
+          "answers": [
+            [
+              "Spanish"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "France",
+          "text": "___",
+          "answers": [
+            [
+              "French"
+            ]
+          ]
+        },
+        {
+          "id": "i7",
+          "lead": "the USA",
+          "text": "___",
+          "answers": [
+            [
+              "American"
+            ]
+          ]
+        },
+        {
+          "id": "i8",
+          "lead": "China",
+          "text": "___",
+          "answers": [
+            [
+              "Chinese"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "am, is or are?",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Complete with the right form of be: 'm, 's, 're, isn't, aren't, Am, Is or Are.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ tired today. I'm not well.",
+          "answers": [
+            [
+              "'m",
+              "am"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We ___ from Alexandria.",
+          "answers": [
+            [
+              "'re",
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ you on holiday? — No, we ___ . We're on business.",
+          "answers": [
+            [
+              "Are"
+            ],
+            [
+              "aren't",
+              "are not"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She ___ Spanish. She's Italian.",
+          "answers": [
+            [
+              "isn't",
+              "is not",
+              "'s not"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ your teacher British? — Yes, he ___ .",
+          "answers": [
+            [
+              "Is"
+            ],
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My parents ___ at home. They're at work.",
+          "answers": [
+            [
+              "aren't",
+              "are not",
+              "'re not"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Small talk",
+      "skill": "Conversation",
+      "minutes": 5,
+      "instructions": "Match the question or sentence to the best answer.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "They're great, thanks."
+        },
+        {
+          "key": "b",
+          "label": "No problem."
+        },
+        {
+          "key": "c",
+          "label": "It's OK. Busy!"
+        },
+        {
+          "key": "d",
+          "label": "Bye! Have a nice day."
+        },
+        {
+          "key": "e",
+          "label": "No, we're on business."
+        },
+        {
+          "key": "f",
+          "label": "Yes, it is. Please, sit down."
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "How's work?",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "How are your children?",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Is this seat free?",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Are you on holiday?",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Thanks for the coffee.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "See you later!",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "We is from Egypt.",
+          "answer": [
+            "We're from Egypt.",
+            "We are from Egypt."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "They are Egyptian?",
+          "answer": [
+            "Are they Egyptian?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Where you are from?",
+          "answer": [
+            "Where are you from?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She no is French.",
+          "answer": [
+            "She isn't French.",
+            "She is not French.",
+            "She's not French."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "How is your children?",
+          "answer": [
+            "How are your children?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Nice to meet you also.",
+          "answer": [
+            "Nice to meet you, too.",
+            "Nice to meet you too."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Meet our new colleague",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "A new person is in your team or class. Write a message to introduce them.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Hello everyone",
+          "hint": "Please say hello to … He's / She's our new …"
+        },
+        {
+          "id": "p2",
+          "label": "Where from",
+          "hint": "He's / She's from … He's / She's …(nationality)."
+        },
+        {
+          "id": "p3",
+          "label": "A fun fact",
+          "hint": "He / She likes … His / Her favourite … is …"
+        },
+        {
+          "id": "p4",
+          "label": "Welcome",
+          "hint": "Welcome to the team, …! See you at …"
+        }
+      ],
+      "checklist": [
+        "He's / She's / They're: be with all people",
+        "a capital letter for nationalities: Egyptian",
+        "a friendly start and finish"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Small talk out loud",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Answer “How are you?” five different ways, with a reason: “I'm a bit tired. I have a lot of work.”",
+        "Record both people in a coffee-break conversation: start, ask, react and finish.",
+        "Say Egyptian, Spanish and Chinese. Do you hear the shower and chess sounds?",
+        "This week, start a small talk in English with someone (a colleague, a classmate, a tourist). Tell your trainer what you said."
+      ],
+      "checklist": [],
+      "reflection": "Who did you talk to this week? What did you talk about?"
+    }
+  ],
+  "minutes": 48
+}

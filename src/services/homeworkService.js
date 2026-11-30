@@ -166,6 +166,17 @@ export function normalizeAnswer(value) {
   return s;
 }
 
+/** Light normalisation that keeps contractions, so "Yes, I'm" and "Yes, I am" stay different. */
+function plainText(value) {
+  return String(value ?? "")
+    .toLowerCase()
+    .replace(/[‘’‛′`]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/[\s.!?,;:]+$/g, "")
+    .trim();
+}
+
 export function isAcceptedAnswer(given, accepted = []) {
   const g = normalizeAnswer(given);
   if (!g) return false;
@@ -189,7 +200,11 @@ export function markTask(task, taskAnswers = {}) {
   if (task.type === "match" || task.type === "rewrite") {
     for (const item of task.items) {
       if (!Array.isArray(item.answer) || !item.answer.length) continue;
-      fields[item.id] = isAcceptedAnswer(taskAnswers[item.id], item.answer);
+      // In a rewrite task the prompt is the sentence to change, so copying it unchanged
+      // is never right, even when it only differs from the answer by a contraction
+      // ("Yes, I'm." → "Yes, I am.").
+      const unchanged = task.type === "rewrite" && plainText(taskAnswers[item.id]) === plainText(item.prompt);
+      fields[item.id] = !unchanged && isAcceptedAnswer(taskAnswers[item.id], item.answer);
     }
   } else if (task.type === "gaps") {
     for (const item of task.items) {

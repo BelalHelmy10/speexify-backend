@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -253,4 +253,25 @@ test("general-a0-12 marks the body, illness and asking for help", () => {
   assert.equal(markTask(feel, { "i4.0": "hurts", "i5.0": "hurts", "i2.0": "don’t feel" }).correct, 2, "my eyes hurt, no -s");
   assert.equal(markTask(advice, { "i1.0": "take", "i4.0": "Go" }).correct, 2);
   assert.equal(markTask(fix, { i1: "I have a headache.", i2: "My head is hurt.", i4: "Can you help me" }).correct, 2);
+});
+
+test("general-a1-1-01 marks feelings, nationalities, be and small talk", () => {
+  const t = getHomeworkTemplate("general-a1-1-01");
+  assert.equal(t.tasks.length, 7);
+  const [feelings, nationalities, be, smallTalk, fix] = t.tasks;
+  assert.equal(markTask(feelings, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(nationalities, { "i1.0": "Egyptian", "i3.0": "English", "i6.0": "french" }).correct, 2, "the UK is British");
+  assert.equal(markTask(be, { "i3.0": "Are", "i3.1": "aren’t", "i5.0": "Is", "i5.1": "is", "i1.0": "is" }).correct, 4, "I'm, not I is");
+  assert.equal(markTask(smallTalk, { i1: "c", i2: "a", i3: "f", i6: "b" }).correct, 3);
+  assert.equal(markTask(fix, { i1: "We're from Egypt.", i3: "Where you are from?", i6: "Nice to meet you too" }).correct, 2);
+});
+
+test("a rewrite answer copied unchanged from the prompt is wrong, even if only a contraction differs", () => {
+  const a01 = getHomeworkTemplate("general-a0-01").tasks.find((t) => t.id === "t4");
+  const prompt = a01.items.find((i) => i.id === "i2").prompt;
+  assert.equal(markTask(a01, { i2: prompt }).fields.i2, false, "unchanged prompt");
+  assert.equal(markTask(a01, { i2: "Yes, I am." }).fields.i2, true, "the fixed sentence");
+  const a05 = getHomeworkTemplate("general-a0-05").tasks.find((t) => t.id === "t5");
+  assert.equal(markTask(a05, { i6: "Is there a balcony? — Yes, there's." }).fields.i6, false);
+  assert.equal(markTask(a05, { i6: "Yes, there is." }).fields.i6, true);
 });
