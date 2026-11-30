@@ -1,0 +1,464 @@
+{
+  "id": "general-a0-09",
+  "version": 1,
+  "topic": "Speexify General · Unit 09",
+  "title": "Shopping & Money",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-general-a0-09-lesson",
+    "resource-speexify-general-a0-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a T-shirt · a shirt · a jumper · a jacket · trousers · jeans",
+      "example": "How much is this jacket?"
+    },
+    {
+      "term": "a dress · a skirt · shoes · trainers · a scarf",
+      "example": "I love this red dress."
+    },
+    {
+      "term": "black · white · red · blue · green · brown · grey · yellow · pink · orange",
+      "example": "Do you have it in black?"
+    },
+    {
+      "term": "twenty · thirty · forty · fifty · a hundred · a thousand",
+      "example": "It's eight hundred and fifty pounds."
+    },
+    {
+      "term": "How much is this…? — It's… · How much are these…? — They're…",
+      "example": "How much are these shoes? — They're 600 pounds."
+    },
+    {
+      "term": "Can I try it on? · What size are you? — I'm a medium. · Do you have a large?",
+      "example": "It's big. Do you have a small?"
+    },
+    {
+      "term": "I'll take it. · Can I pay by card / in cash?",
+      "example": "I'll take it. Can I pay by card?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Name the clothes",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "jacket"
+        },
+        {
+          "key": "b",
+          "label": "jumper"
+        },
+        {
+          "key": "c",
+          "label": "trousers"
+        },
+        {
+          "key": "d",
+          "label": "dress"
+        },
+        {
+          "key": "e",
+          "label": "shoes"
+        },
+        {
+          "key": "f",
+          "label": "scarf"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You wear it on top of your clothes.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "A warm top for winter.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You wear them on your legs.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "One piece, top and bottom.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "You wear them on your feet.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You wear it on your neck or head.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Say the price",
+      "skill": "Numbers",
+      "minutes": 6,
+      "instructions": "Write the price in words, for example: thirty pounds.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "EGP 30",
+          "text": "___",
+          "answers": [
+            [
+              "thirty pounds"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "EGP 13",
+          "text": "___",
+          "answers": [
+            [
+              "thirteen pounds"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "EGP 45",
+          "text": "___",
+          "answers": [
+            [
+              "forty-five pounds",
+              "forty five pounds"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "EGP 90",
+          "text": "___",
+          "answers": [
+            [
+              "ninety pounds"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "EGP 250",
+          "text": "___",
+          "answers": [
+            [
+              "two hundred and fifty pounds",
+              "two hundred fifty pounds"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "EGP 1,000",
+          "text": "___",
+          "answers": [
+            [
+              "a thousand pounds",
+              "one thousand pounds"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "this or these?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with is, are, this, these, It's or They're.",
+      "type": "gaps",
+      "bank": [
+        "is",
+        "are",
+        "this",
+        "these",
+        "It's",
+        "They're"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "How much ___ this jumper? — It's 450 pounds.",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "How much are ___ shoes?",
+          "answers": [
+            [
+              "these"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "How much is this bag? — ___ 300 pounds.",
+          "answers": [
+            [
+              "It's",
+              "It is"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "How much are these jeans? — ___ 600 pounds.",
+          "answers": [
+            [
+              "They're",
+              "They are"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "How much ___ these T-shirts?",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "How much is ___ scarf?",
+          "answers": [
+            [
+              "this"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "In the shop",
+      "skill": "Shop English",
+      "minutes": 6,
+      "instructions": "Complete the conversation with the words in the box.",
+      "type": "gaps",
+      "bank": [
+        "help",
+        "How much",
+        "try them on",
+        "size",
+        "have",
+        "cash"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "Assistant",
+          "text": "Hello. Can I ___ you?",
+          "answers": [
+            [
+              "help"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "You",
+          "text": "Yes. ___ are these trousers?",
+          "answers": [
+            [
+              "How much"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "You",
+          "text": "They're 600 pounds? Can I ___ ?",
+          "answers": [
+            [
+              "try them on"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "Assistant",
+          "text": "Sure. What ___ are you? — Large.",
+          "answers": [
+            [
+              "size"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "You",
+          "text": "They're small. Do you ___ an extra large?",
+          "answers": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "You",
+          "text": "I'll take them. Can I pay in ___ ?",
+          "answers": [
+            [
+              "cash"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "How much this bag?",
+          "answer": [
+            "How much is this bag?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "How much is these shoes?",
+          "answer": [
+            "How much are these shoes?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It's cost 300 pounds.",
+          "answer": [
+            "It's 300 pounds.",
+            "It is 300 pounds.",
+            "It costs 300 pounds."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Can I try?",
+          "answer": [
+            "Can I try it on?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Do you have large?",
+          "answer": [
+            "Do you have a large?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Thirty pound.",
+          "answer": [
+            "Thirty pounds."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My shopping",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about you and shopping.",
+      "type": "writing",
+      "minWords": 30,
+      "maxWords": 70,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Where I shop",
+          "hint": "I buy clothes in … / online. I go …"
+        },
+        {
+          "id": "p2",
+          "label": "What I wear",
+          "hint": "At work I wear … At home I wear …"
+        },
+        {
+          "id": "p3",
+          "label": "Colours",
+          "hint": "My favourite colour is … I never wear …"
+        },
+        {
+          "id": "p4",
+          "label": "Money",
+          "hint": "A T-shirt is about … pounds. I pay by card / in cash."
+        }
+      ],
+      "checklist": [
+        "is this + one thing, are these + two or more",
+        "trousers, jeans, shoes are plural",
+        "pounds, not pound, after a number"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Shop in English",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Shop window prices: jacket EGP 850, trousers EGP 600, T-shirt EGP 250, jumper EGP 450, dress EGP 900, scarf EGP 150. Say each thing and its price: “The jacket is eight hundred and fifty pounds.”",
+        "Record the customer's part: ask a price, ask to try it on, say your size, and pay.",
+        "Listen. Do you sound friendly? Does your voice go up and down? Record it again.",
+        "This week, look at three prices in a shop or online and say them in English. Send your voice note to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which three prices did you say in English this week?"
+    }
+  ],
+  "minutes": 49
+}
