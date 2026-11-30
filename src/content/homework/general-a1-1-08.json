@@ -1,0 +1,467 @@
+{
+  "id": "general-a1-1-08",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 08",
+  "title": "My Town, My Places",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-08-lesson",
+    "resource-speexify-general-a1-1-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "park the car · take photos · pay by card · change money",
+      "example": "You can change money at the bank."
+    },
+    {
+      "term": "use the wi-fi · sit outside · buy a ticket · bring food",
+      "example": "It's sunny. Can we sit outside?"
+    },
+    {
+      "term": "Can I…? · Where can I…?",
+      "example": "Can I sit here? Where can I park?"
+    },
+    {
+      "term": "You can… · You can't…",
+      "example": "You can take photos, but you can't bring food."
+    },
+    {
+      "term": "Yes, of course. · Sure, no problem. · Yes, go ahead.",
+      "example": "Can I use your pen? Yes, go ahead."
+    },
+    {
+      "term": "I'm sorry, you can't. · No, I'm afraid you can't.",
+      "example": "I'm sorry, you can't park here."
+    },
+    {
+      "term": "go past · cross the road · take the first / second street",
+      "example": "First, go past the bank. Then, take the second street on the left."
+    },
+    {
+      "term": "the traffic lights · a roundabout · a bridge · a square",
+      "example": "Turn right at the traffic lights."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Things to do in town",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What can you do? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "change money"
+        },
+        {
+          "key": "b",
+          "label": "park the car"
+        },
+        {
+          "key": "c",
+          "label": "pay by card"
+        },
+        {
+          "key": "d",
+          "label": "sit outside"
+        },
+        {
+          "key": "e",
+          "label": "take photos"
+        },
+        {
+          "key": "f",
+          "label": "use the wi-fi"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You go online.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You stop driving.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "With a camera.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You have no cash.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Dollars to EGP.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It's sunny!",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What does the sign mean?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Read the sign. Then write can or can't.",
+      "type": "gaps",
+      "bank": [
+        "can",
+        "can't"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "NO PHOTOS: You ___ take photos here.",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "FREE WI-FI: You ___ go online here.",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "CARD ONLY: You ___ pay in cash here.",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "CAR PARK: You ___ park here.",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "NO FOOD OR DRINK: You ___ eat here.",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "OPEN EVERY DAY: You ___ visit on Fridays.",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Ask and answer politely",
+      "skill": "Useful phrases",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "ahead",
+        "Can",
+        "can't",
+        "course",
+        "sorry",
+        "Where"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ I sit here, please?",
+          "answers": [
+            [
+              "Can"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“Can we use the wi-fi?” “Yes, of ___ .”",
+          "answers": [
+            [
+              "course"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ can I change money? Is there a bank near here?",
+          "answers": [
+            [
+              "Where"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“Can I use your pen?” “Yes, go ___ .”",
+          "answers": [
+            [
+              "ahead"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I'm ___ , this table isn't free.",
+          "answers": [
+            [
+              "sorry"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "You ___ park here. It's only for buses.",
+          "answers": [
+            [
+              "can't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Directions",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with the words in the box. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "about",
+        "Cross",
+        "left",
+        "lights",
+        "past",
+        "second"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Go ___ the bank. Don't stop there.",
+          "answers": [
+            [
+              "past"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ the bridge. The park is on the other side.",
+          "answers": [
+            [
+              "Cross"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Turn right at the traffic ___ .",
+          "answers": [
+            [
+              "lights"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Don't take the first street. Take the ___ street.",
+          "answers": [
+            [
+              "second"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It isn't on the right. It's on the ___ .",
+          "answers": [
+            [
+              "left"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "It isn't far. It's ___ five minutes.",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Can I to park here?",
+          "answer": [
+            "Can I park here?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Where I can change money?",
+          "answer": [
+            "Where can I change money?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You don't can take photos here.",
+          "answer": [
+            "You can't take photos here.",
+            "You cannot take photos here."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Go past from the bank.",
+          "answer": [
+            "Go past the bank."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Take the two street on the left.",
+          "answer": [
+            "Take the second street on the left.",
+            "Take the 2nd street on the left."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Turn to right at the lights.",
+          "answer": [
+            "Turn right at the lights.",
+            "Turn to the right at the lights."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A guide to my town",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a short guide for a visitor.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Your town",
+          "hint": "My town is … You can … here."
+        },
+        {
+          "id": "p2",
+          "label": "Where to go",
+          "hint": "Visit the … You can … there."
+        },
+        {
+          "id": "p3",
+          "label": "Be careful",
+          "hint": "You can't … / You can't visit on …"
+        },
+        {
+          "id": "p4",
+          "label": "Directions",
+          "hint": "From the station, go … Then, take … It's about … minutes."
+        }
+      ],
+      "checklist": [
+        "can / can't + verb (no to)",
+        "go past, cross, take the first / second street",
+        "First, … Then, …"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Help a visitor",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Find three signs in your area. Say what they mean: “You can't park here.”",
+        "Ask three polite questions: “Excuse me. Can I sit here? Where can I park?”",
+        "Give directions from your home to a shop or café: “First, go past the school. Then, …”",
+        "Say and listen: You can park here. / You can't park here. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What is your favourite place in your town? What can you do there?"
+    }
+  ],
+  "minutes": 46
+}

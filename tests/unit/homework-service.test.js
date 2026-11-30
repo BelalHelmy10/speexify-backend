@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -341,4 +341,15 @@ test("general-a1-1-07 marks gifts, this / that / these / those, one / ones and o
   assert.equal(markTask(opinions, { "i1.0": "of", "i2.0": "think", "i3.0": "very", "i4.0": "too", "i5.0": "agree", "i6.0": "don’t" }).correct, 4, "too expensive, very beautiful");
   assert.equal(markTask(fix, { i1: "How much is this mug?", i2: "look at those lanterns", i3: "I like the blues ones.", i4: "I think it is beautiful.", i5: "It's too much expensive.", i6: "What do you think about this bag?" }).correct, 4);
   assert.equal(markTask(fix, { i5: "It's very expensive." }).correct, 0, "very and too are different");
+});
+
+test("general-a1-1-08 marks things to do, can / can't on signs, polite phrases and directions", () => {
+  const t = getHomeworkTemplate("general-a1-1-08");
+  assert.equal(t.tasks.length, 7);
+  const [things, signs, polite, directions, fix] = t.tasks;
+  assert.equal(markTask(things, { i1: "f", i2: "b", i3: "e", i4: "c", i5: "a", i6: "d" }).correct, 6);
+  assert.equal(markTask(signs, { "i1.0": "can’t", "i2.0": "can", "i3.0": "can", "i4.0": "Can", "i5.0": "cannot", "i6.0": "can't" }).correct, 4, "can and can't are different");
+  assert.equal(markTask(polite, { "i1.0": "can", "i2.0": "course", "i3.0": "where", "i4.0": "ahead", "i5.0": "can't", "i6.0": "can't" }).correct, 5, "I'm sorry");
+  assert.equal(markTask(directions, { "i1.0": "past", "i2.0": "cross", "i3.0": "lights", "i4.0": "two", "i5.0": "left", "i6.0": "about" }).correct, 5, "the second street");
+  assert.equal(markTask(fix, { i1: "can I park here", i2: "Where I can change money?", i3: "You cannot take photos here.", i4: "Go past the bank.", i5: "Take the 2nd street on the left.", i6: "Turn to right at the lights." }).correct, 4);
 });
