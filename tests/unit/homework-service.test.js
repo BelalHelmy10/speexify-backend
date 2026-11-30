@@ -289,6 +289,20 @@ test("general-a1-1-01 marks feelings, nationalities, be and small talk", () => {
   assert.equal(markTask(fix, { i1: "We're from Egypt.", i3: "Where you are from?", i6: "Nice to meet you too" }).correct, 2);
 });
 
+test("couldn't, wouldn't, shouldn't, hadn't and mustn't match their full forms", () => {
+  for (const verb of ["could", "would", "should", "had", "must"]) {
+    const gaps = { type: "gaps", items: [{ id: "i1", answers: [[`${verb}n't`]] }, { id: "i2", answers: [[`${verb} not`]] }] };
+    assert.equal(markTask(gaps, { "i1.0": `${verb} not`, "i2.0": `${verb}n’t` }).correct, 2, verb);
+    assert.equal(markTask(gaps, { "i1.0": verb, "i2.0": verb }).correct, 0, `${verb} is the opposite`);
+  }
+  const rewrite = { type: "rewrite", items: [{ id: "i1", prompt: "She didn't could drive.", answer: ["She couldn't drive."] }] };
+  assert.equal(markTask(rewrite, { i1: "She could not drive" }).correct, 1);
+  assert.equal(markTask(rewrite, { i1: "She did not could drive." }).correct, 0);
+  const longForm = { type: "rewrite", items: [{ id: "i1", prompt: "I couldn't swim.", answer: ["I could not swim."] }] };
+  assert.equal(markTask(longForm, { i1: "I couldn't swim" }).correct, 0, "copied from the prompt");
+  assert.notEqual(normalizeAnswer("I'd like to learn."), normalizeAnswer("I had like to learn."));
+});
+
 test("a rewrite answer copied unchanged from the prompt is wrong, even if only a contraction differs", () => {
   const a01 = getHomeworkTemplate("general-a0-01").tasks.find((t) => t.id === "t4");
   const prompt = a01.items.find((i) => i.id === "i2").prompt;

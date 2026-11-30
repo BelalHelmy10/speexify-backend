@@ -145,7 +145,7 @@ const CONTRACTIONS = [
   [/\b(it|that|what|he|she|there)'s\b/g, "$1 is"],
   [/\blet's\b/g, "let us"],
   [/\b(you|we|they)'re\b/g, "$1 are"],
-  [/\b(is|are|do|does|did|was|were|have|has)n't\b/g, "$1 not"],
+  [/\b(is|are|do|does|did|was|were|have|has|had|could|would|should|must)n't\b/g, "$1 not"],
   [/\bcan't\b/g, "cannot"],
   [/\bwon't\b/g, "will not"],
   [/\b(i|you|we|they)'ve\b/g, "$1 have"],
