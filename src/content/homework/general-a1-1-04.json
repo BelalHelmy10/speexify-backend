@@ -1,0 +1,460 @@
+{
+  "id": "general-a1-1-04",
+  "version": 1,
+  "topic": "Speexify General · A1.1 · Unit 04",
+  "title": "Homes & Neighbourhoods",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-1-04-lesson",
+    "resource-speexify-general-a1-1-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a cupboard · a shelf (shelves) · a mirror · a sink",
+      "example": "The cups are in the cupboard above the sink."
+    },
+    {
+      "term": "an armchair · the stairs · the roof · a doorman",
+      "example": "We have dinner on the roof in summer."
+    },
+    {
+      "term": "above · under · behind · in front of · between · opposite · next to",
+      "example": "The towels are behind the door."
+    },
+    {
+      "term": "this · that · these · those · here · over there",
+      "example": "These keys are for the front door."
+    },
+    {
+      "term": "quiet / noisy · clean / dirty · modern / old · cheap / expensive",
+      "example": "My area is quiet, but it isn't cheap."
+    },
+    {
+      "term": "safe / dangerous · green / busy",
+      "example": "It's very safe."
+    },
+    {
+      "term": "There are a lot of… · There aren't many… · There isn't much…",
+      "example": "There aren't many parks, and there's a lot of traffic."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Around the home",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "cupboard"
+        },
+        {
+          "key": "b",
+          "label": "shelf"
+        },
+        {
+          "key": "c",
+          "label": "mirror"
+        },
+        {
+          "key": "d",
+          "label": "sink"
+        },
+        {
+          "key": "e",
+          "label": "armchair"
+        },
+        {
+          "key": "f",
+          "label": "stairs"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Plates and cups are in it.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Books are on it.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You see yourself in it.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You wash the dishes in it.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "A big chair for one person.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You walk up and down them.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "this, that, these, those",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Near or far? One or two? Write this, that, these or those.",
+      "type": "gaps",
+      "bank": [
+        "this",
+        "that",
+        "these",
+        "those"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "near, one",
+          "text": "___ is my bag.",
+          "answers": [
+            [
+              "This"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "far, two",
+          "text": "___ are my keys, over there.",
+          "answers": [
+            [
+              "Those"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "near, two",
+          "text": "___ shoes are new.",
+          "answers": [
+            [
+              "These"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "far, one",
+          "text": "___ building is very old.",
+          "answers": [
+            [
+              "That"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "near, one",
+          "text": "Is ___ your phone?",
+          "answers": [
+            [
+              "this"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "far, two",
+          "text": "Who are ___ people?",
+          "answers": [
+            [
+              "those"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Where is it?",
+      "skill": "Prepositions",
+      "minutes": 6,
+      "instructions": "A kitchen: the cupboard is higher than the sink; the bin is lower; the radio is at its side; the clock is higher than the door; the window is in the middle. Complete with above, under, next to, between or on.",
+      "type": "gaps",
+      "bank": [
+        "above",
+        "under",
+        "next to",
+        "between",
+        "on"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "higher",
+          "text": "The cupboard is ___ the sink.",
+          "answers": [
+            [
+              "above"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "lower",
+          "text": "The bin is ___ the sink.",
+          "answers": [
+            [
+              "under",
+              "below"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "higher",
+          "text": "The clock is ___ the door.",
+          "answers": [
+            [
+              "above"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "at the side",
+          "text": "The radio is ___ the sink.",
+          "answers": [
+            [
+              "next to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "in the middle",
+          "text": "The window is ___ the cupboard and the door.",
+          "answers": [
+            [
+              "between"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "on top",
+          "text": "The bottles are ___ the shelf.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "My area",
+      "skill": "Describing places",
+      "minutes": 6,
+      "instructions": "Complete with the opposite word, or a lot of, many or much.",
+      "type": "gaps",
+      "bank": [],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "It isn't noisy. It's ___ .",
+          "answers": [
+            [
+              "quiet"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It isn't old. It's ___ .",
+          "answers": [
+            [
+              "modern",
+              "new"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It isn't expensive. It's ___ .",
+          "answers": [
+            [
+              "cheap"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "There are ___ cafés. I love them!",
+          "answers": [
+            [
+              "a lot of",
+              "lots of"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "There aren't ___ parks. Only one.",
+          "answers": [
+            [
+              "many"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "There isn't ___ traffic at night.",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "This keys are for the door.",
+          "answer": [
+            "These keys are for the door."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Those is my car over there.",
+          "answer": [
+            "That's my car over there.",
+            "That is my car over there."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The mirror is above of the sink.",
+          "answer": [
+            "The mirror is above the sink."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "There are a lot of traffic.",
+          "answer": [
+            "There's a lot of traffic.",
+            "There is a lot of traffic."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "There aren't much shops.",
+          "answer": [
+            "There aren't many shops.",
+            "There are not many shops."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "My area is very safety.",
+          "answer": [
+            "My area is very safe."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "An online ad for my home",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write an online ad for your home.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The home",
+          "hint": "A big / small, modern / old flat on the … floor."
+        },
+        {
+          "id": "p2",
+          "label": "Inside",
+          "hint": "There's a … and … The kitchen has …"
+        },
+        {
+          "id": "p3",
+          "label": "The area",
+          "hint": "The area is … There are a lot of … but there aren't many …"
+        },
+        {
+          "id": "p4",
+          "label": "Who for?",
+          "hint": "Perfect for … because …"
+        }
+      ],
+      "checklist": [
+        "adjectives before the noun: a quiet area",
+        "a lot of / many / much",
+        "commas in lists: a sofa, a TV and a lamp"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "A tour of my home and area",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Show your home like a host: “This is the living room. Those are my plants.”",
+        "Say exactly where three things are: “The mirror is above the sink.”",
+        "Describe your area: “It's quiet, but there aren't many shops.”",
+        "Say these and listen: this / these, it / eat, live / leave. Send your video to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What do you love about your area? What do you want to change?"
+    }
+  ],
+  "minutes": 48
+}

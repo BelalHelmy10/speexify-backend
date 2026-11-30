@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -296,4 +296,15 @@ test("general-a1-1-03 marks jobs and the present simple with he / she", () => {
   assert.equal(markTask(questions, { i1: "What does she do?", i3: "Does she likes her job?" }).correct, 1);
   assert.equal(markTask(short, { "i3.0": "doesn't", "i4.0": "doesn't", "i5.0": "is" }).correct, 2, "they don't");
   assert.equal(markTask(fix, { i1: "What does she do", i4: "He don't like his job.", i6: "She works in a hotel." }).correct, 2);
+});
+
+test("general-a1-1-04 marks home words, this / these, positions and a lot of / many / much", () => {
+  const t = getHomeworkTemplate("general-a1-1-04");
+  assert.equal(t.tasks.length, 7);
+  const [home, demonstratives, where, area, fix] = t.tasks;
+  assert.equal(markTask(home, { i1: "a", i2: "b", i3: "c", i4: "d", i5: "e", i6: "f" }).correct, 6);
+  assert.equal(markTask(demonstratives, { "i1.0": "This", "i2.0": "These", "i3.0": "These" }).correct, 2, "far + two = those");
+  assert.equal(markTask(where, { "i1.0": "above", "i2.0": "below", "i5.0": "next to" }).correct, 2, "the window is between");
+  assert.equal(markTask(area, { "i4.0": "a lot of", "i5.0": "much", "i6.0": "much" }).correct, 2, "not many parks");
+  assert.equal(markTask(fix, { i1: "These keys are for the door.", i4: "There are a lot of traffic.", i6: "My area is very safe" }).correct, 2);
 });
