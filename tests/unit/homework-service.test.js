@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -534,5 +534,18 @@ test("general-a1-2-07 marks service places, Can I / Could you, phone words and p
   assert.equal(markTask(phone, { "i1.0": "press", "i2.0": "leave", "i3.0": "hold", "i4.0": "back", "i5.0": "appointment", "i6.0": "call" }).correct, 6);
   assert.equal(markTask(call, { "i1.0": "speaking", "i2.0": "calling", "i3.0": "wait", "i4.0": "say", "i5.0": "that is", "i6.0": "help" }).correct, 5, "thank you for waiting");
   assert.equal(markTask(fix, { i1: "Could you help me", i2: "Can I paying by card?", i3: "Do you have this in blue?", i4: "I'm calling to ask about the price.", i5: "Could you hold on a minute?", i6: "I'd like to make an appointment." }).correct, 5);
+  assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
+});
+
+test("general-a1-2-08 marks everyday problems, apologies, should and offers", () => {
+  const t = getHomeworkTemplate("general-a1-2-08");
+  assert.equal(t.topic, "Speexify General · A1.2 · Unit 08");
+  assert.equal(t.tasks.length, 7);
+  const [problems, sorry, should, offers, fix, writing] = t.tasks;
+  assert.equal(markTask(problems, { i1: "f", i2: "c", i3: "e", i4: "a", i5: "d", i6: "b" }).correct, 6);
+  assert.equal(markTask(sorry, { "i1.0": "late", "i2.0": "so", "i3.0": "all right", "i4.0": "problem", "i5.0": "worry", "i6.0": "really" }).correct, 6, "really and so both fit");
+  assert.equal(markTask(should, { "i1.0": "should", "i2.0": "should", "i3.0": "should", "i4.0": "should not", "i5.0": "should", "i6.0": "should" }).correct, 5, "it's late: you shouldn't drink coffee");
+  assert.equal(markTask(offers, { "i1.0": "Shall I", "i2.0": "I will", "i3.0": "I'll", "i4.0": "shall i", "i5.0": "Why don't you", "i6.0": "Why you don't" }).correct, 5);
+  assert.equal(markTask(fix, { i1: "You should call the bank", i2: "Let me help you with your bag.", i3: "Shall I to open the window?", i4: "Why don't you restart it?", i5: "I am sorry I am late.", i6: "You should not wait." }).correct, 5);
   assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
 });

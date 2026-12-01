@@ -1,0 +1,465 @@
+{
+  "id": "general-a1-2-08",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 08",
+  "title": "Problems & Quick Solutions",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-08-lesson",
+    "resource-speexify-general-a1-2-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "My phone battery is dead. · I lost my keys. · I missed the bus. · The wifi is down.",
+      "example": "I missed the bus, so I took a taxi."
+    },
+    {
+      "term": "I didn't hear my alarm. · I left my bag in a taxi. · My laptop doesn't work. · I'm stuck in traffic.",
+      "example": "Sorry, I'm stuck in traffic."
+    },
+    {
+      "term": "I'm so sorry I'm late. · I'm really sorry.",
+      "example": "I'm so sorry I'm late. My bus was late."
+    },
+    {
+      "term": "That's all right. · It's OK. · No problem. · Don't worry.",
+      "example": "“I'm really sorry.” “That's all right.”"
+    },
+    {
+      "term": "should / shouldn't + verb · Should I…?",
+      "example": "You should charge your phone. You shouldn't wait."
+    },
+    {
+      "term": "I'll + verb · Shall I + verb?",
+      "example": "I'll lend you my charger. Shall I call IT?"
+    },
+    {
+      "term": "Why don't you + verb?",
+      "example": "Why don't you restart the router?"
+    },
+    {
+      "term": "Yes, please. · No, thanks. I'm OK.",
+      "example": "“Shall I open the window?” “Yes, please.”"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Everyday problems",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What's the problem? Choose the sentence.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "I didn't hear my alarm."
+        },
+        {
+          "key": "b",
+          "label": "I missed the bus."
+        },
+        {
+          "key": "c",
+          "label": "I'm stuck in traffic."
+        },
+        {
+          "key": "d",
+          "label": "My laptop doesn't work."
+        },
+        {
+          "key": "e",
+          "label": "My phone battery is dead."
+        },
+        {
+          "key": "f",
+          "label": "The wifi is down."
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "No internet.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "So many cars!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "No power.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I woke up late.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's broken.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It left!",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Say sorry",
+      "skill": "Useful phrases",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "all right",
+        "late",
+        "problem",
+        "really",
+        "so",
+        "worry"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“I'm sorry I'm ___ . My bus was late.”",
+          "answers": [
+            [
+              "late"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“I'm ___ sorry. I didn't hear my alarm.”",
+          "answers": [
+            [
+              "really",
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“That's ___ . Come in.”",
+          "answers": [
+            [
+              "all right"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“No ___ . The meeting starts at ten.”",
+          "answers": [
+            [
+              "problem"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“Don't ___ . It happens.”",
+          "answers": [
+            [
+              "worry"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“I'm ___ sorry I'm late! I was stuck in traffic.”",
+          "answers": [
+            [
+              "so",
+              "really"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "should or shouldn't?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write should, shouldn't or Should.",
+      "type": "gaps",
+      "bank": [
+        "should",
+        "shouldn't",
+        "Should"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "You look tired. You ___ go to bed early.",
+          "answers": [
+            [
+              "should"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It's late. You ___ drink coffee now.",
+          "answers": [
+            [
+              "shouldn't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“___ I call the bank?” “Yes, you should.”",
+          "answers": [
+            [
+              "Should"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "You ___ leave your bag in the car. It isn't safe.",
+          "answers": [
+            [
+              "shouldn't"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“My tooth hurts.” “You ___ see a dentist.”",
+          "answers": [
+            [
+              "should"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "When you're late, you ___ say sorry and give the reason.",
+          "answers": [
+            [
+              "should"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "I'll, Shall I…? or Why don't you…?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each phrase twice.",
+      "type": "gaps",
+      "bank": [
+        "I'll",
+        "Shall I",
+        "Why don't you"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“It's cold in here.” “___ close the window?”",
+          "answers": [
+            [
+              "Shall I"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“I'm hungry.” “Me too. ___ order a pizza.”",
+          "answers": [
+            [
+              "I'll"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“Your phone is dead?” “___ lend you my charger.”",
+          "answers": [
+            [
+              "I'll"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“___ call you a taxi?” “Yes, please.”",
+          "answers": [
+            [
+              "Shall I"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“The wifi is down.” “___ restart the router?”",
+          "answers": [
+            [
+              "Why don't you"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“I'm so tired.” “___ have a break?”",
+          "answers": [
+            [
+              "Why don't you"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You should to call the bank.",
+          "answer": [
+            "You should call the bank."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I help you with your bag.",
+          "answer": [
+            "I'll help you with your bag.",
+            "Let me help you with your bag."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Shall I to open the window?",
+          "answer": [
+            "Shall I open the window?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Why you don't restart it?",
+          "answer": [
+            "Why don't you restart it?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I'm sorry for I'm late.",
+          "answer": [
+            "I'm sorry I'm late."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You don't should wait.",
+          "answer": [
+            "You shouldn't wait."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A message to say sorry",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "You missed a class or a meeting. Write a message to your teacher or manager.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Say sorry",
+          "hint": "Hi … , I'm really sorry I missed …"
+        },
+        {
+          "id": "p2",
+          "label": "What happened",
+          "hint": "I didn't … / My … was … / I was stuck in …"
+        },
+        {
+          "id": "p3",
+          "label": "Your solution",
+          "hint": "I'll … / Shall I …?"
+        },
+        {
+          "id": "p4",
+          "label": "The end",
+          "hint": "Sorry again. See you on …"
+        }
+      ],
+      "checklist": [
+        "I'm really sorry / I'm so sorry",
+        "past simple for what happened",
+        "I'll + verb for your solution"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Problems and quick fixes",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say sorry for being late, three times, with three different excuses. Make your voice sound sorry.",
+        "Give advice with should for three problems: a dead phone, lost keys and a loud neighbour.",
+        "Offer help three times: “I'll…”, “Shall I…?” and “Why don't you…?”",
+        "Tell a short story about a bad morning: what went wrong, and how you fixed it. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What's your best quick fix for a bad morning?"
+    }
+  ],
+  "minutes": 46
+}
