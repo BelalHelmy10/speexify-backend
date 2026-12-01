@@ -1,0 +1,454 @@
+{
+  "id": "general-a2-1-09",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 09",
+  "title": "Entertainment & Honest Reviews",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-09-lesson",
+    "resource-speexify-general-a2-1-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a series · an episode",
+      "example": "It's a new Egyptian series. We watched two episodes last night."
+    },
+    {
+      "term": "the plot · the main character",
+      "example": "The plot was very interesting. The main character is a doctor."
+    },
+    {
+      "term": "the acting · the ending",
+      "example": "I loved the acting. Don't tell me the ending!"
+    },
+    {
+      "term": "special effects · a live show",
+      "example": "The special effects were amazing. I love live music shows."
+    },
+    {
+      "term": "brilliant · moving · worth watching",
+      "example": "The acting was brilliant, and the ending was moving. It's worth watching."
+    },
+    {
+      "term": "disappointing · predictable · a bit slow",
+      "example": "It was a bit slow, and the plot was predictable."
+    },
+    {
+      "term": "Have you ever…? · I've never…",
+      "example": "Have you ever been to a live play? No, I've never seen one."
+    },
+    {
+      "term": "I've seen it. · I saw it last year.",
+      "example": "I've seen it. I saw it last year. When did you see it?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Films, series and shows",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a live show"
+        },
+        {
+          "key": "b",
+          "label": "an episode"
+        },
+        {
+          "key": "c",
+          "label": "special effects"
+        },
+        {
+          "key": "d",
+          "label": "the acting"
+        },
+        {
+          "key": "e",
+          "label": "the ending"
+        },
+        {
+          "key": "f",
+          "label": "the plot"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "What actors do.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The last part.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You're there!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Part 3 of 8.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "What happens.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "They aren't real.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What was it like?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "brilliant",
+        "disappointing",
+        "moving",
+        "predictable",
+        "slow",
+        "worth"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I knew the ending after ten minutes. The plot was ___ .",
+          "answers": [
+            [
+              "predictable"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I cried at the end. It was very ___ .",
+          "answers": [
+            [
+              "moving"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Five stars! The actors were all ___ .",
+          "answers": [
+            [
+              "brilliant"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Nothing happens for an hour. It's too ___ for me!",
+          "answers": [
+            [
+              "slow"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I loved the book, so the bad film was really ___ .",
+          "answers": [
+            [
+              "disappointing"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "You should watch this series. It's ___ watching.",
+          "answers": [
+            [
+              "worth"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Have you ever…?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the third form of the verb (the past participle).",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Have you ever ___ a camel? (ride)",
+          "answers": [
+            [
+              "ridden"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My sister has never ___ a live play. (see)",
+          "answers": [
+            [
+              "seen"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "They've ___ to Luxor, and they loved it. (be)",
+          "answers": [
+            [
+              "been"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I've never ___ sushi. (eat)",
+          "answers": [
+            [
+              "eaten"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Has he ever ___ in the desert? (sleep)",
+          "answers": [
+            [
+              "slept"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We haven't ___ this series. (watch)",
+          "answers": [
+            [
+              "watched"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Present perfect or past?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Choose and write the correct words.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ you ever been to a concert? (Did / Have)",
+          "answers": [
+            [
+              "Have"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I ___ a great film last night. (saw / have seen)",
+          "answers": [
+            [
+              "saw"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She ___ never been to Aswan. (did / has)",
+          "answers": [
+            [
+              "has"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "When ___ you see that play? (did / have)",
+          "answers": [
+            [
+              "did"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We ___ to the theatre in 2024. (have been / went)",
+          "answers": [
+            [
+              "went"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Have you ever met an actor?” “Yes, I ___ .” (did / have)",
+          "answers": [
+            [
+              "have"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "She have never eaten sushi.",
+          "answer": [
+            "She has never eaten sushi."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I've seen a great film last night.",
+          "answer": [
+            "I saw a great film last night."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "When you saw it?",
+          "answer": [
+            "When did you see it?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Has he ever saw a play?",
+          "answer": [
+            "Has he ever seen a play?",
+            "Did he ever see a play?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "This series is worth to watch.",
+          "answer": [
+            "This series is worth watching.",
+            "This series is worth a watch."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The ending was very disappointed.",
+          "answer": [
+            "The ending was very disappointing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My honest review",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write an honest review of a film, series or show.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What is it?",
+          "hint": "It's a film / series / show. It's about … The main character is …"
+        },
+        {
+          "id": "p2",
+          "label": "My experience",
+          "hint": "I've seen it once / twice. I first saw it … ago / in … with …"
+        },
+        {
+          "id": "p3",
+          "label": "Good and bad",
+          "hint": "The acting / plot / ending was …, but … was a bit …"
+        },
+        {
+          "id": "p4",
+          "label": "Is it worth it?",
+          "hint": "It's / It isn't worth watching because … I've never seen …"
+        }
+      ],
+      "checklist": [
+        "the present perfect and the past simple",
+        "one good thing and one bad thing",
+        "three words about films or shows"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Tell me more",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about a film, series or show. Be honest, and say if it's worth watching.",
+        "Ask someone two questions with Have you ever…? After yes, ask When…? and What was it like?",
+        "Find a short review in English. Write two useful words, and say if you agree with the review.",
+        "Say: “Have you ever been there? I've seen it, but I've never eaten there.” Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "What's the best film, series or show you've ever seen? Why?"
+    }
+  ],
+  "minutes": 49
+}

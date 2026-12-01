@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -721,5 +721,20 @@ test("general-a2-1-08 marks online words, devices, polite questions and instruct
   assert.equal(markTask(fix, { i1: "may I sit here", i2: "Is it OK if I take a photo?", i3: "Do you think can I use your wifi?", i4: "Please mute your microphone", i5: "Can you turn it down please", i6: "What it means?" }).correct, 4, "I could, What does it mean?");
   assert.equal(markTask(fix, { i2: "Is it okay if I take a photo?", i3: "Do you think I could use your wi-fi?" }).correct, 2);
   assert.equal(markTask(fix, { i3: "Do you think I can use your wifi?" }).correct, 1, "can is fine here too");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-09 marks review words, past participles and present perfect or past simple", () => {
+  const t = getHomeworkTemplate("general-a2-1-09");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 09");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [words, like, forms, tense, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "d", i2: "e", i3: "a", i4: "b", i5: "f", i6: "c" }).correct, 6);
+  assert.equal(markTask(like, { "i1.0": "predictable", "i2.0": "Moving", "i3.0": "brilliant", "i4.0": "disappointing", "i5.0": "slow", "i6.0": "worth" }).correct, 4, "too slow, really disappointing");
+  assert.equal(markTask(forms, { "i1.0": "rode", "i2.0": "seen", "i3.0": "been", "i4.0": "ate", "i5.0": "slept", "i6.0": "Watched" }).correct, 4, "ridden, eaten");
+  assert.equal(markTask(tense, { "i1.0": "have", "i2.0": "have seen", "i3.0": "has", "i4.0": "did", "i5.0": "have been", "i6.0": "have" }).correct, 4, "saw last night, went in 2024");
+  assert.equal(markTask(fix, { i1: "she has never eaten sushi", i2: "I have seen a great film last night.", i3: "When did you see it", i4: "Has he ever seen a play?", i5: "This series is worth watching", i6: "The ending was very disappoint." }).correct, 4, "I saw, disappointing");
+  assert.equal(markTask(fix, { i4: "Did he ever see a play?", i5: "This series is worth a watch." }).correct, 2);
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });
