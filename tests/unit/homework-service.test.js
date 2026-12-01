@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -753,5 +753,21 @@ test("general-a2-1-10 marks people words, plans, arrangements and offers", () =>
   assert.equal(markTask(choose, { "i1.0": "'m meeting", "i2.0": "’ll help", "i3.0": "'m going to buy", "i4.0": "’s sleeping" }).correct, 4, "short forms are fine here too");
   assert.equal(markTask(fix, { i1: "I am meeting my cousin tonight", i2: "What are you doing on Friday", i3: "She is not coming to the party.", i4: "I'd love to come but I'm afraid I can't", i5: "Do you want me call them?", i6: "Thank you for invited me." }).correct, 4, "me to call, for inviting");
   assert.equal(markTask(fix, { i1: "I'm going to meet my cousin tonight.", i3: "She's not coming to the party." }).correct, 2);
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-11 marks home problems, participles, just / already / yet and finished times", () => {
+  const t = getHomeworkTemplate("general-a2-1-11");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 11");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [home, happened, adverbs, time, fix, writing] = t.tasks;
+  assert.equal(markTask(home, { i1: "d", i2: "f", i3: "b", i4: "e", i5: "c", i6: "a" }).correct, 6);
+  assert.equal(markTask(happened, { "i1.0": "stopped", "i2.0": "Gone", "i3.0": "broken", "i4.0": "forgotten", "i5.0": "dropped", "i6.0": "lost" }).correct, 4, "lost my ring, forgotten a name");
+  assert.equal(markTask(adverbs, { "i1.0": "yet", "i2.0": "just", "i3.0": "yet", "i4.0": "Yet", "i5.0": "just", "i6.0": "yet" }).correct, 4, "already, twice");
+  assert.equal(markTask(time, { "i1.0": "have called", "i2.0": "come", "i3.0": "did", "i4.0": "broke", "i5.0": "went", "i6.0": "have" }).correct, 4, "called at nine, I've broken");
+  assert.equal(markTask(fix, { i1: "I have already called the plumber", i2: "I haven't finished yet.", i3: "They have not come yet.", i4: "I have broke it an hour ago.", i5: "My phone has stopped working", i6: "It's broken, isn't?" }).correct, 4, "I broke it, isn't it?");
+  assert.equal(markTask(fix, { i1: "I've called the plumber already.", i6: "Its broken isnt it" }).correct, 1, "already can go at the end; the second one needs its apostrophes");
+  assert.equal(markTask(fix, { i6: "It is broken isn't it" }).correct, 1);
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

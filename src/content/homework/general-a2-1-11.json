@@ -1,0 +1,455 @@
+{
+  "id": "general-a2-1-11",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 11",
+  "title": "Fixing Everyday Problems",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-11-lesson",
+    "resource-speexify-general-a2-1-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a leak · blocked · a plumber",
+      "example": "There's a leak, and the sink is blocked. Let's call a plumber."
+    },
+    {
+      "term": "a power cut · a light bulb · an electrician",
+      "example": "We had a power cut last night. The electrician is coming at six."
+    },
+    {
+      "term": "an air conditioner · a washing machine",
+      "example": "The air conditioner is too cold, and the washing machine is very loud."
+    },
+    {
+      "term": "broken · dropped · lost · forgotten",
+      "example": "I've dropped my phone, and I've broken the screen. I've forgotten the code."
+    },
+    {
+      "term": "gone out · stopped working",
+      "example": "The lights have gone out. The fridge has stopped working."
+    },
+    {
+      "term": "just · already · yet",
+      "example": "I've just called. I've already called. I haven't called yet."
+    },
+    {
+      "term": "present perfect or past simple",
+      "example": "I've lost my keys. I lost them at noon. When did it break?"
+    },
+    {
+      "term": "Is it safe to…? · isn't it? · aren't you?",
+      "example": "Is it safe to use it? You're coming at two, aren't you?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Problems at home",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a leak"
+        },
+        {
+          "key": "b",
+          "label": "a light bulb"
+        },
+        {
+          "key": "c",
+          "label": "a plumber"
+        },
+        {
+          "key": "d",
+          "label": "a power cut"
+        },
+        {
+          "key": "e",
+          "label": "a washing machine"
+        },
+        {
+          "key": "f",
+          "label": "an air conditioner"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "No electricity!",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It keeps you cool.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It makes light.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It cleans clothes.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "A person to call.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Water comes out.",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What's happened?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "broken",
+        "dropped",
+        "forgotten",
+        "gone",
+        "lost",
+        "stopped"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The fridge has ___ working. The food is warm!",
+          "answers": [
+            [
+              "stopped"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It's dark! The lights have ___ out.",
+          "answers": [
+            [
+              "gone"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Who has ___ this window? There's glass on the floor!",
+          "answers": [
+            [
+              "broken"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I've looked everywhere for my ring. I've ___ it!",
+          "answers": [
+            [
+              "lost"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I've ___ my phone in the water! It fell from my hand.",
+          "answers": [
+            [
+              "dropped"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I knew his name yesterday, but now I've ___ it.",
+          "answers": [
+            [
+              "forgotten"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "just, already or yet?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Choose and write the correct word.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I haven't fixed the sink ___ . (already / yet)",
+          "answers": [
+            [
+              "yet"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The lights have ___ gone out. I can't see anything! (just / yet)",
+          "answers": [
+            [
+              "just"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“Please call the plumber.” “I've ___ called him.” (already / yet)",
+          "answers": [
+            [
+              "already"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Have you turned the water off ___ ? (just / yet)",
+          "answers": [
+            [
+              "yet"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "He's ___ arrived. He's taking off his coat. (just / yet)",
+          "answers": [
+            [
+              "just"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Don't buy a light bulb. I've ___ bought two. (already / yet)",
+          "answers": [
+            [
+              "already"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Now or a finished time?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Choose and write the correct words.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ the electrician at nine. (called / have called)",
+          "answers": [
+            [
+              "called"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My parents haven't ___ home yet. (came / come)",
+          "answers": [
+            [
+              "come"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "When ___ the washing machine break? (did / has)",
+          "answers": [
+            [
+              "did"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Oh no! I've ___ your favourite cup. (broke / broken)",
+          "answers": [
+            [
+              "broken"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The lights ___ out ten minutes ago. (have gone / went)",
+          "answers": [
+            [
+              "went"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ you fixed the leak yet? (Did / Have)",
+          "answers": [
+            [
+              "Have"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I've called already the plumber.",
+          "answer": [
+            "I've already called the plumber.",
+            "I've called the plumber already."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I haven't finished already.",
+          "answer": [
+            "I haven't finished yet.",
+            "I haven't yet finished."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "They haven't came yet.",
+          "answer": [
+            "They haven't come yet.",
+            "They haven't yet come."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I've broken it an hour ago.",
+          "answer": [
+            "I broke it an hour ago."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My phone has stopped to work.",
+          "answer": [
+            "My phone has stopped working."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It's broken, doesn't it?",
+          "answer": [
+            "It's broken, isn't it?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Please help!",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Something at home isn't working. Write a message and ask for help.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What's wrong",
+          "hint": "Hello … My … has stopped working. / There's a …"
+        },
+        {
+          "id": "p2",
+          "label": "When",
+          "hint": "It started … ago / last …"
+        },
+        {
+          "id": "p3",
+          "label": "Done and not done",
+          "hint": "I've already … I've just … I haven't … yet."
+        },
+        {
+          "id": "p4",
+          "label": "What I need",
+          "hint": "Is it safe to …? Could you come …? How much will it cost?"
+        }
+      ],
+      "checklist": [
+        "just or already, and yet",
+        "one sentence that says when",
+        "two polite questions"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Done and not done",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about a problem you fixed, or a problem that someone fixed for you.",
+        "Write five jobs for today. Tonight, say what you've already done, and what you haven't done yet.",
+        "Write three things in English that you can say when you call a plumber or an electrician.",
+        "Say: “I've just started. I haven't finished yet.” Say /dʒ/ in just and /j/ in yet. Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "What would you like to learn to fix? Why?"
+    }
+  ],
+  "minutes": 49
+}
