@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -629,5 +629,19 @@ test("general-a2-1-02 marks energy words, adverb word order, adverbs of manner a
   assert.equal(markTask(manner, { "i1.0": "good", "i2.0": "Carefully", "i3.0": "hardly", "i4.0": "easily", "i5.0": "slowly", "i6.0": "badly" }).correct, 4, "well, hard");
   assert.equal(markTask(sports, { "i1.0": "do", "i2.0": "play", "i3.0": "go", "i4.0": "play", "i5.0": "do", "i6.0": "play" }).correct, 4, "go windsurfing, do tai chi");
   assert.equal(markTask(fix, { i1: "He drives well", i2: "I speak English good.", i3: "She works hard so she is tired", i4: "Usually I go by bus", i5: "I never go running", i6: "You looks tired today." }).correct, 4);
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-03 marks kitchen verbs, containers, quantifiers and too / enough", () => {
+  const t = getHomeworkTemplate("general-a2-1-03");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 03");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [kitchen, containers, howMuch, tooMuch, fix, writing] = t.tasks;
+  assert.equal(markTask(kitchen, { i1: "c", i2: "f", i3: "b", i4: "d", i5: "a", i6: "e" }).correct, 6);
+  assert.equal(markTask(containers, { "i1.0": "Packet", "i2.0": "mug", "i3.0": "jar", "i4.0": "tube", "i5.0": "bowl", "i6.0": "bottle" }).correct, 4, "a bottle of water, a bowl of soup");
+  assert.equal(markTask(howMuch, { "i1.0": "much", "i2.0": "many", "i3.0": "A little", "i4.0": "a little", "i5.0": "many", "i6.0": "many" }).correct, 4, "a few eggs, much time");
+  assert.equal(markTask(tooMuch, { "i1.0": "too much", "i2.0": "too much", "i3.0": "enough", "i4.0": "too many", "i5.0": "Enough", "i6.0": "too much" }).correct, 4, "too tired, too many cakes");
+  assert.equal(markTask(fix, { i1: "This soup is too hot", i2: "There is not much salt.", i3: "I have many friends", i4: "The tea isn't enough sweet.", i5: "i drink too much coffee", i6: "We only have few eggs." }).correct, 4, "sweet enough, a few eggs");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

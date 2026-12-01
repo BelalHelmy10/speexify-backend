@@ -1,0 +1,472 @@
+{
+  "id": "general-a2-1-03",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 03",
+  "title": "Food Across Cultures",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-03-lesson",
+    "resource-speexify-general-a2-1-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "chop · boil · fry · grill",
+      "example": "First, chop the onions. Then fry them in a little oil."
+    },
+    {
+      "term": "stir · pour · mix · add",
+      "example": "Stir the soup slowly. Add a few spices."
+    },
+    {
+      "term": "sweet · salty · sour · bitter",
+      "example": "It tastes salty. It tastes like the sea."
+    },
+    {
+      "term": "spicy · creamy · crispy · raw",
+      "example": "Koshari has crispy fried onions on top."
+    },
+    {
+      "term": "a jar of jam · a packet of biscuits · a tube of toothpaste",
+      "example": "There's a jar of jam in the fridge."
+    },
+    {
+      "term": "a lot of · a few · a little · no",
+      "example": "We have a few eggs and a little rice, but no salt."
+    },
+    {
+      "term": "too · too much · too many",
+      "example": "It's too hot. There's too much salt. I ate too many sweets."
+    },
+    {
+      "term": "enough rice · hot enough",
+      "example": "We don't have enough rice. The soup isn't hot enough."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "In the kitchen",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the word.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "boil"
+        },
+        {
+          "key": "b",
+          "label": "chop"
+        },
+        {
+          "key": "c",
+          "label": "fry"
+        },
+        {
+          "key": "d",
+          "label": "grill"
+        },
+        {
+          "key": "e",
+          "label": "pour"
+        },
+        {
+          "key": "f",
+          "label": "stir"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Use hot oil.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Use a spoon.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Use a knife.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Use a barbecue.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Use hot water.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Put juice in a cup.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "A jar of jam",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "bottle",
+        "bowl",
+        "jar",
+        "mug",
+        "packet",
+        "tube"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "She opened a ___ of biscuits for the children.",
+          "answers": [
+            [
+              "packet"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'd like a ___ of hot tea, please.",
+          "answers": [
+            [
+              "mug"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "There's a ___ of jam in the fridge.",
+          "answers": [
+            [
+              "jar"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I need to buy a ___ of toothpaste.",
+          "answers": [
+            [
+              "tube"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I take a ___ of cold water to the gym.",
+          "answers": [
+            [
+              "bottle"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He ate a big ___ of soup with a spoon.",
+          "answers": [
+            [
+              "bowl"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "much, many, a few or a little?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the sentences. You can use a word or phrase more than once.",
+      "type": "gaps",
+      "bank": [
+        "a few",
+        "a little",
+        "many",
+        "much"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "How ___ rice do we need?",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "How ___ people are coming to dinner?",
+          "answers": [
+            [
+              "many"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Add ___ salt, but not a lot.",
+          "answers": [
+            [
+              "a little"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "There are only ___ eggs: two or three.",
+          "answers": [
+            [
+              "a few"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Hurry up! We don't have ___ time.",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "There aren't ___ plates. We need six more.",
+          "answers": [
+            [
+              "many"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Too much or not enough?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete the sentences. You can use a word or phrase more than once.",
+      "type": "gaps",
+      "bank": [
+        "enough",
+        "too",
+        "too many",
+        "too much"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I can't eat this soup. There's ___ salt in it.",
+          "answers": [
+            [
+              "too much"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm ___ tired to cook. Let's eat out.",
+          "answers": [
+            [
+              "too"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "We need two more chairs. We don't have ___ chairs.",
+          "answers": [
+            [
+              "enough"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "There are ___ people here. I can't find a table.",
+          "answers": [
+            [
+              "too many"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "This coffee isn't hot ___ . I like very hot coffee.",
+          "answers": [
+            [
+              "enough"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I ate ___ cakes, and now I feel bad.",
+          "answers": [
+            [
+              "too many"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "This soup is too much hot.",
+          "answer": [
+            "This soup is too hot.",
+            "This soup is much too hot."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "There isn't many salt.",
+          "answer": [
+            "There isn't much salt.",
+            "There isn't a lot of salt.",
+            "There isn't any salt."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I have a lot friends.",
+          "answer": [
+            "I have a lot of friends.",
+            "I have lots of friends.",
+            "I have many friends."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The tea isn't enough sweet.",
+          "answer": [
+            "The tea isn't sweet enough."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I drink too many coffee.",
+          "answer": [
+            "I drink too much coffee.",
+            "I drink too many coffees.",
+            "I drink too many cups of coffee."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "We only have a little eggs.",
+          "answer": [
+            "We only have a few eggs.",
+            "We have only a few eggs."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A dish from my culture",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a post for visitors about a dish you love.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The dish",
+          "hint": "I love … It's a kind of … It tastes …"
+        },
+        {
+          "id": "p2",
+          "label": "What's in it?",
+          "hint": "You need a lot of … / a few … / a little …"
+        },
+        {
+          "id": "p3",
+          "label": "How do you make it?",
+          "hint": "First, chop … Then fry … Don't add too much …"
+        },
+        {
+          "id": "p4",
+          "label": "When do you eat it?",
+          "hint": "We usually eat it … with … Visitors should try it because …"
+        }
+      ],
+      "checklist": [
+        "a lot of, a few and a little",
+        "too much, too many or enough",
+        "three kitchen verbs"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Tell the world",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about your dish: what's in it, how you make it, and when you eat it.",
+        "Find a dish from another country. Say what's in it, and why you would like to try it.",
+        "Look in your kitchen. Say five sentences with a lot of, a few, a little, not enough and no.",
+        "Say the weak sounds: “a lot of rice, a bit of salt, a little sugar”. Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "Which dish from another country would you like to make? Why?"
+    }
+  ],
+  "minutes": 49
+}
