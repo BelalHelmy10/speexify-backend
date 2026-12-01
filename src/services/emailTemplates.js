@@ -130,9 +130,11 @@ const COPY = {
     homeworkReviewedTitle: "💬 تمت مراجعة واجبك",
     homeworkReviewedIntro: (teacher, title) => `راجع ${teacher} واجب “${title}” وترك لك تعليقات.`,
     homeworkSeeComments: "اطّلع على التعليقات",
-    placementReportSubject: (band) => `Speexify: تقرير تحديد مستواك جاهز (${band})`,
+    // No English in these lines: mixing the two can scramble right-to-left
+    // text. The level gets its own line instead.
+    placementReportSubject: "تقرير تحديد مستواك جاهز",
     placementReportTitle: "تقرير تحديد مستواك جاهز",
-    placementReportIntro: (band) => `نشر مدرّبك تقرير تحديد مستواك. مستواك في Speexify هو ${band}.`,
+    placementReportIntro: "نشر مدرّبك تقرير تحديد مستواك. مستواك الآن:",
     placementReportBody: "يعرض التقرير مهاراتك، وما يمكنك فعله الآن، وخطتك للتعلّم. ويمكنك تحميله بالعربية أو بالإنجليزية.",
     placementReportButton: "عرض التقرير",
     reminderTitle: { "24h": "تذكير بالحصة (غدًا)", "6h": "تذكير بالحصة (اليوم)", "1h": "الحصة ستبدأ قريبًا!" },
@@ -530,8 +532,9 @@ export function placementReportEmail({ name, band, locale }) {
   return {
     subject: emailCopy(l, "placementReportSubject", band),
     html: layout(l, emailCopy(l, "placementReportTitle"), `
-      <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
+      <p>${emailCopy(l, "hi")}${name ? ` <bdi>${escapeHtml(name)}</bdi>` : ""}${l === "ar" ? "،" : ","}</p>
       <p>${escapeHtml(emailCopy(l, "placementReportIntro", band))}</p>
+      ${l === "ar" ? `<p style="font-size:28px;font-weight:700;color:#f25c2e;margin:0 0 16px;">${escapeHtml(band)}</p>` : ""}
       <p>${escapeHtml(emailCopy(l, "placementReportBody"))}</p>
       ${emailButton(placementReportUrl(l), emailCopy(l, "placementReportButton"))}
     `),

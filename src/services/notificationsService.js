@@ -952,35 +952,47 @@ export async function sendFeedbackNotifications({
 // failure for one recipient is logged and never blocks the request.
 // ─────────────────────────────────────────────────────────────────────────
 
-async function deliverHomeworkNotice({ recipient, type, title, body, data, email, eventType }) {
+async function deliverHomeworkNotice({ recipient, email, ...notice }) {
+  await deliverNotice({ ...notice, recipient, emails: [{ ...email, locale: recipient.language }] });
+}
+
+// One in-app notification and any number of emails. Each email is queued
+// separately, so if one fails the others still go out.
+async function deliverNotice({ recipient, type, title, body, data, emails, eventType }) {
   try {
     await createNotification({ userId: recipient.id, type, title, body, data });
   } catch (e) {
-    logger.error({ err: e, userId: recipient.id, type }, "[notifications] homework in-app notice failed");
+    logger.error({ err: e, userId: recipient.id, type }, "[notifications] in-app notice failed");
   }
   if (!recipient.email) return;
-  try {
-    await enqueueEmail(recipient.email, email.subject, email.html, {
-      userId: recipient.id,
-      eventType,
-      locale: normalizeEmailLocale(recipient.language),
-    });
-  } catch (e) {
-    logger.error({ err: e, userId: recipient.id, type }, "[notifications] homework email failed");
+  for (const email of emails) {
+    const locale = normalizeEmailLocale(email.locale);
+    try {
+      await enqueueEmail(recipient.email, email.subject, email.html, { userId: recipient.id, eventType, locale });
+    } catch (e) {
+      logger.error({ err: e, userId: recipient.id, type, locale }, "[notifications] email failed");
+    }
   }
 }
 
-/** The learner hears that their placement report is published. */
+/**
+ * The learner hears that their placement report is published: one in-app
+ * notification and two emails, English then Arabic, whatever their account
+ * language. Each email opens the report in its own language.
+ */
 export async function sendPlacementReportNotification({ report, learner }) {
   if (!learner) return;
-  await deliverHomeworkNotice({
+  await deliverNotice({
     recipient: learner,
     type: "placement_report_published",
     title: "Your placement report is ready",
     body: `Your Speexify level is ${report.band}. Open your report to see your skills and learning path.`,
     data: { placementReportId: report.id },
     eventType: "placement_report_published",
-    email: placementReportEmail({ name: learner.name, band: report.band, locale: learner.language }),
+    emails: ["en", "ar"].map((locale) => ({
+      ...placementReportEmail({ name: learner.name, band: report.band, locale }),
+      locale,
+    })),
   });
 }
 
