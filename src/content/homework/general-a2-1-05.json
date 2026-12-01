@@ -1,0 +1,466 @@
+{
+  "id": "general-a2-1-05",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 05",
+  "title": "Money in Real Life",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-05-lesson",
+    "resource-speexify-general-a2-1-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "can't afford · save up",
+      "example": "I can't afford a new laptop, so I'm saving up."
+    },
+    {
+      "term": "borrow · lend · pay back",
+      "example": "I borrowed 100 pounds from my dad. He lent me 100 pounds. I'll pay him back on Sunday."
+    },
+    {
+      "term": "a discount · second-hand · a fair price",
+      "example": "I bought a second-hand laptop for a fair price."
+    },
+    {
+      "term": "spend money on · pay for · save up for",
+      "example": "I spend a lot on coffee. Can I pay for dinner?"
+    },
+    {
+      "term": "mine · yours · his · hers · ours · theirs",
+      "example": "It's mine. Is this yours? That one is hers."
+    },
+    {
+      "term": "Whose…?",
+      "example": "Whose bag is this? Whose are these keys?"
+    },
+    {
+      "term": "cheaper · heavier · more expensive · better",
+      "example": "Mine is cheaper than yours. His is heavier than hers."
+    },
+    {
+      "term": "Could I pay…? · How about…? · OK, it's yours!",
+      "example": "Could I pay 300? How about 350? OK, it's yours!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Money words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a discount"
+        },
+        {
+          "key": "b",
+          "label": "borrow"
+        },
+        {
+          "key": "c",
+          "label": "lend"
+        },
+        {
+          "key": "d",
+          "label": "pay back"
+        },
+        {
+          "key": "e",
+          "label": "save up"
+        },
+        {
+          "key": "f",
+          "label": "second-hand"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Give it for a week.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "20% cheaper.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Keep your money.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It isn't new.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Take it for a week.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Give money back.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Small words with money",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. You can use one word twice.",
+      "type": "gaps",
+      "bank": [
+        "by",
+        "for",
+        "from",
+        "on",
+        "to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I spend too much money ___ clothes.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My brother paid ___ our dinner.",
+          "answers": [
+            [
+              "for"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I borrowed this book ___ my sister.",
+          "answers": [
+            [
+              "from"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She lent her bike ___ a friend.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Can I pay ___ card, please?",
+          "answers": [
+            [
+              "by"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "They're saving up ___ a new car.",
+          "answers": [
+            [
+              "for"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Whose is it?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "hers",
+        "his",
+        "mine",
+        "ours",
+        "theirs",
+        "yours"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "That's Ali's laptop. It's ___ .",
+          "answers": [
+            [
+              "his"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I bought this coat yesterday. It's ___ .",
+          "answers": [
+            [
+              "mine"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "These are Sara's keys. They're ___ .",
+          "answers": [
+            [
+              "hers"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Here you are, Omar. This coffee is ___ .",
+          "answers": [
+            [
+              "yours"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My wife and I live in that flat. It's ___ .",
+          "answers": [
+            [
+              "ours"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My parents have a red car. That one is ___ .",
+          "answers": [
+            [
+              "theirs"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Compare them",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Change the adjective to compare the things. In 6, compare all the shops.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My phone was ___ than yours. (cheap)",
+          "answers": [
+            [
+              "cheaper"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "This suitcase is ___ than mine. (heavy)",
+          "answers": [
+            [
+              "heavier"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "New laptops are ___ than second-hand ones. (expensive)",
+          "answers": [
+            [
+              "more expensive"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Her idea is ___ than his. (good)",
+          "answers": [
+            [
+              "better"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Our flat is ___ than theirs. (big)",
+          "answers": [
+            [
+              "bigger"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "This is the ___ shop in our town. (cheap)",
+          "answers": [
+            [
+              "cheapest"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "This phone is my.",
+          "answer": [
+            "This phone is mine.",
+            "This is my phone."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Who's bag is this?",
+          "answer": [
+            "Whose bag is this?",
+            "Whose is this bag?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Her car is better than my.",
+          "answer": [
+            "Her car is better than mine.",
+            "Her car is better than my car."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "My bag is more cheap than his.",
+          "answer": [
+            "My bag is cheaper than his."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I spent 200 pounds in a bag.",
+          "answer": [
+            "I spent 200 pounds on a bag.",
+            "I paid 200 pounds for a bag."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "He borrowed me his pen yesterday.",
+          "answer": [
+            "He lent me his pen yesterday.",
+            "He lent his pen to me yesterday.",
+            "I borrowed his pen yesterday.",
+            "Yesterday, he lent me his pen."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My best choice",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write to a friend about something you want to buy.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What do I want?",
+          "hint": "I want to buy … because … Mine is …"
+        },
+        {
+          "id": "p2",
+          "label": "Two choices",
+          "hint": "The first one is cheaper, but … The second one is …er / more …"
+        },
+        {
+          "id": "p3",
+          "label": "My money",
+          "hint": "I can / can't afford … I'm going to save up … I spend too much on …"
+        },
+        {
+          "id": "p4",
+          "label": "My choice",
+          "hint": "The … one is better for me because … A fair price is …"
+        }
+      ],
+      "checklist": [
+        "three comparatives",
+        "mine, yours, his, hers, ours or theirs",
+        "three money words"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Money talk",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about two things you want to buy. Compare them, and choose one.",
+        "Find something second-hand online. Say how old it is, if it's a fair price, and what you can offer.",
+        "Choose three things at home. Compare yours with another person's: “Mine is older than hers.”",
+        "Say: “Whose is this? Is it yours? Is it his or hers?” Use the sound /z/. Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "What do you spend too much money on? What are you going to change?"
+    }
+  ],
+  "minutes": 49
+}
