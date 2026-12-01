@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -672,5 +672,21 @@ test("general-a2-1-05 marks money words, prepositions, possessive pronouns and c
   assert.equal(markTask(compare, { "i1.0": "cheaper", "i2.0": "heavyer", "i3.0": "more expensive", "i4.0": "more good", "i5.0": "bigger", "i6.0": "cheapest" }).correct, 4, "heavier, better");
   assert.equal(markTask(fix, { i1: "This is my phone", i2: "Who's bag is this?", i3: "her car is better than mine", i4: "My bag is more cheaper than his.", i5: "I spent 200 pounds on a bag", i6: "I borrowed his pen yesterday." }).correct, 4, "whose, cheaper");
   assert.equal(markTask(fix, { i2: "Whose is this bag?", i6: "He lent his pen to me yesterday" }).correct, 2);
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-06 marks place words, home phrases, as … as and a bit / much", () => {
+  const t = getHomeworkTemplate("general-a2-1-06");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 06");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [places, home, same, much, fix, writing] = t.tasks;
+  assert.equal(markTask(places, { i1: "d", i2: "a", i3: "f", i4: "e", i5: "b", i6: "c" }).correct, 6);
+  assert.equal(markTask(home, { "i1.0": "miss", "i2.0": "Settle", "i3.0": "cost", "i4.0": "feel", "i5.0": "get", "i6.0": "belong" }).correct, 4, "get to know, feel at home");
+  assert.equal(markTask(same, { "i1.0": "is as big as", "i2.0": "is not as quiet as", "i3.0": "isn’t as expensive as", "i4.0": "is as older as", "i5.0": "as", "i6.0": "of" }).correct, 4, "as old as, different from");
+  assert.equal(markTask(much, { "i1.0": "much bigger", "i2.0": "A bit more expensive", "i3.0": "a bit hotter", "i4.0": "very faster", "i5.0": "a bit younger", "i6.0": "much more better" }).correct, 4, "much faster, much better");
+  assert.equal(markTask(much, { "i1.0": "a bit bigger", "i3.0": "much hotter" }).correct, 0, "the size of the difference matters");
+  assert.equal(markTask(fix, { i1: "my area is as safe as yours", i2: "Her flat is not as big as mine.", i3: "My street is different from yours", i4: "Today is more hotter than yesterday.", i5: "This flat is a bit of cheaper than ours.", i6: "I miss my old school." }).correct, 4, "much hotter, a bit cheaper");
+  assert.equal(markTask(fix, { i2: "Her flat isn't bigger than mine.", i3: "My street is different to yours" }).correct, 2);
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

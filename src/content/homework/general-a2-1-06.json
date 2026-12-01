@@ -1,0 +1,457 @@
+{
+  "id": "general-a2-1-06",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 06",
+  "title": "Homes, Cities & Belonging",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-06-lesson",
+    "resource-speexify-general-a2-1-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "lively · peaceful",
+      "example": "My street is lively at night, but the garden is peaceful."
+    },
+    {
+      "term": "polluted · convenient",
+      "example": "My flat is near the metro, so it's convenient, but the air is polluted."
+    },
+    {
+      "term": "the countryside · green spaces",
+      "example": "My uncle lives in the countryside. Our city needs more green spaces."
+    },
+    {
+      "term": "public transport · the cost of living",
+      "example": "I go to work by public transport. The cost of living is high here."
+    },
+    {
+      "term": "settle in · fit in · get to know",
+      "example": "I got to know my neighbours, and I settled in. Now I fit in."
+    },
+    {
+      "term": "miss · feel at home · belong",
+      "example": "I miss my old street, but I feel at home here. I belong here."
+    },
+    {
+      "term": "as … as · not as … as · the same as · different from",
+      "example": "My street is as quiet as yours, but my flat isn't as big as yours."
+    },
+    {
+      "term": "a bit · much (+ comparative)",
+      "example": "It's a bit cheaper and much bigger. It's much more convenient."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Words for places",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "convenient"
+        },
+        {
+          "key": "b",
+          "label": "green spaces"
+        },
+        {
+          "key": "c",
+          "label": "lively"
+        },
+        {
+          "key": "d",
+          "label": "peaceful"
+        },
+        {
+          "key": "e",
+          "label": "polluted"
+        },
+        {
+          "key": "f",
+          "label": "public transport"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Quiet and calm.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Near everything.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Buses and trains.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The air is dirty.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Parks and gardens.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Busy and fun.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Feeling at home",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "belong",
+        "cost",
+        "feel",
+        "get",
+        "miss",
+        "settle"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ my old street and my friends there.",
+          "answers": [
+            [
+              "miss"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She's new here, so she needs time to ___ in.",
+          "answers": [
+            [
+              "settle"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Rent is high, and the ___ of living is going up.",
+          "answers": [
+            [
+              "cost"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I talk to my neighbours because I want to ___ to know them.",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It's my favourite place. I always ___ at home here.",
+          "answers": [
+            [
+              "feel"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "You're part of our team. You ___ here!",
+          "answers": [
+            [
+              "belong"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "The same or different?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "In 1–4, write is or isn't with as … as. In 5–6, write one word.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My flat is 90 m². Yours is 90 m², too. My flat ___ yours. (big)",
+          "answers": [
+            [
+              "is as big as"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Her street is noisy. Mine isn't. Her street ___ mine. (quiet)",
+          "answers": [
+            [
+              "isn't as quiet as"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The bus is 10 pounds. The taxi is 80. The bus ___ the taxi. (expensive)",
+          "answers": [
+            [
+              "isn't as expensive as"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Ali is 30, and Omar is 30. Ali ___ Omar. (old)",
+          "answers": [
+            [
+              "is as old as"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My new office is in the same street ___ my old one.",
+          "answers": [
+            [
+              "as"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Life in a village is different ___ life in a big city.",
+          "answers": [
+            [
+              "from"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "A bit or much?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write a bit or much with the comparative.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My old flat was 60 m². My new one is 180 m². It's ___ . (big)",
+          "answers": [
+            [
+              "much bigger"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Flat A is 5,000 pounds. Flat B is 5,100. Flat B is ___ . (expensive)",
+          "answers": [
+            [
+              "a bit more expensive"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Yesterday it was 30°C. Today it's 31°C. It's ___ today. (hot)",
+          "answers": [
+            [
+              "a bit hotter"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The bus takes three hours. The train takes one. The train is ___ . (fast)",
+          "answers": [
+            [
+              "much faster"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Ali is 40, and Sara is 39. Sara is ___ than Ali. (young)",
+          "answers": [
+            [
+              "a bit younger"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The old café has one star. The new one has five. It's ___ . (good)",
+          "answers": [
+            [
+              "much better"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "My area is as safe like yours.",
+          "answer": [
+            "My area is as safe as yours.",
+            "My area is safe like yours."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Her flat isn't as bigger as mine.",
+          "answer": [
+            "Her flat isn't as big as mine.",
+            "Her flat isn't bigger than mine."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My street is different of yours.",
+          "answer": [
+            "My street is different from yours.",
+            "My street is different to yours.",
+            "My street is different than yours."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Today is much more hotter than yesterday.",
+          "answer": [
+            "Today is much hotter than yesterday.",
+            "Today is a lot hotter than yesterday."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "This flat is a bit of cheaper than ours.",
+          "answer": [
+            "This flat is a bit cheaper than ours."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I miss to my old school.",
+          "answer": [
+            "I miss my old school."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Two places in my life",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write to a friend about two places in your life.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My two places",
+          "hint": "The first place is … The second one is … I live / lived there …"
+        },
+        {
+          "id": "p2",
+          "label": "What's the same?",
+          "hint": "… is as … as … It's the same as …"
+        },
+        {
+          "id": "p3",
+          "label": "What's different?",
+          "hint": "… isn't as … as … It's much / a bit …er. It's different from …"
+        },
+        {
+          "id": "p4",
+          "label": "Home",
+          "hint": "I feel at home in … because … I miss … I got to know …"
+        }
+      ],
+      "checklist": [
+        "as … as or not as … as",
+        "a bit or much with a comparative",
+        "three phrases about places or home"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My place, my people",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about two places in your life. Say which one feels more like home, and why.",
+        "Choose two areas in your city. Make three sentences with as … as, a bit or much.",
+        "Ask a friend or someone in your family: “What makes a place feel like home?” Write their answer in English.",
+        "Say: “It's cheaper than mine, but it isn't as big as yours.” Use the sound /ə/. Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "What makes a place feel like home for you?"
+    }
+  ],
+  "minutes": 49
+}
