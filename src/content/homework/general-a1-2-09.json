@@ -1,0 +1,468 @@
+{
+  "id": "general-a1-2-09",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 09",
+  "title": "Stories, Films & Music",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-09-lesson",
+    "resource-speexify-general-a1-2-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "an action film · an animation · a comedy · a drama",
+      "example": "We need a comedy tonight!"
+    },
+    {
+      "term": "a horror film · a science fiction film · a documentary · a romantic film",
+      "example": "I watched a documentary about the Nile."
+    },
+    {
+      "term": "pop · rock · classical · jazz · hip hop · Arabic classics",
+      "example": "I'm really into pop."
+    },
+    {
+      "term": "-ing for the film: boring · interesting · exciting · surprising",
+      "example": "The end was surprising."
+    },
+    {
+      "term": "-ed for how you feel: bored · interested · excited · surprised",
+      "example": "I'm interested in old films."
+    },
+    {
+      "term": "me · you · him · her · it · us · them",
+      "example": "Do you know Hana Saleh? I love her!"
+    },
+    {
+      "term": "What's it about? It's about… · Who's in it? · What's it like?",
+      "example": "“What's it about?” “It's about a little robot.”"
+    },
+    {
+      "term": "You should watch it! · I don't recommend it.",
+      "example": "It's really funny. You should watch it!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Kinds of film",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What kind of film is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "action film"
+        },
+        {
+          "key": "b",
+          "label": "animation"
+        },
+        {
+          "key": "c",
+          "label": "comedy"
+        },
+        {
+          "key": "d",
+          "label": "horror film"
+        },
+        {
+          "key": "e",
+          "label": "romantic film"
+        },
+        {
+          "key": "f",
+          "label": "science fiction film"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Ghosts at night.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You laugh a lot.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Space and the future.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "A love story.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Fast cars, fights.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Drawings, not actors.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "-ed or -ing?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "bored",
+        "boring",
+        "excited",
+        "exciting",
+        "interested",
+        "interesting"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Nothing happens in this film. It's ___ .",
+          "answers": [
+            [
+              "boring"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I want to leave. I'm ___ .",
+          "answers": [
+            [
+              "bored"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I love history. I'm ___ in old stories.",
+          "answers": [
+            [
+              "interested"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "This book is very ___ . I learnt a lot.",
+          "answers": [
+            [
+              "interesting"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The last ten minutes of the match were really ___ !",
+          "answers": [
+            [
+              "exciting"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The concert is tomorrow! I'm so ___ !",
+          "answers": [
+            [
+              "excited"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "What's it like?",
+      "skill": "Opinions",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "awful",
+        "beautiful",
+        "funny",
+        "great",
+        "sad",
+        "scary"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I laughed a lot. It's very ___ .",
+          "answers": [
+            [
+              "funny"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I closed my eyes! It's really ___ .",
+          "answers": [
+            [
+              "scary"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I cried at the end. It's very ___ .",
+          "answers": [
+            [
+              "sad"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Her voice is lovely. The song is ___ .",
+          "answers": [
+            [
+              "beautiful"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The actors were bad, and the story was stupid. It was ___ .",
+          "answers": [
+            [
+              "awful"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Ten out of ten! It's a ___ film.",
+          "answers": [
+            [
+              "great"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Talk about a film",
+      "skill": "Useful phrases",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "about",
+        "her",
+        "it",
+        "kind",
+        "should",
+        "them"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“What ___ of films do you like?” “Comedies.”",
+          "answers": [
+            [
+              "kind"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“What's it ___ ?” “It's about a little robot.”",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“It's great. You ___ watch it!”",
+          "answers": [
+            [
+              "should"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“Horror films? I don't like ___ .”",
+          "answers": [
+            [
+              "them"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“I love this song. I listen to ___ every day.”",
+          "answers": [
+            [
+              "it"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Do you know Hana Saleh? I love ___ !”",
+          "answers": [
+            [
+              "her"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'm boring in this film.",
+          "answer": [
+            "I'm bored in this film."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The match was very excited.",
+          "answer": [
+            "The match was very exciting."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I'm interesting in jazz.",
+          "answer": [
+            "I'm interested in jazz."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I love he.",
+          "answer": [
+            "I love him."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Horror films? I don't like they.",
+          "answer": [
+            "Horror films? I don't like them."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It's about of a little robot.",
+          "answer": [
+            "It's about a little robot."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My review",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a review of a film, a series or an album you know.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What and when",
+          "hint": "… is a comedy / drama / … I watched it …"
+        },
+        {
+          "id": "p2",
+          "label": "What it's about",
+          "hint": "It's about … · … is in it."
+        },
+        {
+          "id": "p3",
+          "label": "What it's like",
+          "hint": "It's … The end is … I was …"
+        },
+        {
+          "id": "p4",
+          "label": "Stars and advice",
+          "hint": "★★★★☆ You should watch it! / I don't recommend it."
+        }
+      ],
+      "checklist": [
+        "-ing for the film, -ed for you",
+        "It's about…",
+        "him, her, it, them"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Films and music I love",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk about your favourite film for one minute: what it's about, what it's like and why people should watch it.",
+        "Say three kinds of music you like or don't like, and a singer for each: “I love pop. I listen to Amr Diab every day.”",
+        "Say two sentences with -ed and two with -ing: “The film was boring. I was bored.”",
+        "Watch a short film trailer in English and say what you think it's about. Send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which film or song do you want to share with your trainer? Why?"
+    }
+  ],
+  "minutes": 46
+}
