@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -573,5 +573,19 @@ test("general-a1-2-10 marks feelings, because / so, friendship words and support
   assert.equal(markTask(friends, { "i1.0": "best", "i2.0": "get", "i3.0": "common", "i4.0": "made", "i5.0": "keep", "i6.0": "meet" }).correct, 6);
   assert.equal(markTask(help, { "i1.0": "okay", "i2.0": "matter", "i3.0": "hear", "i4.0": "worry", "i5.0": "do", "i6.0": "do" }).correct, 5, "Why don't we…?");
   assert.equal(markTask(fix, { i1: "I am hungry.", i2: "She looks happily.", i3: "He's nervous because he has an exam", i4: "Don't worry.", i5: "We get on very well.", i6: "I am sorry to hear that." }).correct, 5);
+  assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
+});
+
+test("general-a1-2-11 marks places in nature, comparatives, superlatives and than / the / more / most", () => {
+  const t = getHomeworkTemplate("general-a1-2-11");
+  assert.equal(t.topic, "Speexify General · A1.2 · Unit 11");
+  assert.equal(t.tasks.length, 7);
+  const [places, comparatives, superlatives, words, fix, writing] = t.tasks;
+  assert.equal(places.items.length, 6);
+  assert.equal(markTask(places, { i1: "c", i2: "e", i3: "f", i4: "a", i5: "b", i6: "d" }).correct, 6);
+  assert.equal(markTask(comparatives, { "i1.0": "bigger", "i2.0": "warmer", "i3.0": "more quiet", "i4.0": "colder", "i5.0": "more difficult", "i6.0": "gooder" }).correct, 4, "quieter; better");
+  assert.equal(markTask(superlatives, { "i1.0": "the highest", "i2.0": "the biggest", "i3.0": "the quietest", "i4.0": "the most beautiful", "i5.0": "the worst", "i6.0": "hottest" }).correct, 5, "the hottest needs the");
+  assert.equal(markTask(words, { "i1.0": "than", "i2.0": "the", "i3.0": "more", "i4.0": "most", "i5.0": "better", "i6.0": "best" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "The Nile is longer than the Thames", i2: "Dahab is hoter than Alexandria.", i3: "Everest is the highest mountain in the world.", i4: "Siwa is quieter than Cairo.", i5: "It is the biggest desert in Africa.", i6: "This is the most beautiful place in Egypt." }).correct, 5);
   assert.deepEqual([writing.minWords, writing.maxWords], [40, 80]);
 });

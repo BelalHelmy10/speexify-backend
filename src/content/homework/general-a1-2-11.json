@@ -1,0 +1,452 @@
+{
+  "id": "general-a1-2-11",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 11",
+  "title": "Nature Around Us",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-11-lesson",
+    "resource-speexify-general-a1-2-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a mountain · a desert · a river · a lake",
+      "example": "The Nile is a very long river."
+    },
+    {
+      "term": "a forest · an island · a waterfall · an oasis",
+      "example": "Siwa is a famous oasis."
+    },
+    {
+      "term": "high · long · hot · dry · quiet · near · easy · safe",
+      "example": "It's a quiet beach, and it's near Cairo."
+    },
+    {
+      "term": "older · bigger · busier + than",
+      "example": "Aswan is hotter than Alexandria."
+    },
+    {
+      "term": "more beautiful · better · worse · further + than",
+      "example": "Dahab is further than Fayoum."
+    },
+    {
+      "term": "the oldest · the biggest · the busiest",
+      "example": "The Nile is the longest river in the world."
+    },
+    {
+      "term": "the most beautiful · the best · the worst",
+      "example": "It's the most beautiful place I know."
+    },
+    {
+      "term": "What's the best time to go?",
+      "example": "The best time to go is spring."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Places in nature",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "desert"
+        },
+        {
+          "key": "b",
+          "label": "forest"
+        },
+        {
+          "key": "c",
+          "label": "island"
+        },
+        {
+          "key": "d",
+          "label": "lake"
+        },
+        {
+          "key": "e",
+          "label": "mountain"
+        },
+        {
+          "key": "f",
+          "label": "waterfall"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Water all around.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Very high.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Water falls down.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Sand and sun.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "A lot of trees.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Land all around.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Compare them",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the comparative.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Cairo is ___ than Luxor. (big)",
+          "answers": [
+            [
+              "bigger"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The Red Sea is ___ than the Mediterranean. (warm)",
+          "answers": [
+            [
+              "warmer"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "My village is ___ than the city. (quiet)",
+          "answers": [
+            [
+              "quieter"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The desert is ___ at night than in the day. (cold)",
+          "answers": [
+            [
+              "colder"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "For me, climbing is ___ than swimming. (difficult)",
+          "answers": [
+            [
+              "more difficult"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "This beach is ___ than the beach near my house. (good)",
+          "answers": [
+            [
+              "better"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "The best, the biggest",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the superlative with the.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Everest is ___ mountain in the world. (high)",
+          "answers": [
+            [
+              "the highest"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The Sahara is ___ hot desert in the world. (big)",
+          "answers": [
+            [
+              "the biggest"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Siwa is ___ place I know. (quiet)",
+          "answers": [
+            [
+              "the quietest"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "This is ___ beach in Dahab. (beautiful)",
+          "answers": [
+            [
+              "the most beautiful"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "That was ___ day of my holiday. It rained! (bad)",
+          "answers": [
+            [
+              "the worst"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "July is ___ month of the year in Aswan. (hot)",
+          "answers": [
+            [
+              "the hottest"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "than, the, more, most",
+      "skill": "Useful words",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "best",
+        "better",
+        "more",
+        "most",
+        "than",
+        "the"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Siwa is quieter ___ Dahab.",
+          "answers": [
+            [
+              "than"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It's ___ longest river in Africa.",
+          "answers": [
+            [
+              "the"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Luxor is ___ interesting than Hurghada for history.",
+          "answers": [
+            [
+              "more"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "This is the ___ beautiful lake I know.",
+          "answers": [
+            [
+              "most"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The weather is ___ in April than in August.",
+          "answers": [
+            [
+              "better"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "That was the ___ trip of my life!",
+          "answers": [
+            [
+              "best"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The Nile is more long than the Thames.",
+          "answer": [
+            "The Nile is longer than the Thames."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Dahab is hoter than Alexandria.",
+          "answer": [
+            "Dahab is hotter than Alexandria."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Everest is the most high mountain in the world.",
+          "answer": [
+            "Everest is the highest mountain in the world."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Siwa is quieter that Cairo.",
+          "answer": [
+            "Siwa is quieter than Cairo."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's the bigest desert in Africa.",
+          "answer": [
+            "It's the biggest desert in Africa."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "This is the more beautiful place in Egypt.",
+          "answer": [
+            "This is the most beautiful place in Egypt."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Come to…!",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write an advert for a place in nature you know.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Come to…!",
+          "hint": "Come to … It's a mountain / lake / oasis near …"
+        },
+        {
+          "id": "p2",
+          "label": "Why it's great",
+          "hint": "It's quieter / more beautiful than … · There's …"
+        },
+        {
+          "id": "p3",
+          "label": "Top of the list",
+          "hint": "It has the … · It's the … place in …"
+        },
+        {
+          "id": "p4",
+          "label": "Advice",
+          "hint": "The best time to go is … · Don't forget …"
+        }
+      ],
+      "checklist": [
+        "-er than / more … than",
+        "the -est / the most …",
+        "places in nature"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My favourite place in nature",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk about your favourite place in nature for one minute: where it is, what it's like and the best time to go.",
+        "Compare two places you know with three sentences: “Alexandria is cooler than Cairo…”",
+        "Say three “top of the list” sentences about your country: “The longest river is… The highest mountain is…”",
+        "Find a photo of a beautiful place in nature and describe it in English. Then send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which place in nature do you want to visit next? Why?"
+    }
+  ],
+  "minutes": 46
+}
