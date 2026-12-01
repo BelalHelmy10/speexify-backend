@@ -1,0 +1,460 @@
+{
+  "id": "general-a2-1-07",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 07",
+  "title": "Learning That Works",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-07-lesson",
+    "resource-speexify-general-a2-1-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "take notes · revise",
+      "example": "I take notes in every lesson, and I revise before an exam."
+    },
+    {
+      "term": "take an exam · pass · fail",
+      "example": "She took the exam again, and she passed."
+    },
+    {
+      "term": "hand in · a deadline",
+      "example": "The deadline is Monday. I handed in my homework on Sunday."
+    },
+    {
+      "term": "make progress · a good memory",
+      "example": "I'm making progress, but I don't have a good memory."
+    },
+    {
+      "term": "read out loud · learn by heart",
+      "example": "I read my notes out loud. I learned the song by heart."
+    },
+    {
+      "term": "test yourself · take a break · ask for help",
+      "example": "Close your book and test yourself. Take a break every hour."
+    },
+    {
+      "term": "have to · don't have to",
+      "example": "She has to take an exam, but we don't have to. Do you have to pay?"
+    },
+    {
+      "term": "should · shouldn't",
+      "example": "You should take notes. You shouldn't give up. You can do it!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Study words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a deadline"
+        },
+        {
+          "key": "b",
+          "label": "fail an exam"
+        },
+        {
+          "key": "c",
+          "label": "hand in"
+        },
+        {
+          "key": "d",
+          "label": "make progress"
+        },
+        {
+          "key": "e",
+          "label": "revise"
+        },
+        {
+          "key": "f",
+          "label": "take notes"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Get better.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Write key things.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Not pass.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Study it again.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The last day.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Give your work.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Good study habits",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "break",
+        "heart",
+        "loud",
+        "memory",
+        "subject",
+        "yourself"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My favourite ___ at school was history.",
+          "answers": [
+            [
+              "subject"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "When you're tired, you should take a ___ .",
+          "answers": [
+            [
+              "break"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I have a bad ___ , so I write everything down.",
+          "answers": [
+            [
+              "memory"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She reads her notes out ___ every evening.",
+          "answers": [
+            [
+              "loud"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Close your book and test ___ .",
+          "answers": [
+            [
+              "yourself"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I know all the words. I learned the song by ___ .",
+          "answers": [
+            [
+              "heart"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "have to",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the correct form of have to. In 4, write one word.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Hana's bus leaves at 6:00, so she ___ get up early.",
+          "answers": [
+            [
+              "has to"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It's free for students, so we ___ pay.",
+          "answers": [
+            [
+              "don't have to"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“Do you ___ work on Saturdays?” “Yes, I do.”",
+          "answers": [
+            [
+              "have to"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“___ Ali have to take an exam?” “Yes, he does.”",
+          "answers": [
+            [
+              "Does"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Omar isn't working today, so he ___ get up early.",
+          "answers": [
+            [
+              "doesn't have to"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The deadline is today. We ___ hand in our work now!",
+          "answers": [
+            [
+              "have to"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "A rule, a choice or advice?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write have to, don't have to, should or shouldn't. You can use words twice.",
+      "type": "gaps",
+      "bank": [
+        "have to",
+        "don't have to",
+        "should",
+        "shouldn't"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "It's your choice: you ___ buy the book.",
+          "answers": [
+            [
+              "don't have to"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It's a bad idea: you ___ study all night.",
+          "answers": [
+            [
+              "shouldn't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It's a rule: you ___ bring your ID to the exam.",
+          "answers": [
+            [
+              "have to"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "It's a good idea: you ___ take a short break.",
+          "answers": [
+            [
+              "should"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It's a good idea: you ___ ask for help.",
+          "answers": [
+            [
+              "should"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "It's your choice: you ___ come on Friday.",
+          "answers": [
+            [
+              "don't have to"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "She have to study tonight.",
+          "answer": [
+            "She has to study tonight."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "He doesn't has to pay.",
+          "answer": [
+            "He doesn't have to pay."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Have you to work today?",
+          "answer": [
+            "Do you have to work today?",
+            "Have you got to work today?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "He shoulds ask for help.",
+          "answer": [
+            "He should ask for help."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I learned the song by the heart.",
+          "answer": [
+            "I learned the song by heart.",
+            "I learnt the song by heart."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm making a good progress.",
+          "answer": [
+            "I'm making good progress."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "How I learn best",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write to a friend about how you learn best.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What I'm learning",
+          "hint": "I'm learning … because … It's easy / difficult because …"
+        },
+        {
+          "id": "p2",
+          "label": "What I have to do",
+          "hint": "I have to … every … I don't have to …"
+        },
+        {
+          "id": "p3",
+          "label": "What works for me",
+          "hint": "I remember things when I … I also … I'm making progress because …"
+        },
+        {
+          "id": "p4",
+          "label": "My advice",
+          "hint": "You should … because … You shouldn't …"
+        }
+      ],
+      "checklist": [
+        "have to and don't have to",
+        "should or shouldn't",
+        "three study words or phrases"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Learning in action",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about how you learn best. Give a new learner two ideas.",
+        "Study this unit's words for five minutes. Then close your notes and write the words you remember.",
+        "Ask a friend or someone in your family: “How do you remember things?” Write their answer in English.",
+        "Say: “You don't have to study at school, but you should look at this book.” Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "Which way of learning are you going to try next? Why?"
+    }
+  ],
+  "minutes": 49
+}
