@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -704,5 +704,22 @@ test("general-a2-1-07 marks study words, study habits, have to and should", () =
   assert.equal(markTask(advice, { "i1.0": "shouldn't", "i2.0": "should not", "i3.0": "have to", "i4.0": "Should", "i5.0": "should", "i6.0": "have to" }).correct, 4, "don't have to = your choice");
   assert.equal(markTask(fix, { i1: "she has to study tonight", i2: "He does not have to pay.", i3: "Do you have to work today", i4: "He should to ask for help.", i5: "I learned the song by heart", i6: "I'm making a good progress." }).correct, 4, "should ask, good progress");
   assert.equal(markTask(fix, { i3: "Have you got to work today?", i5: "I learnt the song by heart." }).correct, 2);
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-08 marks online words, devices, polite questions and instructions", () => {
+  const t = getHomeworkTemplate("general-a2-1-08");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 08");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [words, devices, ask, steps, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "d", i2: "f", i3: "a", i4: "e", i5: "b", i6: "c" }).correct, 6);
+  assert.equal(markTask(devices, { "i1.0": "away", "i2.0": "Plug", "i3.0": "down", "i4.0": "click", "i5.0": "silent", "i6.0": "scroll" }).correct, 4, "turn it down, put your phone away");
+  assert.equal(markTask(ask, { "i1.0": "could", "i2.0": "ok", "i3.0": "may", "i4.0": "afraid", "i5.0": "if", "i6.0": "think" }).correct, 4, "Do you think…, Is it OK if…");
+  assert.equal(markTask(steps, { "i1.0": "log", "i2.0": "do not click", "i3.0": "to mute", "i4.0": "Don’t share", "i5.0": "ask", "i6.0": "Not look" }).correct, 4, "Please mute, Don't look");
+  assert.equal(markTask(steps, { "i2.0": "click", "i4.0": "share", "i6.0": "look" }).correct, 0, "✗ needs don't");
+  assert.equal(markTask(fix, { i1: "may I sit here", i2: "Is it OK if I take a photo?", i3: "Do you think can I use your wifi?", i4: "Please mute your microphone", i5: "Can you turn it down please", i6: "What it means?" }).correct, 4, "I could, What does it mean?");
+  assert.equal(markTask(fix, { i2: "Is it okay if I take a photo?", i3: "Do you think I could use your wi-fi?" }).correct, 2);
+  assert.equal(markTask(fix, { i3: "Do you think I can use your wifi?" }).correct, 1, "can is fine here too");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

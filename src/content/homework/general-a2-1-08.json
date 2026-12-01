@@ -1,0 +1,465 @@
+{
+  "id": "general-a2-1-08",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 08",
+  "title": "Digital Life & Good Manners",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-08-lesson",
+    "resource-speexify-general-a2-1-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "log in · download",
+      "example": "Download the app. Then log in with your password."
+    },
+    {
+      "term": "delete · update",
+      "example": "I deleted some old photos, and I updated my apps."
+    },
+    {
+      "term": "take a screenshot · share your screen",
+      "example": "Take a screenshot and send it to me, or share your screen."
+    },
+    {
+      "term": "mute · a notification",
+      "example": "Please mute your microphone. I get too many notifications."
+    },
+    {
+      "term": "plug in · turn up / down · put away",
+      "example": "Plug it in. Turn it down, please. Put your phone away."
+    },
+    {
+      "term": "click on · scroll down · on silent",
+      "example": "Click on the link, and scroll down the page. Put your phone on silent."
+    },
+    {
+      "term": "Could I…? · May I…? · Is it OK if I…? · Do you think I could…?",
+      "example": "Is it OK if I sit here? Do you think I could use your wifi?"
+    },
+    {
+      "term": "First · Next · After that · Finally",
+      "example": "First, open your photos. Next, choose one. Does that make sense?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Online words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "delete"
+        },
+        {
+          "key": "b",
+          "label": "download"
+        },
+        {
+          "key": "c",
+          "label": "log in"
+        },
+        {
+          "key": "d",
+          "label": "mute"
+        },
+        {
+          "key": "e",
+          "label": "take a screenshot"
+        },
+        {
+          "key": "f",
+          "label": "update"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "No sound, please.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The newest app.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Make it go away.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Photo of a screen.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Get it online.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Use a password.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Phones and devices",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "away",
+        "click",
+        "down",
+        "plug",
+        "scroll",
+        "silent"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "That music is very loud! Please turn it ___ .",
+          "answers": [
+            [
+              "down"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My battery is at 2%. I need to ___ in my phone.",
+          "answers": [
+            [
+              "plug"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It's time for dinner. Please put your phone ___ .",
+          "answers": [
+            [
+              "away"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "To open the page, ___ on this link.",
+          "answers": [
+            [
+              "click"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "In the cinema, put your phone on ___ .",
+          "answers": [
+            [
+              "silent"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "You can't see it? You need to ___ down the page.",
+          "answers": [
+            [
+              "scroll"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Ask politely",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the questions and answers. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "afraid",
+        "could",
+        "if",
+        "May",
+        "OK",
+        "think"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Do you think I ___ borrow your charger?",
+          "answers": [
+            [
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Is it ___ if I open the window?",
+          "answers": [
+            [
+              "OK"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Good morning, Doctor. ___ I come in?",
+          "answers": [
+            [
+              "May"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“Could I record the meeting?” “I'm ___ not.”",
+          "answers": [
+            [
+              "afraid"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Do you ___ I could use your laptop?",
+          "answers": [
+            [
+              "think"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Is it OK ___ I post this photo of you?",
+          "answers": [
+            [
+              "if"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Do it or don't do it?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "✓ = do it. ✗ = don't do it. Write the verb, or don't + verb.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "✓ First, ___ in with your password. (log)",
+          "answers": [
+            [
+              "log"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "✗ ___ on links from people you don't know. (click)",
+          "answers": [
+            [
+              "Don't click"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "✓ Please ___ your microphone when I talk. (mute)",
+          "answers": [
+            [
+              "mute"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "✗ ___ your password with anyone. (share)",
+          "answers": [
+            [
+              "Don't share"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "✓ Always ___ before you post a friend's photo. (ask)",
+          "answers": [
+            [
+              "ask"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "✗ ___ at your phone when people talk to you. (look)",
+          "answers": [
+            [
+              "Don't look"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "May I to sit here?",
+          "answer": [
+            "May I sit here?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Is it OK if I taking a photo?",
+          "answer": [
+            "Is it OK if I take a photo?",
+            "Is it okay if I take a photo?",
+            "Is it OK if I'm taking a photo?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Do you think could I use your wifi?",
+          "answer": [
+            "Do you think I could use your wifi?",
+            "Do you think I could use your wi-fi?",
+            "Do you think I can use your wifi?",
+            "Do you think I can use your wi-fi?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Please to mute your microphone.",
+          "answer": [
+            "Please mute your microphone."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Can you turn down it, please?",
+          "answer": [
+            "Can you turn it down, please?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "What does it means?",
+          "answer": [
+            "What does it mean?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My digital rules",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a post about good manners on phones and online.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My digital life",
+          "hint": "I use my phone for … I get a lot of … I can't live without …"
+        },
+        {
+          "id": "p2",
+          "label": "Good manners",
+          "hint": "It's polite to … People should … / shouldn't … when …"
+        },
+        {
+          "id": "p3",
+          "label": "Asking first",
+          "hint": "Before I …, I ask: Is it OK if I …? / Could I …?"
+        },
+        {
+          "id": "p4",
+          "label": "My rules",
+          "hint": "Always … Never … Don't … because …"
+        }
+      ],
+      "checklist": [
+        "always, never or don't + verb",
+        "one polite question",
+        "three online or phone words"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Polite and clear",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about good manners on phones and online. Give three rules, and say why.",
+        "Explain how to do one thing on a phone. Use First, Next, After that and Finally.",
+        "Ask someone if you can do something. Use a polite question. Write the question and answer in English.",
+        "Say: “Is it OK if I sit here? Do you think I could use your wifi?” Use a polite voice, and send your recording."
+      ],
+      "checklist": [],
+      "reflection": "Which digital habit are you going to change? Why?"
+    }
+  ],
+  "minutes": 49
+}
