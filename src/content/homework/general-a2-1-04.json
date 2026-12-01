@@ -1,0 +1,454 @@
+{
+  "id": "general-a2-1-04",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 04",
+  "title": "Confident Travel",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-04-lesson",
+    "resource-speexify-general-a2-1-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "set off · take off · land · get in",
+      "example": "We set off at six. The plane took off at ten."
+    },
+    {
+      "term": "change planes · a delay",
+      "example": "We changed planes in Rome. There was a two-hour delay."
+    },
+    {
+      "term": "get lost · break down · fall asleep",
+      "example": "We got lost. Our car broke down. I fell asleep."
+    },
+    {
+      "term": "check-in desk · security · departure lounge",
+      "example": "We waited in the departure lounge."
+    },
+    {
+      "term": "passport control · customs · baggage reclaim · arrivals hall",
+      "example": "I got my suitcase at the baggage reclaim."
+    },
+    {
+      "term": "I was waiting. · They weren't sleeping.",
+      "example": "At eight o'clock, I was waiting at the gate. What were you doing?"
+    },
+    {
+      "term": "when + past simple · while + was / were + -ing",
+      "example": "I was driving when you called. While I was driving, you called."
+    },
+    {
+      "term": "At first · Suddenly · Luckily · In the end",
+      "example": "Suddenly, the bus stopped. Luckily, a man helped us."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "On the road",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a delay"
+        },
+        {
+          "key": "b",
+          "label": "break down"
+        },
+        {
+          "key": "c",
+          "label": "get lost"
+        },
+        {
+          "key": "d",
+          "label": "land"
+        },
+        {
+          "key": "e",
+          "label": "set off"
+        },
+        {
+          "key": "f",
+          "label": "take off"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Planes come down.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The car stops.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Start a trip.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Where am I?",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Planes go up.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It's two hours late.",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "At the airport",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word or phrase once.",
+      "type": "gaps",
+      "bank": [
+        "arrivals hall",
+        "baggage reclaim",
+        "check-in desk",
+        "departure lounge",
+        "passport control",
+        "security"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "At ___ , I put my keys and phone in a box.",
+          "answers": [
+            [
+              "security"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We waited for our flight in the ___ .",
+          "answers": [
+            [
+              "departure lounge"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "After the flight, I got my suitcase at the ___ .",
+          "answers": [
+            [
+              "baggage reclaim"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I gave my big suitcase to the woman at the ___ .",
+          "answers": [
+            [
+              "check-in desk"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My family was waiting for me in the ___ .",
+          "answers": [
+            [
+              "arrivals hall"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "At ___ , a man looked at my passport and my face.",
+          "answers": [
+            [
+              "passport control"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "What was happening?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the sentences in the past continuous. Use the verb in brackets. In 5 and 6, write was or were.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "At six this morning, I ___ to the airport. (drive)",
+          "answers": [
+            [
+              "was driving"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "This time yesterday, we ___ for our train. (wait)",
+          "answers": [
+            [
+              "were waiting"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She ___ to you. She was on the phone. (not listen)",
+          "answers": [
+            [
+              "wasn't listening"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They ___ at midnight. They were watching a film. (not sleep)",
+          "answers": [
+            [
+              "weren't sleeping"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "What ___ you doing at ten last night?",
+          "answers": [
+            [
+              "were"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Where ___ Omar going with that big suitcase?",
+          "answers": [
+            [
+              "was"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "What happened?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the verb in the past simple or the past continuous.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I was having lunch when you ___ me. (call)",
+          "answers": [
+            [
+              "called"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "They ___ football when it started to rain. (play)",
+          "answers": [
+            [
+              "were playing"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "While she was getting off the bus, she ___ her phone. (lose)",
+          "answers": [
+            [
+              "lost"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We ___ for our hotel when we got lost. (look)",
+          "answers": [
+            [
+              "were looking"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "When the plane landed, I ___ a message to my mum. (send)",
+          "answers": [
+            [
+              "sent"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He ___ when he heard the alarm. (sleep)",
+          "answers": [
+            [
+              "was sleeping"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I was wait for the bus.",
+          "answer": [
+            "I was waiting for the bus.",
+            "I waited for the bus."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "They was sleeping at midnight.",
+          "answer": [
+            "They were sleeping at midnight."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "What you were doing at eight?",
+          "answer": [
+            "What were you doing at eight?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She wasn't listen to me.",
+          "answer": [
+            "She wasn't listening to me.",
+            "She didn't listen to me."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I was knowing the answer.",
+          "answer": [
+            "I knew the answer."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "When I was seeing Ali, he was eating.",
+          "answer": [
+            "When I saw Ali, he was eating."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My travel story",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a true story about a trip.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Where and when?",
+          "hint": "It happened … I was on my way to … with …"
+        },
+        {
+          "id": "p2",
+          "label": "What was happening?",
+          "hint": "At first, … We were … It was … (-ing)"
+        },
+        {
+          "id": "p3",
+          "label": "What happened?",
+          "hint": "Suddenly, … While we were …, … When …"
+        },
+        {
+          "id": "p4",
+          "label": "How did it end?",
+          "hint": "Luckily, … In the end, … I felt … Now I …"
+        }
+      ],
+      "checklist": [
+        "was or were + -ing three times",
+        "when and while",
+        "two of: suddenly, luckily, in the end"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "The story behind the photo",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Choose a travel photo. Tell the story behind it for 90 seconds. What was happening? What happened next?",
+        "Say five true sentences: “At eight last night, I was … My family was / were …”",
+        "Ask a friend about a trip: “What happened? What were you doing? So what did you do?” Say the story in English.",
+        "Say: “I was WAITING for a BUS. We were SITTING in a CAFÉ.” Keep was and were weak. Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "What did you learn from your trip? What are you going to do on your next trip?"
+    }
+  ],
+  "minutes": 49
+}

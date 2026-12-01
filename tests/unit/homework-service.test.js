@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -643,5 +643,19 @@ test("general-a2-1-03 marks kitchen verbs, containers, quantifiers and too / eno
   assert.equal(markTask(howMuch, { "i1.0": "much", "i2.0": "many", "i3.0": "A little", "i4.0": "a little", "i5.0": "many", "i6.0": "many" }).correct, 4, "a few eggs, much time");
   assert.equal(markTask(tooMuch, { "i1.0": "too much", "i2.0": "too much", "i3.0": "enough", "i4.0": "too many", "i5.0": "Enough", "i6.0": "too much" }).correct, 4, "too tired, too many cakes");
   assert.equal(markTask(fix, { i1: "This soup is too hot", i2: "There is not much salt.", i3: "I have many friends", i4: "The tea isn't enough sweet.", i5: "i drink too much coffee", i6: "We only have few eggs." }).correct, 4, "sweet enough, a few eggs");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-04 marks travel words, airport places, the past continuous and the past simple", () => {
+  const t = getHomeworkTemplate("general-a2-1-04");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 04");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [road, airport, happening, happened, fix, writing] = t.tasks;
+  assert.equal(markTask(road, { i1: "d", i2: "b", i3: "e", i4: "c", i5: "f", i6: "a" }).correct, 6);
+  assert.equal(markTask(airport, { "i1.0": "Security", "i2.0": "arrivals hall", "i3.0": "baggage reclaim", "i4.0": "check-in desk", "i5.0": "departure lounge", "i6.0": "passport control" }).correct, 4, "wait in the departure lounge, meet in the arrivals hall");
+  assert.equal(markTask(happening, { "i1.0": "was driving", "i2.0": "was waiting", "i3.0": "was not listening", "i4.0": "were not sleeping", "i5.0": "Were", "i6.0": "were" }).correct, 4, "full forms count; we were, Omar was");
+  assert.equal(markTask(happened, { "i1.0": "called", "i2.0": "played", "i3.0": "lost", "i4.0": "were looking", "i5.0": "send", "i6.0": "was sleeping" }).correct, 4, "were playing, sent");
+  assert.equal(markTask(fix, { i1: "I was waiting for the bus", i2: "They was sleeping at midnight.", i3: "what were you doing at eight", i4: "She was not listening to me.", i5: "I was know the answer.", i6: "When I saw Ali he was eating" }).correct, 4);
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });
