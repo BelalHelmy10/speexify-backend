@@ -1,0 +1,467 @@
+{
+  "id": "general-a1-2-10",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 10",
+  "title": "Feelings & Friendships",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-10-lesson",
+    "resource-speexify-general-a1-2-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "worried · stressed · nervous · upset",
+      "example": "I'm nervous before interviews."
+    },
+    {
+      "term": "lonely · proud · relaxed · angry",
+      "example": "I'm so proud of my son!"
+    },
+    {
+      "term": "be + hungry · thirsty · tired · cold · hot",
+      "example": "I'm hungry. (Not: I have hungry.)"
+    },
+    {
+      "term": "I feel… · You look… · You sound…",
+      "example": "You look worried. Are you OK?"
+    },
+    {
+      "term": "because + the reason · so + the result",
+      "example": "I worked late, so I'm tired."
+    },
+    {
+      "term": "Are you OK? · What's wrong? · I'm sorry to hear that.",
+      "example": "“I lost my job.” “Oh no, I'm sorry to hear that.”"
+    },
+    {
+      "term": "Don't worry. · Why don't we…? · I'm here for you.",
+      "example": "Don't worry. You can do it!"
+    },
+    {
+      "term": "a best friend · get on well · have a lot in common · keep in touch · meet up",
+      "example": "We keep in touch on WhatsApp."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "How do they feel?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "How does each person feel? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "angry"
+        },
+        {
+          "key": "b",
+          "label": "lonely"
+        },
+        {
+          "key": "c",
+          "label": "nervous"
+        },
+        {
+          "key": "d",
+          "label": "proud"
+        },
+        {
+          "key": "e",
+          "label": "relaxed"
+        },
+        {
+          "key": "f",
+          "label": "worried"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "My son passed!",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Tea, no work.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "No one to talk to.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Who took my car?",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My first day.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Mum is ill.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "because or so?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write because or so.",
+      "type": "gaps",
+      "bank": [
+        "because",
+        "so"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I missed the bus, ___ I was late for work.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Sara is proud ___ she ran ten kilometres.",
+          "answers": [
+            [
+              "because"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I'm thirsty ___ it's very hot today.",
+          "answers": [
+            [
+              "because"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My friend lives far away, ___ we keep in touch online.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Omar is nervous ___ he has an exam tomorrow.",
+          "answers": [
+            [
+              "because"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I was stressed, ___ I went for a walk.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Friends",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "best",
+        "common",
+        "get",
+        "keep",
+        "made",
+        "meet"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Salma is my ___ friend. I tell her everything.",
+          "answers": [
+            [
+              "best"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We ___ on well. We never fight.",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "We both love music, so we have a lot in ___ .",
+          "answers": [
+            [
+              "common"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I ___ friends at my new job very quickly.",
+          "answers": [
+            [
+              "made"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My cousin lives in Canada, but we ___ in touch.",
+          "answers": [
+            [
+              "keep"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We ___ up every Friday for coffee.",
+          "answers": [
+            [
+              "meet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Help a friend",
+      "skill": "Useful phrases",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "OK",
+        "do",
+        "don't",
+        "hear",
+        "matter",
+        "worry"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“You look tired. Are you ___ ?”",
+          "answers": [
+            [
+              "OK",
+              "okay",
+              "all right"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“What's the ___ ?” “I had a bad day.”",
+          "answers": [
+            [
+              "matter"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“I failed my driving test.” “Oh, I'm sorry to ___ that.”",
+          "answers": [
+            [
+              "hear"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“Don't ___ . You can try again next month.”",
+          "answers": [
+            [
+              "worry"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“Why ___ we go for a walk?” “Good idea!”",
+          "answers": [
+            [
+              "don't"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Your exam is tomorrow? You can ___ it!”",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I have hungry.",
+          "answer": [
+            "I'm hungry."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She looks happily.",
+          "answer": [
+            "She looks happy."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "He's nervous because of he has an exam.",
+          "answer": [
+            "He's nervous because he has an exam.",
+            "He's nervous because of the exam."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Don't worried.",
+          "answer": [
+            "Don't worry."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We get on very good.",
+          "answer": [
+            "We get on very well."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm sorry for hear that.",
+          "answer": [
+            "I'm sorry to hear that."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A good friend",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write about a good friend.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Who and how",
+          "hint": "… is my best / old friend. We met …"
+        },
+        {
+          "id": "p2",
+          "label": "Why we get on",
+          "hint": "We get on well because … We both …"
+        },
+        {
+          "id": "p3",
+          "label": "Keeping in touch",
+          "hint": "We meet up … · We keep in touch …"
+        },
+        {
+          "id": "p4",
+          "label": "A time they helped",
+          "hint": "Once I was … because … , so …"
+        }
+      ],
+      "checklist": [
+        "because + reason, so + result",
+        "I'm + feeling (not I have)",
+        "get on well · keep in touch · meet up"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "How I feel",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Say how you feel today, and why. Use because and so: “I'm tired because… I have a lot of work, so…”",
+        "Talk about a good friend for one minute: how you met, why you get on well and how you keep in touch.",
+        "Imagine a friend says: “I'm worried about my new job.” Say three kind things to help.",
+        "Send a kind message in English to a real friend today: “How are you? I hope you're OK!” Then send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "Which friend do you want to thank this week? What will you say?"
+    }
+  ],
+  "minutes": 46
+}
