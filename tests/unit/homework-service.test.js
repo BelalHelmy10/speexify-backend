@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -614,5 +614,20 @@ test("general-a2-1-01 marks work words, questions, present simple / continuous a
   assert.equal(markTask(present, { "i1.0": "have", "i2.0": "'s sleeping", "i3.0": "is speaking", "i4.0": "’re staying", "i5.0": "am knowing", "i6.0": "are looking" }).correct, 4, "speaks, know");
   assert.equal(markTask(career, { "i1.0": "interview", "i2.0": "offered", "i3.0": "pay", "i4.0": "contract", "i5.0": "Business", "i6.0": "industry" }).correct, 4, "read the contract, the pay");
   assert.equal(markTask(fix, { i1: "Where do you work", i2: "What you are doing?", i3: "Does she work in a bank", i4: "I know the answer", i5: "Today he is working from home", i6: "I'm usually get up at six." }).correct, 4);
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-02 marks energy words, adverb word order, adverbs of manner and play / do / go", () => {
+  const t = getHomeworkTemplate("general-a2-1-02");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 02");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [energy, place, manner, sports, fix, writing] = t.tasks;
+  assert.equal(markTask(energy, { i1: "e", i2: "d", i3: "f", i4: "b", i5: "a", i6: "c" }).correct, 6);
+  assert.equal(markTask(place, { i1: "Usually I go to bed late", i2: "She is always tired.", i3: "They work out hardly ever.", i4: "We do not eat out often", i5: "I never am late for work.", i6: "He swims twice a week" }).correct, 4, "they hardly ever work out, I'm never late");
+  assert.equal(markTask(place, { i1: "I go to bed late. (usually)", i6: "He twice a week swims." }).correct, 0, "copied; wrong place");
+  assert.equal(markTask(manner, { "i1.0": "good", "i2.0": "Carefully", "i3.0": "hardly", "i4.0": "easily", "i5.0": "slowly", "i6.0": "badly" }).correct, 4, "well, hard");
+  assert.equal(markTask(sports, { "i1.0": "do", "i2.0": "play", "i3.0": "go", "i4.0": "play", "i5.0": "do", "i6.0": "play" }).correct, 4, "go windsurfing, do tai chi");
+  assert.equal(markTask(fix, { i1: "He drives well", i2: "I speak English good.", i3: "She works hard so she is tired", i4: "Usually I go by bus", i5: "I never go running", i6: "You looks tired today." }).correct, 4);
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

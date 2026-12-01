@@ -1,0 +1,440 @@
+{
+  "id": "general-a2-1-02",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 02",
+  "title": "Habits, Energy & Well-being",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-02-lesson",
+    "resource-speexify-general-a2-1-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "be full of energy · run out of energy · a morning person",
+      "example": "I run out of energy at about three."
+    },
+    {
+      "term": "work out · take a nap · slow down",
+      "example": "She works out on Mondays. I sometimes take a nap."
+    },
+    {
+      "term": "spend time outdoors · make time for yourself",
+      "example": "We spend time outdoors every Friday."
+    },
+    {
+      "term": "always · usually · normally · often · sometimes",
+      "example": "I usually walk to work. She's always busy."
+    },
+    {
+      "term": "occasionally · rarely · hardly ever · never",
+      "example": "I hardly ever drink coffee."
+    },
+    {
+      "term": "slowly · quietly · carefully · easily · badly",
+      "example": "He eats slowly. I learn easily."
+    },
+    {
+      "term": "well · fast · hard · late",
+      "example": "I speak English well. She works hard."
+    },
+    {
+      "term": "play table tennis · do karate · go cycling",
+      "example": "We go cycling every Friday."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Energy words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "make time for yourself"
+        },
+        {
+          "key": "b",
+          "label": "run out of energy"
+        },
+        {
+          "key": "c",
+          "label": "slow down"
+        },
+        {
+          "key": "d",
+          "label": "spend time outdoors"
+        },
+        {
+          "key": "e",
+          "label": "take a nap"
+        },
+        {
+          "key": "f",
+          "label": "work out"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Sleep for a bit.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Go to the park.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Go to the gym.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Feel very tired.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Do what you love.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Don't go so fast.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Put it in the right place",
+      "skill": "Word order",
+      "minutes": 6,
+      "instructions": "Write each sentence again with the word or phrase in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I go to bed late. (usually)",
+          "answer": [
+            "I usually go to bed late.",
+            "Usually, I go to bed late."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She's tired. (always)",
+          "answer": [
+            "She's always tired."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "They work out. (hardly ever)",
+          "answer": [
+            "They hardly ever work out."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "We don't eat out. (often)",
+          "answer": [
+            "We don't often eat out.",
+            "We don't eat out often."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I'm late for work. (never)",
+          "answer": [
+            "I'm never late for work."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "He swims. (twice a week)",
+          "answer": [
+            "He swims twice a week.",
+            "Twice a week, he swims."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "How do you do it?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Change the adjective to an adverb.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "You speak English really ___ . (good)",
+          "answers": [
+            [
+              "well"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "He always drives ___ . (careful)",
+          "answers": [
+            [
+              "carefully"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I work ___ every day. (hard)",
+          "answers": [
+            [
+              "hard"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She's clever, so she learns ___ . (easy)",
+          "answers": [
+            [
+              "easily"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Please walk ___ . I'm tired! (slow)",
+          "answers": [
+            [
+              "slowly"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We danced really ___ , but it was fun! (bad)",
+          "answers": [
+            [
+              "badly"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "play, do or go?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Write play, do or go. Use each word twice.",
+      "type": "gaps",
+      "bank": [
+        "play",
+        "do",
+        "go"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ karate on Mondays.",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Do you want to ___ table tennis?",
+          "answers": [
+            [
+              "play"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "We ___ cycling every Friday.",
+          "answers": [
+            [
+              "go"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They often ___ volleyball on the beach.",
+          "answers": [
+            [
+              "play"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Let's ___ windsurfing in Dahab!",
+          "answers": [
+            [
+              "go"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My parents ___ tai chi in the park.",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "He drives good.",
+          "answer": [
+            "He drives well."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I speak well English.",
+          "answer": [
+            "I speak English well."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She works hardly, so she's tired.",
+          "answer": [
+            "She works hard, so she's tired."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I go usually by bus.",
+          "answer": [
+            "I usually go by bus.",
+            "Usually, I go by bus."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I don't never go running.",
+          "answer": [
+            "I never go running.",
+            "I don't ever go running."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You look tiredly today.",
+          "answer": [
+            "You look tired today.",
+            "Today, you look tired."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My energy and habits",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a post about your energy and habits.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My energy",
+          "hint": "I'm full of energy when … I run out of energy …"
+        },
+        {
+          "id": "p2",
+          "label": "How often?",
+          "hint": "I always / often / hardly ever … I … twice a week."
+        },
+        {
+          "id": "p3",
+          "label": "How?",
+          "hint": "I work / eat / sleep … (hard, quickly, well)"
+        },
+        {
+          "id": "p4",
+          "label": "One small change",
+          "hint": "I feel good after I … I'm going to …"
+        }
+      ],
+      "checklist": [
+        "three adverbs of frequency",
+        "three adverbs like slowly or well",
+        "one small change with going to"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "One small change",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about your energy, your habits and how you do things.",
+        "Try one small change for three days. Say what you did, and how you felt after it.",
+        "Ask two people: “How often do you…? What helps you feel good?” Say the answers in English.",
+        "Say: “I slept really WELL. I work quite HARD.” Make the last word strong. Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "Which small change are you going to continue? Why?"
+    }
+  ],
+  "minutes": 49
+}
