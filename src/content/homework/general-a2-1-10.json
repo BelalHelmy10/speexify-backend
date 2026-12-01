@@ -1,0 +1,461 @@
+{
+  "id": "general-a2-1-10",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 10",
+  "title": "Relationships & Boundaries",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-10-lesson",
+    "resource-speexify-general-a2-1-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a close friend · trust · respect",
+      "example": "Hana is a close friend. I trust her, and we respect each other."
+    },
+    {
+      "term": "argue · apologise",
+      "example": "We argued, but he apologised. We're friends again."
+    },
+    {
+      "term": "keep a secret · personal space · a boundary",
+      "example": "Sometimes I need personal space. My boundary: no work calls at night."
+    },
+    {
+      "term": "make plans · be free · cancel",
+      "example": "Are you free on Friday? I'm ill, so I have to cancel."
+    },
+    {
+      "term": "spend time with · go out · stay in",
+      "example": "I spend time with my cousins. I'm staying in tonight."
+    },
+    {
+      "term": "am / is / are + -ing (arrangements)",
+      "example": "I'm meeting Sara at six. What are you doing on Friday?"
+    },
+    {
+      "term": "Do you want me to…? · Shall I…? · I'll…",
+      "example": "Do you want me to call them? That's really kind of you. It's OK, thanks."
+    },
+    {
+      "term": "I'd love to, but I'm afraid I can't.",
+      "example": "Thank you for inviting me. I'd love to, but I'm afraid I can't. How about Sunday?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "People words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "apologise"
+        },
+        {
+          "key": "b",
+          "label": "argue"
+        },
+        {
+          "key": "c",
+          "label": "keep a secret"
+        },
+        {
+          "key": "d",
+          "label": "personal space"
+        },
+        {
+          "key": "e",
+          "label": "respect"
+        },
+        {
+          "key": "f",
+          "label": "trust"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Talk angrily.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Don't tell anyone!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "They're honest.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Say you're sorry.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Just for you.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Think of others.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Time together",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "cancel",
+        "close",
+        "free",
+        "make",
+        "spend",
+        "stay"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Nadia is a ___ friend. I know her very well.",
+          "answers": [
+            [
+              "close"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Are you ___ on Thursday evening, or are you busy?",
+          "answers": [
+            [
+              "free"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I like to ___ time with my cousins.",
+          "answers": [
+            [
+              "spend"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm tired, so I want to ___ in tonight.",
+          "answers": [
+            [
+              "stay"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Let's ___ plans for the weekend!",
+          "answers": [
+            [
+              "make"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I'm ill. I'm sorry, but I need to ___ our dinner.",
+          "answers": [
+            [
+              "cancel"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "We're meeting at six",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write am, is or are (or the negative) + -ing. In 4 and 5, write one word.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ dinner with my parents on Friday. (have)",
+          "answers": [
+            [
+              "are having",
+              "'re having"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My sister ___ Ali at six. (meet)",
+          "answers": [
+            [
+              "is meeting",
+              "'s meeting"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "He ___ tomorrow. It's his day off. (not / work)",
+          "answers": [
+            [
+              "isn't working",
+              "'s not working"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What time ___ your friends coming tonight?",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“Are you ___ anything on Sunday?” “No, I'm free.” (do)",
+          "answers": [
+            [
+              "doing"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My cousins ___ tonight. They're ill. (not / come)",
+          "answers": [
+            [
+              "aren't coming"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Arrangement, plan or offer?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Choose and write the correct words.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ Omar at one. We booked a table. (am meeting / meet)",
+          "answers": [
+            [
+              "am meeting",
+              "'m meeting"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "That bag is very heavy. I ___ you! (am helping / will help)",
+          "answers": [
+            [
+              "will help",
+              "'ll help"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "One day, I ___ a small boat. (am buying / am going to buy)",
+          "answers": [
+            [
+              "am going to buy",
+              "'m going to buy"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Please be quiet. The baby ___ . (is sleeping / will sleep)",
+          "answers": [
+            [
+              "is sleeping",
+              "'s sleeping"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Do you want ___ you? (me to help / that I help)",
+          "answers": [
+            [
+              "me to help"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "What ___ on Friday night? (are you doing / you are doing)",
+          "answers": [
+            [
+              "are you doing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I meeting my cousin tonight.",
+          "answer": [
+            "I'm meeting my cousin tonight.",
+            "I'm going to meet my cousin tonight."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "What you are doing on Friday?",
+          "answer": [
+            "What are you doing on Friday?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She not coming to the party.",
+          "answer": [
+            "She isn't coming to the party.",
+            "She's not coming to the party."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'd love to come, but I afraid I can't.",
+          "answer": [
+            "I'd love to come, but I'm afraid I can't."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Do you want that I call them?",
+          "answer": [
+            "Do you want me to call them?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Thank you for invite me.",
+          "answer": [
+            "Thank you for inviting me."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A kind reply",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "A friend asks you to visit them this weekend, but you have plans. Write a kind reply.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Be kind",
+          "hint": "Hi …! Thank you for inviting me. It sounds …"
+        },
+        {
+          "id": "p2",
+          "label": "Say no",
+          "hint": "I'd love to come, but I'm afraid I can't."
+        },
+        {
+          "id": "p3",
+          "label": "Your arrangements",
+          "hint": "On Friday, I'm …ing … On Saturday, we're …ing …"
+        },
+        {
+          "id": "p4",
+          "label": "Another idea",
+          "hint": "How about …? Are you doing anything …? Do you want me to …?"
+        }
+      ],
+      "checklist": [
+        "two or three arrangements with -ing",
+        "a kind no and a short reason",
+        "another day or idea"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My people, my plans",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about the people in your life, your plans with them, and one boundary.",
+        "Look at your plans for next week. Say three arrangements: I'm … / We're … + -ing.",
+        "Say a kind no to these three things: a late work call, a visit tonight, and a very personal question.",
+        "Say: “Let's go for a coffee. Do you want to see a film?” Join the words, and send your recording."
+      ],
+      "checklist": [],
+      "reflection": "Which boundary is important to you? How can you explain it kindly?"
+    }
+  ],
+  "minutes": 49
+}
