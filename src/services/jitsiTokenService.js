@@ -32,6 +32,21 @@ export function buildClassroomRoomName(sessionId, { secret = JITSI_APP_SECRET } 
   return `speexify-${digest}`;
 }
 
+/**
+ * A separate room that carries only a shared screen, for lessons with more
+ * than one viewer: the presenter uploads once and the video server sends it
+ * to everyone. Different input to the HMAC, so neither name reveals the other.
+ */
+export function buildScreenRoomName(sessionId, { secret = JITSI_APP_SECRET } = {}) {
+  if (!secret) return null;
+  const digest = crypto
+    .createHmac("sha256", secret)
+    .update(`speexify-screen-room:${sessionId}`)
+    .digest("hex")
+    .slice(0, 32);
+  return `speexify-${digest}`;
+}
+
 export function signJitsiToken(
   { room, user, moderator },
   {

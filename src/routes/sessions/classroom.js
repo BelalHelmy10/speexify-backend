@@ -3,6 +3,7 @@
 
 import { Router, prisma, requireAuth, logger } from "./_shared.js";
 import { consumeRateLimit } from "../../services/rateLimitService.js";
+import { revokeVideoAccess } from "../../services/videoAccessRevocation.js";
 import { recordClassroomSignal } from "../../services/classroomMonitorService.js";
 import {
     parseSessionResources,
@@ -164,6 +165,9 @@ function sanitizeModerationPatch(moderation) {
     if (moderation.lobbyEnabled !== undefined) {
         next.lobbyEnabled = Boolean(moderation.lobbyEnabled);
     }
+    if (moderation.learnerScreenShare !== undefined) {
+        next.learnerScreenShare = Boolean(moderation.learnerScreenShare);
+    }
 
     if (!Object.keys(next).length) return null;
 
@@ -207,6 +211,13 @@ const CLASSROOM_CLIENT_EVENT_NAMES = new Set([
     "conference_left",
     "camera_recovered",
     "microphone_recovered",
+    "start_unmuted",
+    // Interruptions the call recovers from by itself. They are logged to
+    // measure how often and for how long, and are not failures.
+    "media_path_failed",
+    "media_interrupted",
+    "media_restored",
+    "call_rejoining",
 ]);
 
 function sanitizeClassroomClientEvent(input) {
@@ -1874,6 +1885,8 @@ router.post("/sessions/:id/lobby/deny", requireAuth, async (req, res) => {
             userId: learnerId,
             status: CLASSROOM_LOBBY_STATUS.DENIED,
         });
+        // Not awaited: the teacher should not wait for the video server.
+        void revokeVideoAccess({ sessionId, userId: learnerId });
         const waiting = await listWaitingLobbyEntries(prisma, sessionId);
 
         return res.json({

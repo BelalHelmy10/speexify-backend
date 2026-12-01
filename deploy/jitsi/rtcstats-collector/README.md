@@ -12,7 +12,9 @@ What is stored (in `/opt/speexify-rtcstats/data` on the video host):
   display name, Jitsi endpoint id, browser, minutes, P2P or bridge, median
   received and sent resolution and frame rate, share of time HD / low
   resolution, share of time limited by CPU or bandwidth, packet loss
-  (median and p95), round-trip time (median and p95), and relay use.
+  (median and p95), audible audio gaps (`concealedPct`: the share of audio the
+  browser had to invent, excluding silence; median and p95), round-trip time
+  (median and p95), and relay use.
 - `samples/YYYY-MM-DD/<statsSessionId>.jsonl`: the 10-second samples behind
   each summary.
 
@@ -28,9 +30,18 @@ ssh speexify-video docker exec speexify-rtcstats node report.mjs --days 30
 ssh speexify-video docker exec speexify-rtcstats node report.mjs --json
 ```
 
+The first lines show **how many lessons had someone join again**, the number
+to watch after a release. It counts only lessons with two or more people, and
+only joins after the second person arrived. People are matched by display
+name. A join by choice, such as changing device, also counts.
+
+Turning rtcstats on also makes Jitsi raise `peerConnectionFailure` in the
+classroom page. Treat it as an interruption, never as the end of the call
+(see `docs/classroom-quality.md` in the frontend repository).
+
 A participant is flagged when, for example, more than 30% of the time they
 received video below 360p, their camera encoder was CPU-limited or
-bandwidth-limited more than 20% of the time, p95 packet loss was above 5%,
+bandwidth-limited more than 20% of the time, p95 packet loss was above 5%, p95 audio gaps were above 5%,
 p95 delay was above 400 ms, or received video ran below 12 fps. Many
 CPU-limited learners would justify moving VP9 ahead of AV1 in the codec
 order (audit item M7).

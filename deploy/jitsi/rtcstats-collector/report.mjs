@@ -8,6 +8,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { summarizeRejoins } from "./stats.mjs";
 
 const DATA_DIR = process.env.DATA_DIR || "/data";
 const args = process.argv.slice(2);
@@ -28,6 +29,7 @@ function problemsFor(row) {
   if (row.cpuLimitedPct !== null && row.cpuLimitedPct > 20) problems.push(`CPU-limited ${row.cpuLimitedPct}%`);
   if (row.bandwidthLimitedPct !== null && row.bandwidthLimitedPct > 20) problems.push(`bandwidth-limited ${row.bandwidthLimitedPct}%`);
   if (row.lossPctP95 !== null && row.lossPctP95 > 5) problems.push(`packet loss p95 ${row.lossPctP95}%`);
+  if (Number.isFinite(row.concealedPctP95) && row.concealedPctP95 > 5) problems.push(`broken audio p95 ${row.concealedPctP95}%`);
   if (row.rttMsP95 !== null && row.rttMsP95 > 400) problems.push(`delay p95 ${row.rttMsP95}ms`);
   if (row.recvFpsMedian !== null && row.recvFpsMedian < 12) problems.push(`choppy ${row.recvFpsMedian} fps`);
   return problems;
@@ -43,7 +45,11 @@ if (asJson) {
     byMeeting.get(key).push(row);
   }
   const flagged = rows.filter((row) => problemsFor(row).length).length;
-  console.log(`Classroom video quality, last ${days} day(s): ${byMeeting.size} call(s), ${rows.length} participant session(s), ${flagged} flagged\n`);
+  console.log(`Classroom video quality, last ${days} day(s): ${byMeeting.size} call(s), ${rows.length} participant session(s), ${flagged} flagged`);
+  const rejoins = summarizeRejoins(rows.filter((row) => /^speexify-[0-9a-f]{32}$/.test(String(row.meeting || row.confName || "").split("@")[0])));
+  console.log(rejoins.lessons
+    ? `Lessons where someone had to join again: ${rejoins.lessonsWithRejoin} of ${rejoins.lessons} (${rejoins.rejoins} rejoins)\n`
+    : "No lessons with two or more people yet\n");
   for (const [meeting, participants] of [...byMeeting].sort((a, b) => Date.parse(b[1][0].startedAt) - Date.parse(a[1][0].startedAt))) {
     console.log(`${participants[0].startedAt.slice(0, 16).replace("T", " ")} UTC  ${meeting.split("@")[0]}`);
     for (const row of participants) {

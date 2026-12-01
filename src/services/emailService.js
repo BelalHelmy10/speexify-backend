@@ -387,15 +387,30 @@ function normalizeProviderRecipients(value) {
   return normalizeRecipients(value).map((recipient) => recipient.email);
 }
 
+// A bounce or complaint is the last word on an email. Resend may deliver its
+// events more than once and out of order, so a late "sent" or "delivered"
+// must not hide one.
+const FINAL_DELIVERY_STATUSES = new Set(["BOUNCED", "COMPLAINED"]);
+
+function isLateDeliveryEvent(delivery, nextStatus, eventAt) {
+  if (FINAL_DELIVERY_STATUSES.has(delivery.status) && !FINAL_DELIVERY_STATUSES.has(nextStatus)) return true;
+  const lastAt = delivery.providerEventAt ? new Date(delivery.providerEventAt).getTime() : NaN;
+  const thisAt = eventAt ? new Date(eventAt).getTime() : NaN;
+  return !FINAL_DELIVERY_STATUSES.has(nextStatus) && thisAt < lastAt;
+}
+
 /**
  * Apply a signed provider event to the durable delivery ledger. Bounce and
  * complaint events permanently suppress the address so later retries cannot
  * keep damaging sender reputation.
+ *
+ * Resend's payload has no id of its own; `eventId` is the signed `svix-id`
+ * header, which stays the same when an event is sent again.
  */
-export async function recordResendWebhookEvent(event = {}) {
+export async function recordResendWebhookEvent(event = {}, { eventId: deliveredEventId = null } = {}) {
   const type = String(event.type || "").toLowerCase();
   const data = event.data && typeof event.data === "object" ? event.data : {};
-  const eventId = String(event.id || "").trim() || null;
+  const eventId = String(deliveredEventId || event.id || "").trim() || null;
   const providerMessageId = String(data.email_id || data.id || "").trim() || null;
   const recipient = normalizeProviderRecipients(data.to || data.recipient || [])[0] || null;
   const eventAt = event.created_at || data.created_at || null;
@@ -404,7 +419,13 @@ export async function recordResendWebhookEvent(event = {}) {
     return { handled: false, reason: "missing_provider_event_identity" };
   }
 
-  if (eventId && prisma.notificationDelivery) {
+  const isBounce = type.includes("bounced");
+  const isComplaint = type.includes("complained") || type.includes("complaint");
+
+  // Every write below is safe to repeat. A repeated bounce or complaint still
+  // runs them, in case the first attempt failed halfway; only the alert is
+  // left out (see below).
+  if (eventId && prisma.notificationDelivery && !isBounce && !isComplaint) {
     const duplicate = await prisma.notificationDelivery.findFirst({
       where: { providerEventId: eventId },
       select: { id: true },
@@ -424,13 +445,11 @@ export async function recordResendWebhookEvent(event = {}) {
         })
       : null;
 
-  const isBounce = type.includes("bounced");
-  const isComplaint = type.includes("complained") || type.includes("complaint");
   const isDelivered = type.includes("delivered") || type.endsWith(".sent");
   const isFailed = type.includes("failed");
   const nextStatus = isBounce ? "BOUNCED" : isComplaint ? "COMPLAINED" : isFailed ? "FAILED" : isDelivered ? "SENT" : null;
 
-  if (delivery && nextStatus) {
+  if (delivery && nextStatus && !isLateDeliveryEvent(delivery, nextStatus, eventAt)) {
     await prisma.notificationDelivery.update({
       where: { id: delivery.id },
       data: {
@@ -450,6 +469,9 @@ export async function recordResendWebhookEvent(event = {}) {
   }
 
   if ((isBounce || isComplaint) && recipient && prisma.emailSuppression) {
+    const alreadyRecorded = eventId
+      ? await prisma.emailSuppression.findFirst({ where: { providerEventId: eventId }, select: { id: true } })
+      : null;
     await prisma.emailSuppression.upsert({
       where: { email: recipient },
       update: {
@@ -466,6 +488,7 @@ export async function recordResendWebhookEvent(event = {}) {
         lastEventAt: eventAt ? new Date(eventAt) : new Date(),
       },
     });
+    if (alreadyRecorded) return { handled: true, duplicate: true, deliveryId: delivery?.id || null, status: nextStatus };
     recordBusinessMetric("email", isComplaint ? "complained" : "bounced");
     void notifyOperationalAlert({
       key: isComplaint ? "email-complaint" : "email-bounce",

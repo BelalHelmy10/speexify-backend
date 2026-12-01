@@ -62,6 +62,23 @@ export function sampleFromStats(stats, previousCounters = {}) {
     }
   }
 
+  // Audio the browser had to invent because packets were missing or late.
+  // This is what people hear as robotic or cut-off speech. Filling in
+  // silence is not audible, so it is left out.
+  let concealed = 0;
+  let played = 0;
+  for (const r of inboundAudio) {
+    const total = num(r.totalSamplesReceived);
+    if (total === null) continue;
+    const audible = Math.max(0, (num(r.concealedSamples) ?? 0) - (num(r.silentConcealedSamples) ?? 0));
+    counters[r.id] = { ...counters[r.id], audioConcealed: audible, audioTotal: total };
+    const prev = previousCounters[r.id];
+    if (prev && Number.isFinite(prev.audioTotal) && total > prev.audioTotal) {
+      concealed += Math.max(0, audible - prev.audioConcealed);
+      played += total - prev.audioTotal;
+    }
+  }
+
   const localCandidate = pair ? stats[pair.localCandidateId] : null;
   return {
     sample: {
@@ -73,6 +90,7 @@ export function sampleFromStats(stats, previousCounters = {}) {
       rttMs: pair && num(pair.currentRoundTripTime) !== null ? Math.round(pair.currentRoundTripTime * 1000) : null,
       outgoingKbps: pair && num(pair.availableOutgoingBitrate) !== null ? Math.round(pair.availableOutgoingBitrate / 1000) : null,
       lossPct: received + lost > 0 ? Math.round((lost / (received + lost)) * 1000) / 10 : null,
+      concealedPct: played > 0 ? Math.round((concealed / played) * 1000) / 10 : null,
       relay: localCandidate ? localCandidate.candidateType === "relay" : null,
     },
     counters,
@@ -115,10 +133,55 @@ export function summarizeSamples(samples) {
     bandwidthLimitedPct: share(limited, (s) => s.limitation === "bandwidth"),
     lossPctMedian: median(samples.map((s) => s.lossPct)),
     lossPctP95: percentile(samples.map((s) => s.lossPct), 95),
+    // Samples recorded before this was measured have no value.
+    concealedPctMedian: median(samples.map((s) => s.concealedPct ?? null)),
+    concealedPctP95: percentile(samples.map((s) => s.concealedPct ?? null), 95),
     rttMsMedian: median(samples.map((s) => s.rttMs)),
     rttMsP95: percentile(samples.map((s) => s.rttMs), 95),
     relayPct: share(samples.filter((s) => s.relay !== null), (s) => s.relay === true),
   };
+}
+
+/**
+ * How often people had to join a lesson's call again: the clearest sign, in
+ * this data, that a call felt broken. Only lessons with two or more people
+ * count, and only joins after the second person first arrived; someone who
+ * comes early, leaves and returns before anyone else has not been cut off.
+ * People are matched by display name, so a shared name can hide or add one.
+ */
+export function summarizeRejoins(rows) {
+  const lessons = new Map();
+  for (const row of rows || []) {
+    const room = String(row?.meeting || row?.confName || "").split("@")[0];
+    const start = Date.parse(row?.startedAt);
+    const person = row?.displayName || row?.endpointId;
+    if (!room || !person || !Number.isFinite(start)) continue;
+    const key = `${room}|${new Date(start).toISOString().slice(0, 10)}`;
+    if (!lessons.has(key)) lessons.set(key, []);
+    lessons.get(key).push({ person, start });
+  }
+
+  const result = { lessons: 0, lessonsWithRejoin: 0, rejoins: 0, rejoinsByLesson: {} };
+  for (const [key, joins] of lessons) {
+    joins.sort((a, b) => a.start - b.start);
+    const seen = new Set();
+    let together = false;
+    let rejoins = 0;
+    for (const { person } of joins) {
+      if (seen.has(person)) {
+        if (together) rejoins += 1;
+      } else {
+        seen.add(person);
+        together = seen.size >= 2;
+      }
+    }
+    if (!together) continue;
+    result.lessons += 1;
+    result.rejoins += rejoins;
+    if (rejoins) result.lessonsWithRejoin += 1;
+    result.rejoinsByLesson[key.split("|")[0]] = (result.rejoinsByLesson[key.split("|")[0]] || 0) + rejoins;
+  }
+  return result;
 }
 
 /** Only identity fields useful for a quality report are kept. */

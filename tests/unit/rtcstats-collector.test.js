@@ -4,6 +4,7 @@ import {
   applyStatsDelta,
   pickIdentity,
   sampleFromStats,
+  summarizeRejoins,
   summarizeSamples,
 } from "../../deploy/jitsi/rtcstats-collector/stats.mjs";
 
@@ -48,8 +49,51 @@ test("a sample reports what was seen, sent, limited and lost", () => {
     rttMs: 82,
     outgoingKbps: 2400,
     lossPct: 10,
+    concealedPct: null,
     relay: true,
   });
+});
+
+test("audible audio gaps are measured per sample, ignoring filled-in silence", () => {
+  const audio = (values) => ({ IA1: { id: "IA1", type: "inbound-rtp", kind: "audio", packetsReceived: 100, packetsLost: 0, ...values } });
+  const first = sampleFromStats(audio({ totalSamplesReceived: 480000, concealedSamples: 5000, silentConcealedSamples: 1000 }));
+  assert.equal(first.sample.concealedPct, null); // nothing to compare with yet
+  const second = sampleFromStats(
+    audio({ totalSamplesReceived: 960000, concealedSamples: 53000, silentConcealedSamples: 1000 }),
+    first.counters
+  );
+  assert.equal(second.sample.concealedPct, 10);
+  // A new connection restarts its counters; that is not a gap.
+  const restarted = sampleFromStats(
+    audio({ totalSamplesReceived: 48000, concealedSamples: 100, silentConcealedSamples: 0 }),
+    second.counters
+  );
+  assert.equal(restarted.sample.concealedPct, null);
+
+  const summary = summarizeSamples([first.sample, second.sample, restarted.sample]);
+  assert.equal(summary.concealedPctP95, 10);
+  // Samples saved before this was measured.
+  assert.equal(summarizeSamples([{ recvHeight: 720 }]).concealedPctMedian, null);
+});
+
+test("rejoins count only once a lesson has two people, and only for lessons with two", () => {
+  const join = (meeting, displayName, time) => ({ meeting, displayName, startedAt: `2026-11-30T${time}:00Z` });
+  const result = summarizeRejoins([
+    // The teacher came early, left and returned before the learner: not a drop.
+    join("speexify-a@muc", "Teacher", "10:00"), join("speexify-a@muc", "Teacher", "10:20"), join("speexify-a@muc", "Learner", "10:25"),
+    // Both joined again during the lesson (listed out of order).
+    join("speexify-b", "Learner", "11:21"), join("speexify-b", "Teacher", "11:00"), join("speexify-b", "Learner", "11:01"), join("speexify-b", "Teacher", "11:20"),
+    // Alone: not a lesson.
+    join("speexify-c", "Teacher", "12:00"), join("speexify-c", "Teacher", "12:05"),
+    { meeting: "speexify-d" }, null,
+  ]);
+  assert.deepEqual(result, {
+    lessons: 2,
+    lessonsWithRejoin: 1,
+    rejoins: 2,
+    rejoinsByLesson: { "speexify-a": 0, "speexify-b": 2 },
+  });
+  assert.deepEqual(summarizeRejoins([]), { lessons: 0, lessonsWithRejoin: 0, rejoins: 0, rejoinsByLesson: {} });
 });
 
 test("summaries show how often video was HD, low, or CPU/bandwidth limited", () => {

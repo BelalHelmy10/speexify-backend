@@ -76,7 +76,7 @@ router.post("/resend", async (req, res) => {
     const event = req.body && typeof req.body === "object"
       ? req.body
       : JSON.parse(Buffer.from(rawBody || "").toString("utf8"));
-    const result = await recordResendWebhookEvent(event);
+    const result = await recordResendWebhookEvent(event, { eventId: req.get("svix-id") });
     return res.status(200).json({ received: true, ...result });
   } catch (error) {
     logger.error({ err: error }, "Resend webhook processing failed");

@@ -305,7 +305,10 @@ export function verifyWebhookHMAC(body, hmac) {
     .update(concatenated)
     .digest("hex");
 
-  const isValid = calculated === hmac;
+  // Constant time, so timing cannot reveal how much of a guess was right.
+  const expected = Buffer.from(calculated);
+  const received = Buffer.from(typeof hmac === "string" ? hmac : "");
+  const isValid = expected.length === received.length && crypto.timingSafeEqual(expected, received);
 
   if (!isValid) {
     logger.warn(

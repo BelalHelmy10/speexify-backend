@@ -64,6 +64,18 @@ test("classroom connection telemetry accepts members and rejects outsiders", asy
       .send({ ...payload, event: "connection_failed", details: { reason: "peer_connection_failure" } });
     assert.equal(teacher.statusCode, 200);
 
+    // An interruption the call recovers from must not mark the person as
+    // failed (or change their state at all) in the live classroom monitor.
+    const writesBefore = writes.length;
+    for (const event of ["media_path_failed", "media_interrupted", "media_restored", "call_rejoining"]) {
+      const response = await request(app)
+        .post("/sessions/42/classroom-event")
+        .set("x-test-user", "10")
+        .send({ ...payload, event, sequence: 5 });
+      assert.equal(response.statusCode, 200, event);
+    }
+    assert.equal(writes.length, writesBefore);
+
     const outsider = await request(app)
       .post("/sessions/42/classroom-event")
       .set("x-test-user", "30")

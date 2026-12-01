@@ -478,6 +478,10 @@ export async function beginPaymobWebhookReconciliation({
         last_error = NULL,
         updated_at = NOW()
     WHERE id = ${Number(existing.id)}
+      -- Unchanged since it was read: if two retries arrive together, one
+      -- claims the event and the other sees that it is in progress.
+      AND attempt_count = ${Number(existing.attempt_count)}
+      AND event_status = ${existingStatus}
     RETURNING id, attempt_count
   `;
 

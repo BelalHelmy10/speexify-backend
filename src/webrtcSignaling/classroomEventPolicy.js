@@ -91,6 +91,16 @@ export function stampClassroomEvent(event, sender) {
     stamped.role = role;
   }
 
+  // A hand belongs to the sender; only the teacher may lower someone else's.
+  if (event.type === "RAISE_HAND") {
+    stamped.userName = typeof event.userName === "string" ? event.userName.slice(0, 120) : "";
+    if (event.targetUserId !== undefined) {
+      const target = parsePositiveId(event.targetUserId);
+      if (!target || event.isRaised || !isPrivilegedClassroomRole(role)) return null;
+      stamped.targetUserId = target;
+    }
+  }
+
   // Screen-share status (older clients still broadcast it) and join/leave
   // notices are about the sender; never let a client describe someone else.
   if (event.type === "SCREEN_SHARE") {

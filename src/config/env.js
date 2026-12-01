@@ -113,6 +113,10 @@ export const JITSI_APP_SECRET = readSecretEnv("JITSI_APP_SECRET");
 if (JITSI_APP_SECRET) {
   requireProductionSecret("JITSI_APP_SECRET", JITSI_APP_SECRET);
 }
+// Optional: where the video server accepts signed removal requests, for
+// example https://meet.speexify.com/speexify-access/remove. Set it only after
+// deploy/jitsi/access-control is installed there.
+export const JITSI_ACCESS_URL = (process.env.JITSI_ACCESS_URL || "").trim();
 export const JITSI_TOKEN_TTL_SECONDS = parsePositiveIntEnv("JITSI_TOKEN_TTL_SECONDS", 2 * 60 * 60);
 
 // Classroom screen sharing goes browser to browser. STUN finds a direct

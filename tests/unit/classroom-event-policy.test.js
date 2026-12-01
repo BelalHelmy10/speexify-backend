@@ -141,3 +141,16 @@ test("screen-share and join/leave notices describe only their real sender", () =
   );
   assert.equal(teacherNotice.role, "teacher");
 });
+
+test("only the teacher can lower someone else's hand", () => {
+  const teacher = { userId: 2, role: "teacher" };
+  const lower = { type: "RAISE_HAND", isRaised: false, userName: "Sara", targetUserId: 7 };
+  assert.equal(stampClassroomEvent(lower, { userId: 11, role: "learner" }), null);
+  assert.equal(stampClassroomEvent(lower, teacher).targetUserId, 7);
+  assert.equal(stampClassroomEvent({ ...lower, isRaised: true }, teacher), null, "nobody raises a hand for someone else");
+  assert.equal(stampClassroomEvent({ ...lower, targetUserId: "x" }, teacher), null);
+
+  const own = stampClassroomEvent({ type: "RAISE_HAND", isRaised: true, userName: "y".repeat(300) }, { userId: 11, role: "learner" });
+  assert.equal(own._from.userId, 11);
+  assert.equal(own.userName.length, 120);
+});

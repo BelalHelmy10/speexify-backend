@@ -2,7 +2,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
 import { buildIceServers } from "../../src/services/iceServers.js";
-import { createIceServersHandler } from "../../src/routes/sessions/screenShare.js";
+import { createIceServersHandler, createScreenRoomHandler } from "../../src/routes/sessions/screenShare.js";
+import { buildClassroomRoomName, buildScreenRoomName } from "../../src/services/jitsiTokenService.js";
 
 const STUN = ["stun:stun.example.test:3478"];
 
@@ -61,4 +62,38 @@ test("only classroom members get ICE servers", async () => {
   const denied = fakeRes();
   await handler({ params: { id: "42" }, viewUserId: 11, user: { id: 11 } }, denied);
   assert.equal(denied.statusCode, 403);
+});
+
+test("the shared screen has its own unguessable room, and only admitted members get a token", async () => {
+  const secret = "z".repeat(48);
+  assert.notEqual(buildScreenRoomName(42, { secret }), buildClassroomRoomName(42, { secret }));
+  assert.match(buildScreenRoomName(42, { secret }), /^speexify-[0-9a-f]{32}$/);
+
+  const signed = [];
+  const handlerFor = (allowed, roomName) => createScreenRoomHandler({
+    authorize: async () => (allowed
+      ? { allowed, sessionId: 42, userId: 7, role: "teacher" }
+      : { allowed, reason: "classroom_admission_required" }),
+    prismaClient: { user: { findUnique: async () => ({ name: "Mona" }) } },
+    roomNameFor: () => roomName,
+    signToken: (claims) => { signed.push(claims); return "token"; },
+    domain: () => "video.test",
+  });
+  const call = async (handler) => {
+    const res = fakeRes();
+    await handler({ params: { id: "42" }, user: { id: 7 } }, res);
+    return res;
+  };
+
+  const refused = await call(handlerFor(false, "speexify-x"));
+  assert.equal(refused.statusCode, 403);
+  assert.equal(signed.length, 0);
+
+  const unsupported = await call(handlerFor(true, null));
+  assert.deepEqual(unsupported.body, { enabled: false });
+
+  const given = await call(handlerFor(true, "speexify-x"));
+  assert.deepEqual(given.body, { enabled: true, domain: "video.test", roomName: "speexify-x", jwt: "token" });
+  assert.equal(given.headers["Cache-Control"], "no-store");
+  assert.deepEqual(signed, [{ room: "speexify-x", user: { id: 7, name: "Mona" }, moderator: false }]);
 });
