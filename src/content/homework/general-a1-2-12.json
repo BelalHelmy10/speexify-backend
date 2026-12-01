@@ -1,0 +1,464 @@
+{
+  "id": "general-a1-2-12",
+  "version": 1,
+  "topic": "Speexify General · A1.2 · Unit 12",
+  "title": "A Better Day in My Community",
+  "level": "A1",
+  "resourceIds": [
+    "resource-speexify-general-a1-2-12-lesson",
+    "resource-speexify-general-a1-2-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a neighbour · rubbish · a bin · recycling",
+      "example": "We need more bins in the park."
+    },
+    {
+      "term": "a volunteer · a community centre · a playground · a charity",
+      "example": "She's a volunteer at a hospital."
+    },
+    {
+      "term": "plant trees · clean up a beach · serve food · visit older people",
+      "example": "I'd like to plant trees in my street."
+    },
+    {
+      "term": "clean up · pick up · look after · give up",
+      "example": "Pick up your rubbish, please!"
+    },
+    {
+      "term": "turn off · look up · help out · sign up",
+      "example": "Can you help out on Friday?"
+    },
+    {
+      "term": "going to for a plan",
+      "example": "We're going to clean the park on Saturday."
+    },
+    {
+      "term": "will / won't for offers, promises and predictions",
+      "example": "I'll help! I won't be late. It will look great."
+    },
+    {
+      "term": "Let's… · Why don't we…? · We could… · How about …ing?",
+      "example": "How about planting some trees?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "In my community",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "bin"
+        },
+        {
+          "key": "b",
+          "label": "charity"
+        },
+        {
+          "key": "c",
+          "label": "playground"
+        },
+        {
+          "key": "d",
+          "label": "recycling"
+        },
+        {
+          "key": "e",
+          "label": "rubbish"
+        },
+        {
+          "key": "f",
+          "label": "volunteer"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Bags of it!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Helps for free.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Put it in here.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Kids play here.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Use it again.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It helps people.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "up, after or off?",
+      "skill": "Phrasal verbs",
+      "minutes": 5,
+      "instructions": "Write up, after or off.",
+      "type": "gaps",
+      "bank": [
+        "up",
+        "after",
+        "off"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Please pick ___ your rubbish.",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Can you look ___ my cat this weekend?",
+          "answers": [
+            [
+              "after"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Turn ___ the lights when you leave.",
+          "answers": [
+            [
+              "off"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Let's clean ___ the beach on Saturday.",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I didn't know the word, so I looked it ___ .",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Don't give ___ ! You can do it.",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "will, won't or going to?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write will, won't or going to.",
+      "type": "gaps",
+      "bank": [
+        "will",
+        "won't",
+        "going to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We're ___ plant trees next month. It's all planned.",
+          "answers": [
+            [
+              "going to"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“This bag is heavy.” “Don't worry, I ___ carry it.”",
+          "answers": [
+            [
+              "will",
+              "'ll"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I promise I ___ be late tomorrow.",
+          "answers": [
+            [
+              "won't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Next year the city is ___ open a new park.",
+          "answers": [
+            [
+              "going to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Take an umbrella. I think it ___ rain.",
+          "answers": [
+            [
+              "will"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Don't worry, it ___ take long. Only ten minutes.",
+          "answers": [
+            [
+              "won't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Let's do it!",
+      "skill": "Suggestions",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "Let's",
+        "about",
+        "could",
+        "don't",
+        "idea",
+        "sure"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“___ clean the park on Saturday!”",
+          "answers": [
+            [
+              "Let's"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“We ___ ask the neighbours for help.”",
+          "answers": [
+            [
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“Why ___ we start a book corner?”",
+          "answers": [
+            [
+              "don't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“How ___ planting some trees?”",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“Let's meet at nine.” “Good ___ !”",
+          "answers": [
+            [
+              "idea"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Let's do it on Friday.” “I'm not ___ . I work on Fridays.”",
+          "answers": [
+            [
+              "sure"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I will to help you.",
+          "answer": [
+            "I'll help you.",
+            "I will help you."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We going to clean the park.",
+          "answer": [
+            "We're going to clean the park."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Don't worry, I help you.",
+          "answer": [
+            "Don't worry, I'll help you."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Why we don't plant trees?",
+          "answer": [
+            "Why don't we plant trees?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Please pick up it.",
+          "answer": [
+            "Please pick it up."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "How about plant some trees?",
+          "answer": [
+            "How about planting some trees?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A post for my neighbours",
+      "skill": "Writing",
+      "minutes": 10,
+      "instructions": "Write a post for your building or street group.",
+      "type": "writing",
+      "minWords": 40,
+      "maxWords": 80,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The problem",
+          "hint": "Hi everyone! In our street, there's …"
+        },
+        {
+          "id": "p2",
+          "label": "My idea",
+          "hint": "Why don't we …? We could …"
+        },
+        {
+          "id": "p3",
+          "label": "The plan",
+          "hint": "We're going to … on … at … I'll bring …"
+        },
+        {
+          "id": "p4",
+          "label": "Invite people",
+          "hint": "It will be … Please sign up / help out!"
+        }
+      ],
+      "checklist": [
+        "going to for the plan",
+        "I'll / I won't for offers and promises",
+        "Let's / Why don't we…? / We could…"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My community",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk about your neighbourhood for one minute: what you like, one problem and one idea to make it better.",
+        "Say your plan for a small project with going to, and two promises with I'll and I won't.",
+        "Say which volunteer job you'd like to do, and why.",
+        "Find a charity or a volunteer group near you and read about it in English. Then send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What small thing can you do for your community this month?"
+    }
+  ],
+  "minutes": 46
+}
