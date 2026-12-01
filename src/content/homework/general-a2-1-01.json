@@ -1,0 +1,466 @@
+{
+  "id": "general-a2-1-01",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 01",
+  "title": "Who I Am Becoming",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-01-lesson",
+    "resource-speexify-general-a2-1-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a career · an industry · the pay",
+      "example": "I work in the food industry. The pay is good."
+    },
+    {
+      "term": "have an interview · offer someone a job · sign a contract",
+      "example": "I had an interview, and they offered me the job."
+    },
+    {
+      "term": "change jobs · develop a business",
+      "example": "She changed jobs. Now she's developing her own business."
+    },
+    {
+      "term": "PA · factory worker · dancer · cleaner",
+      "example": "A PA helps a manager."
+    },
+    {
+      "term": "vet · tour guide · dentist · author",
+      "example": "It's a vet's job to help sick animals."
+    },
+    {
+      "term": "question word + helping verb + person + verb",
+      "example": "Why did she leave? Who do you work with?"
+    },
+    {
+      "term": "usually · at the moment · these days · this month",
+      "example": "I usually work in an office, but this month I'm working from home."
+    },
+    {
+      "term": "Really? · That sounds interesting. · What kind of…? · What about you?",
+      "example": "“I'm learning web design.” “Really? Why did you choose it?”"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Work words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "career"
+        },
+        {
+          "key": "b",
+          "label": "change jobs"
+        },
+        {
+          "key": "c",
+          "label": "have an interview"
+        },
+        {
+          "key": "d",
+          "label": "industry"
+        },
+        {
+          "key": "e",
+          "label": "offer a job"
+        },
+        {
+          "key": "f",
+          "label": "sign a contract"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Write your name.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Cars or food.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Years of work.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "“Work for us!”",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Leave and start.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Lots of questions.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Ask the question",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Use each word or phrase once.",
+      "type": "gaps",
+      "bank": [
+        "are",
+        "did",
+        "do",
+        "does",
+        "How long",
+        "What kind"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“___ of books do you read?” “Love stories.”",
+          "answers": [
+            [
+              "What kind"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“Where ___ your brother live?” “In Tanta.”",
+          "answers": [
+            [
+              "does"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“What time ___ you usually get up?” “At six.”",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“When ___ you start your job?” “Two years ago.”",
+          "answers": [
+            [
+              "did"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“What ___ you doing at the moment?” “I'm cooking.”",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“___ did you stay in Rome?” “Two weeks.”",
+          "answers": [
+            [
+              "How long"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Usually or now?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the verb in the present simple or present continuous.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I usually ___ lunch at home. (have)",
+          "answers": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Be quiet, please! The baby ___ . (sleep)",
+          "answers": [
+            [
+              "is sleeping",
+              "'s sleeping"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She ___ three languages. (speak)",
+          "answers": [
+            [
+              "speaks"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "This week, we ___ in a hotel. (stay)",
+          "answers": [
+            [
+              "are staying",
+              "'re staying"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I ___ the answer. It's 72! (know)",
+          "answers": [
+            [
+              "know"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "At the moment, they ___ for a new flat. (look)",
+          "answers": [
+            [
+              "are looking",
+              "'re looking"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "A new career",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "business",
+        "contract",
+        "industry",
+        "interview",
+        "offered",
+        "pay"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I have an ___ tomorrow. I really want this job!",
+          "answers": [
+            [
+              "interview"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "They ___ me a job, and I start next week.",
+          "answers": [
+            [
+              "offered"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Read the ___ before you sign it.",
+          "answers": [
+            [
+              "contract"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The ___ isn't very good, but I love the work.",
+          "answers": [
+            [
+              "pay"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "She left her job to develop her own ___ .",
+          "answers": [
+            [
+              "business"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Hotels and tour companies are part of the travel ___ .",
+          "answers": [
+            [
+              "industry"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Where you work?",
+          "answer": [
+            "Where do you work?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "What you are doing now?",
+          "answer": [
+            "What are you doing now?",
+            "What are you doing?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Does she works in a bank?",
+          "answer": [
+            "Does she work in a bank?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm knowing the answer.",
+          "answer": [
+            "I know the answer."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He working from home today.",
+          "answer": [
+            "He's working from home today.",
+            "Today, he's working from home."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm usually getting up at six.",
+          "answer": [
+            "I usually get up at six.",
+            "Usually, I get up at six."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Who I am becoming",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a post about you and what's changing in your life.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Before",
+          "hint": "Five years ago, I was … I worked / studied …"
+        },
+        {
+          "id": "p2",
+          "label": "Usually",
+          "hint": "I usually … I like … because …"
+        },
+        {
+          "id": "p3",
+          "label": "These days",
+          "hint": "At the moment, I'm … ing … I'm becoming more …"
+        },
+        {
+          "id": "p4",
+          "label": "Next",
+          "hint": "I want to … I'm going to … I hope to …"
+        }
+      ],
+      "checklist": [
+        "present simple for habits",
+        "present continuous for changes",
+        "three work or career words"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My story so far",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds: who you were, what you usually do, what's changing now, and what's next.",
+        "Say four questions. Make your voice go up for two yes / no questions and down for two Wh- questions.",
+        "Ask a friend or colleague about their career. Ask three more questions. Say the answers in English.",
+        "Listen to your voice note. Say your favourite part again. Then send your recording to your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What's one change in your life that you're happy about? Why?"
+    }
+  ],
+  "minutes": 49
+}
