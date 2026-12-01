@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const CEFR_LEVELS = [
+  "A0",
   "A1",
   "A1.1",
   "A1.2",
@@ -20,6 +21,19 @@ export const CEFR_LEVELS = [
   "C2.1",
   "C2.2",
 ];
+
+// Saved with a new test until a coach reviews it. It says a review is still to
+// come, so it must never be shown as the coach's feedback afterwards.
+export const AWAITING_REVIEW_FEEDBACK = {
+  live: "Your answers have been received. A coach will review your writing and complete a live speaking check before confirming your level.",
+  recorded: "Your answers and recording have been received. A coach will review your speaking and writing before confirming your level.",
+};
+
+/** Feedback written by a person, or null if it's only the automatic message. */
+export function coachFeedback(feedback) {
+  const text = typeof feedback === "string" ? feedback.trim() : "";
+  return text && !Object.values(AWAITING_REVIEW_FEEDBACK).includes(text) ? feedback : null;
+}
 
 const hasOwn = (value, key) =>
   Object.prototype.hasOwnProperty.call(value, key);
@@ -91,7 +105,8 @@ export function buildAssessmentReviewUpdateData({
   }
 
   if (hasOwn(review, "feedback")) {
-    data.feedback = review.feedback;
+    // The review form starts with the saved message, so drop the automatic one.
+    data.feedback = coachFeedback(review.feedback);
   }
 
   if (hasOwn(review, "meta")) {

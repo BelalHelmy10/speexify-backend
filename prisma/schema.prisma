@@ -38,6 +38,7 @@ model Package {
 
 model User {
   trialBookings TrialBooking[] @relation("TrialTrainer")
+  trialBookingsAsLearner TrialBooking[] @relation("TrialLearner")
   trialSlots    TrialSlot[]    @relation("TrialSlotTrainer")
   id                        Int                    @id @default(autoincrement())
   email                     String                 @unique
@@ -1166,12 +1167,17 @@ model TrialBooking {
   status      String @default("RESERVED")
   trainerId   Int?
   trainer     User? @relation("TrialTrainer", fields: [trainerId], references: [id], onDelete: Restrict)
+  // The learner's account, linked by an admin. It lets the trial's trainer
+  // write their placement report, so it's never set from the phone number alone.
+  learnerId   Int?
+  learner     User? @relation("TrialLearner", fields: [learnerId], references: [id], onDelete: SetNull)
   notes       String @default("")
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   invite      TrialInvite?
   @@index([slotId, status])
   @@index([trainerId, status])
+  @@index([learnerId])
   @@index([phone])
 }
 

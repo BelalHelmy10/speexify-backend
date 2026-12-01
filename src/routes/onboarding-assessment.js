@@ -7,7 +7,9 @@ import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { formatZodError } from "../middleware/validateRequest.js";
 import { logger } from "../lib/logger.js";
 import {
+  AWAITING_REVIEW_FEEDBACK,
   buildAssessmentReviewUpdateData,
+  coachFeedback,
   parseAssessmentReviewBody,
 } from "../services/assessmentReviewService.js";
 import { validatePlacementEvidence } from "../services/placementEvidence.js";
@@ -682,7 +684,8 @@ router.get("/me/assessment", requireAuth, async (req, res) => {
       orderBy: { createdAt: "desc" },
       select: { ...ASSESSMENT_RESPONSE_SELECT, text: true },
     });
-    res.json(row || null);
+    // Earlier reviews may have kept the automatic "a coach will review" message.
+    res.json(row?.status === "reviewed" ? { ...row, feedback: coachFeedback(row.feedback) } : row || null);
   } catch (e) {
     logger.error({ err: e }, "GET /api/me/assessment failed");
     res.status(500).json({ error: "Failed to load assessment" });
@@ -793,9 +796,7 @@ router.post("/me/assessment", requireAuth, async (req, res) => {
           status: "awaiting_review",
           score: objective.score,
           cefr: null,
-          feedback: evidence.speaking.mode === "live"
-            ? "Your answers have been received. A coach will review your writing and complete a live speaking check before confirming your level."
-            : "Your answers and recording have been received. A coach will review your speaking and writing before confirming your level.",
+          feedback: AWAITING_REVIEW_FEEDBACK[evidence.speaking.mode === "live" ? "live" : "recorded"],
           reviewMeta: safeMeta,
         },
         select: ASSESSMENT_RESPONSE_SELECT,

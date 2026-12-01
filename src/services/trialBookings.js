@@ -180,7 +180,31 @@ export function samePhone(a, b) {
   const tail = (value) => String(value || "").replace(/\D/g, "").slice(-10);
   return tail(a).length === 10 && tail(a) === tail(b);
 }
-export async function updateAdminBooking(id, data, db = prisma) {
+// Accounts an admin could link to this booking. A matching phone number only
+// puts an account first in the list: nobody has verified either number, so
+// the admin confirms who it is.
+export async function learnerMatches(id, q = "", db = prisma) {
+  const booking = await db.trialBooking.findUnique({ where: { id }, select: { phone: true } });
+  if (!booking) fail("BOOKING_NOT_FOUND", 404);
+  const select = { id: true, name: true, email: true, phone: true };
+  const active = { role: "learner", isDisabled: false, deletedAt: null };
+  const ending = String(booking.phone).replace(/\D/g, "").slice(-10);
+  const search = q.trim();
+  const [byPhone, bySearch] = await Promise.all([
+    ending.length === 10 ? db.user.findMany({ where: { ...active, phone: { endsWith: ending } }, select, take: 10 }) : [],
+    search.length >= 2
+      ? db.user.findMany({
+        where: { ...active, OR: ["name", "email", "phone"].map((field) => ({ [field]: { contains: search, mode: "insensitive" } })) },
+        select, orderBy: { name: "asc" }, take: 10,
+      })
+      : [],
+  ]);
+  return [...new Map([...byPhone, ...bySearch].map((u) => [u.id, u])).values()]
+    .map(({ phone, ...u }) => ({ ...u, samePhone: samePhone(phone, booking.phone) }))
+    .sort((a, b) => Number(b.samePhone) - Number(a.samePhone));
+}
+
+export async function updateAdminBooking(id, data, db = prisma, { actorId = null } = {}) {
   return mutateTrial(async (tx) => {
     const row = await tx.trialBooking.findUnique({ where: { id }, include: { slot: true } });
     if (!row) fail("BOOKING_NOT_FOUND", 404);
@@ -202,8 +226,18 @@ export async function updateAdminBooking(id, data, db = prisma) {
       const sessionConflict = sessions.some((s) => !sameLearner(s) && (s.endAt?.getTime() ?? s.startAt.getTime() + 3600000) + row.slot.bufferMin * 60000 > row.slot.startAt.getTime());
       if (conflict || sessionConflict) fail("TRAINER_CONFLICT");
     }
+    const learnerId = data.learnerId === undefined ? row.learnerId : data.learnerId;
+    if (learnerId && learnerId !== row.learnerId) {
+      const learner = await tx.user.findUnique({ where: { id: learnerId } });
+      if (!learner || learner.role !== "learner" || learner.isDisabled || learner.deletedAt) fail("INVALID_LEARNER", 400);
+    }
+    // This link lets the trainer write the learner's placement report, so each
+    // change is recorded together with the change itself.
+    if (data.learnerId !== undefined && (learnerId ?? null) !== (row.learnerId ?? null) && actorId) {
+      await tx.audit.create({ data: { actorId, action: learnerId ? "trial_learner_link" : "trial_learner_unlink", entity: "TrialBooking", entityId: null, meta: { bookingId: id, trainerId, learnerId: learnerId ?? row.learnerId, previousLearnerId: row.learnerId ?? null } } });
+    }
     if (status === "CANCELLED" && row.status !== "CANCELLED") await tx.trialSlot.update({ where: { id: row.slotId }, data: { reservedCount: { decrement: 1 } } });
-    return tx.trialBooking.update({ where: { id }, data: { status, trainerId: status === "CANCELLED" ? null : trainerId, ...(data.notes !== undefined ? { notes: data.notes } : {}), ...(!ACTIVE_STATUSES.includes(status) ? { activePhone: null } : {}) }, include: { slot: true, trainer: { select: { id: true, name: true } } } });
+    return tx.trialBooking.update({ where: { id }, data: { status, trainerId: status === "CANCELLED" ? null : trainerId, ...(data.learnerId !== undefined ? { learnerId } : {}), ...(data.notes !== undefined ? { notes: data.notes } : {}), ...(!ACTIVE_STATUSES.includes(status) ? { activePhone: null } : {}) }, include: { slot: true, trainer: { select: { id: true, name: true } }, learner: { select: { id: true, name: true, email: true } } } });
   }, db);
 }
 

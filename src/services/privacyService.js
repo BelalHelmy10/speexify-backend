@@ -474,6 +474,21 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
         where: { authorId: uid },
         data: { authorId: null },
       }),
+      // Keep who acted and when, but not which learner or level it was about.
+      tx.audit.updateMany({
+        where: { entity: "PlacementReport", meta: { path: ["learnerId"], equals: uid } },
+        data: { meta: { redacted: true } },
+      }),
+      ...["learnerId", "previousLearnerId"].map((key) =>
+        tx.audit.updateMany({
+          where: { entity: "TrialBooking", meta: { path: [key], equals: uid } },
+          data: { meta: { redacted: true } },
+        })
+      ),
+      tx.trialBooking.updateMany({
+        where: { learnerId: uid },
+        data: { learnerId: null },
+      }),
     ]);
 
     return {

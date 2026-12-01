@@ -190,6 +190,25 @@ export function nextBand(band) {
   return i >= 0 && i < BANDS.length - 1 ? BANDS[i + 1] : null;
 }
 
+/**
+ * The level a reviewed test suggests. An exact band (A2.1) is used as it is.
+ * A whole level (A2) only narrows it to its two stages, and the coach chooses:
+ * guessing here would put a wrong level on a learner's report.
+ */
+export function suggestBand(assessment) {
+  const level = assessment?.status === "reviewed" ? assessment.cefr : null;
+  if (!level) return { level: null, band: null, options: [] };
+  if (BANDS.includes(level)) return { level, band: level, options: [level] };
+  return { level, band: null, options: BANDS.filter((band) => cefrOf(band) === level) };
+}
+
+/** Where a learner is, so every page tells them the same thing. */
+export function learnerPlacementState(report, assessment) {
+  if (report) return "published";
+  if (!assessment) return "not_started";
+  return assessment.status === "reviewed" ? "preparing" : "under_review";
+}
+
 /** The wording a new report starts with for this band. Every field stays editable. */
 export function defaultReportContent(band, { coachName = "" } = {}) {
   if (!BANDS.includes(band)) throw new Error(`Unknown band: ${band}`);
@@ -200,7 +219,9 @@ export function defaultReportContent(band, { coachName = "" } = {}) {
     version: 1,
     band,
     coachName,
-    skills: Object.fromEntries(SKILLS.map((skill) => [skill, band])),
+    // The coach sets each skill. Copying the overall band here would let
+    // levels nobody had judged go out to the learner.
+    skills: Object.fromEntries(SKILLS.map((skill) => [skill, null])),
     en: {
       levelName: level.en.levelName,
       description: level.en.description,
@@ -248,7 +269,7 @@ export const ReportContentSchema = z
     version: z.literal(1).default(1),
     band: Band,
     coachName: line(80).default(""),
-    skills: z.object(Object.fromEntries(SKILLS.map((skill) => [skill, Band]))).strict(),
+    skills: z.object(Object.fromEntries(SKILLS.map((skill) => [skill, Band.nullable()]))).strict(),
     en: LangContent,
     ar: LangContent,
   })
@@ -259,7 +280,34 @@ export function parseReportContent(input) {
   return ReportContentSchema.safeParse(input);
 }
 
-/** What the learner and the admin page read. */
+/** What's still missing before a learner may see this report. Empty when it's ready. */
+export function publishProblems(content) {
+  const problems = [];
+  for (const skill of SKILLS) {
+    if (!content?.skills?.[skill]) problems.push({ path: `skills.${skill}`, message: "Choose a level" });
+  }
+  for (const lang of ["en", "ar"]) {
+    for (const field of ["levelName", "description"]) {
+      if (!String(content?.[lang]?.[field] || "").trim()) problems.push({ path: `${lang}.${field}`, message: "Can't be empty" });
+    }
+  }
+  return problems;
+}
+
+/** Names of the fields that differ, for the change history. Never their text. */
+export function changedFields(before = {}, after = {}) {
+  const changed = [];
+  const differs = (a, b) => JSON.stringify(a ?? null) !== JSON.stringify(b ?? null);
+  for (const key of ["band", "coachName"]) if (differs(before?.[key], after?.[key])) changed.push(key);
+  for (const group of ["skills", "en", "ar"]) {
+    for (const key of new Set([...Object.keys(before?.[group] || {}), ...Object.keys(after?.[group] || {})])) {
+      if (differs(before?.[group]?.[key], after?.[group]?.[key])) changed.push(`${group}.${key}`);
+    }
+  }
+  return changed;
+}
+
+/** What the learner and the staff pages read. */
 export function toReportView(report, learner) {
   if (!report) return null;
   const content = report.content || {};

@@ -7,7 +7,7 @@ import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
 import { adminTrialBookingEmail, formatTrialPhone } from "../services/emailTemplates.js";
-import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
+import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, learnerMatches, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
 
 const router = Router();
 const token = z.string().regex(/^[a-f0-9]{64}$/);
@@ -72,7 +72,7 @@ router.get("/admin/trial-bookings", async (req, res) => {
   const query = parse(z.object({ q: z.string().max(120).default(""), status: z.enum(["", "RESERVED", "CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"]).default(""), from: z.string().datetime().optional(), to: z.string().datetime().optional(), page: z.coerce.number().int().min(0).max(100000).default(0), export: z.enum(["1"]).optional() }), req.query);
   const where = { ...(query.status ? { status: query.status } : {}), ...(query.q ? { OR: [{ name: { contains: query.q, mode: "insensitive" } }, { phone: { contains: query.q } }] } : {}), ...((query.from || query.to) ? { slot: { startAt: { ...(query.from ? { gte: new Date(query.from) } : {}), ...(query.to ? { lt: new Date(query.to) } : {}) } } } : {}) };
   const [items, total] = await Promise.all([
-    prisma.trialBooking.findMany({ where, orderBy: [{ slot: { startAt: "asc" } }, { createdAt: "asc" }], skip: query.export ? 0 : query.page * 30, take: query.export ? 10000 : 30, omit: { tokenHash: true }, include: { slot: true, trainer: { select: { id: true, name: true } } } }),
+    prisma.trialBooking.findMany({ where, orderBy: [{ slot: { startAt: "asc" } }, { createdAt: "asc" }], skip: query.export ? 0 : query.page * 30, take: query.export ? 10000 : 30, omit: { tokenHash: true }, include: { slot: true, trainer: { select: { id: true, name: true } }, learner: { select: { id: true, name: true, email: true } } } }),
     prisma.trialBooking.count({ where }),
   ]);
   if (query.export) {
@@ -136,10 +136,15 @@ router.patch("/admin/trial-bookings/slots/:id", async (req, res) => {
   const result = await editTrialSlot(slotId, data);
   res.json(result);
 });
+router.get("/admin/trial-bookings/:id/learners", async (req, res) => {
+  const bookingId = parse(z.string().uuid(), req.params.id);
+  const { q } = parse(z.object({ q: z.string().max(120).default("") }), req.query);
+  res.json({ items: await learnerMatches(bookingId, q) });
+});
 router.patch("/admin/trial-bookings/:id", async (req, res) => {
   const bookingId = parse(z.string().uuid(), req.params.id);
-  const data = parse(z.object({ status: z.enum(["RESERVED", "CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"]).optional(), trainerId: id.nullable().optional(), notes: z.string().max(2000).optional() }).strict(), req.body);
-  const row = await updateAdminBooking(bookingId, data);
+  const data = parse(z.object({ status: z.enum(["RESERVED", "CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"]).optional(), trainerId: id.nullable().optional(), learnerId: id.nullable().optional(), notes: z.string().max(2000).optional() }).strict(), req.body);
+  const row = await updateAdminBooking(bookingId, data, undefined, { actorId: req.user.id });
   const { tokenHash: _hash, ...safe } = row;
   res.json(safe);
 });

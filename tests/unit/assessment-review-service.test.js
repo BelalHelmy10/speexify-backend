@@ -68,3 +68,14 @@ test("buildAssessmentReviewUpdateData maps API fields to Prisma fields", () => {
     reviewMeta: { reviewerNotes: "Strong cohesion" },
   });
 });
+
+test("the automatic 'a coach will review' message never becomes the coach's feedback", async () => {
+  const { AWAITING_REVIEW_FEEDBACK, buildAssessmentReviewUpdateData: build, coachFeedback } = await import("../../src/services/assessmentReviewService.js");
+  for (const message of Object.values(AWAITING_REVIEW_FEEDBACK)) {
+    assert.equal(build({ review: { feedback: message }, reviewerId: 1 }).feedback, null);
+    assert.equal(coachFeedback(`  ${message}\n`), null);
+  }
+  assert.equal(build({ review: { feedback: "Great pronunciation!" }, reviewerId: 1 }).feedback, "Great pronunciation!");
+  assert.equal("feedback" in build({ review: { cefr: "A0" }, reviewerId: 1 }), false, "feedback that wasn't sent is left alone");
+  for (const empty of [null, undefined, "", "   "]) assert.equal(coachFeedback(empty), null);
+});
