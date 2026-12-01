@@ -87,6 +87,7 @@ model User {
   // In-app notifications
   notifications          Notification[]
   notificationDeliveries NotificationDelivery[]
+  pushSubscriptions      PushSubscription[]
   calendarFeedTokens    CalendarFeedToken[]
   calendarSubscription  CalendarSubscription?
 
@@ -204,6 +205,7 @@ model Notification {
 
   // e.g. booking_confirmed, reminder_24h, payment_receipt
   type String
+  deliveryKey String? @unique
 
   title      String
   body       String?
@@ -230,6 +232,12 @@ model NotificationDelivery {
   recipient      String
   subject        String
   bodyHtml       String
+  deliveryKey    String?   @unique
+  payload        Json?
+  sessionId      Int?
+  sessionStartAt DateTime?
+  expiresAt      DateTime?
+  pushSubscriptionId Int?
   status         String    @default("PENDING")
   attempts       Int       @default(0)
   nextAttemptAt  DateTime  @default(now())
@@ -247,12 +255,29 @@ model NotificationDelivery {
 
   user         User?         @relation(fields: [userId], references: [id], onDelete: SetNull)
   notification Notification? @relation(fields: [notificationId], references: [id], onDelete: SetNull)
+  pushSubscription PushSubscription? @relation(fields: [pushSubscriptionId], references: [id], onDelete: SetNull)
 
   @@index([status, nextAttemptAt])
   @@index([userId, createdAt])
   @@index([notificationId])
   @@index([providerMessageId])
   @@index([providerEventId])
+  @@index([sessionId, sessionStartAt])
+}
+
+model PushSubscription {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  deliveries NotificationDelivery[]
+
+  @@index([userId])
 }
 
 // Provider-managed suppression list. Bounce and complaint webhooks add an

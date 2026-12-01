@@ -82,6 +82,6 @@ test("password reset and reminder templates support both delivery languages", ()
 
   assert.match(reset.html, /dir="rtl"/);
   assert.match(reset.html, /رمز إعادة تعيين/);
-  assert.match(reminder.html, /الحصة ستبدأ قريبًا/);
+  assert.match(reminder.html, /حصتك تبدأ بعد ساعة/);
   assert.match(reminder.html, /dir="rtl"/);
 });

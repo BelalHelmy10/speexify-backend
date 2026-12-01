@@ -374,20 +374,22 @@ queued booking and session-change emails are processed when the deployment
 uses this start command. A separate notification worker remains supported for
 dedicated deployments.
 
-Session reminders now run in a separate worker process.
+Session reminders run automatically in the API process, using the shared durable
+notification outbox. The default schedule is 1 hour, 15 minutes, and the scheduled
+start, delivered through email, website notifications, and opted-in devices.
+See [session reminder deployment and device setup](docs/session-reminders.md).
 
-Use this command in a dedicated worker service:
+A dedicated reconciliation worker is also supported:
 
 ```bash
 npm run worker:session-reminders
 ```
 
-Optional worker tuning env vars:
-
-- `REMINDER_INTERVAL_MS` (default `300000`)
-- `REMINDER_WINDOW_MINUTES` (default `6`)
-- `REMINDER_LOCK_NAME` (default `session-reminders-scheduler`)
-- `REMINDER_LOCK_LEASE_MS` (default `max(interval*4, 600000)`)
+- `REMINDER_INTERVAL_MS` (default `30000`)
+- `SESSION_REMINDERS_ENABLED=false` disables reconciliation in the API only;
+  use this only when a dedicated reminder worker is running.
+- Device notifications need backend `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, and
+  `VAPID_SUBJECT`. Run `npm run push:configure` to generate a local pair safely.
 
 Teacher payroll snapshots use a transactional outbox and should run in a
 dedicated worker service as well:
@@ -414,8 +416,8 @@ npm run worker:notification-delivery
 
 Optional notification worker tuning env vars:
 
-- `NOTIFICATION_DELIVERY_INTERVAL_MS` (default `30000`)
-- `NOTIFICATION_DELIVERY_BATCH_SIZE` (default `25`)
+- `NOTIFICATION_DELIVERY_INTERVAL_MS` (default `5000`)
+- `NOTIFICATION_DELIVERY_BATCH_SIZE` (default `100`)
 
 “How to…” – product usage
 This section explains how each role uses the product in simple terms.

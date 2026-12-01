@@ -46,6 +46,9 @@ import { validateRequest, formatZodError } from "./middleware/validateRequest.js
 import { contactEmailLimiter, contactIpLimiter } from "./middleware/rateLimit.js";
 import { logger } from "./lib/logger.js";
 import notificationsRoutes from "./routes/notifications.js";
+import pushNotificationRoutes from "./routes/pushNotifications.js";
+import { DEFAULT_NOTIFICATION_PREFERENCES } from "./lib/notificationPreferences.js";
+import { reminderTimes } from "./lib/sessionReminderPolicy.js";
 import devEmailTestRoutes from "./routes/devEmailTest.js";
 import supportRoutes from "./routes/support.js";
 import availabilityRoutes from "./routes/availability.js";
@@ -287,6 +290,7 @@ app.use("/api", packagesRoutes); // FIX: packages route handles /api/packages
 app.use("/api", adminRoutes);
 app.use("/api", onboardingAssessmentRoutes);
 app.use("/api", notificationsRoutes);
+app.use("/api", pushNotificationRoutes);
 app.use("/api", devEmailTestRoutes);
 app.use("/api/support", supportRoutes);
 app.use("/api", availabilityRoutes);
@@ -321,17 +325,6 @@ const ActiveFilterSchema = z.union([
 ]);
 
 const LANGUAGE_OPTIONS = ["en", "ar"];
-const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
-  emailSessionReminders: true,
-  emailSessionChanges: true,
-  inAppSessionReminders: true,
-  weeklyProgressDigest: true,
-  productUpdates: false,
-  reminderLeadTime: "24h",
-  adminInAppOperationalAlerts: true,
-  adminEmailCriticalAlerts: true,
-  adminDailyDigest: true,
-});
 
 function isValidTimeZone(value) {
   if (!value) return true;
@@ -451,6 +444,8 @@ const NotificationPreferencesBodySchema = z
     emailSessionReminders: z.boolean().optional(),
     emailSessionChanges: z.boolean().optional(),
     inAppSessionReminders: z.boolean().optional(),
+    pushSessionReminders: z.boolean().optional(),
+    reminderTimes: z.array(z.enum(["24h", "6h", "1h", "30m", "15m", "start"])).max(6).optional(),
     weeklyProgressDigest: z.boolean().optional(),
     productUpdates: z.boolean().optional(),
     reminderLeadTime: z.enum(["1h", "6h", "24h", "none"]).optional(),
@@ -915,6 +910,7 @@ app.get("/api/me/notification-preferences", requireAuth, async (req, res) => {
     res.json({
       ...DEFAULT_NOTIFICATION_PREFERENCES,
       ...(user.notificationPreferences || {}),
+      reminderTimes: reminderTimes(user.notificationPreferences || {}),
     });
   } catch (err) {
     logger.error({ err, userId: req.viewUserId }, "GET /api/me/notification-preferences failed");
@@ -940,6 +936,9 @@ app.patch(
         ...(current.notificationPreferences || {}),
         ...req.body,
       };
+      if (Object.hasOwn(req.body, "reminderLeadTime") && !Object.hasOwn(req.body, "reminderTimes")) {
+        notificationPreferences.reminderTimes = req.body.reminderLeadTime === "none" ? [] : [req.body.reminderLeadTime];
+      }
 
       const updated = await prisma.user.update({
         where: { id: req.viewUserId },

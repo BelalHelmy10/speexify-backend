@@ -28,6 +28,8 @@ router.get(
         "COMPLAINED",
         "SUPPRESSED",
         "CANCELED",
+        "EXPIRED",
+        "EXHAUSTED",
       ]);
       const requestedStatus = String(req.query.status || "").toUpperCase();
       const status = allowedStatuses.has(requestedStatus) ? requestedStatus : null;
@@ -53,6 +55,7 @@ router.get(
             status: true,
             attempts: true,
             nextAttemptAt: true,
+            expiresAt: true,
             lastAttemptAt: true,
             sentAt: true,
             lastError: true,
@@ -100,10 +103,17 @@ router.post(
       }
 
       const updated = await prisma.notificationDelivery.updateMany({
-        where: { id, status: { in: ["FAILED", "PENDING"] } },
+        where: {
+          id,
+          AND: [
+            { OR: [{ status: { in: ["FAILED", "EXHAUSTED"] } }, { status: "PENDING", nextAttemptAt: { lte: new Date() } }] },
+            { OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] },
+          ],
+        },
         data: {
           status: "PENDING",
           nextAttemptAt: new Date(),
+          attempts: 0,
           lockedAt: null,
           lockedBy: null,
         },

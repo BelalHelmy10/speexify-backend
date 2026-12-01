@@ -1,10 +1,13 @@
 // src/services/emailService.js
 import axios from "axios";
+import { createHash } from "node:crypto";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { normalizeEmailLocale, withEmailDirection } from "./emailTemplates.js";
 import { recordBusinessMetric } from "../observability/metrics.js";
 import { notifyOperationalAlert } from "../observability/alerts.js";
+import { checkReminderDelivery } from "./sessionReminderService.js";
+import { sendDeviceNotification } from "./pushNotificationService.js";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const EMAIL_FROM =
@@ -58,7 +61,7 @@ function retryDelayMs(attempts) {
   ];
 }
 
-async function sendViaResend(toList, subject, html) {
+async function sendViaResend(toList, subject, html, idempotencyKey = null) {
   const { name, email } = parseFromHeader(EMAIL_FROM);
   const payload = {
     from: name ? `${name} <${email}>` : email,
@@ -71,6 +74,7 @@ async function sendViaResend(toList, subject, html) {
     headers: {
       Authorization: `Bearer ${RESEND_API_KEY}`,
       "Content-Type": "application/json",
+      ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
     },
     timeout: 15000,
   });
@@ -94,20 +98,24 @@ async function filterSuppressedRecipients(toList) {
   };
 }
 
-async function markDeliveryFailed(deliveryId, error, attempts) {
+async function markDeliveryFailed(deliveryId, error, attempts, expiresAt = null, channel = "EMAIL") {
+  const retryMs = expiresAt ? [10_000, 30_000, 60_000][Math.min(attempts - 1, 2)] : retryDelayMs(attempts);
+  const nextAttemptAt = new Date(Date.now() + retryMs);
+  const expired = expiresAt && nextAttemptAt >= new Date(expiresAt);
+  const permanent = expiresAt && (attempts >= 5 || ([400, 401, 403, 404, 410, 413].includes(error.statusCode || error.response?.status)));
   await prisma.notificationDelivery.update({
     where: { id: deliveryId },
     data: {
-      status: "FAILED",
+      status: expired ? "EXPIRED" : permanent ? "EXHAUSTED" : "FAILED",
       attempts,
-      nextAttemptAt: new Date(Date.now() + retryDelayMs(attempts)),
+      nextAttemptAt,
       lastAttemptAt: new Date(),
       lastError: String(error?.message || error || "Email delivery failed").slice(0, 1000),
       lockedAt: null,
       lockedBy: null,
     },
   });
-  recordBusinessMetric("email", "failed");
+  if (channel === "EMAIL") recordBusinessMetric("email", "failed");
 }
 
 /**
@@ -276,109 +284,98 @@ export async function enqueueEmail(to, subject, html, options = {}) {
  * run on more than one instance without sending the same row concurrently.
  */
 export async function processNotificationDeliveryBatch({
-  limit = 25,
-  workerId = `email-${process.pid}`,
+  limit = 100,
+  workerId = `notifications-${process.pid}`,
 } = {}) {
   const now = new Date();
-  const staleBefore = new Date(now.getTime() - 15 * 60 * 1000);
-
-  // A process can die after claiming a row but before the provider call. Move
-  // abandoned claims back into the retry queue so PROCESSING is never a
-  // permanent terminal state.
   await prisma.notificationDelivery.updateMany({
-    where: {
-      status: "PROCESSING",
-      lockedAt: { lt: staleBefore },
-    },
-    data: {
-      status: "FAILED",
-      nextAttemptAt: now,
-      lastError: "Recovered stale notification delivery claim",
-      lockedAt: null,
-      lockedBy: null,
-    },
+    where: { status: "PROCESSING", lockedAt: { lt: new Date(now.getTime() - 15 * 60_000) } },
+    data: { status: "FAILED", nextAttemptAt: now, lastError: "Recovered stale notification delivery claim", lockedAt: null, lockedBy: null },
   });
-
+  await prisma.notificationDelivery.updateMany({
+    where: { status: { in: ["PENDING", "FAILED"] }, expiresAt: { lte: now } },
+    data: { status: "EXPIRED", lockedAt: null, lockedBy: null },
+  });
   const candidates = await prisma.notificationDelivery.findMany({
-    where: {
-      status: { in: ["PENDING", "FAILED"] },
-      nextAttemptAt: { lte: now },
-    },
-    orderBy: [{ nextAttemptAt: "asc" }, { id: "asc" }],
-    take: Math.min(Math.max(Number(limit) || 25, 1), 100),
+    where: { status: { in: ["PENDING", "FAILED"] }, nextAttemptAt: { lte: now } },
+    orderBy: [{ expiresAt: { sort: "asc", nulls: "last" } }, { nextAttemptAt: "asc" }, { id: "asc" }],
+    take: Math.min(Math.max(Number(limit) || 100, 1), 100),
   });
-
   let succeeded = 0;
   let failed = 0;
-
-  for (const candidate of candidates) {
+  async function deliver(candidate) {
     const claimed = await prisma.notificationDelivery.updateMany({
-      where: {
-        id: candidate.id,
-        status: candidate.status,
-        nextAttemptAt: { lte: now },
-      },
-      data: {
-        status: "PROCESSING",
-        attempts: { increment: 1 },
-        lockedAt: now,
-        lockedBy: workerId,
-        lastAttemptAt: now,
-      },
+      where: { id: candidate.id, status: candidate.status, nextAttemptAt: { lte: now } },
+      data: { status: "PROCESSING", attempts: { increment: 1 }, lockedAt: new Date(), lockedBy: workerId, lastAttemptAt: new Date() },
     });
-    if (claimed.count !== 1) continue;
-
+    if (claimed.count !== 1) return;
     const attempt = Number(candidate.attempts || 0) + 1;
+    const finish = (status, extra = {}) => prisma.notificationDelivery.update({
+      where: { id: candidate.id }, data: { status, lockedAt: null, lockedBy: null, ...extra },
+    });
     try {
-      if (!RESEND_API_KEY) {
-        throw new Error("RESEND_API_KEY is not configured");
+      const eligibility = await checkReminderDelivery(candidate);
+      if (!eligibility.allowed) {
+        await finish(eligibility.status, eligibility.nextAttemptAt ? { nextAttemptAt: eligibility.nextAttemptAt } : {});
+        return;
       }
-      const filtered = await filterSuppressedRecipients(
-        normalizeRecipients(candidate.recipient)
-      );
-      if (!filtered.allowed.length) {
-        await prisma.notificationDelivery.update({
-          where: { id: candidate.id },
-          data: {
-            status: "SUPPRESSED",
-            attempts: attempt,
-            lastError: "Recipient is on the provider suppression list",
-            lockedAt: null,
-            lockedBy: null,
-          },
+      let providerMessageId = null;
+      let notificationId = candidate.notificationId;
+      if (candidate.channel === "IN_APP") {
+        const { createNotification } = await import("./notificationsService.js");
+        const notification = await createNotification({
+          userId: candidate.userId, type: candidate.eventType,
+          title: candidate.payload.title, body: candidate.payload.body, data: candidate.payload.data,
+          deliveryKey: candidate.deliveryKey, skipPreferenceCheck: true, skipDedup: true,
         });
-        recordBusinessMetric("email", "suppressed");
-        continue;
+        notificationId = notification.id;
+      } else if (candidate.channel === "PUSH") {
+        const subscription = candidate.pushSubscriptionId && await prisma.pushSubscription.findFirst({
+          where: { id: candidate.pushSubscriptionId, userId: candidate.userId },
+        });
+        if (!subscription) {
+          await finish("CANCELED");
+          return;
+        }
+        const ttl = Math.floor((new Date(candidate.expiresAt).getTime() - Date.now()) / 1000);
+        if (ttl <= 0) { await finish("EXPIRED"); return; }
+        const topic = createHash("sha256").update(candidate.deliveryKey).digest("base64url").slice(0, 32);
+        await sendDeviceNotification(subscription, {
+          ...candidate.payload, tag: `speexify-session-${candidate.sessionId}`,
+        }, { ttl, topic });
+      } else if (!candidate.channel || candidate.channel === "EMAIL") {
+        if (!RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
+        const filtered = await filterSuppressedRecipients(normalizeRecipients(candidate.recipient));
+        if (!filtered.allowed.length) {
+          await finish("SUPPRESSED", { lastError: "Recipient is on the provider suppression list" });
+          recordBusinessMetric("email", "suppressed");
+          return;
+        }
+        const provider = await sendViaResend(filtered.allowed, candidate.subject, candidate.bodyHtml, `delivery/${candidate.id}`);
+        providerMessageId = provider.providerMessageId;
+        recordBusinessMetric("email", "sent");
+      } else {
+        await finish("CANCELED", { lastError: "Unsupported delivery channel" });
+        return;
       }
-      const provider = await sendViaResend(
-        filtered.allowed,
-        candidate.subject,
-        candidate.bodyHtml
-      );
-      await prisma.notificationDelivery.update({
-        where: { id: candidate.id },
-        data: {
-          status: "SENT",
-          providerMessageId: provider.providerMessageId,
-          attempts: attempt,
-          sentAt: new Date(),
-          lockedAt: null,
-          lockedBy: null,
-          lastError: null,
-        },
-      });
+      await finish("SENT", { providerMessageId, notificationId, sentAt: new Date(), lastError: null });
       succeeded += 1;
-      recordBusinessMetric("email", "sent");
     } catch (error) {
-      await markDeliveryFailed(candidate.id, error, attempt);
+      if (candidate.channel === "PUSH" && [404, 410].includes(error.statusCode)) {
+        await prisma.pushSubscription.deleteMany({ where: { id: candidate.pushSubscriptionId, userId: candidate.userId } });
+        await finish("CANCELED", { lastError: "Device subscription expired" });
+        return;
+      }
+      await markDeliveryFailed(candidate.id, error, attempt, candidate.expiresAt, candidate.channel || "EMAIL");
       failed += 1;
-      logger.error(
-        { err: error, deliveryId: candidate.id, attempts: attempt },
-        "notification delivery retry failed"
-      );
+      logger.error({ err: error, deliveryId: candidate.id, channel: candidate.channel, attempts: attempt }, "notification delivery failed");
     }
   }
-
+  // Bound provider concurrency while preventing slow email sends from blocking
+  // all of the website and device reminders in this batch.
+  for (let i = 0; i < candidates.length; i += 5) {
+    await Promise.all(candidates.slice(i, i + 5).map(deliver));
+  }
   return { inspected: candidates.length, succeeded, failed };
 }
 

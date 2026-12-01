@@ -1,8 +1,8 @@
 import { logger } from "../lib/logger.js";
 import { processNotificationDeliveryBatch } from "./emailService.js";
 
-const DEFAULT_INTERVAL_MS = 30_000;
-const DEFAULT_BATCH_SIZE = 25;
+const DEFAULT_INTERVAL_MS = 5_000;
+const DEFAULT_BATCH_SIZE = 100;
 
 function positiveNumber(value, fallback) {
   const parsed = Number(value);

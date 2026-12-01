@@ -40,7 +40,8 @@
     "launch:check": "node scripts/launchReadinessCheck.js",
     "launch:check:strict": "node scripts/launchReadinessCheck.js --strict",
     "privacy:retention:dry": "node scripts/privacyRetentionCleanup.js",
-    "privacy:retention:apply": "node scripts/privacyRetentionCleanup.js --apply"
+    "privacy:retention:apply": "node scripts/privacyRetentionCleanup.js --apply",
+    "push:configure": "node scripts/configureWebPush.js"
   },
   "keywords": [],
   "author": "",
@@ -71,6 +72,7 @@
     "prisma": "^6.19.3",
     "redis": "^5.10.0",
     "resend": "^6.12.4",
+    "web-push": "^4.0.0",
     "ws": "^8.21.0",
     "zod": "^4.1.12"
   },

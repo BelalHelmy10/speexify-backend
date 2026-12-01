@@ -1,0 +1,104 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { allowsReminder, reminderTimes, reminderWindow, sessionRecipientIds } from "../../src/lib/sessionReminderPolicy.js";
+import { buildSessionReminder, scheduleSessionReminders, checkReminderDelivery } from "../../src/services/sessionReminderService.js";
+
+const start = new Date("2026-12-05T18:00:00Z");
+function session(overrides = {}) {
+  return { id: 10, title: "Conversation practice", status: "scheduled", type: "GROUP", startAt: start, endAt: new Date("2026-12-05T19:00:00Z"), createdAt: new Date("2026-12-01T12:00:00Z"), teacherId: 2, participants: [{ userId: 1, status: "booked", user: { name: "Learner" } }, { userId: 3, status: "canceled" }], teacher: { name: "Trainer" }, ...overrides };
+}
+const person = (id, extra = {}) => ({ id, name: `Person ${id}`, email: `${id}@example.test`, timezone: "Africa/Cairo", language: "en", notificationPreferences: {}, pushSubscriptions: [{ id: id + 100 }], ...extra });
+
+test("standard reminders honor channel opt-outs and a previous do-not-remind choice", () => {
+  assert.deepEqual(reminderTimes(), ["1h", "15m", "start"]);
+  assert.deepEqual(reminderTimes({ reminderLeadTime: "none" }), []);
+  assert.deepEqual(reminderTimes({ reminderTimes: [] }), []);
+  assert.deepEqual(reminderTimes({ reminderTimes: ["30m", "15m", "15m", "invalid"] }), ["30m", "15m"]);
+  for (const [channel, setting] of [["EMAIL", "emailSessionReminders"], ["IN_APP", "inAppSessionReminders"], ["PUSH", "pushSessionReminders"]]) {
+    assert.equal(allowsReminder({}, "15m", channel), true);
+    assert.equal(allowsReminder({ [setting]: false }, "15m", channel), false);
+    assert.equal(allowsReminder({ reminderLeadTime: "none" }, "start", channel), false);
+  }
+});
+
+test("recipients include trainers and training organizers, excluding canceled memberships", () => {
+  assert.deepEqual(sessionRecipientIds(session()), [1, 2]);
+  assert.deepEqual(sessionRecipientIds(session({ type: "TRAINING", trainingAdminId: 4 })), [1, 2, 4]);
+  assert.deepEqual(sessionRecipientIds(session({ type: "TRAINING", trainingAdminId: 2 })), [1, 2]);
+  assert.deepEqual(sessionRecipientIds(session({ userId: 3, participants: [{ userId: 3, status: "canceled" }] })), [2]);
+  assert.deepEqual(sessionRecipientIds(session({ userId: 1, participants: [] })), [1, 2]);
+});
+
+test("reminder times use UTC instants with no early send window", () => {
+  assert.equal(reminderWindow(start, "1h").dueAt.toISOString(), "2026-12-05T17:00:00.000Z");
+  assert.equal(reminderWindow(start, "15m").dueAt.toISOString(), "2026-12-05T17:45:00.000Z");
+  assert.equal(reminderWindow(start, "start").expiresAt.toISOString(), "2026-12-05T18:02:00.000Z");
+});
+
+test("reconciliation is restart-safe, supports devices, and gives reschedules new identities", async () => {
+  let current = session();
+  const rows = new Map();
+  const db = {
+    session: { findMany: async ({ where }) => where.id.gt < current.id ? [current] : [] },
+    user: { findMany: async () => [person(1), person(2, { notificationPreferences: { emailSessionReminders: false }, pushSubscriptions: [{ id: 201 }, { id: 202 }] })] },
+    notificationDelivery: { createMany: async ({ data }) => { let count = 0; for (const row of data) if (!rows.has(row.deliveryKey)) { rows.set(row.deliveryKey, row); count++; } return { count }; } },
+  };
+  const options = { db, now: new Date("2026-12-05T16:00:00Z"), pushEnabled: true };
+  assert.equal((await scheduleSessionReminders(options)).queued, 18);
+  assert.equal((await scheduleSessionReminders(options)).queued, 0);
+  assert.equal([...rows.values()].filter((r) => r.userId === 2 && r.channel === "EMAIL").length, 0);
+  assert.equal([...rows.values()].filter((r) => r.channel === "PUSH").length, 9);
+  current = session({ startAt: new Date(start.getTime() + 30 * 60_000) });
+  assert.equal((await scheduleSessionReminders(options)).queued, 18);
+  const old = [...rows.values()][0];
+  const eligibilityDb = {
+    session: { findUnique: async () => current },
+    user: { findUnique: async () => person(1) },
+  };
+  assert.deepEqual(await checkReminderDelivery(old, { db: eligibilityDb, now: new Date("2026-12-05T17:00:01Z") }), { allowed: false, status: "CANCELED" });
+});
+
+test("last-minute bookings receive remaining stages without a burst of old reminders", async () => {
+  const rows = [];
+  const current = session({ createdAt: new Date("2026-12-05T17:40:00Z") });
+  const db = {
+    session: { findMany: async ({ where }) => where.id.gt < 10 ? [current] : [] },
+    user: { findMany: async () => [person(1, { notificationPreferences: { reminderLeadTime: "none" } }), person(2)] },
+    notificationDelivery: { createMany: async ({ data }) => { rows.push(...data); return { count: data.length }; } },
+  };
+  await scheduleSessionReminders({ db, now: new Date("2026-12-05T17:40:01Z"), pushEnabled: false });
+  assert.equal(rows.length, 4);
+  assert.deepEqual([...new Set(rows.map((r) => r.eventType))], ["reminder_15m", "reminder_start"]);
+  assert.ok(rows.every((r) => r.userId === 2 && r.nextAttemptAt > new Date("2026-12-05T17:40:01Z")));
+});
+
+test("sending rechecks cancellation, membership, account state, expiry, and preferences", async () => {
+  const delivery = { userId: 1, sessionId: 10, sessionStartAt: start, channel: "EMAIL", eventType: "reminder_1h", recipient: "1@example.test", expiresAt: new Date("2026-12-05T17:02:00Z") };
+  let current = session();
+  let currentPerson = person(1);
+  const db = { session: { findUnique: async () => current }, user: { findUnique: async () => currentPerson } };
+  const options = { db, now: new Date("2026-12-05T17:00:01Z") };
+  assert.equal((await checkReminderDelivery(delivery, options)).allowed, true);
+  for (const patch of [{ status: "canceled" }, { status: "completed" }, { participants: [{ userId: 1, status: "canceled" }] }]) {
+    current = session(patch);
+    assert.equal((await checkReminderDelivery(delivery, options)).status, "CANCELED");
+  }
+  current = session();
+  for (const patch of [{ isDisabled: true }, { notificationPreferences: { emailSessionReminders: false } }, { email: "changed@example.test" }]) {
+    currentPerson = person(1, patch);
+    assert.equal((await checkReminderDelivery(delivery, options)).status, "CANCELED");
+  }
+  currentPerson = person(1);
+  assert.equal((await checkReminderDelivery(delivery, { db, now: new Date("2026-12-05T17:02:00Z") })).status, "EXPIRED");
+});
+
+test("English and Arabic emails link to the protected session page and escape titles", () => {
+  for (const language of ["en", "ar"]) {
+    const content = buildSessionReminder(session({ title: '<script>alert("x")</script>', joinUrl: "https://external.example/secret" }), person(1, { language }), "start");
+    assert.ok(content.html.includes(`${language === "ar" ? "/ar" : ""}/dashboard/sessions/10`));
+    assert.ok(!content.html.includes("external.example"));
+    assert.ok(!content.html.includes("<script>"));
+    assert.ok(content.html.includes("&lt;script&gt;"));
+    assert.ok(content.subject.includes(language === "ar" ? "الآن" : "now"));
+  }
+});

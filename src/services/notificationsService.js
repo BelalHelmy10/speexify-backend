@@ -19,9 +19,8 @@ import {
   sessionUpdatedTeacherEmail,
 } from "./emailTemplates.js";
 import { shouldDeliverInAppNotification } from "../lib/notificationPreferences.js";
+import { REMINDER_TYPES } from "../lib/sessionReminderPolicy.js";
 import { publishNotificationEvent } from "./notificationStreamHub.js";
-
-const REMINDER_TYPES = new Set(["reminder_24h", "reminder_6h", "reminder_1h"]);
 
 async function notifyAdminSessionEvent({
   type,
@@ -116,6 +115,7 @@ export async function createNotification({
   data = null,
   skipPreferenceCheck = false,
   skipDedup = false,
+  deliveryKey = null,
 }) {
   if (!userId || !type || !title) {
     throw new Error("createNotification: userId, type, and title are required");
@@ -145,15 +145,24 @@ export async function createNotification({
     }
   }
 
-  const notif = await prisma.notification.create({
-    data: {
-      userId,
-      type: normalizedType,
-      title: String(title),
-      body: body ? String(body) : null,
-      data,
-    },
-  });
+  let notif;
+  try {
+    notif = await prisma.notification.create({
+      data: {
+        userId,
+        type: normalizedType,
+        title: String(title),
+        body: body ? String(body) : null,
+        data,
+        ...(deliveryKey ? { deliveryKey } : {}),
+      },
+    });
+  } catch (error) {
+    if (deliveryKey && error.code === "P2002") {
+      return prisma.notification.findUnique({ where: { deliveryKey } });
+    }
+    throw error;
+  }
 
   logger.info(
     { userId, notificationId: notif.id, type: notif.type },

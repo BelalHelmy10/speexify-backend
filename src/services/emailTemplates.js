@@ -61,7 +61,7 @@ const COPY = {
     placementReportIntro: (band) => `Your coach has published your placement report. Your Speexify level is ${band}.`,
     placementReportBody: "It shows your skills, what you can do now, and your learning path. You can download it in English or Arabic.",
     placementReportButton: "See my report",
-    reminderTitle: { "24h": "Session reminder (tomorrow)", "6h": "Session reminder (today)", "1h": "Session starting soon!" },
+    reminderTitle: { "24h": "Session reminder (tomorrow)", "6h": "Session reminder (today)", "1h": "Session starting in one hour", "30m": "Session starting in 30 minutes", "15m": "Session starting in 15 minutes", start: "Your session starts now" },
     reminderSubject: (title) => `Speexify — ${title}`,
     reminderLearnerIntro: (time) => `Your session is coming up in ${time}!`,
     reminderReady: "⚡ Your session starts very soon. Please be ready!",
@@ -137,7 +137,7 @@ const COPY = {
     placementReportIntro: "نشر مدرّبك تقرير تحديد مستواك. مستواك الآن:",
     placementReportBody: "يعرض التقرير مهاراتك، وما يمكنك فعله الآن، وخطتك للتعلّم. ويمكنك تحميله بالعربية أو بالإنجليزية.",
     placementReportButton: "عرض التقرير",
-    reminderTitle: { "24h": "تذكير بالحصة (غدًا)", "6h": "تذكير بالحصة (اليوم)", "1h": "الحصة ستبدأ قريبًا!" },
+    reminderTitle: { "24h": "تذكير بالحصة (غدًا)", "6h": "تذكير بالحصة (اليوم)", "1h": "حصتك تبدأ بعد ساعة", "30m": "حصتك تبدأ بعد 30 دقيقة", "15m": "حصتك تبدأ بعد 15 دقيقة", start: "حان موعد حصتك الآن" },
     reminderSubject: (title) => `Speexify — ${title}`,
     reminderLearnerIntro: (time) => `موعد حصتك سيبدأ خلال ${time}!`,
     reminderReady: "⚡ ستبدأ حصتك قريبًا جدًا. كن مستعدًا!",
@@ -544,8 +544,10 @@ export function placementReportEmail({ name, band, locale }) {
 export function reminderEmail({ role, kind, name, sessionTitle, teacherName, learnerNames, learnerCount, when, timeUntil, joinUrl, locale }) {
   const l = normalizeEmailLocale(locale);
   const title = emailCopy(l, "reminderTitle")[kind] || emailCopy(l, "reminderTitle")["24h"];
-  const intro = emailCopy(l, "reminderLearnerIntro", timeUntil);
-  const buttonLabel = role === "teacher" ? emailCopy(l, "startSession") : emailCopy(l, "joinClassroom");
+  const intro = kind === "start"
+    ? (l === "ar" ? "حان موعد حصتك. افتح تفاصيل الحصة للدخول." : "It is time for your session. Open the session page to join.")
+    : emailCopy(l, "reminderLearnerIntro", timeUntil);
+  const buttonLabel = emailCopy(l, "viewSession");
   return {
     subject: emailCopy(l, "reminderSubject", title),
     html: layout(l, `${kind === "1h" ? "🚨" : kind === "6h" ? "⏰" : "📅"} ${title}`, `
