@@ -58,6 +58,13 @@ const RegisterCompleteBodySchema = z.object({
   marketingPhoneConsent: z.boolean().optional().default(false),
 });
 
+// Signing up from a personal trial booking link: the team already has the
+// person's number, so it comes from the link instead of being typed again.
+const PlainRegisterCompleteBodySchema = RegisterCompleteBodySchema.extend({
+  phone: RegisterCompleteBodySchema.shape.phone.optional(),
+  trialInviteToken: z.string().regex(/^[a-f0-9]{64}$/).optional(),
+}).refine((body) => body.phone || body.trialInviteToken, { message: "Phone is required", path: ["phone"] });
+
 const CompleteTrialRegistrationBodySchema = RegisterCompleteBodySchema.extend({
   name: z.string().trim().min(2).max(120),
   trial: TrialDetailsSchema,
@@ -772,8 +779,14 @@ async function completeRegistration(req, res) {
       .trim();
     const code = String(req.body?.code || "").trim();
     const password = String(req.body?.password || "");
-    const name = String(req.body?.name || "");
-    const phone = normalizePhone(req.body?.phone);
+    let name = String(req.body?.name || "");
+    let phone = normalizePhone(req.body?.phone);
+    if (!phone && req.body?.trialInviteToken) {
+      const invite = await prisma.trialInvite.findUnique({ where: { token: req.body.trialInviteToken }, select: { name: true, phone: true } });
+      if (!invite) return res.status(400).json({ code: "INVALID_INPUT", error: "This booking link is not valid" });
+      phone = invite.phone;
+      name = name || invite.name;
+    }
     const marketingPhoneConsent = Boolean(req.body?.marketingPhoneConsent);
     const { trial } = req.body;
 
@@ -876,7 +889,7 @@ async function completeRegistration(req, res) {
 }
 
 router.post("/register/complete", emailCodeLimiter,
-  validateRequest({ body: RegisterCompleteBodySchema }), completeRegistration);
+  validateRequest({ body: PlainRegisterCompleteBodySchema }), completeRegistration);
 router.post("/register/complete-trial", emailCodeLimiter,
   validateRequest({ body: CompleteTrialRegistrationBodySchema }), completeRegistration);
 

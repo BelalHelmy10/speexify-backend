@@ -66,11 +66,15 @@ async function reserveInTransaction(tx, input) {
   // have not yet marked attendance. Their history and status are preserved.
   await tx.trialBooking.updateMany({ where: { activePhone: input.phone, slot: { endAt: { lt: new Date() } } }, data: { activePhone: null } });
   if (await tx.trialBooking.findUnique({ where: { activePhone: input.phone } })) fail("ACTIVE_BOOKING_EXISTS");
+  // A learner account holds one upcoming free session too, whatever number they type.
+  if (input.learnerId && await tx.trialBooking.findFirst({ where: { learnerId: input.learnerId, status: { in: ACTIVE_STATUSES }, slot: { startAt: { gt: new Date() } } } })) fail("ACTIVE_BOOKING_EXISTS");
   const slot = await availableSlot(tx, input.slotId);
   await tx.trialSlot.update({ where: { id: slot.id }, data: { reservedCount: { increment: 1 } } });
   const row = await tx.trialBooking.create({ data: {
     tokenHash: hash, slotId: slot.id, name: input.name, phone: input.phone,
     activePhone: input.phone, locale: input.locale, timezone: input.timezone, trainerId: slot.trainerId,
+    // Booked while signed in: the booking belongs to that learner account.
+    learnerId: input.learnerId || null,
   }, include: { slot: true } });
   return { booking: publicBooking(row), created: true };
 }
@@ -98,11 +102,11 @@ export async function lookupInvite(token, db = prisma) {
   const { invite, booking } = await openInvite(db, token);
   return publicInvite(invite, booking);
 }
-export async function reserveInvite({ token, slotId, timezone }, db = prisma) {
+export async function reserveInvite({ token, slotId, timezone, learnerId = null }, db = prisma) {
   return mutateTrial(async (tx) => {
     const { invite, booking } = await openInvite(tx, token);
     if (booking) return { booking: publicBooking(booking), created: false };
-    const result = await reserveInTransaction(tx, { token, slotId, timezone, name: invite.name, phone: invite.phone, locale: invite.locale });
+    const result = await reserveInTransaction(tx, { token, slotId, timezone, learnerId, name: invite.name, phone: invite.phone, locale: invite.locale });
     await tx.trialInvite.update({ where: { id: invite.id }, data: { bookingId: result.booking.id } });
     return result;
   }, db);
@@ -128,21 +132,37 @@ export async function setInviteActive(id, active, db = prisma) {
   }, db);
 }
 export async function changeTrial(input, db = prisma) {
+  return mutateTrial(async (tx) => changeRow(tx, await findManaged(tx, input.token), input), db);
+}
+// The same change, made by the signed-in learner the booking belongs to.
+export async function changeOwnTrial({ learnerId, bookingId, ...input }, db = prisma) {
   return mutateTrial(async (tx) => {
-    const row = await findManaged(tx, input.token);
-    if (input.action === "cancel" && row.status === "CANCELLED") return unchanged(publicBooking(row));
-    if (!ACTIVE_STATUSES.includes(row.status) || row.slot.startAt <= new Date()) fail("BOOKING_CLOSED");
-    if (input.action === "reschedule") {
-      const requested = await tx.trialSlot.findUnique({ where: { id: input.slotId } });
-      if (input.slotId === row.slotId || (requested && +requested.startAt === +row.slot.startAt)) return unchanged(publicBooking(row));
-    }
-    const next = input.action === "reschedule" ? await availableSlot(tx, input.slotId) : null;
-    if (next) await tx.trialSlot.update({ where: { id: next.id }, data: { reservedCount: { increment: 1 } } });
-    await tx.trialSlot.update({ where: { id: row.slotId }, data: { reservedCount: { decrement: 1 } } });
-    return publicBooking(await tx.trialBooking.update({ where: { id: row.id }, data: next
-      ? { slotId: next.id, trainerId: next.trainerId, status: "RESERVED" }
-      : { status: "CANCELLED", activePhone: null, trainerId: null }, include: { slot: true } }));
+    const row = await tx.trialBooking.findFirst({ where: { id: bookingId, learnerId }, include: { slot: true } });
+    if (!row) fail("BOOKING_NOT_FOUND", 404);
+    return changeRow(tx, row, input);
   }, db);
+}
+// The learner's free session for their dashboard: the upcoming one, or else
+// the most recent one that ended less than 30 days ago.
+export async function learnerTrial(learnerId, db = prisma) {
+  const include = { slot: true, trainer: { select: { name: true } } };
+  const upcoming = await db.trialBooking.findFirst({ where: { learnerId, status: { in: ACTIVE_STATUSES }, slot: { endAt: { gt: new Date() } } }, orderBy: { slot: { startAt: "asc" } }, include });
+  const row = upcoming || await db.trialBooking.findFirst({ where: { learnerId, slot: { endAt: { gt: new Date(Date.now() - 30 * 86400000) } } }, orderBy: [{ slot: { startAt: "desc" } }, { updatedAt: "desc" }], include });
+  return row ? { ...publicBooking(row), trainerName: row.trainer?.name || null } : null;
+}
+async function changeRow(tx, row, input) {
+  if (input.action === "cancel" && row.status === "CANCELLED") return unchanged(publicBooking(row));
+  if (!ACTIVE_STATUSES.includes(row.status) || row.slot.startAt <= new Date()) fail("BOOKING_CLOSED");
+  if (input.action === "reschedule") {
+    const requested = await tx.trialSlot.findUnique({ where: { id: input.slotId } });
+    if (input.slotId === row.slotId || (requested && +requested.startAt === +row.slot.startAt)) return unchanged(publicBooking(row));
+  }
+  const next = input.action === "reschedule" ? await availableSlot(tx, input.slotId) : null;
+  if (next) await tx.trialSlot.update({ where: { id: next.id }, data: { reservedCount: { increment: 1 } } });
+  await tx.trialSlot.update({ where: { id: row.slotId }, data: { reservedCount: { decrement: 1 } } });
+  return publicBooking(await tx.trialBooking.update({ where: { id: row.id }, data: next
+    ? { slotId: next.id, trainerId: next.trainerId, status: "RESERVED" }
+    : { status: "CANCELLED", activePhone: null, trainerId: null }, include: { slot: true } }));
 }
 
 export function localToInstant(date, time, timezone = "Africa/Cairo") {

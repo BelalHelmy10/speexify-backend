@@ -1,13 +1,13 @@
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
-import { requireAdmin, requireAuth } from "../middleware/auth-helpers.js";
+import { requireAdmin, requireAuth, isSessionInvalidatedByPasswordChange } from "../middleware/auth-helpers.js";
 import { createRedisRateLimiter } from "../services/rateLimitService.js";
 import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
 import { adminTrialBookingEmail, formatTrialPhone } from "../services/emailTemplates.js";
-import { settings, mutateTrial, reserveTrial, changeTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, learnerMatches, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
+import { settings, mutateTrial, reserveTrial, changeTrial, changeOwnTrial, learnerTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, learnerMatches, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
 
 const router = Router();
 const token = z.string().regex(/^[a-f0-9]{64}$/);
@@ -36,6 +36,20 @@ async function notify(booking, action) {
   for (const result of results) if (result.status === "rejected") logger.error({ err: result.reason, bookingId: booking.id }, "Trial notification failed; booking remains saved");
 }
 
+// The learner account signed in on this browser, if any. A booking made while
+// signed in is linked to it, so the team never has to link it by hand.
+async function signedInLearner(req) {
+  const id = req.session?.user?.id;
+  if (!id) return null;
+  const user = await prisma.user.findUnique({ where: { id }, select: { id: true, role: true, phone: true, isDisabled: true, deletedAt: true, passwordChangedAt: true } });
+  if (!user || user.role !== "learner" || user.isDisabled || user.deletedAt || isSessionInvalidatedByPasswordChange(req, user)) return null;
+  return user;
+}
+// An account made with Google has no phone yet: keep the one given for the trial.
+async function keepPhone(learner, phone) {
+  if (learner && !learner.phone) await prisma.user.update({ where: { id: learner.id }, data: { phone } }).catch((err) => logger.warn({ err }, "Could not save trial phone on account"));
+}
+
 router.get("/trial-bookings/availability", readLimiter, async (_req, res) => {
   const config = await settings();
   const now = Date.now();
@@ -43,8 +57,10 @@ router.get("/trial-bookings/availability", readLimiter, async (_req, res) => {
   res.json({ settings: config, slots: publicTimes(slots) });
 });
 router.post("/trial-bookings", writeLimiter, async (req, res) => {
-  const result = await reserveTrial(parse(bookingSchema, req.body));
-  if (result.created) await notify(result.booking, "reserved");
+  const input = parse(bookingSchema, req.body);
+  const learner = await signedInLearner(req);
+  const result = await reserveTrial({ ...input, learnerId: learner?.id });
+  if (result.created) { await keepPhone(learner, input.phone); await notify(result.booking, "reserved"); }
   res.status(result.created ? 201 : 200).json(result.booking);
 });
 router.post("/trial-bookings/lookup", readLimiter, async (req, res) => {
@@ -57,13 +73,24 @@ router.post("/trial-bookings/invite", readLimiter, async (req, res) => {
 });
 router.post("/trial-bookings/invite/reserve", writeLimiter, async (req, res) => {
   const input = parse(z.object({ token, slotId: id, timezone }).strict(), req.body);
-  const result = await reserveInvite(input);
-  if (result.created) await notify(result.booking, "reserved");
+  const learner = await signedInLearner(req);
+  const result = await reserveInvite({ ...input, learnerId: learner?.id });
+  if (result.created) { await keepPhone(learner, result.booking.phone); await notify(result.booking, "reserved"); }
   res.status(result.created ? 201 : 200).json(result.booking);
 });
 router.post("/trial-bookings/change", writeLimiter, async (req, res) => {
   const input = parse(z.discriminatedUnion("action", [z.object({ token, action: z.literal("cancel") }).strict(), z.object({ token, action: z.literal("reschedule"), slotId: id }).strict()]), req.body);
   const booking = await changeTrial(input);
+  if (!booking[UNCHANGED]) await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled");
+  res.json(booking);
+});
+// The signed-in learner's own free session (dashboard and booking page).
+router.get("/trial-bookings/mine", requireAuth, async (req, res) => {
+  res.json({ booking: req.user.role === "learner" ? await learnerTrial(req.user.id) : null });
+});
+router.post("/trial-bookings/mine/change", requireAuth, writeLimiter, async (req, res) => {
+  const input = parse(z.discriminatedUnion("action", [z.object({ bookingId: z.string().uuid(), action: z.literal("cancel") }).strict(), z.object({ bookingId: z.string().uuid(), action: z.literal("reschedule"), slotId: id }).strict()]), req.body);
+  const booking = await changeOwnTrial({ ...input, learnerId: req.user.id });
   if (!booking[UNCHANGED]) await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled");
   res.json(booking);
 });
