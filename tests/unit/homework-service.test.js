@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -842,5 +842,19 @@ test("general-a2-2-04 marks appointments, phone words and polite indirect questi
   assert.equal(markTask(polite, { i1: "Could you tell me where the pharmacy is", i2: "Do you know what time does the bank open?", i3: "I'd like to know whether the dentist is free today.", i4: "Can you tell me how much does the course cost?", i5: "Do you know if I need an appointment?", i6: "Could you tell me when the next train leaves?" }).correct, 4, "no does in polite questions");
   assert.equal(markTask(form, { "i1.0": "opens", "i2.0": "are", "i3.0": "whether", "i4.0": "cost", "i5.0": "if", "i6.0": "is" }).correct, 5, "a ticket costs");
   assert.equal(markTask(fix, { i1: "Could you tell me where the station is?", i2: "Do you know what time it starts?", i3: "Can you tell me if I need a ticket?", i4: "I'd like to know if is the café open.", i5: "Can I leave a message for Mona?", i6: "I'm calling to book an appointment." }).correct, 5, "the fourth one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-05 marks news words, personal news and the passive", () => {
+  const t = getHomeworkTemplate("general-a2-2-05");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 05");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [news, big, passive, form, fix, writing] = t.tasks;
+  assert.equal(markTask(news, { i1: "d", i2: "e", i3: "a", i4: "c", i5: "f", i6: "b" }).correct, 6);
+  assert.equal(markTask(big, { "i1.0": "engaged", "i2.0": "passed", "i3.0": "graduated", "i4.0": "won", "i5.0": "broke", "i6.0": "argument" }).correct, 6);
+  assert.equal(markTask(passive, { i1: "Newspapers are sold at the station", i2: "This article written in 2020.", i3: "These cameras were made by a French company.", i4: "Millions of photos are posted every day by people.", i5: "The new bridge was build last year.", i6: "The truth was found by a journalist." }).correct, 4, "was written, was built");
+  assert.equal(markTask(form, { "i1.0": "was shared", "i2.0": "is spoken", "i3.0": "was made", "i4.0": "was found", "i5.0": "are sold", "i6.0": "were sent" }).correct, 5, "the cameras were made");
+  assert.equal(markTask(fix, { i1: "The bridge was built in 1990.", i2: "This photo was taken in Siwa.", i3: "Fake news are shared every day.", i4: "The film was made by a Spanish company.", i5: "Guess what! I have got some amazing news.", i6: "I am so sorry to hear that." }).correct, 5, "news is singular");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

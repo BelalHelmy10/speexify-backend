@@ -1,0 +1,441 @@
+{
+  "id": "general-a2-2-05",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 05",
+  "title": "News I Can Understand",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-05-lesson",
+    "resource-speexify-general-a2-2-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a headline · a journalist · an article",
+      "example": "I read the headline, then the whole article. The journalist checked the facts."
+    },
+    {
+      "term": "publish · post online · go viral",
+      "example": "The story was published this morning, and her video went viral."
+    },
+    {
+      "term": "fake news · check the facts",
+      "example": "Check the facts before you share. It might be fake news."
+    },
+    {
+      "term": "is / are + past participle",
+      "example": "Millions of videos are shared every day."
+    },
+    {
+      "term": "was / were + past participle (+ by)",
+      "example": "The Biro was invented by a Hungarian journalist."
+    },
+    {
+      "term": "pass · get engaged · graduate · win · break · have an argument",
+      "example": "My sister got engaged! · I broke my phone."
+    },
+    {
+      "term": "Guess what! · Bad news, I'm afraid.",
+      "example": "Guess what! I've got some amazing news."
+    },
+    {
+      "term": "Wow, that's amazing! · I'm so sorry to hear that.",
+      "example": "Congratulations! I'm so pleased for you."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "In the news",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a headline"
+        },
+        {
+          "key": "b",
+          "label": "a journalist"
+        },
+        {
+          "key": "c",
+          "label": "check the facts"
+        },
+        {
+          "key": "d",
+          "label": "fake news"
+        },
+        {
+          "key": "e",
+          "label": "go viral"
+        },
+        {
+          "key": "f",
+          "label": "publish"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "It isn't true.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Shared by millions.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Big words on top.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Is it true?",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Ready to read.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Writes the news.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Big news",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "argument",
+        "broke",
+        "engaged",
+        "graduated",
+        "passed",
+        "won"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My sister got ___ last week! The wedding is in May.",
+          "answers": [
+            [
+              "engaged"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I ___ my driving test! Now I can drive to work.",
+          "answers": [
+            [
+              "passed"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "He ___ from university in June.",
+          "answers": [
+            [
+              "graduated"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We ___ a competition: two free tickets to a concert!",
+          "answers": [
+            [
+              "won"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Oh no! I dropped my phone and ___ it.",
+          "answers": [
+            [
+              "broke"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I had an ___ with my brother, and now we're not speaking.",
+          "answers": [
+            [
+              "argument"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Make it passive",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Make the sentences passive. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "They sell newspapers at the station. (Newspapers…)",
+          "answer": [
+            "Newspapers are sold at the station."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Someone wrote this article in 2020. (This article…)",
+          "answer": [
+            "This article was written in 2020."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "A French company made these cameras. (These cameras…)",
+          "answer": [
+            "These cameras were made by a French company."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "People post millions of photos every day. (Millions of photos…)",
+          "answer": [
+            "Millions of photos are posted every day.",
+            "Millions of photos are posted every day by people.",
+            "Millions of photos are posted by people every day."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "They built the new bridge last year. (The new bridge…)",
+          "answer": [
+            "The new bridge was built last year."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "A journalist found the truth. (The truth…)",
+          "answer": [
+            "The truth was found by a journalist."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "is, are, was or were?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the sentences with the passive form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "This story ___ 5,000 times yesterday. (share)",
+          "answers": [
+            [
+              "was shared"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "English ___ in many countries. (speak)",
+          "answers": [
+            [
+              "is spoken"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The first stamps ___ in 1840. (make)",
+          "answers": [
+            [
+              "were made"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My bag ___ on the bus last night. (find)",
+          "answers": [
+            [
+              "was found"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "These phones ___ all over the world. (sell)",
+          "answers": [
+            [
+              "are sold"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The two letters ___ to my old address last week. (send)",
+          "answers": [
+            [
+              "were sent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The bridge built in 1990.",
+          "answer": [
+            "The bridge was built in 1990."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "This photo was take in Siwa.",
+          "answer": [
+            "This photo was taken in Siwa."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Fake news are shared every day.",
+          "answer": [
+            "Fake news is shared every day."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The film was made from a Spanish company.",
+          "answer": [
+            "The film was made by a Spanish company."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Guess who! I've got some amazing news.",
+          "answer": [
+            "Guess what! I've got some amazing news.",
+            "Guess what! I have got some amazing news."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm so sorry for hear that.",
+          "answer": [
+            "I'm so sorry to hear that.",
+            "I am so sorry to hear that."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My news story",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a short news story about your town. It can be real or invented. Use three passive verbs.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Headline",
+          "hint": "BIG NEWS IN … · LOST CAT FOUND ON …"
+        },
+        {
+          "id": "p2",
+          "label": "What happened",
+          "hint": "Last week, a … was found / was opened in …"
+        },
+        {
+          "id": "p3",
+          "label": "Who and how",
+          "hint": "It was … by … · … were sent / were invited …"
+        },
+        {
+          "id": "p4",
+          "label": "What next",
+          "hint": "People said … Now the … is …"
+        }
+      ],
+      "checklist": [
+        "a headline",
+        "three passive verbs (was found, is used, were sent)",
+        "when and where it happened"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Read all about it!",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record a 90-second news report about a story from this week. Start with the headline.",
+        "Record yourself giving one piece of good news and one piece of bad news to a friend.",
+        "Read three headlines in English. Write one passive sentence about each story.",
+        "Before you share a story this week, check it: Who wrote it? Where is it from?"
+      ],
+      "checklist": [],
+      "reflection": "Which news story will you read in English this week?"
+    }
+  ],
+  "minutes": 50
+}
