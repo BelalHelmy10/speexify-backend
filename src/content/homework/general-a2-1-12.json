@@ -1,0 +1,456 @@
+{
+  "id": "general-a2-1-12",
+  "version": 1,
+  "topic": "Speexify General · A2.1 · Unit 12",
+  "title": "My Story, My Voice",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-1-12-lesson",
+    "resource-speexify-general-a2-1-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a dream · come true",
+      "example": "My dream is to be a teacher. I hope it comes true."
+    },
+    {
+      "term": "make a decision · change your mind",
+      "example": "I made a decision, but then I changed my mind."
+    },
+    {
+      "term": "a chance · take a risk",
+      "example": "It's a great chance. I'll take the risk."
+    },
+    {
+      "term": "a challenge · succeed",
+      "example": "It's a big challenge, but I'll succeed."
+    },
+    {
+      "term": "an optimist · a pessimist · look on the bright side",
+      "example": "She's an optimist. She always looks on the bright side."
+    },
+    {
+      "term": "fluent · believe in yourself",
+      "example": "Believe in yourself! You'll be fluent one day."
+    },
+    {
+      "term": "will · might · won't",
+      "example": "I'll call you. I might be late. I won't forget."
+    },
+    {
+      "term": "If + present, … will",
+      "example": "If I practise every day, I'll get better. What will you do if you fail?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Dreams and decisions",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a challenge"
+        },
+        {
+          "key": "b",
+          "label": "a dream"
+        },
+        {
+          "key": "c",
+          "label": "change your mind"
+        },
+        {
+          "key": "d",
+          "label": "make a decision"
+        },
+        {
+          "key": "e",
+          "label": "succeed"
+        },
+        {
+          "key": "f",
+          "label": "take a risk"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Choose A or B.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It might go wrong.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You really want it.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It's hard to do.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "First no, now yes.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "You did it!",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Believe in yourself",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "believe",
+        "bright",
+        "chance",
+        "fluent",
+        "optimist",
+        "true"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My dream came ___ . I'm a teacher now!",
+          "answers": [
+            [
+              "true"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She's ___ in English. She speaks it easily.",
+          "answers": [
+            [
+              "fluent"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Dad thinks good things will happen. He's an ___ .",
+          "answers": [
+            [
+              "optimist"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "You can do it! You just need to ___ in yourself.",
+          "answers": [
+            [
+              "believe"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "This job is a great ___ for me, so I'll say yes.",
+          "answers": [
+            [
+              "chance"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We missed the bus, but look on the ___ side. We can walk!",
+          "answers": [
+            [
+              "bright"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "will, might or won't?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Choose and write the correct words.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'm not sure, but I ___ change jobs. (might / will)",
+          "answers": [
+            [
+              "might"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm sure you ___ pass. You always study! (might not / will)",
+          "answers": [
+            [
+              "will"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Don't worry. I promise I ___ be late. (might / won't)",
+          "answers": [
+            [
+              "won't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She ___ come tonight. She hasn't decided yet. (might not / won't)",
+          "answers": [
+            [
+              "might not"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Take your coat. It ___ be cold later. I'm not sure. (might / won't)",
+          "answers": [
+            [
+              "might"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Will it be easy?” “No, it ___ . But you can do it!” (might / won't)",
+          "answers": [
+            [
+              "won't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "If you try…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the correct form of the verb. In 6, write one word.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "If she ___ the job, she'll move to Luxor. (get)",
+          "answers": [
+            [
+              "gets"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "If I ___ every day, I'll get better. (practise)",
+          "answers": [
+            [
+              "practise",
+              "practice"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "If we don't try, we ___ the answer. (not / know)",
+          "answers": [
+            [
+              "won't know",
+              "will not know"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'll call you if I ___ late. (be)",
+          "answers": [
+            [
+              "am",
+              "'m"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "If he ___ me tonight, I'll message him. (not / call)",
+          "answers": [
+            [
+              "doesn't call",
+              "does not call"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "What ___ you do if it rains tomorrow?",
+          "answers": [
+            [
+              "will"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I might to change jobs.",
+          "answer": [
+            "I might change jobs."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She mights come tonight.",
+          "answer": [
+            "She might come tonight."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "If I will have time, I'll help you.",
+          "answer": [
+            "If I have time, I'll help you."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "If she study, she'll pass.",
+          "answer": [
+            "If she studies, she'll pass."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "What you will do if you fail?",
+          "answer": [
+            "What will you do if you fail?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "My dream came truth.",
+          "answer": [
+            "My dream came true."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My story, my voice",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write your story for the podcast. Talk about your past, your life now and your future.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My past",
+          "hint": "I grew up in … When I was …, I wanted to … One day, …"
+        },
+        {
+          "id": "p2",
+          "label": "My life now",
+          "hint": "I'm learning … I've already … I haven't … yet."
+        },
+        {
+          "id": "p3",
+          "label": "My future",
+          "hint": "I'm going to … I might … I won't …"
+        },
+        {
+          "id": "p4",
+          "label": "My message",
+          "hint": "If I …, I'll … If you …, you'll … Believe in yourself!"
+        }
+      ],
+      "checklist": [
+        "your past, your life now and your future",
+        "might, and one sentence with if",
+        "a message for other learners"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Listen to me now!",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Tell your story for 90 seconds. Talk about your past, your life now and your future.",
+        "Do you have an old recording from A2.1? Listen to it. Say three things that are better now.",
+        "Ask someone: “What's your dream?” Write their answer in English, and one kind sentence to help them.",
+        "Say: “If I study, I'll speak better. I won't give up. I want to learn!” Then send your recording."
+      ],
+      "checklist": [],
+      "reflection": "What's your next dream? What will you do first?"
+    }
+  ],
+  "minutes": 49
+}

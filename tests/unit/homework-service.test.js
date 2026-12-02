@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -769,5 +769,20 @@ test("general-a2-1-11 marks home problems, participles, just / already / yet and
   assert.equal(markTask(fix, { i1: "I have already called the plumber", i2: "I haven't finished yet.", i3: "They have not come yet.", i4: "I have broke it an hour ago.", i5: "My phone has stopped working", i6: "It's broken, isn't?" }).correct, 4, "I broke it, isn't it?");
   assert.equal(markTask(fix, { i1: "I've called the plumber already.", i6: "Its broken isnt it" }).correct, 1, "already can go at the end; the second one needs its apostrophes");
   assert.equal(markTask(fix, { i6: "It is broken isn't it" }).correct, 1);
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-1-12 marks dreams and decisions, will / might / won't and if sentences", () => {
+  const t = getHomeworkTemplate("general-a2-1-12");
+  assert.equal(t.topic, "Speexify General · A2.1 · Unit 12");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [dreams, believe, might, ifs, fix, writing] = t.tasks;
+  assert.equal(markTask(dreams, { i1: "d", i2: "f", i3: "b", i4: "a", i5: "c", i6: "e" }).correct, 6);
+  assert.equal(markTask(believe, { "i1.0": "True", "i2.0": "fluent", "i3.0": "pessimist", "i4.0": "believe", "i5.0": "chance", "i6.0": "bright" }).correct, 5, "Dad expects good things");
+  assert.equal(markTask(might, { "i1.0": "might", "i2.0": "might not", "i3.0": "won't", "i4.0": "won't", "i5.0": "might", "i6.0": "won't" }).correct, 4, "you always study, she hasn't decided");
+  assert.equal(markTask(ifs, { "i1.0": "gets", "i2.0": "practice", "i3.0": "will not know", "i4.0": "'m", "i5.0": "does not call", "i6.0": "will" }).correct, 6);
+  assert.equal(markTask(ifs, { "i1.0": "will get", "i4.0": "will be" }).correct, 0, "no will after if");
+  assert.equal(markTask(fix, { i1: "I might change jobs", i2: "She might comes tonight.", i3: "If I have time, I will help you.", i4: "If she studies, she'll pass.", i5: "What you will do if you fail?", i6: "My dream came true." }).correct, 4, "might comes, word order");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });
