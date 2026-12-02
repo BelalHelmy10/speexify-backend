@@ -1,0 +1,452 @@
+{
+  "id": "general-a2-2-02",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 02",
+  "title": "Mind & Body",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-02-lesson",
+    "resource-speexify-general-a2-2-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a sore throat · a stiff neck",
+      "example": "I've got a sore throat and a stiff neck."
+    },
+    {
+      "term": "feel dizzy · ache",
+      "example": "I feel dizzy, and my whole body aches."
+    },
+    {
+      "term": "a symptom · get better",
+      "example": "What are your symptoms? I hope you get better soon."
+    },
+    {
+      "term": "deal with stress · feel low",
+      "example": "Walking helps me deal with stress when I feel low."
+    },
+    {
+      "term": "neck · shoulder · wrist · knee · ankle",
+      "example": "I hurt my ankle, and now my knee hurts, too."
+    },
+    {
+      "term": "enjoy / avoid / stop + -ing",
+      "example": "I enjoy walking. I avoid eating late."
+    },
+    {
+      "term": "decide / try / need / hope + to",
+      "example": "I've decided to sleep earlier. Try to rest."
+    },
+    {
+      "term": "-ing as a subject · to for a reason",
+      "example": "Swimming is good for you. I walk to relax."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "How do you feel?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a sore throat"
+        },
+        {
+          "key": "b",
+          "label": "a stiff neck"
+        },
+        {
+          "key": "c",
+          "label": "ache"
+        },
+        {
+          "key": "d",
+          "label": "deal with stress"
+        },
+        {
+          "key": "e",
+          "label": "feel dizzy"
+        },
+        {
+          "key": "f",
+          "label": "feel low"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The room is moving!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It hurts to speak.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "A bit sad, no energy.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You can't turn your head.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Breathe and stay calm.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It hurts all over.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "At the doctor's",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "ankle",
+        "better",
+        "symptoms",
+        "throat",
+        "worried",
+        "wrist"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I fell and hurt my ___ . Now I can't walk well.",
+          "answers": [
+            [
+              "ankle"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I can't speak much. My ___ is very sore.",
+          "answers": [
+            [
+              "throat"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I'm ___ about my mum. She's ill.",
+          "answers": [
+            [
+              "worried"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I hope you get ___ soon!",
+          "answers": [
+            [
+              "better"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“What are your ___ ?” “A headache and a temperature.”",
+          "answers": [
+            [
+              "symptoms"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I wear my watch on my left ___ .",
+          "answers": [
+            [
+              "wrist"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "-ing or to?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the verb with -ing or to.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I enjoy ___ to music in the evening. (listen)",
+          "answers": [
+            [
+              "listening"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We decided ___ a walk after dinner. (take)",
+          "answers": [
+            [
+              "to take"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Please stop ___ ! I'm trying to sleep. (talk)",
+          "answers": [
+            [
+              "talking"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Don't forget ___ water when it's hot. (drink)",
+          "answers": [
+            [
+              "to drink"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "He avoids ___ coffee after 4 p.m. (have)",
+          "answers": [
+            [
+              "having"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I hope ___ you soon! (see)",
+          "answers": [
+            [
+              "to see"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Swimming is good for you",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write the verb with -ing or to.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ is good for your heart. (swim)",
+          "answers": [
+            [
+              "Swimming"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm not very good at ___ up early. (get)",
+          "answers": [
+            [
+              "getting"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She goes to the gym ___ fit. (stay)",
+          "answers": [
+            [
+              "to stay"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "It's important ___ breakfast. (eat)",
+          "answers": [
+            [
+              "to eat"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Have a cup of tea before ___ to bed. (go)",
+          "answers": [
+            [
+              "going"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I'm worried about ___ my exam. (fail)",
+          "answers": [
+            [
+              "failing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I enjoy to cook for my family.",
+          "answer": [
+            "I enjoy cooking for my family."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She decided going to the doctor.",
+          "answer": [
+            "She decided to go to the doctor."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Walk is good for your mind.",
+          "answer": [
+            "Walking is good for your mind."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm good at make people laugh.",
+          "answer": [
+            "I'm good at making people laugh."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I went to the pharmacy for buy medicine.",
+          "answer": [
+            "I went to the pharmacy to buy medicine."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It's important drink water.",
+          "answer": [
+            "It's important to drink water."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My mind and body",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about what you do for your body and your mind. Use verbs with -ing and to.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My body",
+          "hint": "To stay well, I … I enjoy …ing."
+        },
+        {
+          "id": "p2",
+          "label": "My mind",
+          "hint": "When I'm stressed, I try to … I avoid …ing."
+        },
+        {
+          "id": "p3",
+          "label": "A change",
+          "hint": "I've decided to … I want to stop …ing."
+        },
+        {
+          "id": "p4",
+          "label": "My tip",
+          "hint": "…ing is good for you. It's important to …"
+        }
+      ],
+      "checklist": [
+        "two verbs + -ing (enjoy, avoid…)",
+        "two verbs + to (decide, try…)",
+        "one sentence that starts with -ing"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Feel good, sound good",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds: what do you do for your body and your mind?",
+        "You're a patient. Explain a problem to a doctor: say your symptoms, when it started and what you've tried.",
+        "Try one tip from the lesson for three days. Then say: I tried to … I enjoyed … ing.",
+        "Ask a friend: “What do you do to relax?” Write their answer in English with -ing or to."
+      ],
+      "checklist": [],
+      "reflection": "Which small change will you try this week? Why?"
+    }
+  ],
+  "minutes": 49
+}
