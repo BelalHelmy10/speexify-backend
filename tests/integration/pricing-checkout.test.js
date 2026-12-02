@@ -145,3 +145,20 @@ test("unknown geography has the same Egypt fallback in production", async () => 
   try {assert.equal((await resolvePaymentCountry({headers: {}, ip: "127.0.0.1"}, "US")).countryCode, "EG");}
   finally {process.env.NODE_ENV = before; if (allow == null) delete process.env.PAYMENT_ALLOW_CLIENT_REGION_HINT; else process.env.PAYMENT_ALLOW_CLIENT_REGION_HINT = allow;}
 });
+
+test("a one-on-one pack bought as 30-minute sessions keeps the price and doubles the sessions", async () => {
+  const {app, orders, sent} = setup();
+  const catalog = (await request(app).get("/pricing/catalog").expect(200)).body;
+  assert.deepEqual(catalog.packages[0].sessionLengths, [60, 30]);
+  const quote = (await request(app).post("/pricing/quote").send({packageId: 3, regionToken: catalog.regionToken}).expect(200)).body;
+  await request(app).post("/payments/create-intent").send({orderId: "short", packageId: 3, quoteToken: quote.quoteToken, minutesPerSession: 30}).expect(200);
+  assert.equal(sent[0].amountCents, 504000);
+  assert.equal(orders.get("short").pricingSnapshot.entitlements.sessionsTotal, 48);
+  assert.equal(orders.get("short").pricingSnapshot.entitlements.minutesPerSession, 30);
+  // A retry of the same order cannot switch the length.
+  await request(app).post("/payments/create-intent").send({orderId: "short", packageId: 3, minutesPerSession: 60}).expect(409);
+  // Lengths the pack does not offer never create an order.
+  const again = (await request(app).post("/pricing/quote").send({packageId: 3, regionToken: catalog.regionToken}).expect(200)).body;
+  await request(app).post("/payments/create-intent").send({orderId: "odd", packageId: 3, quoteToken: again.quoteToken, minutesPerSession: 45}).expect(400);
+  assert.equal(orders.has("odd"), false);
+});

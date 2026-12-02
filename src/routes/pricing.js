@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import { buildDisplayPrice, buildPaymentQuote, normalizeDiscountCode, resolvePaymentCountry, validateDiscount } from "../services/paymentPricingService.js";
+import { sessionLengthOptions } from "../services/packageEntitlements.js";
 import { packagePriceVersion, pricingError, publicQuote, readPricingToken, signPricingToken } from "../services/pricingQuoteService.js";
 import { recordBusinessMetric } from "../observability/metrics.js";
 
@@ -56,7 +57,7 @@ export function createPricingRouter({db = prisma, resolveCountry = resolvePaymen
           id: true, catalogKey: true, title: true, description: true,
           durationMin: true, sessionsPerPack: true, priceType: true,
           priceUSD: true, image: true, pricingOverrides: true,
-          active: true, deletedAt: true,
+          lessonType: true, active: true, deletedAt: true,
         },
       });
       const items = packages.map(pkg => ({
@@ -64,6 +65,7 @@ export function createPricingRouter({db = prisma, resolveCountry = resolvePaymen
         durationMin: pkg.durationMin, sessionsPerPack: pkg.sessionsPerPack,
         priceType: pkg.priceType, priceEGP: pkg.priceUSD, image: pkg.image,
         pricing: buildDisplayPrice(pkg, region.countryCode),
+        sessionLengths: sessionLengthOptions(pkg),
       }));
       const payload = {countryCode: region.countryCode, countrySource: region.source,
         regionToken: signPricingToken("region", region, 60 * 60 * 1000), packages: items};

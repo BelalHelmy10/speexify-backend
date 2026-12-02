@@ -63,6 +63,8 @@ const CreateIntentBodySchema = z
     // New orders must provide a signed quote. Existing-order idempotency
     // retries use the immutable amount already stored on the order.
     quoteToken: z.string().min(1).max(12000).optional(),
+    // Optional session length for packs that offer one (see sessionLengthOptions).
+    minutesPerSession: z.coerce.number().int().positive().max(240).optional().nullable(),
     priceVerification: z.object({displayAmount: z.number(), displayCurrency: z.string(), egpAmount: z.number()}).strict().optional(),
   })
   .strict();
@@ -86,7 +88,7 @@ router.post(
   validateRequest({ body: CreateIntentBodySchema }),
   async (req, res) => {
     try {
-      const { orderId, customer, packageId, discountCode, quoteToken } = req.body;
+      const { orderId, customer, packageId, discountCode, quoteToken, minutesPerSession } = req.body;
       const userId = req.user.id;
 
       logger.info({ userId, orderId, packageId }, "Initiating payment intent");
@@ -132,6 +134,10 @@ router.post(
         }
 
         if (existingOrder.packageId !== packageId) throw pricingError("ORDER_PACKAGE_MISMATCH", "This order belongs to a different package.");
+        const storedMinutes = existingOrder.pricingSnapshot?.entitlements?.minutesPerSession ?? null;
+        if (minutesPerSession && storedMinutes && minutesPerSession !== storedMinutes) {
+          throw pricingError("ORDER_LENGTH_MISMATCH", "This order was created with a different session length.");
+        }
         orderPricing(existingOrder);
         const retryIntention = await createPaymentIntention({
           amountCents: Number(existingOrder.amountCents),
@@ -190,7 +196,7 @@ router.post(
         customerEmail: customer.email,
         customerPhone: customer.phone,
         discountCodeId: validDiscount?.id || null,
-        pricingSnapshot: { ...pricing, entitlements: snapshotEntitlements(pkg) },
+        pricingSnapshot: { ...pricing, entitlements: snapshotEntitlements(pkg, minutesPerSession ?? null) },
       });
 
       // Create Paymob payment intention (ALWAYS in EGP)

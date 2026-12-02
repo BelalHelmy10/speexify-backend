@@ -1,13 +1,47 @@
+/**
+ * Session lengths a learner may choose for a pack. One-on-one packs sell a
+ * fixed amount of coaching time: 60-minute sessions, or twice as many
+ * 30-minute sessions for the same price. Group packs keep their set length,
+ * because one group session runs on one shared schedule.
+ */
+export function sessionLengthOptions(pkg) {
+  const base = pkg?.durationMin;
+  if (!Number.isInteger(base) || base <= 0) return [];
+  const oneOnOne = pkg.lessonType === "ONE_ON_ONE" ||
+    (!pkg.lessonType && String(pkg.catalogKey || "").startsWith("1on1-"));
+  if (oneOnOne && base === 60) return [60, 30];
+  return [base];
+}
+
 /** Immutable fulfillment terms, captured when the customer creates an order. */
-export function snapshotEntitlements(pkg) {
-  const sessionsTotal = pkg.sessionsPerPack ?? 1;
-  if (!Number.isInteger(sessionsTotal) || sessionsTotal < 1) {
+export function snapshotEntitlements(pkg, chosenMinutes = null) {
+  const packSessions = pkg.sessionsPerPack ?? 1;
+  if (!Number.isInteger(packSessions) || packSessions < 1) {
     throw new Error("Package has invalid session entitlement");
   }
-  const minutesPerSession = pkg.durationMin ?? null;
-  if (minutesPerSession !== null && (!Number.isInteger(minutesPerSession) || minutesPerSession <= 0)) {
+  const baseMinutes = pkg.durationMin ?? null;
+  if (baseMinutes !== null && (!Number.isInteger(baseMinutes) || baseMinutes <= 0)) {
     throw new Error("Package has invalid session duration");
   }
+
+  let sessionsTotal = packSessions;
+  let minutesPerSession = baseMinutes;
+  if (chosenMinutes !== null && chosenMinutes !== undefined && chosenMinutes !== baseMinutes) {
+    if (!sessionLengthOptions(pkg).includes(chosenMinutes)) {
+      throw Object.assign(new Error("This session length is not available for this pack."), {
+        status: 400, code: "SESSION_LENGTH_UNAVAILABLE",
+      });
+    }
+    // Same coaching time, split into shorter sessions.
+    sessionsTotal = (packSessions * baseMinutes) / chosenMinutes;
+    if (!Number.isInteger(sessionsTotal)) {
+      throw Object.assign(new Error("This session length is not available for this pack."), {
+        status: 400, code: "SESSION_LENGTH_UNAVAILABLE",
+      });
+    }
+    minutesPerSession = chosenMinutes;
+  }
+
   return { version: 1, lessonType: pkg.lessonType ?? null, title: pkg.title, sessionsTotal, minutesPerSession,
     validityDays: pkg.sessionsPerPack ? 365 : null };
 }
