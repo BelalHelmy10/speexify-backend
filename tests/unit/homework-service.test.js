@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -884,5 +884,19 @@ test("general-a2-2-07 marks customs, must / mustn't / don't have to and So / Nei
   assert.equal(markTask(same, { "i1.0": "So do", "i2.0": "Neither am", "i3.0": "So do", "i4.0": "Neither can", "i5.0": "So have", "i6.0": "Neither do" }).correct, 5, "went needs did");
   assert.equal(markTask(preps, { "i1.0": "at", "i2.0": "for", "i3.0": "in", "i4.0": "of", "i5.0": "from", "i6.0": "to" }).correct, 6);
   assert.equal(markTask(fix, { i1: "You must take off your shoes.", i2: "You don't must be late.", i3: "I don't like tea. Neither do I.", i4: "She's very good at languages.", i5: "Make sure you try ful.", i6: "Don't leave without visiting the old town." }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-08 marks making words, can / could / be able to and word families", () => {
+  const t = getHomeworkTemplate("general-a2-2-08");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 08");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [making, ability, words, strong, fix, writing] = t.tasks;
+  assert.equal(markTask(making, { i1: "d", i2: "b", i3: "e", i4: "f", i5: "c", i6: "a" }).correct, 6);
+  assert.equal(markTask(ability, { "i1.0": "isn't able to", "i2.0": "could", "i3.0": "be able to", "i4.0": "was able to", "i5.0": "couldn't", "i6.0": "be able to" }).correct, 5, "one success in the past needs was able to");
+  assert.equal(markTask(words, { "i1.0": "imagination", "i2.0": "talent", "i3.0": "artist", "i4.0": "creative", "i5.0": "skillful", "i6.0": "creativity" }).correct, 5, "a talented singer");
+  assert.equal(markTask(strong, { "i1.0": "tiny", "i2.0": "impossible", "i3.0": "fantastic", "i4.0": "terrible", "i5.0": "fascinating", "i6.0": "huge" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "I can fix my bike.", i2: "Yesterday I could finish the painting.", i3: "I'll be able to sew next month.", i4: "Are you able to fix the shelf?", i5: "The concert was fantastic.", i6: "What makes you say that?" }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

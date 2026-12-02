@@ -1,0 +1,466 @@
+{
+  "id": "general-a2-2-08",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 08",
+  "title": "Creativity & Making Things",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-08-lesson",
+    "resource-speexify-general-a2-2-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "design · repair · replace · install",
+      "example": "We repaired the radio and installed a new light."
+    },
+    {
+      "term": "put up a shelf · build · upload",
+      "example": "My dad put up three shelves in my room."
+    },
+    {
+      "term": "come up with an idea",
+      "example": "We came up with a great idea for the party."
+    },
+    {
+      "term": "can · could · couldn't",
+      "example": "I could draw at six, but I can't draw now."
+    },
+    {
+      "term": "was / were able to (one success)",
+      "example": "The door was stuck, but we were able to open it."
+    },
+    {
+      "term": "will be able to · I'd love to be able to",
+      "example": "Next year, I'll be able to build a table."
+    },
+    {
+      "term": "creative · imaginative · artistic · talented · skilful",
+      "example": "She's a talented singer and a skilful cook."
+    },
+    {
+      "term": "fantastic · terrible · huge · tiny · fascinating · impossible",
+      "example": "The new library is huge! It's really fantastic."
+    },
+    {
+      "term": "What do you think of…? · What makes you say that? · In my view…",
+      "example": "In my view, it's a really exciting design."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Making and fixing",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "build"
+        },
+        {
+          "key": "b",
+          "label": "come up with an idea"
+        },
+        {
+          "key": "c",
+          "label": "design"
+        },
+        {
+          "key": "d",
+          "label": "put up a shelf"
+        },
+        {
+          "key": "e",
+          "label": "repair"
+        },
+        {
+          "key": "f",
+          "label": "upload"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "On the wall.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "A new plan!",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It works again.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Online now.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "On paper first.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Brick by brick.",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "can, could or be able to?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with can, can't, could, couldn't, was able to or be able to.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My little brother ___ read yet. He's only four.",
+          "answers": [
+            [
+              "can't",
+              "cannot",
+              "isn't able to",
+              "is not able to"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The shop was closed, but I ___ buy the paint online.",
+          "answers": [
+            [
+              "was able to"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "After this course, you'll ___ build your own website.",
+          "answers": [
+            [
+              "be able to"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "When she was young, my grandmother ___ sew her own clothes.",
+          "answers": [
+            [
+              "could",
+              "was able to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Sorry, I ___ come to your party last Friday. I was ill.",
+          "answers": [
+            [
+              "couldn't",
+              "could not",
+              "wasn't able to",
+              "was not able to"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I'd love to ___ play the piano.",
+          "answers": [
+            [
+              "be able to"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Creative words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with the right form of the word in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "You need a lot of ___ to write stories. (imagine)",
+          "answers": [
+            [
+              "imagination"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My cousin is a very ___ singer. (talent)",
+          "answers": [
+            [
+              "talented"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Picasso was a famous ___. (art)",
+          "answers": [
+            [
+              "artist"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Children are often very ___. (create)",
+          "answers": [
+            [
+              "creative"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "She's a very ___ cook. (skill)",
+          "answers": [
+            [
+              "skilful",
+              "skillful"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "This job needs ___ and new ideas. (creative)",
+          "answers": [
+            [
+              "creativity"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Make it stronger",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with fantastic, fascinating, huge, impossible, terrible or tiny.",
+      "type": "gaps",
+      "bank": [
+        "fantastic",
+        "fascinating",
+        "huge",
+        "impossible",
+        "terrible",
+        "tiny"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The new phone is very small. It's ___!",
+          "answers": [
+            [
+              "tiny"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "This homework is very difficult. It's ___!",
+          "answers": [
+            [
+              "impossible"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The concert was very good. It was ___!",
+          "answers": [
+            [
+              "fantastic"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The weather was very bad. It was ___!",
+          "answers": [
+            [
+              "terrible"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The documentary was very interesting. It was ___!",
+          "answers": [
+            [
+              "fascinating"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Their new house is very big. It's ___!",
+          "answers": [
+            [
+              "huge"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 7,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I can to fix my bike.",
+          "answer": [
+            "I can fix my bike."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Yesterday I could finish the painting.",
+          "answer": [
+            "Yesterday I was able to finish the painting."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I will can sew next month.",
+          "answer": [
+            "I will be able to sew next month.",
+            "I'll be able to sew next month."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Are you able fix the shelf?",
+          "answer": [
+            "Are you able to fix the shelf?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The concert was very fantastic.",
+          "answer": [
+            "The concert was really fantastic.",
+            "The concert was fantastic."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "What makes you to say that?",
+          "answer": [
+            "What makes you say that?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Something I made",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about something you made, fixed or created. Use can, could and was able to.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What I made or fixed",
+          "hint": "Last year, I made / fixed … It's …"
+        },
+        {
+          "id": "p2",
+          "label": "How I did it",
+          "hint": "At first, I couldn't … But in the end, I was able to …"
+        },
+        {
+          "id": "p3",
+          "label": "Now",
+          "hint": "Now I can … I'd love to be able to …"
+        },
+        {
+          "id": "p4",
+          "label": "My opinion",
+          "hint": "In my view, it's … because …"
+        }
+      ],
+      "checklist": [
+        "can, could and was able to",
+        "two creative words",
+        "your opinion: In my view…"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Show what you can do",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record a 90-second video about something you made or fixed. Use could and was able to.",
+        "Ask a family member: What could you do as a child? What can you do now?",
+        "Make or fix one small thing this week. Tell your trainer about it.",
+        "Ask a friend's opinion of a film or a song. Then ask: What makes you say that?"
+      ],
+      "checklist": [],
+      "reflection": "What would you love to be able to make?"
+    }
+  ],
+  "minutes": 50
+}
