@@ -1,0 +1,444 @@
+{
+  "id": "general-a2-2-04",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 04",
+  "title": "Appointments & Phone Calls",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-04-lesson",
+    "resource-speexify-general-a2-2-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "book an appointment · cancel · move",
+      "example": "I'd like to book an appointment. … Could I move it? … I need to cancel."
+    },
+    {
+      "term": "available · fully booked",
+      "example": "Is the doctor available on Monday? Sorry, Monday is fully booked."
+    },
+    {
+      "term": "confirm · put you through · the line's busy",
+      "example": "I'll put you through. … Sorry, the line's busy. We'll text you to confirm."
+    },
+    {
+      "term": "Could you tell me where…?",
+      "example": "Could you tell me where the gym is?"
+    },
+    {
+      "term": "Do you know what time…?",
+      "example": "Do you know what time it opens?"
+    },
+    {
+      "term": "I'd like to know if…",
+      "example": "I'd like to know if I need my ID."
+    },
+    {
+      "term": "Something's come up.",
+      "example": "Something's come up. Could I move it to Thursday?"
+    },
+    {
+      "term": "So that's… · Could you say that again?",
+      "example": "So that's Tuesday at ten. … Sorry, could you say that again?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Book it!",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "available"
+        },
+        {
+          "key": "b",
+          "label": "book an appointment"
+        },
+        {
+          "key": "c",
+          "label": "cancel"
+        },
+        {
+          "key": "d",
+          "label": "fully booked"
+        },
+        {
+          "key": "e",
+          "label": "put you through"
+        },
+        {
+          "key": "f",
+          "label": "the line's busy"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "No free times.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It won't happen.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Connect a call.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "11:30 is free.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "She's on another call.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Choose a time.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "On the phone",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "available",
+        "call",
+        "confirm",
+        "hold",
+        "message",
+        "through"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Can I leave a ___ for Dr Samir?",
+          "answers": [
+            [
+              "message"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Please ___ on. I'll check the diary.",
+          "answers": [
+            [
+              "hold"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Just a moment. I'll put you ___ .",
+          "answers": [
+            [
+              "through"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Is the dentist ___ on Sunday morning?",
+          "answers": [
+            [
+              "available"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Please ___ us back before 5 p.m.",
+          "answers": [
+            [
+              "call"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We'll send you a text to ___ your appointment.",
+          "answers": [
+            [
+              "confirm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Make it polite",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Make the questions polite. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Where is the pharmacy? (Could you tell me…?)",
+          "answer": [
+            "Could you tell me where the pharmacy is?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "What time does the bank open? (Do you know…?)",
+          "answer": [
+            "Do you know what time the bank opens?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Is the dentist free today? (I'd like to know if…)",
+          "answer": [
+            "I'd like to know if the dentist is free today.",
+            "I'd like to know whether the dentist is free today."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "How much does the course cost? (Can you tell me…?)",
+          "answer": [
+            "Can you tell me how much the course costs?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Do I need an appointment? (Do you know if…?)",
+          "answer": [
+            "Do you know if I need an appointment?",
+            "Do you know whether I need an appointment?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "When does the next train leave? (Could you tell me…?)",
+          "answer": [
+            "Could you tell me when the next train leaves?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "is, are or if?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the polite questions. Use the verb in brackets in the right form, or write if.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Do you know what time the gym ___ ? (open)",
+          "answers": [
+            [
+              "opens"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Can you tell me where the toilets ___ ? (be)",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I'd like to know ___ I can pay by card.",
+          "answers": [
+            [
+              "if",
+              "whether"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Could you tell me how much a ticket ___ ? (cost)",
+          "answers": [
+            [
+              "costs"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Do you know ___ the doctor is free today?",
+          "answers": [
+            [
+              "if",
+              "whether"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Can I ask what your name ___ ? (be)",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Could you tell me where is the station?",
+          "answer": [
+            "Could you tell me where the station is?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Do you know what time does it start?",
+          "answer": [
+            "Do you know what time it starts?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Can you tell me do I need a ticket?",
+          "answer": [
+            "Can you tell me if I need a ticket?",
+            "Can you tell me whether I need a ticket?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'd like to know if is the café open.",
+          "answer": [
+            "I'd like to know if the café is open.",
+            "I'd like to know whether the café is open.",
+            "I'd like to know if the cafe is open."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Can I leave a message to Mona?",
+          "answer": [
+            "Can I leave a message for Mona?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm calling for book an appointment.",
+          "answer": [
+            "I'm calling to book an appointment."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Can we change the time?",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write an email to a clinic or a school. Move your appointment and ask two polite questions.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Why you're writing",
+          "hint": "I'm writing about my appointment on …"
+        },
+        {
+          "id": "p2",
+          "label": "What you need",
+          "hint": "I'm afraid I can't come because … Could I move it to …?"
+        },
+        {
+          "id": "p3",
+          "label": "Your questions",
+          "hint": "Could you tell me …? I'd also like to know if …"
+        },
+        {
+          "id": "p4",
+          "label": "The end",
+          "hint": "Thank you for your help. Best wishes, …"
+        }
+      ],
+      "checklist": [
+        "two polite questions (Could you tell me…? I'd like to know if…)",
+        "a new day and time",
+        "a polite ending"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Make the call",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about you and the phone: which calls are easy, and which are hard?",
+        "Record a call to a clinic: book an appointment, then move it to another day.",
+        "Record a voicemail for your trainer: say who you are, why you're calling and when you're free.",
+        "Find the website of a hotel or a gym. Write three polite questions you could ask them."
+      ],
+      "checklist": [],
+      "reflection": "Which call will you make in English this week?"
+    }
+  ],
+  "minutes": 50
+}
