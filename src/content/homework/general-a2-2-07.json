@@ -1,0 +1,469 @@
+{
+  "id": "general-a2-2-07",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 07",
+  "title": "Culture Without Stereotypes",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-07-lesson",
+    "resource-speexify-general-a2-2-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a custom · a stereotype",
+      "example": "\"All Egyptians ride camels\" is a stereotype."
+    },
+    {
+      "term": "a host · a guest",
+      "example": "Our host served tea to all the guests."
+    },
+    {
+      "term": "respect · be on time · greet",
+      "example": "Respect local customs and be on time."
+    },
+    {
+      "term": "take off your shoes",
+      "example": "Please take off your shoes inside."
+    },
+    {
+      "term": "must · mustn't",
+      "example": "You must be on time. You mustn't smoke here."
+    },
+    {
+      "term": "don't have to",
+      "example": "You don't have to bring a gift."
+    },
+    {
+      "term": "So do I. · Neither am I.",
+      "example": "I love tea. So do I! I'm not tired. Neither am I."
+    },
+    {
+      "term": "good at · famous for · interested in · different from",
+      "example": "Aswan is famous for its views of the Nile."
+    },
+    {
+      "term": "You should definitely… · Don't leave without…",
+      "example": "You should definitely visit Al-Muizz Street."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Visits and customs",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a guest"
+        },
+        {
+          "key": "b",
+          "label": "a host"
+        },
+        {
+          "key": "c",
+          "label": "a stereotype"
+        },
+        {
+          "key": "d",
+          "label": "be on time"
+        },
+        {
+          "key": "e",
+          "label": "greet"
+        },
+        {
+          "key": "f",
+          "label": "take off your shoes"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Not inside!",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Not late.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Opens the door.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Not true for all.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Say hello.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Comes to visit.",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "must, mustn't or don't have to?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete the sentences with must, mustn't or don't have to.",
+      "type": "gaps",
+      "bank": [
+        "must",
+        "mustn't",
+        "don't have to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "You ___ smoke on the plane. It's dangerous.",
+          "answers": [
+            [
+              "mustn't",
+              "must not"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Tomorrow is a holiday, so I ___ go to work.",
+          "answers": [
+            [
+              "don't have to",
+              "do not have to"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Drivers ___ stop at a red light.",
+          "answers": [
+            [
+              "must"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The museum is free. You ___ buy a ticket.",
+          "answers": [
+            [
+              "don't have to",
+              "do not have to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You ___ use your phone in the exam.",
+          "answers": [
+            [
+              "mustn't",
+              "must not"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Visitors ___ show their passport at the border.",
+          "answers": [
+            [
+              "must"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "So do I! Neither do I!",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Say you're the same. Complete with So or Neither and a helping verb.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I love mango juice. ___ I.",
+          "answers": [
+            [
+              "So do"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm not very good at maths. ___ I.",
+          "answers": [
+            [
+              "Neither am"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I went to Luxor last year. ___ I.",
+          "answers": [
+            [
+              "So did"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I can't swim. ___ I.",
+          "answers": [
+            [
+              "Neither can"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I've been to Dahab. ___ I.",
+          "answers": [
+            [
+              "So have"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I don't drink coffee. ___ I.",
+          "answers": [
+            [
+              "Neither do"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Which preposition?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences with at, for, from, in, of or to.",
+      "type": "gaps",
+      "bank": [
+        "at",
+        "for",
+        "from",
+        "in",
+        "of",
+        "to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My sister is very good ___ languages.",
+          "answers": [
+            [
+              "at"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Aswan is famous ___ its beautiful views of the Nile.",
+          "answers": [
+            [
+              "for"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Are you interested ___ other cultures?",
+          "answers": [
+            [
+              "in"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My little brother is afraid ___ dogs.",
+          "answers": [
+            [
+              "of"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Life in a village is very different ___ life in Cairo.",
+          "answers": [
+            [
+              "from"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Please be nice ___ our guests.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 7,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You must to take off your shoes.",
+          "answer": [
+            "You must take off your shoes."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You don't must be late.",
+          "answer": [
+            "You mustn't be late.",
+            "You must not be late."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I don't like tea. Neither I do.",
+          "answer": [
+            "I don't like tea. Neither do I.",
+            "I do not like tea. Neither do I."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She's very good in languages.",
+          "answer": [
+            "She's very good at languages.",
+            "She is very good at languages."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Make sure you to try ful.",
+          "answer": [
+            "Make sure you try ful."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Don't leave without visit the old town.",
+          "answer": [
+            "Don't leave without visiting the old town.",
+            "Do not leave without visiting the old town."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Tips for visitors",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write tips for a visitor to your city. Use must, mustn't and don't have to.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Welcome",
+          "hint": "Welcome to …! It's famous for …"
+        },
+        {
+          "id": "p2",
+          "label": "Rules",
+          "hint": "You must … · You mustn't …"
+        },
+        {
+          "id": "p3",
+          "label": "Don't worry",
+          "hint": "You don't have to … People are …"
+        },
+        {
+          "id": "p4",
+          "label": "Recommendations",
+          "hint": "You should definitely … · Don't leave without …"
+        }
+      ],
+      "checklist": [
+        "must, mustn't and don't have to",
+        "two recommendations",
+        "no stereotypes: some people, many people"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Me, my culture and you",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record a 90-second welcome for a visitor to your city. Give rules and recommendations.",
+        "Say five sentences about you to a friend or family member. Answer theirs with So… I or Neither… I.",
+        "Find one custom from another country. Is it true for everyone there?",
+        "Notice a stereotype on TV or online this week. How can you answer it kindly?"
+      ],
+      "checklist": [],
+      "reflection": "Which stereotype about your country would you like to change?"
+    }
+  ],
+  "minutes": 50
+}

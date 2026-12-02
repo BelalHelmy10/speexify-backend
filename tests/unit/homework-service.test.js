@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -870,5 +870,19 @@ test("general-a2-2-06 marks green words, nature words and for / since", () => {
   assert.equal(markTask(forSince, { "i1.0": "since", "i2.0": "for", "i3.0": "for", "i4.0": "for", "i5.0": "since", "i6.0": "since" }).correct, 4, "since January, for six months");
   assert.equal(markTask(howLong, { i1: "How long have you lived in this city", i2: "How long does she have her bike?", i3: "How long have you known your best friend?", i4: "How long have they worked at the hotel?", i5: "How long has he been a vegetarian?", i6: "How long you have had your reusable bottle?" }).correct, 4, "present perfect and question order");
   assert.equal(markTask(fix, { i1: "I have lived here since 2020.", i2: "We've had this fridge since five years.", i3: "How long have you known Mona?", i4: "I haven't bought a plastic bag since May.", i5: "Don't waste water.", i6: "Really? I didn't know that!" }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-07 marks customs, must / mustn't / don't have to and So / Neither", () => {
+  const t = getHomeworkTemplate("general-a2-2-07");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 07");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [customs, rules, same, preps, fix, writing] = t.tasks;
+  assert.equal(markTask(customs, { i1: "f", i2: "d", i3: "b", i4: "c", i5: "e", i6: "a" }).correct, 6);
+  assert.equal(markTask(rules, { "i1.0": "mustn't", "i2.0": "do not have to", "i3.0": "must", "i4.0": "mustn't", "i5.0": "must not", "i6.0": "must" }).correct, 5, "a free museum: you don't have to buy a ticket");
+  assert.equal(markTask(same, { "i1.0": "So do", "i2.0": "Neither am", "i3.0": "So do", "i4.0": "Neither can", "i5.0": "So have", "i6.0": "Neither do" }).correct, 5, "went needs did");
+  assert.equal(markTask(preps, { "i1.0": "at", "i2.0": "for", "i3.0": "in", "i4.0": "of", "i5.0": "from", "i6.0": "to" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "You must take off your shoes.", i2: "You don't must be late.", i3: "I don't like tea. Neither do I.", i4: "She's very good at languages.", i5: "Make sure you try ful.", i6: "Don't leave without visiting the old town." }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });
