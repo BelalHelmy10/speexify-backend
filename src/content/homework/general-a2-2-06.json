@@ -1,0 +1,446 @@
+{
+  "id": "general-a2-2-06",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 06",
+  "title": "Sustainable Everyday Living",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-06-lesson",
+    "resource-speexify-general-a2-2-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "the environment · pollution",
+      "example": "Pollution is bad for the environment."
+    },
+    {
+      "term": "save energy · waste water",
+      "example": "LED bulbs save energy. Don't waste water!"
+    },
+    {
+      "term": "recycle · reusable · unplug",
+      "example": "We recycle our bottles, and I carry a reusable bag."
+    },
+    {
+      "term": "single-use plastic",
+      "example": "Single-use plastic bags are bad for the sea."
+    },
+    {
+      "term": "present perfect + for",
+      "example": "I've lived here for five years."
+    },
+    {
+      "term": "present perfect + since",
+      "example": "We've had solar panels since 2022."
+    },
+    {
+      "term": "How long have you…?",
+      "example": "How long have you had your bike? For two years."
+    },
+    {
+      "term": "a coast · a valley · a stream · a national park · the countryside",
+      "example": "We drove along the coast to Marsa Matrouh."
+    },
+    {
+      "term": "Really? I didn't know that. · Are you joking?",
+      "example": "A glass bottle can last 4,000 years? Really? I didn't know that!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Green words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "pollution"
+        },
+        {
+          "key": "b",
+          "label": "recycle"
+        },
+        {
+          "key": "c",
+          "label": "reusable"
+        },
+        {
+          "key": "d",
+          "label": "save energy"
+        },
+        {
+          "key": "e",
+          "label": "unplug"
+        },
+        {
+          "key": "f",
+          "label": "waste water"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Out of the wall.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Too much water.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Dirty air.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Use it again.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Use less power.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Make new things.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Places in nature",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "coast",
+        "countryside",
+        "mountain range",
+        "national park",
+        "stream",
+        "valley"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We drove along the ___ from Alexandria to Marsa Matrouh.",
+          "answers": [
+            [
+              "coast"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The Atlas Mountains in Morocco are a long ___.",
+          "answers": [
+            [
+              "mountain range"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "There's a small ___ of clean water near our camp.",
+          "answers": [
+            [
+              "stream"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Ras Mohammed is a ___ in South Sinai.",
+          "answers": [
+            [
+              "national park"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The village is in a green ___ between two hills.",
+          "answers": [
+            [
+              "valley"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I want to leave the city and live in the ___.",
+          "answers": [
+            [
+              "countryside"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "for or since?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete the sentences with for or since.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I've lived in Giza ___ 2015.",
+          "answers": [
+            [
+              "since"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We've had this car ___ ten years.",
+          "answers": [
+            [
+              "for"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She hasn't eaten meat ___ January.",
+          "answers": [
+            [
+              "since"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I've known Ali ___ a long time.",
+          "answers": [
+            [
+              "for"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "They've recycled their bottles ___ they moved here.",
+          "answers": [
+            [
+              "since"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He's worked at the bank ___ six months.",
+          "answers": [
+            [
+              "for"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "How long…?",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Write questions with How long…? and the present perfect.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "you / live / in this city",
+          "answer": [
+            "How long have you lived in this city?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "she / have / her bike",
+          "answer": [
+            "How long has she had her bike?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "you / know / your best friend",
+          "answer": [
+            "How long have you known your best friend?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "they / work / at the hotel",
+          "answer": [
+            "How long have they worked at the hotel?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "he / be / a vegetarian",
+          "answer": [
+            "How long has he been a vegetarian?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "you / have / your reusable bottle",
+          "answer": [
+            "How long have you had your reusable bottle?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I live here since 2020.",
+          "answer": [
+            "I've lived here since 2020.",
+            "I have lived here since 2020."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We've had this fridge since five years.",
+          "answer": [
+            "We've had this fridge for five years.",
+            "We have had this fridge for five years."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "How long do you know Mona?",
+          "answer": [
+            "How long have you known Mona?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I haven't bought a plastic bag for May.",
+          "answer": [
+            "I haven't bought a plastic bag since May.",
+            "I have not bought a plastic bag since May."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Don't waist water.",
+          "answer": [
+            "Don't waste water.",
+            "Do not waste water."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Really? I don't knew that!",
+          "answer": [
+            "Really? I didn't know that!",
+            "Really? I did not know that!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My green life",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about your green life. Use for and since three times.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Where I live",
+          "hint": "I've lived in … since … / for …"
+        },
+        {
+          "id": "p2",
+          "label": "My green habits",
+          "hint": "I've … for … · I haven't … since …"
+        },
+        {
+          "id": "p3",
+          "label": "A place in nature",
+          "hint": "I've loved … since I was … It's near …"
+        },
+        {
+          "id": "p4",
+          "label": "One change",
+          "hint": "Next month, I'm going to … because …"
+        }
+      ],
+      "checklist": [
+        "for and since three times",
+        "two green words (reusable, save energy…)",
+        "one place in nature"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Small changes",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record a 90-second tour of your home. Say how long you've had three things.",
+        "Ask a friend or family member three How long have you…? questions. Record the answers.",
+        "Unplug three things you don't need tonight. Say what you did, in English.",
+        "Find one surprising fact about water or energy. Tell your trainer next time."
+      ],
+      "checklist": [],
+      "reflection": "Which green habit will you start this week?"
+    }
+  ],
+  "minutes": 50
+}

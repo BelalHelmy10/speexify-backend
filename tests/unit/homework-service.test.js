@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -856,5 +856,19 @@ test("general-a2-2-05 marks news words, personal news and the passive", () => {
   assert.equal(markTask(passive, { i1: "Newspapers are sold at the station", i2: "This article written in 2020.", i3: "These cameras were made by a French company.", i4: "Millions of photos are posted every day by people.", i5: "The new bridge was build last year.", i6: "The truth was found by a journalist." }).correct, 4, "was written, was built");
   assert.equal(markTask(form, { "i1.0": "was shared", "i2.0": "is spoken", "i3.0": "was made", "i4.0": "was found", "i5.0": "are sold", "i6.0": "were sent" }).correct, 5, "the cameras were made");
   assert.equal(markTask(fix, { i1: "The bridge was built in 1990.", i2: "This photo was taken in Siwa.", i3: "Fake news are shared every day.", i4: "The film was made by a Spanish company.", i5: "Guess what! I have got some amazing news.", i6: "I am so sorry to hear that." }).correct, 5, "news is singular");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-06 marks green words, nature words and for / since", () => {
+  const t = getHomeworkTemplate("general-a2-2-06");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 06");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [green, nature, forSince, howLong, fix, writing] = t.tasks;
+  assert.equal(markTask(green, { i1: "e", i2: "f", i3: "a", i4: "c", i5: "d", i6: "b" }).correct, 6);
+  assert.equal(markTask(nature, { "i1.0": "coast", "i2.0": "mountain range", "i3.0": "stream", "i4.0": "national park", "i5.0": "valley", "i6.0": "countryside" }).correct, 6);
+  assert.equal(markTask(forSince, { "i1.0": "since", "i2.0": "for", "i3.0": "for", "i4.0": "for", "i5.0": "since", "i6.0": "since" }).correct, 4, "since January, for six months");
+  assert.equal(markTask(howLong, { i1: "How long have you lived in this city", i2: "How long does she have her bike?", i3: "How long have you known your best friend?", i4: "How long have they worked at the hotel?", i5: "How long has he been a vegetarian?", i6: "How long you have had your reusable bottle?" }).correct, 4, "present perfect and question order");
+  assert.equal(markTask(fix, { i1: "I have lived here since 2020.", i2: "We've had this fridge since five years.", i3: "How long have you known Mona?", i4: "I haven't bought a plastic bag since May.", i5: "Don't waste water.", i6: "Really? I didn't know that!" }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });
