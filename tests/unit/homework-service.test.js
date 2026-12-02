@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -784,5 +784,21 @@ test("general-a2-1-12 marks dreams and decisions, will / might / won't and if se
   assert.equal(markTask(ifs, { "i1.0": "gets", "i2.0": "practice", "i3.0": "will not know", "i4.0": "'m", "i5.0": "does not call", "i6.0": "will" }).correct, 6);
   assert.equal(markTask(ifs, { "i1.0": "will get", "i4.0": "will be" }).correct, 0, "no will after if");
   assert.equal(markTask(fix, { i1: "I might change jobs", i2: "She might comes tonight.", i3: "If I have time, I will help you.", i4: "If she studies, she'll pass.", i5: "What you will do if you fail?", i6: "My dream came true." }).correct, 4, "might comes, word order");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-01 marks life changes, used to / didn't use to and use or used", () => {
+  const t = getHomeworkTemplate("general-a2-2-01");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 01");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [changes, thenNow, usedTo, useUsed, fix, writing] = t.tasks;
+  assert.equal(markTask(changes, { i1: "a", i2: "e", i3: "f", i4: "c", i5: "b", i6: "d" }).correct, 6);
+  assert.equal(markTask(thenNow, { "i1.0": "retired", "i2.0": "anymore", "i3.0": "Still", "i4.0": "mind", "i5.0": "ahead", "i6.0": "fresh start" }).correct, 6);
+  assert.equal(markTask(usedTo, { "i1.0": "used to live", "i2.0": "did not use to have", "i3.0": "didn't used to wear", "i4.0": "use to drive", "i5.0": "used to stay up", "i6.0": "didn't use to like" }).correct, 4, "didn't used to, use to");
+  assert.equal(markTask(usedTo, { "i1.0": "lived", "i4.0": "drove" }).correct, 0, "the task asks for used to");
+  assert.equal(markTask(useUsed, { "i1.0": "used", "i2.0": "used", "i3.0": "Did", "i4.0": "didn't", "i5.0": "to", "i6.0": "use" }).correct, 5, "didn't use, not didn't used");
+  assert.equal(markTask(fix, { i1: "I used to live in Tanta", i2: "She didn't used to like tea.", i3: "Did you use to walk to school?", i4: "I used to play football.", i5: "I started a new job in 2021.", i6: "We don't live there anymore." }).correct, 5, "the second one is unchanged");
+  assert.equal(markTask(fix, { i5: "In 2021, I used to start a new job." }).correct, 0);
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

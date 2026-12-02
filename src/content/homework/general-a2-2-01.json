@@ -1,0 +1,459 @@
+{
+  "id": "general-a2-2-01",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 01",
+  "title": "Life Changes & Fresh Starts",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-01-lesson",
+    "resource-speexify-general-a2-2-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "move out · move abroad",
+      "example": "I moved out at 24. My brother moved abroad last year."
+    },
+    {
+      "term": "change careers · get promoted",
+      "example": "She changed careers, and after a year she got promoted."
+    },
+    {
+      "term": "retire · take up · give up",
+      "example": "My dad retired and took up painting. He gave up sugar, too."
+    },
+    {
+      "term": "a fresh start",
+      "example": "The new city was a fresh start for us."
+    },
+    {
+      "term": "used to · didn't use to",
+      "example": "I used to live in a village. I didn't use to like coffee."
+    },
+    {
+      "term": "Did you use to…?",
+      "example": "Did you use to walk to school? Yes, I did."
+    },
+    {
+      "term": "not … any more · still",
+      "example": "I don't play football any more, but I still love it."
+    },
+    {
+      "term": "Is anyone sitting here? · Nice talking to you.",
+      "example": "Excuse me, is anyone sitting here? … Nice talking to you!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Life changes",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "change careers"
+        },
+        {
+          "key": "b",
+          "label": "get promoted"
+        },
+        {
+          "key": "c",
+          "label": "give up"
+        },
+        {
+          "key": "d",
+          "label": "move abroad"
+        },
+        {
+          "key": "e",
+          "label": "move out"
+        },
+        {
+          "key": "f",
+          "label": "take up"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "A new kind of work.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Leave your parents' home.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Start a new hobby.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Stop eating something.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "A higher job.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Live in another country.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Then and now",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word or phrase once.",
+      "type": "gaps",
+      "bank": [
+        "ahead",
+        "any more",
+        "fresh start",
+        "mind",
+        "retired",
+        "still"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My grandfather ___ last year. Now he has time for his garden.",
+          "answers": [
+            [
+              "retired"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I don't eat meat ___ . I stopped two years ago.",
+          "answers": [
+            [
+              "any more",
+              "anymore"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I ___ live in the same flat. I haven't moved.",
+          "answers": [
+            [
+              "still"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“Do you ___ if I sit here?” “Not at all.”",
+          "answers": [
+            [
+              "mind"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“Can I use this chair?” “Sure, go ___ .”",
+          "answers": [
+            [
+              "ahead"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Our new home in Aswan was a ___ for the family.",
+          "answers": [
+            [
+              "fresh start"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "I used to…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the verbs with used to or didn't use to.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ in a small village. Now I live in Giza. (live)",
+          "answers": [
+            [
+              "used to live"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We ___ a car. We went everywhere by bus. (not / have)",
+          "answers": [
+            [
+              "didn't use to have",
+              "did not use to have"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She ___ glasses, but now she wears them every day. (not / wear)",
+          "answers": [
+            [
+              "didn't use to wear",
+              "did not use to wear"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My dad ___ us to school every morning. (drive)",
+          "answers": [
+            [
+              "used to drive"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "They ___ late, but now they go to bed at ten. (stay up)",
+          "answers": [
+            [
+              "used to stay up"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He ___ vegetables. Now he loves them! (not / like)",
+          "answers": [
+            [
+              "didn't use to like",
+              "did not use to like"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "use or used?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Write one word in each gap.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ to live near the sea.",
+          "answers": [
+            [
+              "used"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We didn't ___ to have a TV.",
+          "answers": [
+            [
+              "use"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ you use to walk to school?",
+          "answers": [
+            [
+              "Did"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She ___ use to like coffee, but now she drinks it every day.",
+          "answers": [
+            [
+              "didn't",
+              "did not"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My brother used ___ play the piano.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Did your parents ___ to work in Alexandria?",
+          "answers": [
+            [
+              "use"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I use to live in Tanta.",
+          "answer": [
+            "I used to live in Tanta."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She didn't used to like tea.",
+          "answer": [
+            "She didn't use to like tea."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Did you used to walk to school?",
+          "answer": [
+            "Did you use to walk to school?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I used to playing football.",
+          "answer": [
+            "I used to play football."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "In 2021, I used to start a new job.",
+          "answer": [
+            "In 2021, I started a new job.",
+            "I started a new job in 2021."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "We don't live there no more.",
+          "answer": [
+            "We don't live there any more.",
+            "We don't live there anymore."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A fresh start",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about a fresh start in your life. Say what you used to do and what's different now.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Before",
+          "hint": "I used to … I didn't use to …"
+        },
+        {
+          "id": "p2",
+          "label": "The change",
+          "hint": "In 20…, I … It was hard / exciting because …"
+        },
+        {
+          "id": "p3",
+          "label": "Now",
+          "hint": "Now I … I don't … any more. I still …"
+        },
+        {
+          "id": "p4",
+          "label": "My advice",
+          "hint": "If you want a fresh start, … Don't be afraid to …"
+        }
+      ],
+      "checklist": [
+        "used to and didn't use to",
+        "one sentence with any more or still",
+        "how your life is now"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Then and now, out loud",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Tell your story of a fresh start for 90 seconds. Use used to, and say what's different now.",
+        "Find an old photo of you. Say three sentences: I used to … Now I …",
+        "Ask an older person in your family: “What did you use to do when you were young?” Write two sentences in English.",
+        "Start a short conversation in English with someone new. Use one phrase to start, one to keep it going and one to end it."
+      ],
+      "checklist": [],
+      "reflection": "Which change in your life are you most proud of? Why?"
+    }
+  ],
+  "minutes": 49
+}
