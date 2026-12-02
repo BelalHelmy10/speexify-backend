@@ -1,0 +1,469 @@
+{
+  "id": "general-a2-2-03",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 03",
+  "title": "Smart Consumer Choices",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-03-lesson",
+    "resource-speexify-general-a2-2-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a receipt · get a refund",
+      "example": "Keep the receipt, or you can't get a refund."
+    },
+    {
+      "term": "return · a review",
+      "example": "I returned the phone. The reviews were right: it was slow."
+    },
+    {
+      "term": "compare prices · value for money",
+      "example": "I compared prices, and this one is the best value for money."
+    },
+    {
+      "term": "a bargain · out of my price range",
+      "example": "This one is out of my price range, but that one is a bargain!"
+    },
+    {
+      "term": "who · which · that · where",
+      "example": "The man who works there is kind. It's the shop where I buy my phones."
+    },
+    {
+      "term": "It's somebody who… · It's a kind of…",
+      "example": "It's a kind of bag. It's something which you use for coins."
+    },
+    {
+      "term": "How about…? · You could… · Why don't we…?",
+      "example": "How about a voucher? You could get her a book. Why don't we buy it together?"
+    },
+    {
+      "term": "That sounds exciting! · I'm not sure.",
+      "example": "A helicopter lesson? That sounds exciting! … Hmm, I'm not sure. It's expensive."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Buying smart",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a bargain"
+        },
+        {
+          "key": "b",
+          "label": "a receipt"
+        },
+        {
+          "key": "c",
+          "label": "a review"
+        },
+        {
+          "key": "d",
+          "label": "compare prices"
+        },
+        {
+          "key": "e",
+          "label": "get a refund"
+        },
+        {
+          "key": "f",
+          "label": "out of my price range"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Your money comes back.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Four stars from a buyer.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Too expensive for me.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It shows what you paid.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Good and cheap!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "200 here, 180 there.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Before you buy",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete the sentences. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "bargain",
+        "compared",
+        "receipt",
+        "return",
+        "reviews",
+        "value"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Only 200 pounds for these shoes? What a ___ !",
+          "answers": [
+            [
+              "bargain"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I ___ prices on three websites before I bought it.",
+          "answers": [
+            [
+              "compared"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Keep the ___ . You need it if you want a refund.",
+          "answers": [
+            [
+              "receipt"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The jacket was too small, so I took it back to ___ it.",
+          "answers": [
+            [
+              "return"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I always read ___ before I buy something online.",
+          "answers": [
+            [
+              "reviews"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "It's cheap and it works well. It's good ___ for money.",
+          "answers": [
+            [
+              "value"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "who, which or where?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write who, which or where.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "A cashier is a person ___ takes your money.",
+          "answers": [
+            [
+              "who",
+              "that"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "This is the app ___ I use to compare prices.",
+          "answers": [
+            [
+              "which",
+              "that"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Do you know a shop ___ they sell second-hand books?",
+          "answers": [
+            [
+              "where"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The woman ___ sold me this bag was very kind.",
+          "answers": [
+            [
+              "who",
+              "that"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I want a phone ___ has a good camera.",
+          "answers": [
+            [
+              "which",
+              "that"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Khan el-Khalili is a market ___ you can buy lanterns.",
+          "answers": [
+            [
+              "where"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "How about…?",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete the conversation. Use each word once.",
+      "type": "gaps",
+      "bank": [
+        "about",
+        "could",
+        "don't",
+        "fine",
+        "sounds",
+        "sure"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“What can I get Dad?” “How ___ a cooking class?”",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“Hmm, I'm not ___ . He doesn't like cooking.”",
+          "answers": [
+            [
+              "sure"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“You ___ get him a ticket for a football match.”",
+          "answers": [
+            [
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“That ___ exciting! He loves football.”",
+          "answers": [
+            [
+              "sounds"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“It's expensive. Why ___ we buy it together?”",
+          "answers": [
+            [
+              "don't"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“That's ___ with me!”",
+          "answers": [
+            [
+              "fine"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "She's the woman which helped me.",
+          "answer": [
+            "She's the woman who helped me.",
+            "She's the woman that helped me."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It's a place which you can buy shoes.",
+          "answer": [
+            "It's a place where you can buy shoes."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The phone which I bought it is great.",
+          "answer": [
+            "The phone which I bought is great.",
+            "The phone that I bought is great.",
+            "The phone I bought is great."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "He's the man who he fixed my laptop.",
+          "answer": [
+            "He's the man who fixed my laptop.",
+            "He's the man that fixed my laptop."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "This is the shop where I bought it there.",
+          "answer": [
+            "This is the shop where I bought it."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "How about buy a voucher?",
+          "answer": [
+            "How about buying a voucher?",
+            "How about a voucher?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A smart choice",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about something you bought. Was it a smart choice? Use who, which and where.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What I bought",
+          "hint": "It was a … which … I bought it at a shop where …"
+        },
+        {
+          "id": "p2",
+          "label": "How I chose",
+          "hint": "I compared prices. I read reviews which said …"
+        },
+        {
+          "id": "p3",
+          "label": "Good choice?",
+          "hint": "It was a bargain / good value for money because … / It was a mistake because …"
+        },
+        {
+          "id": "p4",
+          "label": "My advice",
+          "hint": "Before you buy a …, you could … Don't buy something which …"
+        }
+      ],
+      "checklist": [
+        "who, which and where",
+        "three words from the lesson (receipt, review, bargain…)",
+        "advice for other buyers"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Shop like a pro",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Talk for 90 seconds about something you bought. Was it a smart choice? Why?",
+        "Choose five things in your home. Describe each one without its name: It's something which…",
+        "Help someone choose a present. Suggest three ideas with How about…?, You could… and Why don't you…?",
+        "Read a review in English of something you want. Tell your trainer one good thing and one bad thing it says."
+      ],
+      "checklist": [],
+      "reflection": "What will you do before you buy something next time?"
+    }
+  ],
+  "minutes": 49
+}
