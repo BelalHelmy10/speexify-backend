@@ -1,0 +1,447 @@
+{
+  "id": "general-b1-1-02",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 02",
+  "title": "Friendship, Trust & Boundaries",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-02-lesson",
+    "resource-speexify-general-b1-1-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "do someone a favour · make a comment",
+      "example": "Could you do me a favour? She made a comment about my hair."
+    },
+    {
+      "term": "get upset · be in a bad mood",
+      "example": "He gets upset when people are late. I'm in a bad mood today."
+    },
+    {
+      "term": "feel like + -ing · feel guilty",
+      "example": "I feel like going for a walk. I felt guilty about missing her party."
+    },
+    {
+      "term": "avoid an argument · feel comfortable",
+      "example": "I said nothing to avoid an argument. I feel comfortable with my sister."
+    },
+    {
+      "term": "a people pleaser",
+      "example": "A people pleaser says yes to everyone."
+    },
+    {
+      "term": "whose + noun",
+      "example": "I have a neighbour whose dog barks all night."
+    },
+    {
+      "term": "leaving out who / that",
+      "example": "This is the friend (who) I trust most."
+    },
+    {
+      "term": "It drives me crazy when… · I can't stand it when…",
+      "example": "I can't stand it when people jump the queue."
+    },
+    {
+      "term": "I'm afraid I can't this time. · Could you … in future?",
+      "example": "I'm afraid I can't lend you the car this weekend."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Feelings words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "avoid an argument"
+        },
+        {
+          "key": "b",
+          "label": "do a favour"
+        },
+        {
+          "key": "c",
+          "label": "feel guilty"
+        },
+        {
+          "key": "d",
+          "label": "get upset"
+        },
+        {
+          "key": "e",
+          "label": "in a bad mood"
+        },
+        {
+          "key": "f",
+          "label": "make a comment"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Leave me alone!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Sure, I'll help.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It's all my fault.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Nice hair, but…",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "OK, you win!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Oh no! Not again!",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Who or whose?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with who or whose.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I have a cousin ___ husband is a pilot.",
+          "answers": [
+            [
+              "whose"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "A good friend is someone ___ listens.",
+          "answers": [
+            [
+              "who"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "That's the woman ___ bag I found on the bus.",
+          "answers": [
+            [
+              "whose"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We need a manager ___ trusts the team.",
+          "answers": [
+            [
+              "who"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Do you know anyone ___ car we can borrow?",
+          "answers": [
+            [
+              "whose"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "People ___ say sorry are easy to forgive.",
+          "answers": [
+            [
+              "who"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Join the sentences",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Make one sentence. Use whose, or leave out who / that, as the brackets say.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I have a neighbour. His dog barks all night. (whose)",
+          "answer": [
+            "I have a neighbour whose dog barks all night."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "This is the friend. I trust her most. (no who)",
+          "answer": [
+            "This is the friend I trust most.",
+            "This is the friend I trust the most."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She's the colleague. Her desk is next to mine. (whose)",
+          "answer": [
+            "She's the colleague whose desk is next to mine.",
+            "She is the colleague whose desk is next to mine."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The film was boring. We saw it last night. (no that)",
+          "answer": [
+            "The film we saw last night was boring."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He's a singer. His songs make me cry. (whose)",
+          "answer": [
+            "He's a singer whose songs make me cry.",
+            "He is a singer whose songs make me cry."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The advice was great. My mum gave it to me. (no that)",
+          "answer": [
+            "The advice my mum gave me was great.",
+            "The advice my mum gave to me was great."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Feelings and behaviour",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with argument, comfortable, comment, favour, guilty or mood.",
+      "type": "gaps",
+      "bank": [
+        "argument",
+        "comfortable",
+        "comment",
+        "favour",
+        "guilty",
+        "mood"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Can you do me a ___ and carry this bag?",
+          "answers": [
+            [
+              "favour"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Don't talk to the boss today. She's in a bad ___.",
+          "answers": [
+            [
+              "mood"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I felt ___ because I forgot my friend's birthday.",
+          "answers": [
+            [
+              "guilty"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "He made a rude ___ about my shoes.",
+          "answers": [
+            [
+              "comment"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I said nothing because I wanted to avoid an ___.",
+          "answers": [
+            [
+              "argument"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I feel ___ talking to my sister about anything.",
+          "answers": [
+            [
+              "comfortable"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The man who his car broke down called a taxi.",
+          "answer": [
+            "The man whose car broke down called a taxi."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It really annoying me when people are late.",
+          "answer": [
+            "It really annoys me when people are late."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "This is the book I told you about it.",
+          "answer": [
+            "This is the book I told you about."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I feel like to go out tonight.",
+          "answer": [
+            "I feel like going out tonight."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "She made me a favour.",
+          "answer": [
+            "She did me a favour.",
+            "She did a favour for me."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I can't stand when people jump the queue.",
+          "answer": [
+            "I can't stand it when people jump the queue.",
+            "I cannot stand it when people jump the queue."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A message saying no",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "A friend asks you for a big favour you can't do. Write a message saying no kindly (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Thank them",
+          "hint": "Thanks for asking me to …"
+        },
+        {
+          "id": "p2",
+          "label": "Say no",
+          "hint": "I'm afraid I can't this time, because …"
+        },
+        {
+          "id": "p3",
+          "label": "How you feel",
+          "hint": "To be honest, I feel …"
+        },
+        {
+          "id": "p4",
+          "label": "Offer something else",
+          "hint": "I can … instead. You're someone I …"
+        }
+      ],
+      "checklist": [
+        "one sentence with whose",
+        "one clause with no who / that",
+        "two feelings phrases: feel guilty, avoid an argument…"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about friends",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a friend you trust and why.",
+        "Tell someone about one thing that really bugs you, in English.",
+        "Write three pet hates: It drives me crazy when… I can't stand it when…",
+        "Next time someone asks for a favour you can't do, say no kindly."
+      ],
+      "checklist": [],
+      "reflection": "When is it hardest for you to say no?"
+    }
+  ],
+  "minutes": 50
+}
