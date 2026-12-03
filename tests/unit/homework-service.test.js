@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -926,5 +926,19 @@ test("general-a2-2-10 marks decision words and the second conditional", () => {
   assert.equal(markTask(anyWay, { i1: "I'd cook if I had time.", i2: "If she lived near here, she would visit often.", i3: "If we had a garden, we'd grow vegetables.", i4: "If they would speak English, they'd understand the film.", i5: "If I knew her number, I'd call her.", i6: "If the flat weren't expensive, we'd rent it." }).correct, 5, "no would after if");
   assert.equal(markTask(mind, { "i1.0": "goal", "i2.0": "make up my mind", "i3.0": "consider", "i4.0": "advantages", "i5.0": "makes sense", "i6.0": "trade-off" }).correct, 6);
   assert.equal(markTask(fix, { i1: "If I had more money, I would buy a flat.", i2: "If she had time, she will help you.", i3: "What would you do if you won a prize?", i4: "I'd travel more if I could.", i5: "If I were you, I'd take the job.", i6: "I can't make up my mind." }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-11 marks plans-gone-wrong words, the past perfect and apologies", () => {
+  const t = getHomeworkTemplate("general-a2-2-11");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 11");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [words, pastPerfect, joined, sorry, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "e", i2: "b", i3: "f", i4: "a", i5: "d", i6: "c" }).correct, 6);
+  assert.equal(markTask(pastPerfect, { "i1.0": "had gone", "i2.0": "had eaten", "i3.0": "had already left", "i4.0": "had never flown", "i5.0": "had not booked", "i6.0": "lost" }).correct, 5, "the earlier action needs had");
+  assert.equal(markTask(joined, { i1: "I didn't have any money because I'd left my wallet at home.", i2: "The film had already started when we arrived at the cinema.", i3: "She felt sick because she ate too much cake.", i4: "By the time I got to the station, my train had already left.", i5: "He couldn't get in because he had forgotten his keys.", i6: "When they got home, someone had cleaned the kitchen." }).correct, 5, "ate is not the past perfect");
+  assert.equal(markTask(sorry, { "i1.0": "keep", "i2.0": "held", "i3.0": "fault", "i4.0": "as soon as", "i5.0": "mind", "i6.0": "wrong" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "When I arrived, the film had already started.", i2: "I couldn't pay because I had forget my wallet.", i3: "Sorry to keep you waiting.", i4: "I got lost because I'd never been there before.", i5: "My phone had run out of battery, so I couldn't call you.", i6: "The bus got held up in traffic." }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

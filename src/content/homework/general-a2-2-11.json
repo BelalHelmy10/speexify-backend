@@ -1,0 +1,456 @@
+{
+  "id": "general-a2-2-11",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 11",
+  "title": "When Plans Go Wrong",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-11-lesson",
+    "resource-speexify-general-a2-2-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "get held up · get cancelled",
+      "example": "I got held up in traffic. Our flight got cancelled."
+    },
+    {
+      "term": "get the time wrong · get off at the wrong stop",
+      "example": "I got the time wrong, then I got off at the wrong stop!"
+    },
+    {
+      "term": "make plans · make a mess",
+      "example": "We made plans for Friday. The kids made a mess."
+    },
+    {
+      "term": "run out (of) · leave behind",
+      "example": "My phone ran out of battery. I left my umbrella behind."
+    },
+    {
+      "term": "had + past participle",
+      "example": "By the time I arrived, the film had started."
+    },
+    {
+      "term": "hadn't + past participle",
+      "example": "She was nervous because she hadn't flown before."
+    },
+    {
+      "term": "as soon as · by the time",
+      "example": "As soon as I got on the bus, I saw it."
+    },
+    {
+      "term": "straight away · meanwhile · eventually",
+      "example": "I called straight away. Eventually, I got my phone back."
+    },
+    {
+      "term": "Sorry to keep you waiting · It was my fault",
+      "example": "Sorry to keep you waiting. It was my fault."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Plans go wrong",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "get cancelled"
+        },
+        {
+          "key": "b",
+          "label": "get held up"
+        },
+        {
+          "key": "c",
+          "label": "get the time wrong"
+        },
+        {
+          "key": "d",
+          "label": "leave behind"
+        },
+        {
+          "key": "e",
+          "label": "make a mess"
+        },
+        {
+          "key": "f",
+          "label": "run out"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Oops, the coffee!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Stuck in traffic.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "No battery.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "No train today.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Still on the seat.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Wrong hour!",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What had happened?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the past perfect.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The shop was closed because everyone ___ (go) home.",
+          "answers": [
+            [
+              "had gone"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I wasn't hungry because I ___ (eat) a big lunch.",
+          "answers": [
+            [
+              "had eaten"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "When we arrived, the train ___ (already / leave).",
+          "answers": [
+            [
+              "had already left"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "She was nervous because she ___ (never / fly) before.",
+          "answers": [
+            [
+              "had never flown"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "They ___ (not / book) a table, so they couldn't get in.",
+          "answers": [
+            [
+              "hadn't booked"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I got to the bus stop and realised I ___ (lose) my ticket.",
+          "answers": [
+            [
+              "had lost"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Join the sentences",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Make one sentence with the word in brackets and the past perfect.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I didn't have any money. I left my wallet at home. (because)",
+          "answer": [
+            "I didn't have any money because I had left my wallet at home.",
+            "I didn't have any money because I'd left my wallet at home."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We arrived at the cinema. The film started. (when … already)",
+          "answer": [
+            "When we arrived at the cinema, the film had already started.",
+            "The film had already started when we arrived at the cinema."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She felt sick. She ate too much cake. (because)",
+          "answer": [
+            "She felt sick because she had eaten too much cake.",
+            "She felt sick because she'd eaten too much cake."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I got to the station. My train left. (by the time)",
+          "answer": [
+            "By the time I got to the station, my train had left.",
+            "My train had left by the time I got to the station.",
+            "By the time I got to the station, my train had already left.",
+            "My train had already left by the time I got to the station."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He couldn't get in. He forgot his keys. (because)",
+          "answer": [
+            "He couldn't get in because he had forgotten his keys.",
+            "He couldn't get in because he'd forgotten his keys."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "They got home. Someone cleaned the kitchen. (when)",
+          "answer": [
+            "When they got home, someone had cleaned the kitchen.",
+            "Someone had cleaned the kitchen when they got home.",
+            "When they got home, someone had already cleaned the kitchen.",
+            "Someone had already cleaned the kitchen when they got home."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Sorry about that!",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with as soon as, fault, held, keep, mind or wrong.",
+      "type": "gaps",
+      "bank": [
+        "as soon as",
+        "fault",
+        "held",
+        "keep",
+        "mind",
+        "wrong"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Sorry to ___ you waiting!",
+          "answers": [
+            [
+              "keep"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm late because I got ___ up at work.",
+          "answers": [
+            [
+              "held"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I apologise. It was my ___.",
+          "answers": [
+            [
+              "fault"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'll be there ___ possible.",
+          "answers": [
+            [
+              "as soon as"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Never ___. You're here now.",
+          "answers": [
+            [
+              "mind"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Sorry, I got the time ___. I thought it was at eight.",
+          "answers": [
+            [
+              "wrong"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "When I arrived, the film has already started.",
+          "answer": [
+            "When I arrived, the film had already started.",
+            "The film had already started when I arrived."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I couldn't pay because I had forget my wallet.",
+          "answer": [
+            "I couldn't pay because I had forgotten my wallet.",
+            "I couldn't pay because I'd forgotten my wallet."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Sorry for keep you waiting.",
+          "answer": [
+            "Sorry to keep you waiting."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I got lost because I hadn't never been there before.",
+          "answer": [
+            "I got lost because I had never been there before.",
+            "I got lost because I'd never been there before.",
+            "I got lost because I hadn't been there before."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My phone had run out of battery, so I can't call you.",
+          "answer": [
+            "My phone had run out of battery, so I couldn't call you.",
+            "My phone ran out of battery, so I couldn't call you."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The bus got hold up in traffic.",
+          "answer": [
+            "The bus got held up in traffic."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "The day it all went wrong",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a story about a day when a plan went wrong.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Background",
+          "hint": "It happened last … I was … -ing …"
+        },
+        {
+          "id": "p2",
+          "label": "The plan",
+          "hint": "I had planned to … I had (already) …"
+        },
+        {
+          "id": "p3",
+          "label": "What went wrong",
+          "hint": "Suddenly … By the time …, … had …"
+        },
+        {
+          "id": "p4",
+          "label": "In the end",
+          "hint": "Eventually … Now I always …"
+        }
+      ],
+      "checklist": [
+        "two verbs with had + past participle",
+        "three linkers: suddenly, by the time, eventually…",
+        "one get or make phrase"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Tell the story",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record a 90-second story about a time a plan went wrong.",
+        "Ask a family member: What's the worst travel day you've had?",
+        "Practise saying sorry with a reason: Sorry to keep you waiting. I got held up.",
+        "Find a short news story in English about something going wrong. Tell your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What did you learn from a plan that went wrong?"
+    }
+  ],
+  "minutes": 50
+}
