@@ -1,0 +1,498 @@
+{
+  "id": "general-a2-2-10",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 10",
+  "title": "Goals, Decisions & Trade-offs",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-10-lesson",
+    "resource-speexify-general-a2-2-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a goal",
+      "example": "My goal is to run a half marathon this year."
+    },
+    {
+      "term": "make up your mind · consider",
+      "example": "I can't make up my mind. I'm considering two jobs."
+    },
+    {
+      "term": "a choice · take a risk",
+      "example": "It was a difficult choice, but I took a risk."
+    },
+    {
+      "term": "advantages and disadvantages",
+      "example": "Working from home has advantages and disadvantages."
+    },
+    {
+      "term": "make sense · a trade-off",
+      "example": "It makes sense, but there's a trade-off: more money, less time."
+    },
+    {
+      "term": "If + past, 'd / would + verb",
+      "example": "If I had more time, I'd learn to cook."
+    },
+    {
+      "term": "wouldn't + verb",
+      "example": "If I stopped working, I wouldn't be happy."
+    },
+    {
+      "term": "What would you do if…?",
+      "example": "What would you do if you won a free holiday?"
+    },
+    {
+      "term": "If I were you, I'd…",
+      "example": "If I were you, I'd take the job."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Decisions, decisions",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a choice"
+        },
+        {
+          "key": "b",
+          "label": "a goal"
+        },
+        {
+          "key": "c",
+          "label": "a trade-off"
+        },
+        {
+          "key": "d",
+          "label": "consider"
+        },
+        {
+          "key": "e",
+          "label": "make sense"
+        },
+        {
+          "key": "f",
+          "label": "take a risk"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Jump and hope.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Aim for it.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Think it through.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Time or money?",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Left or right?",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Good idea!",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "If I had…, I'd…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "If I ___ (have) a car, I'd drive to work.",
+          "answers": [
+            [
+              "had"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "If he studied more, he ___ (pass) the exam.",
+          "answers": [
+            [
+              "'d pass",
+              "would pass"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "We ___ (not / live) here if the rent was higher.",
+          "answers": [
+            [
+              "wouldn't live"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "If you ___ (can) live anywhere, where would you live?",
+          "answers": [
+            [
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "If I ___ (not / work) tomorrow, I'd stay up late.",
+          "answers": [
+            [
+              "didn't work"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "What ___ you do if you saw a famous person?",
+          "answers": [
+            [
+              "would"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write one sentence with If + past and 'd or would.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I don't have time, so I don't cook.",
+          "answer": [
+            "If I had time, I'd cook.",
+            "I'd cook if I had time.",
+            "If I had time, I would cook.",
+            "I would cook if I had time."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She doesn't live near here, so she doesn't visit often.",
+          "answer": [
+            "If she lived near here, she'd visit often.",
+            "She'd visit often if she lived near here.",
+            "If she lived near here, she would visit often.",
+            "She would visit often if she lived near here.",
+            "If she lived near here, she'd visit more often.",
+            "She'd visit more often if she lived near here.",
+            "If she lived near here, she would visit more often.",
+            "She would visit more often if she lived near here.",
+            "If she lived nearer, she'd visit more often.",
+            "She'd visit more often if she lived nearer.",
+            "If she lived nearer, she would visit more often.",
+            "She would visit more often if she lived nearer."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We don't have a garden, so we don't grow vegetables.",
+          "answer": [
+            "If we had a garden, we'd grow vegetables.",
+            "We'd grow vegetables if we had a garden.",
+            "If we had a garden, we would grow vegetables.",
+            "We would grow vegetables if we had a garden."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "They don't speak English, so they don't understand the film.",
+          "answer": [
+            "If they spoke English, they'd understand the film.",
+            "They'd understand the film if they spoke English.",
+            "If they spoke English, they would understand the film.",
+            "They would understand the film if they spoke English."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I don't know her number, so I can't call her.",
+          "answer": [
+            "If I knew her number, I'd call her.",
+            "I'd call her if I knew her number.",
+            "If I knew her number, I would call her.",
+            "I would call her if I knew her number.",
+            "If I knew her number, I could call her.",
+            "I could call her if I knew her number."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The flat is expensive, so we don't rent it.",
+          "answer": [
+            "If the flat wasn't expensive, we'd rent it.",
+            "We'd rent it if the flat wasn't expensive.",
+            "If the flat wasn't expensive, we would rent it.",
+            "We would rent it if the flat wasn't expensive.",
+            "If the flat weren't expensive, we'd rent it.",
+            "We'd rent it if the flat weren't expensive.",
+            "If the flat weren't expensive, we would rent it.",
+            "We would rent it if the flat weren't expensive.",
+            "If the flat was cheaper, we'd rent it.",
+            "We'd rent it if the flat was cheaper.",
+            "If the flat was cheaper, we would rent it.",
+            "We would rent it if the flat was cheaper.",
+            "If the flat were cheaper, we'd rent it.",
+            "We'd rent it if the flat were cheaper.",
+            "If the flat were cheaper, we would rent it.",
+            "We would rent it if the flat were cheaper."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Make up your mind",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with advantages, consider, goal, make up my mind, makes sense or trade-off.",
+      "type": "gaps",
+      "bank": [
+        "advantages",
+        "consider",
+        "goal",
+        "make up my mind",
+        "makes sense",
+        "trade-off"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My ___ this year is to read twenty books.",
+          "answers": [
+            [
+              "goal"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I can't ___. Should I buy the blue one or the red one?",
+          "answers": [
+            [
+              "make up my mind"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "We're going to ___ all the options before we decide.",
+          "answers": [
+            [
+              "consider"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Living in the city has ___ and disadvantages.",
+          "answers": [
+            [
+              "advantages"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It ___ to book the flights early. They're cheaper.",
+          "answers": [
+            [
+              "makes sense"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "More money but less free time: it's a ___.",
+          "answers": [
+            [
+              "trade-off"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "If I would have more money, I'd buy a flat.",
+          "answer": [
+            "If I had more money, I'd buy a flat.",
+            "I'd buy a flat if I had more money.",
+            "If I had more money, I would buy a flat.",
+            "I would buy a flat if I had more money."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "If she had time, she will help you.",
+          "answer": [
+            "If she had time, she'd help you.",
+            "She'd help you if she had time.",
+            "If she had time, she would help you.",
+            "She would help you if she had time."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "What you would do if you won a prize?",
+          "answer": [
+            "What would you do if you won a prize?",
+            "If you won a prize, what would you do?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'd to travel more if I could.",
+          "answer": [
+            "I'd travel more if I could.",
+            "I would travel more if I could."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "If I were you, I take the job.",
+          "answer": [
+            "If I were you, I'd take the job.",
+            "I'd take the job if I were you.",
+            "If I were you, I would take the job.",
+            "I would take the job if I were you.",
+            "If I was you, I'd take the job.",
+            "I'd take the job if I was you.",
+            "If I was you, I would take the job.",
+            "I would take the job if I was you."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I can't make up my decision.",
+          "answer": [
+            "I can't make up my mind.",
+            "I can't make a decision."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "What would you do?",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a message to a friend about a decision you need to make. Ask for advice.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The decision",
+          "hint": "I can't make up my mind. I'm considering …"
+        },
+        {
+          "id": "p2",
+          "label": "Advantages",
+          "hint": "If I …, I'd … It makes sense because …"
+        },
+        {
+          "id": "p3",
+          "label": "Disadvantages",
+          "hint": "But I'd have to … That's the trade-off."
+        },
+        {
+          "id": "p4",
+          "label": "Ask for advice",
+          "hint": "What would you do if you were me?"
+        }
+      ],
+      "checklist": [
+        "two sentences with If + past and would",
+        "two decision words",
+        "a question for your friend"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My goals",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record a 90-second talk about a big decision you made or need to make.",
+        "Ask a family member: What would you do if you had a free year?",
+        "Write down one goal for this month and one small first step.",
+        "Next time you choose something, say the advantages and disadvantages in English."
+      ],
+      "checklist": [],
+      "reflection": "What is one goal you have for this year?"
+    }
+  ],
+  "minutes": 50
+}
