@@ -1,0 +1,460 @@
+{
+  "id": "general-b1-1-01",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 01",
+  "title": "My Story So Far",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-01-lesson",
+    "resource-speexify-general-b1-1-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "be brought up (by) · take after",
+      "example": "I was brought up by my grandparents. I take after my dad."
+    },
+    {
+      "term": "look up to · stay in touch (with)",
+      "example": "I look up to my aunt. We stay in touch on WhatsApp."
+    },
+    {
+      "term": "settle down · a turning point",
+      "example": "They settled down in Alexandria. It was a turning point."
+    },
+    {
+      "term": "inherit · in your mid-thirties",
+      "example": "I inherited this watch. She's in her mid-thirties."
+    },
+    {
+      "term": "past simple · past continuous",
+      "example": "I was studying when we met."
+    },
+    {
+      "term": "past perfect",
+      "example": "I'd never travelled alone before."
+    },
+    {
+      "term": "past perfect continuous: had been + -ing",
+      "example": "I'd been working in a bank for ten years when I left."
+    },
+    {
+      "term": "stages of life",
+      "example": "a baby · a toddler · a teenager · retired"
+    },
+    {
+      "term": "It all started when… · Looking back…",
+      "example": "It all started when I moved to Cairo."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Life words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a turning point"
+        },
+        {
+          "key": "b",
+          "label": "be brought up"
+        },
+        {
+          "key": "c",
+          "label": "look up to"
+        },
+        {
+          "key": "d",
+          "label": "settle down"
+        },
+        {
+          "key": "e",
+          "label": "stay in touch"
+        },
+        {
+          "key": "f",
+          "label": "take after"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Call me soon!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Which way now?",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Home at last.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "My hero!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Just like Dad!",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Raised by Grandma.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Which tense?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the right past tense.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ (sleep) when the phone rang.",
+          "answers": [
+            [
+              "was sleeping"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She was tired because she ___ (work) all day.",
+          "answers": [
+            [
+              "had been working",
+              "had worked"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "When we got to the station, the train ___ (already / leave).",
+          "answers": [
+            [
+              "had already left"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They ___ (meet) at university in 2012.",
+          "answers": [
+            [
+              "met"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "He ___ (learn) English for six years before he moved to London.",
+          "answers": [
+            [
+              "had been learning",
+              "had learned"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The streets were wet because it ___ (rain) all morning.",
+          "answers": [
+            [
+              "had been raining",
+              "had rained"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Join the sentences",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Make one sentence with had been + -ing and the word in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I worked in a bank for ten years. Then I opened a bakery. (when)",
+          "answer": [
+            "I had been working in a bank for ten years when I opened a bakery.",
+            "I'd been working in a bank for ten years when I opened a bakery.",
+            "When I opened a bakery, I had been working in a bank for ten years.",
+            "When I opened a bakery, I'd been working in a bank for ten years."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We waited for an hour. Then the doctor came. (when)",
+          "answer": [
+            "We had been waiting for an hour when the doctor came.",
+            "We'd been waiting for an hour when the doctor came.",
+            "When the doctor came, we had been waiting for an hour.",
+            "When the doctor came, we'd been waiting for an hour."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She was tired. She studied all night. (because)",
+          "answer": [
+            "She was tired because she had been studying all night.",
+            "She was tired because she'd been studying all night."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "They lived in Aswan for five years. Then they moved to Cairo. (before)",
+          "answer": [
+            "They had been living in Aswan for five years before they moved to Cairo.",
+            "They'd been living in Aswan for five years before they moved to Cairo.",
+            "Before they moved to Cairo, they had been living in Aswan for five years.",
+            "Before they moved to Cairo, they'd been living in Aswan for five years."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He felt hot. He ran in the sun. (because)",
+          "answer": [
+            "He felt hot because he had been running in the sun.",
+            "He felt hot because he'd been running in the sun."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I played the guitar for years. Then I joined a band. (when)",
+          "answer": [
+            "I had been playing the guitar for years when I joined a band.",
+            "I'd been playing the guitar for years when I joined a band.",
+            "When I joined a band, I had been playing the guitar for years.",
+            "When I joined a band, I'd been playing the guitar for years."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "People in my life",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with after, brought, down, in touch, turning or up to.",
+      "type": "gaps",
+      "bank": [
+        "after",
+        "brought",
+        "down",
+        "in touch",
+        "turning",
+        "up to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I was ___ up by my aunt in Luxor.",
+          "answers": [
+            [
+              "brought"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "People say I take ___ my mum: we have the same smile.",
+          "answers": [
+            [
+              "after"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I've always looked ___ my older brother.",
+          "answers": [
+            [
+              "up to"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My cousins live in Canada, but we stay ___ on WhatsApp.",
+          "answers": [
+            [
+              "in touch"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "They got married and settled ___ in a quiet town.",
+          "answers": [
+            [
+              "down"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Losing my job was a ___ point. I started my own business.",
+          "answers": [
+            [
+              "turning"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I had been knowing him for years.",
+          "answer": [
+            "I had known him for years.",
+            "I'd known him for years."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "When I arrived, the film already started.",
+          "answer": [
+            "When I arrived, the film had already started."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She was brought up from her grandparents.",
+          "answer": [
+            "She was brought up by her grandparents."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I take after to my father.",
+          "answer": [
+            "I take after my father."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We had been wait for an hour.",
+          "answer": [
+            "We had been waiting for an hour.",
+            "We'd been waiting for an hour."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I was living in Tanta when I have met my wife.",
+          "answer": [
+            "I was living in Tanta when I met my wife."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My story so far",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write your life story so far, with one turning point (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Where I grew up",
+          "hint": "I was brought up in … by …"
+        },
+        {
+          "id": "p2",
+          "label": "A turning point",
+          "hint": "It all started when … At the time, I was …"
+        },
+        {
+          "id": "p3",
+          "label": "Before the change",
+          "hint": "I'd been … for … when …"
+        },
+        {
+          "id": "p4",
+          "label": "Where I am now",
+          "hint": "Looking back, … So far, I've …"
+        }
+      ],
+      "checklist": [
+        "three different past tenses",
+        "one sentence with had been + -ing",
+        "two phrases: It all started when…, Looking back…"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Tell your story",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about your life so far, with one turning point.",
+        "Ask an older family member about a turning point in their life. Tell your trainer.",
+        "Find three objects that tell your story. Say why each one is special.",
+        "Send a message in English to an old friend you'd like to stay in touch with."
+      ],
+      "checklist": [],
+      "reflection": "Which turning point in your life would you like to talk about more?"
+    }
+  ],
+  "minutes": 50
+}
