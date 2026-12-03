@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -940,5 +940,19 @@ test("general-a2-2-11 marks plans-gone-wrong words, the past perfect and apologi
   assert.equal(markTask(joined, { i1: "I didn't have any money because I'd left my wallet at home.", i2: "The film had already started when we arrived at the cinema.", i3: "She felt sick because she ate too much cake.", i4: "By the time I got to the station, my train had already left.", i5: "He couldn't get in because he had forgotten his keys.", i6: "When they got home, someone had cleaned the kitchen." }).correct, 5, "ate is not the past perfect");
   assert.equal(markTask(sorry, { "i1.0": "keep", "i2.0": "held", "i3.0": "fault", "i4.0": "as soon as", "i5.0": "mind", "i6.0": "wrong" }).correct, 6);
   assert.equal(markTask(fix, { i1: "When I arrived, the film had already started.", i2: "I couldn't pay because I had forget my wallet.", i3: "Sorry to keep you waiting.", i4: "I got lost because I'd never been there before.", i5: "My phone had run out of battery, so I couldn't call you.", i6: "The bus got held up in traffic." }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-12 marks campaign words, reported speech and say or tell", () => {
+  const t = getHomeworkTemplate("general-a2-2-12");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 12");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [words, gaps, report, sayTell, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "d", i2: "f", i3: "a", i4: "b", i5: "c", i6: "e" }).correct, 6);
+  assert.equal(markTask(gaps, { "i1.0": "was", "i2.0": "lived", "i3.0": "could not", "i4.0": "would", "i5.0": "had finished", "i6.0": "my" }).correct, 5, "my does not change to his");
+  assert.equal(markTask(report, { i1: "Laila said she was a volunteer.", i2: "They said that they needed a new bus stop.", i3: "Ahmed told me that he'd sign the petition.", i4: "She said that the park is dirty.", i5: "They told us that they could help on Friday.", i6: "My mum said that she'd written to the council." }).correct, 5, "is must change to was");
+  assert.equal(markTask(sayTell, { "i1.0": "told", "i2.0": "said", "i3.0": "told", "i4.0": "say", "i5.0": "tell", "i6.0": "told" }).correct, 5, "told needs a person");
+  assert.equal(markTask(fix, { i1: "She said that she was busy.", i2: "He said that the park was closed.", i3: "They said that they will help.", i4: "Over 300 people signed the petition last week.", i5: "The video raised awareness of the problem.", i6: "She said that she had already called the council." }).correct, 5, "will must change to would");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

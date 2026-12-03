@@ -1,0 +1,453 @@
+{
+  "id": "general-a2-2-12",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 12",
+  "title": "Make a Difference Locally",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-12-lesson",
+    "resource-speexify-general-a2-2-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a local issue · a campaign",
+      "example": "Parking is a big local issue. They started a campaign."
+    },
+    {
+      "term": "an activist · the local council",
+      "example": "An activist wrote to the local council."
+    },
+    {
+      "term": "sign a petition",
+      "example": "Over 2,000 people signed the petition."
+    },
+    {
+      "term": "raise awareness · take action",
+      "example": "The video raised awareness. It's time to take action!"
+    },
+    {
+      "term": "a community garden",
+      "example": "We grow tomatoes in the community garden."
+    },
+    {
+      "term": "reported speech: is → was, will → would",
+      "example": "\"I'm tired.\" → She said that she was tired."
+    },
+    {
+      "term": "have done → had done",
+      "example": "\"I've signed.\" → He told me that he had signed."
+    },
+    {
+      "term": "say · tell + person",
+      "example": "She said that… / She told me that…"
+    },
+    {
+      "term": "One idea is to… · We could…",
+      "example": "One idea is to make a video. We could ask shops to help."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Campaign words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a campaign"
+        },
+        {
+          "key": "b",
+          "label": "a community garden"
+        },
+        {
+          "key": "c",
+          "label": "raise awareness"
+        },
+        {
+          "key": "d",
+          "label": "sign a petition"
+        },
+        {
+          "key": "e",
+          "label": "take action"
+        },
+        {
+          "key": "f",
+          "label": "the local council"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Sign here, please.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The town hall.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Posters and plans.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Grow it together.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Tell everyone!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Do it now!",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "He said that…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete the reported sentences. Write one or two words.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "\"I'm busy.\" → Karim said that he ___ busy.",
+          "answers": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "\"I live near the park.\" → She said that she ___ near the park.",
+          "answers": [
+            [
+              "lived"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "\"I can't come.\" → He said that he ___ come.",
+          "answers": [
+            [
+              "couldn't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "\"I'll bring some plants.\" → Mona said that she ___ bring some plants.",
+          "answers": [
+            [
+              "would"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "\"I've finished the poster.\" → He told me that he ___ the poster.",
+          "answers": [
+            [
+              "had finished"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "\"My street is very noisy.\" → Tarek said that ___ street was very noisy.",
+          "answers": [
+            [
+              "his"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Report it",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Report the sentences. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "\"I'm a volunteer.\" (Laila said that…)",
+          "answer": [
+            "Laila said that she was a volunteer.",
+            "Laila said she was a volunteer."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "\"We need a new bus stop.\" (They said that…)",
+          "answer": [
+            "They said that they needed a new bus stop.",
+            "They said they needed a new bus stop."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "\"I'll sign the petition.\" (Ahmed told me that…)",
+          "answer": [
+            "Ahmed told me that he would sign the petition.",
+            "Ahmed told me he would sign the petition.",
+            "Ahmed told me that he'd sign the petition.",
+            "Ahmed told me he'd sign the petition."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "\"The park is dirty.\" (She said that…)",
+          "answer": [
+            "She said that the park was dirty.",
+            "She said the park was dirty."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "\"We can help on Friday.\" (They told us that…)",
+          "answer": [
+            "They told us that they could help on Friday.",
+            "They told us they could help on Friday."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "\"I've written to the council.\" (My mum said that…)",
+          "answer": [
+            "My mum said that she had written to the council.",
+            "My mum said she had written to the council.",
+            "My mum said that she'd written to the council.",
+            "My mum said she'd written to the council."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Say or tell?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with said, told, say or tell.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "She ___ me that the meeting was at six.",
+          "answers": [
+            [
+              "told"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "He ___ that he was tired.",
+          "answers": [
+            [
+              "said"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The officer ___ us that the council would help.",
+          "answers": [
+            [
+              "told"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What did they ___ about the park?",
+          "answers": [
+            [
+              "say"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Please ___ your neighbours about the campaign.",
+          "answers": [
+            [
+              "tell"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I ___ hello to everyone at the meeting.",
+          "answers": [
+            [
+              "said"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "She said me that she was busy.",
+          "answer": [
+            "She told me that she was busy.",
+            "She told me she was busy.",
+            "She said that she was busy.",
+            "She said she was busy."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "He told that the park was closed.",
+          "answer": [
+            "He said that the park was closed.",
+            "He said the park was closed."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "They said that they will help.",
+          "answer": [
+            "They said that they would help.",
+            "They said they would help.",
+            "They said that they'd help.",
+            "They said they'd help."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Over 300 people sign the petition last week.",
+          "answer": [
+            "Over 300 people signed the petition last week."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The video raised the awareness of the problem.",
+          "answer": [
+            "The video raised awareness of the problem."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "She said that she has already called the council.",
+          "answer": [
+            "She said that she had already called the council.",
+            "She said she had already called the council.",
+            "She said that she'd already called the council.",
+            "She said she'd already called the council."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "What can we do?",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "A post on a local website says: \"There's nothing for young people to do in our area. What can we do?\" Write a comment (60–100 words).",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The problem",
+          "hint": "Unfortunately, … This issue is …"
+        },
+        {
+          "id": "p2",
+          "label": "Idea 1",
+          "hint": "One idea is to …"
+        },
+        {
+          "id": "p3",
+          "label": "Idea 2",
+          "hint": "We could … / Another suggestion is to …"
+        },
+        {
+          "id": "p4",
+          "label": "What people said",
+          "hint": "My neighbour told me that …"
+        }
+      ],
+      "checklist": [
+        "two ideas: One idea is to… / We could…",
+        "one reported sentence: … told me that …",
+        "two campaign words"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My campaign",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a campaign you'd like to start in your area.",
+        "Ask a family member about a problem in your area. Report it to your trainer: She said that… / He said that…",
+        "Find a short news story in English about people who took action. Tell your trainer.",
+        "Look back at A2.2. What can you do now that you couldn't do before? Tell your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What can you do in English now that you couldn't do at the start of A2.2?"
+    }
+  ],
+  "minutes": 50
+}
