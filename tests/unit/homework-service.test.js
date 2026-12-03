@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -898,5 +898,19 @@ test("general-a2-2-08 marks making words, can / could / be able to and word fami
   assert.equal(markTask(words, { "i1.0": "imagination", "i2.0": "talent", "i3.0": "artist", "i4.0": "creative", "i5.0": "skillful", "i6.0": "creativity" }).correct, 5, "a talented singer");
   assert.equal(markTask(strong, { "i1.0": "tiny", "i2.0": "impossible", "i3.0": "fantastic", "i4.0": "terrible", "i5.0": "fascinating", "i6.0": "huge" }).correct, 6);
   assert.equal(markTask(fix, { i1: "I can fix my bike.", i2: "Yesterday I could finish the painting.", i3: "I'll be able to sew next month.", i4: "Are you able to fix the shelf?", i5: "The concert was fantastic.", i6: "What makes you say that?" }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
+});
+
+test("general-a2-2-09 marks volunteering words and some- / any- / no- / every-", () => {
+  const t = getHomeworkTemplate("general-a2-2-09");
+  assert.equal(t.topic, "Speexify General · A2.2 · Unit 09");
+  assert.equal(t.level, "A2");
+  assert.equal(t.tasks.length, 7);
+  const [helping, pronouns, anyWay, cause, fix, writing] = t.tasks;
+  assert.equal(markTask(helping, { i1: "d", i2: "a", i3: "e", i4: "f", i5: "c", i6: "b" }).correct, 6);
+  assert.equal(markTask(pronouns, { "i1.0": "anything", "i2.0": "Somebody", "i3.0": "anywhere", "i4.0": "Everybody", "i5.0": "Nowhere", "i6.0": "anything" }).correct, 5, "There's nothing to do");
+  assert.equal(markTask(anyWay, { i1: "I didn't buy anything.", i2: "There isn't anybody at the door.", i3: "We didn't go nowhere last weekend.", i4: "She did not say anything.", i5: "There isn't anywhere to park here.", i6: "He doesn't know anyone in this city." }).correct, 5, "a negative verb takes any-");
+  assert.equal(markTask(cause, { "i1.0": "raise", "i2.0": "donate", "i3.0": "help", "i4.0": "take part", "i5.0": "good cause", "i6.0": "make a difference" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "I did nothing at the weekend.", i2: "Everyone are welcome at the fundraiser.", i3: "Is there anybody here who speaks French?", i4: "I need something cold to drink.", i5: "Nobody knows the answer.", i6: "She's very interested in volunteering." }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [60, 100]);
 });

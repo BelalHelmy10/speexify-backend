@@ -1,0 +1,464 @@
+{
+  "id": "general-a2-2-09",
+  "version": 1,
+  "topic": "Speexify General · A2.2 · Unit 09",
+  "title": "Volunteering & Community",
+  "level": "A2",
+  "resourceIds": [
+    "resource-speexify-general-a2-2-09-lesson",
+    "resource-speexify-general-a2-2-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "donate · raise money",
+      "example": "We raised money and donated it to the hospital."
+    },
+    {
+      "term": "help out · take part in",
+      "example": "Can you help out at the bake sale? I took part in a charity run."
+    },
+    {
+      "term": "a food bank · a fundraiser",
+      "example": "The food bank had a fundraiser on Friday."
+    },
+    {
+      "term": "a good cause · make a difference",
+      "example": "All the money goes to a good cause. Small things make a difference."
+    },
+    {
+      "term": "someone · anyone · no one · everyone",
+      "example": "Can anyone help? Everyone is welcome."
+    },
+    {
+      "term": "something · anything · nothing · everything",
+      "example": "I didn't do anything. There's nothing in the fridge."
+    },
+    {
+      "term": "somewhere · anywhere · nowhere · everywhere",
+      "example": "There's nowhere to park near here."
+    },
+    {
+      "term": "something hot · nowhere good · anything special",
+      "example": "I'd like something hot to drink."
+    },
+    {
+      "term": "a plumber · a mechanic · a journalist · a gardener",
+      "example": "The plumber repaired our water pipes."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Helping out",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a food bank"
+        },
+        {
+          "key": "b",
+          "label": "a fundraiser"
+        },
+        {
+          "key": "c",
+          "label": "donate"
+        },
+        {
+          "key": "d",
+          "label": "help out"
+        },
+        {
+          "key": "e",
+          "label": "raise money"
+        },
+        {
+          "key": "f",
+          "label": "take part"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Lend a hand.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Free food here.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Coins for a cause.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Join the run.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Give it away.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Cakes for a cause.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "someone, anything, nowhere…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with anything, anywhere, everyone, nothing, nowhere or someone.",
+      "type": "gaps",
+      "bank": [
+        "anything",
+        "anywhere",
+        "everyone",
+        "nothing",
+        "nowhere",
+        "someone"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'm hungry. Is there ___ to eat?",
+          "answers": [
+            [
+              "anything"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ left a bag of clothes at the door. Who was it?",
+          "answers": [
+            [
+              "Someone",
+              "Somebody"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I looked for my keys, but they weren't ___.",
+          "answers": [
+            [
+              "anywhere"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ in my building came to the party. It was full!",
+          "answers": [
+            [
+              "Everyone",
+              "Everybody"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Where did you go on Friday? ___. I stayed at home.",
+          "answers": [
+            [
+              "Nowhere"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I'm bored. There's ___ to do here.",
+          "answers": [
+            [
+              "nothing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write the sentence again with a negative verb and any-.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I bought nothing.",
+          "answer": [
+            "I didn't buy anything.",
+            "I did not buy anything."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "There's no one at the door.",
+          "answer": [
+            "There isn't anyone at the door.",
+            "There isn't anybody at the door.",
+            "There is not anyone at the door.",
+            "There is not anybody at the door."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We went nowhere last weekend.",
+          "answer": [
+            "We didn't go anywhere last weekend.",
+            "We did not go anywhere last weekend."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She said nothing.",
+          "answer": [
+            "She didn't say anything.",
+            "She did not say anything."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "There's nowhere to park here.",
+          "answer": [
+            "There isn't anywhere to park here.",
+            "There is not anywhere to park here."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "He knows nobody in this city.",
+          "answer": [
+            "He doesn't know anybody in this city.",
+            "He doesn't know anyone in this city.",
+            "He does not know anybody in this city.",
+            "He does not know anyone in this city."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "For a good cause",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with donate, good cause, help, make a difference, raise or take part.",
+      "type": "gaps",
+      "bank": [
+        "donate",
+        "good cause",
+        "help",
+        "make a difference",
+        "raise",
+        "take part"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We sold cakes to ___ money for the hospital.",
+          "answers": [
+            [
+              "raise"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I ___ my old clothes to a charity every winter.",
+          "answers": [
+            [
+              "donate"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Can you ___ out at the food bank on Saturday?",
+          "answers": [
+            [
+              "help"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Thousands of people ___ in the charity run every year.",
+          "answers": [
+            [
+              "take part"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We collected 500 books for a ___.",
+          "answers": [
+            [
+              "good cause"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Even small things can ___.",
+          "answers": [
+            [
+              "make a difference"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I didn't do nothing at the weekend.",
+          "answer": [
+            "I didn't do anything at the weekend.",
+            "I did nothing at the weekend.",
+            "I did not do anything at the weekend."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Everyone are welcome at the fundraiser.",
+          "answer": [
+            "Everyone is welcome at the fundraiser."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Is there anybody here who speak French?",
+          "answer": [
+            "Is there anybody here who speaks French?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I need something cold for drink.",
+          "answer": [
+            "I need something cold to drink."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Nobody don't know the answer.",
+          "answer": [
+            "Nobody knows the answer."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "She's very interesting in volunteering.",
+          "answer": [
+            "She's very interested in volunteering.",
+            "She is very interested in volunteering."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Volunteers needed!",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a post asking for volunteers for a good cause in your area.",
+      "type": "writing",
+      "minWords": 60,
+      "maxWords": 100,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The cause",
+          "hint": "We're collecting … for … / We're raising money for …"
+        },
+        {
+          "id": "p2",
+          "label": "When and where",
+          "hint": "On … at … Everyone is welcome."
+        },
+        {
+          "id": "p3",
+          "label": "What volunteers do",
+          "hint": "Volunteers … You don't need anything special."
+        },
+        {
+          "id": "p4",
+          "label": "Why it matters",
+          "hint": "It makes a difference because …"
+        }
+      ],
+      "checklist": [
+        "three words like someone, anything, nowhere",
+        "two volunteering words",
+        "a reason to help"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Make a difference",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record a 90-second talk about a good cause you care about.",
+        "Ask a family member: Have you ever volunteered? What did you do?",
+        "Find one way to help out in your area this month.",
+        "Tell a friend about something kind that someone did for you."
+      ],
+      "checklist": [],
+      "reflection": "Which good cause would you like to help?"
+    }
+  ],
+  "minutes": 50
+}
