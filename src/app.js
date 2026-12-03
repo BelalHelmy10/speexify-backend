@@ -635,7 +635,7 @@ if (ALLOW_LEGACY_REGISTER) {
   app.post("/api/auth/register", (_req, res) => {
     return res.status(410).json({
       error:
-        "Registration requires email verification. Use /api/auth/register/start then /api/auth/register/complete.",
+        "Use /api/auth/register/complete to create an account.",
     });
   });
 }

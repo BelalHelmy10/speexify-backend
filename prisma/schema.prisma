@@ -58,6 +58,12 @@ model User {
   notificationPreferences   Json?
   calendarFeedRevokedAt     DateTime?
   passwordChangedAt         DateTime?
+  // Set once the learner opens the link in their confirmation email (or
+  // signs in with Google). Sign-up no longer waits for it; the dashboard
+  // shows a reminder until it is set.
+  emailVerifiedAt           DateTime?
+  emailConfirmTokenHash     String?                @unique
+  emailConfirmSentAt        DateTime?
   isDisabled                Boolean                @default(false)
   // Legacy field names retained for API compatibility. Their historical
   // currency is not trusted by the earnings ledger.

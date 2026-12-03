@@ -67,8 +67,12 @@ const COPY = {
     reminderReady: "⚡ Your session starts very soon. Please be ready!",
     reminderPrepare: "💡 Make sure to prepare any questions or materials before the session.",
     startSession: "Start Session",
-    verificationSubject: "Your Speexify verification code",
-    verificationIntro: "Your verification code is:",
+    confirmSubject: "Confirm your Speexify email",
+    confirmTitle: "Confirm your email",
+    confirmIntro: (name) => `Welcome to Speexify${name ? `, ${name}` : ""}! Your account is ready.`,
+    confirmBody: "Tap the button below to confirm this is your email, so your session reminders and receipts reach you.",
+    confirmButton: "Confirm my email",
+    confirmIgnore: "If you didn’t create a Speexify account, you can ignore this email.",
     resetSubject: "Your Speexify password reset code",
     resetIntro: "Use this code to reset your password:",
     codeExpiry: "This code expires in 10 minutes.",
@@ -143,8 +147,12 @@ const COPY = {
     reminderReady: "⚡ ستبدأ حصتك قريبًا جدًا. كن مستعدًا!",
     reminderPrepare: "💡 جهّز أي أسئلة أو مواد تحتاجها قبل الحصة.",
     startSession: "ابدأ الحصة",
-    verificationSubject: "رمز تأكيد Speexify",
-    verificationIntro: "رمز التأكيد الخاص بك:",
+    confirmSubject: "أكّد بريدك الإلكتروني على Speexify",
+    confirmTitle: "أكّد بريدك الإلكتروني",
+    confirmIntro: (name) => `أهلًا بك في Speexify${name ? ` يا ${name}` : ""}! حسابك جاهز.`,
+    confirmBody: "اضغط على الزر بالأسفل لتأكيد بريدك الإلكتروني، حتى تصلك تذكيرات الحصص والإيصالات.",
+    confirmButton: "تأكيد بريدي",
+    confirmIgnore: "إذا لم تنشئ حسابًا على Speexify، تجاهل هذه الرسالة.",
     resetSubject: "رمز إعادة تعيين كلمة مرور Speexify",
     resetIntro: "استخدم هذا الرمز لإعادة تعيين كلمة المرور:",
     codeExpiry: "ينتهي هذا الرمز خلال 10 دقائق.",
@@ -257,13 +265,19 @@ function layout(locale, title, body, color = "#1a1a1a") {
   `, locale);
 }
 
-export function verificationEmail({ code, locale = "en" }) {
+// Sent right after sign-up. The account already works; the link only marks
+// the email as confirmed so the dashboard reminder goes away.
+export function confirmEmailLinkEmail({ url, name = "", locale = "en" }) {
+  const l = normalizeEmailLocale(locale);
+  const href = safeHref(url);
   return {
-    subject: emailCopy(locale, "verificationSubject"),
-    html: layout(locale, emailCopy(locale, "verificationSubject"), `
-      <p>${emailCopy(locale, "verificationIntro")}</p>
-      <p style="font-size:20px;font-weight:700;letter-spacing:2px;direction:ltr;">${escapeHtml(code)}</p>
-      <p>${emailCopy(locale, "codeExpiry")}</p>
+    subject: emailCopy(l, "confirmSubject"),
+    html: layout(l, emailCopy(l, "confirmTitle"), `
+      <p>${emailCopy(l, "confirmIntro", escapeHtml(String(name || "").trim().split(/\s+/)[0] || ""))}</p>
+      <p>${emailCopy(l, "confirmBody")}</p>
+      ${href ? `<p><a href="${href}" style="display:inline-block;padding:12px 24px;background:#f25c2e;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;">${emailCopy(l, "confirmButton")}</a></p>
+      <p style="color:#666;font-size:13px;direction:ltr;word-break:break-all;">${href}</p>` : ""}
+      <p style="color:#666;font-size:14px;margin-top:24px;">${emailCopy(l, "confirmIgnore")}</p>
     `),
   };
 }

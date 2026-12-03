@@ -8,7 +8,6 @@ import request from "supertest";
 
 const accounts = new Map();
 const trialRequests = new Map();
-const codes = new Map();
 const sent = [];
 const session = {};
 let failNextTrial = false;
@@ -17,7 +16,14 @@ const hash = (value) => createHash("sha256").update(value).digest("hex");
 const prisma = {
   user: {
     findUnique: async ({ where }) => accounts.get(where.email) ??
-      [...accounts.values()].find((user) => user.id === where.id) ?? null,
+      [...accounts.values()].find((user) =>
+        (where.id && user.id === where.id) ||
+        (where.emailConfirmTokenHash && user.emailConfirmTokenHash === where.emailConfirmTokenHash)) ?? null,
+    update: async ({ where, data }) => {
+      const user = [...accounts.values()].find((entry) => entry.id === where.id);
+      Object.assign(user, data);
+      return user;
+    },
     findMany: async () => [],
     create: async ({ data }) => {
       if (accounts.has(data.email)) throw Object.assign(new Error("Unique email"), { code: "P2002" });
@@ -25,23 +31,6 @@ const prisma = {
       accounts.set(data.email, user);
       const { hashedPassword: _password, ...publicUser } = user;
       return publicUser;
-    },
-  },
-  verificationCode: {
-    findUnique: async ({ where }) => codes.get(where.email),
-    updateMany: async ({ where, data }) => {
-      const entry = codes.get(where.email);
-      if (entry?.codeHash !== where.codeHash || entry.attempts >= where.attempts.lt) return { count: 0 };
-      codes.set(where.email, { ...entry, attempts: entry.attempts + data.attempts.increment });
-      return { count: 1 };
-    },
-    deleteMany: async ({ where }) => {
-      const entry = codes.get(where.email);
-      if (!entry || entry.codeHash !== where.codeHash ||
-          entry.expiresAt !== where.expiresAt.equals ||
-          entry.expiresAt <= where.expiresAt.gt || entry.attempts >= where.attempts.lt) return { count: 0 };
-      codes.delete(where.email);
-      return { count: 1 };
     },
   },
   freeSessionRequest: {
@@ -64,7 +53,7 @@ const prisma = {
     },
   },
   $transaction: async (work) => {
-    const maps = [accounts, codes, trialRequests];
+    const maps = [accounts, trialRequests];
     const snapshots = maps.map((map) => new Map(map));
     try {
       return await work(prisma);
@@ -81,11 +70,7 @@ globalThis.prisma = prisma;
 const { default: authRoutes } = await import("../../src/routes/auth.js");
 const { default: freeSessionRoutes } = await import("../../src/routes/free-session.js");
 
-function addVerification(email, expiresAt = new Date(Date.now() + 60_000)) {
-  codes.set(email, { codeHash: hash("123456"), attempts: 0, expiresAt });
-}
-
-test("trial signup verifies an email and links account and booking in one transaction", async (t) => {
+test("trial signup creates the account at once, links the booking and emails a confirmation link", async (t) => {
   const app = express();
   app.use(express.json());
   app.use((req, _res, next) => {
@@ -107,7 +92,6 @@ test("trial signup verifies an email and links account and booking in one transa
   };
   const payload = {
     email: "Trial@Example.test",
-    code: "123456",
     name: "Trial Learner",
     phone: "+20 10 1234 5678",
     password: "TrialExample123",
@@ -115,28 +99,22 @@ test("trial signup verifies an email and links account and booking in one transa
   };
   const endpoint = "/api/auth/register/complete-trial";
   const existingEndpoint = "/api/free-session-requests/account";
-  addVerification("trial@example.test");
-  await client.post(endpoint).send({ ...payload, code: "654321" }).expect(400, /INVALID_VERIFICATION_CODE/);
-  assert.equal(codes.get("trial@example.test").attempts, 1);
-  assert.equal(accounts.size, 0);
-  assert.equal(trialRequests.size, 0);
-
   await client.post(endpoint).send({ ...payload, trial: { ...trial, availabilitySlots: [] } }).expect(400);
   assert.equal(accounts.size, 0);
-  assert.equal(codes.size, 1);
 
   failNextTrial = true;
   await client.post(endpoint).send(payload).expect(500);
   assert.equal(accounts.size, 0);
   assert.equal(trialRequests.size, 0);
-  assert.equal(codes.size, 1);
+  assert.equal(sent.includes("email_confirmation"), false);
 
   const registration = await client.post(endpoint).set("existing-session", "yes").send(payload).expect(200);
   assert.equal(registration.body.user.language, "ar");
   assert.equal(registration.body.user.hashedPassword, undefined);
   assert.equal(session.user.email, "trial@example.test");
   assert.equal(session.user.id, registration.body.user.id);
-  assert.equal(codes.size, 0);
+  assert.equal(registration.body.user.emailVerifiedAt ?? null, null);
+  assert.equal(sent.filter((kind) => kind === "email_confirmation").length, 1);
   assert.equal(await bcrypt.compare(payload.password, accounts.get("trial@example.test").hashedPassword), true);
 
   const saved = trialRequests.get(session.user.id);
@@ -157,7 +135,7 @@ test("trial signup verifies an email and links account and booking in one transa
 
   const standard = { ...payload, email: "regular@example.test" };
   delete standard.trial;
-  addVerification(standard.email);
+  standard.code = "000000"; // a page left open from before the change still sends a code
   const regular = await client.post("/api/auth/register/complete").set("existing-session", "yes").send(standard).expect(200);
   assert.equal(regular.body.requestId, undefined);
   assert.equal(trialRequests.size, 1);
@@ -177,4 +155,29 @@ test("trial signup verifies an email and links account and booking in one transa
   assert.equal(secondTrial.locale, "en");
   assert.equal(requested.body.requestId, secondTrial.id);
   assert.equal(sent.filter((kind) => kind === "free_session_request").length, 2);
+});
+
+test("the emailed link confirms the address once", async (t) => {
+  const app = express();
+  app.use(express.json());
+  app.use((req, _res, next) => { req.session = {}; next(); });
+  app.use("/api/auth", authRoutes);
+  const server = app.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const client = request(server);
+
+  const raw = "a".repeat(64);
+  accounts.set("confirm@example.test", {
+    id: 900, email: "confirm@example.test", emailVerifiedAt: null, emailConfirmTokenHash: hash(raw),
+  });
+
+  await client.post("/api/auth/email/confirm").send({ token: "not-a-token" }).expect(400);
+  await client.post("/api/auth/email/confirm").send({ token: "b".repeat(64) }).expect(400, /CONFIRM_LINK_INVALID/);
+  const confirmed = await client.post("/api/auth/email/confirm").send({ token: raw }).expect(200);
+  assert.equal(confirmed.body.email, "confirm@example.test");
+  const account = accounts.get("confirm@example.test");
+  assert.ok(account.emailVerifiedAt instanceof Date);
+  assert.equal(account.emailConfirmTokenHash, null);
+  await client.post("/api/auth/email/confirm").send({ token: raw }).expect(400, /CONFIRM_LINK_INVALID/);
 });

@@ -12,7 +12,7 @@ import {
 import { GOOGLE_CLIENT_ID } from "../config/env.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { passwordResetEmail } from "../services/emailTemplates.js";
-import { deliverVerificationCode } from "../services/registrationEmail.js";
+import { hashConfirmToken, newConfirmToken, queueConfirmEmail } from "../services/emailConfirmation.js";
 import { loginLimiter, authLimiter, emailCodeLimiter } from "../middleware/rateLimit.js";
 import { logger } from "../lib/logger.js";
 import {
@@ -49,7 +49,10 @@ const PasswordResetCompleteBodySchema = z.object({
 });
 const RegisterCompleteBodySchema = z.object({
   email: z.string().trim().toLowerCase().email(),
-  code: z.string().trim().regex(/^\d{6}$/),
+  // Sign-up used to need an emailed code; a page still open from before may
+  // send one, and it is ignored.
+  code: z.string().optional(),
+  locale: z.enum(["en", "ar"]).optional(),
   password: z.string().min(1).max(200),
   name: z.string().trim().max(120).optional().default(""),
   phone: z.string().trim().min(8).max(40).refine(isValidPhone, {
@@ -64,6 +67,10 @@ const PlainRegisterCompleteBodySchema = RegisterCompleteBodySchema.extend({
   phone: RegisterCompleteBodySchema.shape.phone.optional(),
   trialInviteToken: z.string().regex(/^[a-f0-9]{64}$/).optional(),
 }).refine((body) => body.phone || body.trialInviteToken, { message: "Phone is required", path: ["phone"] });
+
+const ConfirmEmailBodySchema = z.object({
+  token: z.string().regex(/^[a-f0-9]{64}$/),
+});
 
 const CompleteTrialRegistrationBodySchema = RegisterCompleteBodySchema.extend({
   name: z.string().trim().min(2).max(120),
@@ -112,6 +119,7 @@ const publicUserSelect = {
   marketingPhoneOptOutAt: true,
   isDisabled: true,
   passwordChangedAt: true,
+  emailVerifiedAt: true,
   rateHourlyCents: true,
   ratePerSessionCents: true,
   rateHourlyEgpPiastres: true,
@@ -132,6 +140,7 @@ const googleUserSelect = {
   marketingPhoneConsentSource: true,
   marketingPhoneConsentVersion: true,
   isDisabled: true,
+  emailVerifiedAt: true,
   createdAt: true,
 };
 
@@ -234,13 +243,25 @@ async function findOrCreateGoogleUser({ email, name }) {
     where: { email },
     select: googleUserSelect,
   });
-  if (existing) return { user: existing, isNew: false };
+  if (existing) {
+    // Google has checked this address, so an unconfirmed email account that
+    // signs in with Google is confirmed too.
+    if (!existing.emailVerifiedAt) {
+      const emailVerifiedAt = new Date();
+      await prisma.user.updateMany({
+        where: { id: existing.id, emailVerifiedAt: null },
+        data: { emailVerifiedAt, emailConfirmTokenHash: null },
+      });
+      return { user: { ...existing, emailVerifiedAt }, isNew: false };
+    }
+    return { user: existing, isNew: false };
+  }
 
   const hashedPassword = await randomHashedPassword();
 
   try {
     const user = await prisma.user.create({
-      data: { email, name, hashedPassword, role: "learner" },
+      data: { email, name, hashedPassword, role: "learner", emailVerifiedAt: new Date() },
       select: googleUserSelect,
     });
     return { user, isNew: true };
@@ -687,97 +708,17 @@ router.post("/password/reset/complete", emailCodeLimiter, validateRequest({ body
 });
 
 /* ========================================================================== */
-/*                 EMAIL VERIFICATION REGISTER (2-step)                       */
+/*                REGISTER (instant) + EMAIL CONFIRMATION LINK                */
 /* ========================================================================== */
 
-router.post("/register/start", emailCodeLimiter, validateRequest({ body: EmailOnlyBodySchema }), async (req, res) => {
-  try {
-    const email = String(req.body?.email || "")
-      .toLowerCase()
-      .trim();
-    if (!/^\S+@\S+\.\S+$/.test(email)) {
-      return res.status(400).json({ error: "Valid email is required" });
-    }
-
-    const existing = await prisma.user.findUnique({ where: { email } });
-    if (existing) {
-      return res.status(409).json({ code: "EMAIL_ALREADY_REGISTERED", error: "Email is already registered" });
-    }
-
-    const prev = await prisma.verificationCode.findUnique({ where: { email } });
-    if (prev) {
-      const last = new Date(prev.updatedAt).getTime();
-      const elapsed = Date.now() - last;
-      if (elapsed < 60_000) {
-        const wait = Math.ceil((60_000 - elapsed) / 1000);
-        return res
-          .status(429)
-          .json({ error: `Please wait ${wait}s before resending` });
-      }
-    }
-
-    const code = genCode();
-    const codeHash = hashCode(code);
-    const expiresAt = new Date(Date.now() + 10 * 60_000);
-
-    // A previous asynchronous registration email may still be waiting for a
-    // worker. It belongs to an older code and must not be delivered after this
-    // request creates a newer one. Best effort is intentional: delivery below
-    // remains the source of truth for whether this request succeeds.
-    try {
-      await prisma.notificationDelivery.updateMany({
-        where: {
-          eventType: "email_verification",
-          recipient: email,
-          status: { in: ["PENDING", "FAILED"] },
-        },
-        data: {
-          status: "CANCELED",
-          lastError: "Superseded by a newer verification request",
-          lockedAt: null,
-          lockedBy: null,
-        },
-      });
-    } catch (err) {
-      logger.warn(
-        { err, email },
-        "register/start could not supersede older verification deliveries"
-      );
-    }
-
-    await prisma.verificationCode.upsert({
-      where: { email },
-      update: { codeHash, expiresAt, attempts: 0 },
-      create: { email, codeHash, expiresAt, attempts: 0 },
-    });
-
-    try {
-      await deliverVerificationCode({
-        email,
-        code,
-        locale: req.body.locale,
-      });
-    } catch (err) {
-      logger.error({ err, email }, "register/start verification email failed");
-      return res.status(503).json({
-        error:
-          "Verification email is temporarily unavailable. Please try again in a moment.",
-      });
-    }
-
-    return res.json({ ok: true });
-  } catch (err) {
-    logger.error({ err }, "register/start error");
-    return res.status(500).json({ error: "Failed to start registration" });
-  }
-});
-
+// Sign-up creates the account and signs the learner in straight away. A
+// confirmation link is emailed afterwards; until it is opened the dashboard
+// shows a reminder. Nothing is blocked on the email arriving.
 async function completeRegistration(req, res) {
   try {
     const email = String(req.body?.email || "")
       .toLowerCase()
       .trim();
-    const code = String(req.body?.code || "").trim();
     const password = String(req.body?.password || "");
     let name = String(req.body?.name || "");
     let phone = normalizePhone(req.body?.phone);
@@ -794,10 +735,6 @@ async function completeRegistration(req, res) {
       return res.status(400).json({ error: "Valid email is required" });
     }
 
-    if (!/^\d{6}$/.test(code)) {
-      return res.status(400).json({ error: "A 6-digit code is required" });
-    }
-
     const passwordError = validatePasswordStrength(password, "Password");
     if (passwordError) {
       return res.status(400).json({ code: "INVALID_PASSWORD", error: passwordError });
@@ -808,40 +745,9 @@ async function completeRegistration(req, res) {
       return res.status(409).json({ code: "EMAIL_ALREADY_REGISTERED", error: "Email is already registered" });
     }
 
-    const v = await prisma.verificationCode.findUnique({ where: { email } });
-    if (!v) {
-      return res
-        .status(400)
-        .json({ code: "VERIFICATION_EXPIRED", error: "No verification code found for this email" });
-    }
-
-    if (new Date() > v.expiresAt) {
-      return res.status(400).json({ code: "VERIFICATION_EXPIRED", error: "Verification code has expired" });
-    }
-
-    if (v.attempts >= 5) {
-      return res
-        .status(429)
-        .json({ code: "VERIFICATION_ATTEMPTS_EXHAUSTED", error: "Too many attempts. Request a new code." });
-    }
-
-    const currentCode = { email, codeHash: v.codeHash, expiresAt: v.expiresAt };
-    const isMatch = v.codeHash === hashCode(code);
-    if (!isMatch) {
-      await prisma.verificationCode.updateMany({
-        where: { ...currentCode, attempts: { lt: 5 } },
-        data: { attempts: { increment: 1 } },
-      });
-      return res.status(400).json({ code: "INVALID_VERIFICATION_CODE", error: "Invalid verification code" });
-    }
-
     const hashedPassword = await bcrypt.hash(password, 10);
-    const registration = await prisma.$transaction(async (tx) => {
-      const consumed = await tx.verificationCode.deleteMany({
-        where: { ...currentCode, expiresAt: { equals: v.expiresAt, gt: new Date() }, attempts: { lt: 5 } },
-      });
-      if (!consumed.count) return null;
-
+    const confirm = newConfirmToken();
+    const { user, request } = await prisma.$transaction(async (tx) => {
       const user = await tx.user.create({
         data: {
           email,
@@ -849,7 +755,9 @@ async function completeRegistration(req, res) {
           phone,
           hashedPassword,
           role: "learner",
-          ...(trial ? { language: trial.locale } : {}),
+          emailConfirmTokenHash: confirm.hash,
+          emailConfirmSentAt: new Date(),
+          ...(trial ? { language: trial.locale } : req.body?.locale ? { language: req.body.locale } : {}),
           ...(marketingPhoneConsent
             ? {
                 marketingPhoneConsentAt: new Date(),
@@ -867,13 +775,9 @@ async function completeRegistration(req, res) {
       return { user, request };
     });
 
-    if (!registration) {
-      return res.status(400).json({ code: "VERIFICATION_EXPIRED", error: "Request a new verification code" });
-    }
-
-    const { user, request } = registration;
     establishLoginSession(req, user);
     await Promise.all([
+      queueConfirmEmail({ user, rawToken: confirm.raw, locale: trial?.locale || req.body?.locale || user.language }),
       notifyNewRegistration({ user, source: "email" }),
       request && notifyFreeSessionRequest(request),
     ]);
@@ -887,6 +791,60 @@ async function completeRegistration(req, res) {
     return res.status(500).json({ error: "Failed to complete registration" });
   }
 }
+
+// Opened from the email. Works whether or not the learner is signed in on
+// this device; a used or replaced link is reported as invalid.
+router.post("/email/confirm", authLimiter, validateRequest({ body: ConfirmEmailBodySchema }), async (req, res) => {
+  try {
+    const user = await prisma.user.findUnique({
+      where: { emailConfirmTokenHash: hashConfirmToken(req.body.token) },
+      select: { id: true, email: true, emailVerifiedAt: true },
+    });
+    if (!user) {
+      return res.status(400).json({ code: "CONFIRM_LINK_INVALID", error: "This confirmation link is not valid any more" });
+    }
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { emailVerifiedAt: user.emailVerifiedAt || new Date(), emailConfirmTokenHash: null },
+    });
+    return res.json({ ok: true, email: user.email });
+  } catch (err) {
+    logger.error({ err }, "email/confirm error");
+    return res.status(500).json({ error: "Could not confirm the email" });
+  }
+});
+
+// "Send the link again" from the dashboard reminder.
+router.post("/email/confirm/resend", emailCodeLimiter, requireAuth, async (req, res) => {
+  try {
+    const userId = req.session?.user?.id;
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+      select: { id: true, email: true, name: true, language: true, emailVerifiedAt: true, emailConfirmSentAt: true },
+    });
+    if (!user) return res.status(401).json({ error: "Not authenticated" });
+    if (user.emailVerifiedAt) return res.json({ ok: true, alreadyConfirmed: true });
+
+    const elapsed = user.emailConfirmSentAt ? Date.now() - new Date(user.emailConfirmSentAt).getTime() : Infinity;
+    if (elapsed < 60_000) {
+      return res.status(429).json({ code: "CONFIRM_RESEND_WAIT", error: `Please wait ${Math.ceil((60_000 - elapsed) / 1000)}s before resending` });
+    }
+
+    const confirm = newConfirmToken();
+    await prisma.user.update({
+      where: { id: user.id },
+      data: { emailConfirmTokenHash: confirm.hash, emailConfirmSentAt: new Date() },
+    });
+    const result = await queueConfirmEmail({ user, rawToken: confirm.raw, locale: req.body?.locale || user.language });
+    if (!result?.queued) {
+      return res.status(503).json({ code: "CONFIRM_EMAIL_UNAVAILABLE", error: "We couldn't send the email right now" });
+    }
+    return res.json({ ok: true });
+  } catch (err) {
+    logger.error({ err }, "email/confirm/resend error");
+    return res.status(500).json({ error: "Could not send the confirmation email" });
+  }
+});
 
 router.post("/register/complete", emailCodeLimiter,
   validateRequest({ body: PlainRegisterCompleteBodySchema }), completeRegistration);
