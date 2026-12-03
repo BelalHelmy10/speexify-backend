@@ -1,0 +1,457 @@
+{
+  "id": "general-b1-1-03",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 03",
+  "title": "Motivation & Better Habits",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-03-lesson",
+    "resource-speexify-general-b1-1-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "make an effort (to) · stick to",
+      "example": "I'm making an effort to drink more water. I've stuck to my plan."
+    },
+    {
+      "term": "put off (+ -ing) · keep on + -ing",
+      "example": "I keep putting off calling the dentist. Keep on trying!"
+    },
+    {
+      "term": "can't resist · achieve a goal",
+      "example": "I can't resist sweets. She achieved her goal."
+    },
+    {
+      "term": "break a habit · get into the habit of + -ing",
+      "example": "I'm trying to break the habit of snacking. I've got into the habit of walking."
+    },
+    {
+      "term": "present perfect continuous: have / has been + -ing",
+      "example": "I've been running since January."
+    },
+    {
+      "term": "How long have you been…?",
+      "example": "How long have you been learning English?"
+    },
+    {
+      "term": "simple for how many and for know / like",
+      "example": "I've read two books. I've known her for years."
+    },
+    {
+      "term": "for a period · since a start point",
+      "example": "for three weeks · since 2020"
+    },
+    {
+      "term": "So far, so good. · What works for me is… · Keep it up!",
+      "example": "I slipped up last weekend, but I started again."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Habit words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "achieve a goal"
+        },
+        {
+          "key": "b",
+          "label": "break a habit"
+        },
+        {
+          "key": "c",
+          "label": "can't resist"
+        },
+        {
+          "key": "d",
+          "label": "make an effort"
+        },
+        {
+          "key": "e",
+          "label": "put off"
+        },
+        {
+          "key": "f",
+          "label": "stick to"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Just one more!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I did it!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Tomorrow…",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "No more snooze!",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Day 30 of 30.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Try harder!",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What have you been doing?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the present perfect continuous.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ (learn) English since 2019.",
+          "answers": [
+            [
+              "have been learning",
+              "'ve been learning"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She ___ (work) here for six months.",
+          "answers": [
+            [
+              "has been working",
+              "'s been working"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "How long have you ___ (wait)?",
+          "answers": [
+            [
+              "been waiting"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They ___ (not sleep) well lately.",
+          "answers": [
+            [
+              "haven't been sleeping",
+              "have not been sleeping"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We ___ (try) to eat less sugar.",
+          "answers": [
+            [
+              "have been trying",
+              "'ve been trying"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "It ___ (rain) all morning.",
+          "answers": [
+            [
+              "has been raining",
+              "'s been raining"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "For or since?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Write one sentence with the present perfect continuous and the word in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I started learning the guitar in March. I'm still learning it. (since)",
+          "answer": [
+            "I've been learning the guitar since March.",
+            "I have been learning the guitar since March."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We started waiting an hour ago. We're still waiting. (for)",
+          "answer": [
+            "We've been waiting for an hour.",
+            "We have been waiting for an hour."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She started going to the gym in January. She still goes. (since)",
+          "answer": [
+            "She's been going to the gym since January.",
+            "She has been going to the gym since January."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "He started working here two years ago. He still works here. (for)",
+          "answer": [
+            "He's been working here for two years.",
+            "He has been working here for two years."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "They started saving money in 2024. They're still saving. (since)",
+          "answer": [
+            "They've been saving money since 2024.",
+            "They have been saving money since 2024."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I started trying to get up earlier three weeks ago. I'm still trying. (for)",
+          "answer": [
+            "I've been trying to get up earlier for three weeks.",
+            "I have been trying to get up earlier for three weeks."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Making changes",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with effort, goal, habit, off, resist or to.",
+      "type": "gaps",
+      "bank": [
+        "effort",
+        "goal",
+        "habit",
+        "off",
+        "resist",
+        "to"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I always put ___ my homework until Sunday night.",
+          "answers": [
+            [
+              "off"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "She made an ___ to speak English every day.",
+          "answers": [
+            [
+              "effort"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I can't ___ chocolate when I'm tired.",
+          "answers": [
+            [
+              "resist"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Try to stick ___ your plan for 30 days.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "He finally achieved his ___ and ran a marathon.",
+          "answers": [
+            [
+              "goal"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Biting my nails is a bad ___ I want to break.",
+          "answers": [
+            [
+              "habit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'm learning English since 2020.",
+          "answer": [
+            "I've been learning English since 2020.",
+            "I have been learning English since 2020."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I've been knowing my best friend for ten years.",
+          "answer": [
+            "I've known my best friend for ten years.",
+            "I have known my best friend for ten years."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She has been read three books this month.",
+          "answer": [
+            "She has read three books this month.",
+            "She's read three books this month."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I always put off to do my homework.",
+          "answer": [
+            "I always put off doing my homework."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He has been trying to stick his plan.",
+          "answer": [
+            "He has been trying to stick to his plan.",
+            "He's been trying to stick to his plan."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "How long are you working here?",
+          "answer": [
+            "How long have you been working here?",
+            "How long have you worked here?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A habit update",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write an email to a friend about a habit you've been working on (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The habit",
+          "hint": "I've been trying to … for / since …"
+        },
+        {
+          "id": "p2",
+          "label": "Why",
+          "hint": "I decided to … because …"
+        },
+        {
+          "id": "p3",
+          "label": "What works",
+          "hint": "What works for me is …"
+        },
+        {
+          "id": "p4",
+          "label": "So far",
+          "hint": "So far, so good. / I slipped up when …"
+        }
+      ],
+      "checklist": [
+        "two sentences with have / has been + -ing",
+        "one sentence with for or since",
+        "three habit phrases: stick to, put off…"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about your habits",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a habit you've been working on.",
+        "Choose one small habit and do it every day this week. Tell your trainer how it went.",
+        "Ask a friend or family member: What have you been doing lately?",
+        "Write down one thing you've been putting off, and do it."
+      ],
+      "checklist": [],
+      "reflection": "Which small habit will you keep on doing next week?"
+    }
+  ],
+  "minutes": 50
+}

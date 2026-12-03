@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -982,5 +982,19 @@ test("general-b1-1-02 marks feelings words, whose and leaving out who / that", (
   assert.equal(markTask(joined, { i1: "I have a neighbour whose dog barks all night.", i2: "This is the friend I trust the most.", i3: "She is the colleague whose desk is next to mine.", i4: "The film that we saw last night was boring.", i5: "He's a singer whose songs make me cry.", i6: "The advice my mum gave to me was great." }).correct, 5, "the brackets say no that");
   assert.equal(markTask(feelings, { "i1.0": "favour", "i2.0": "mood", "i3.0": "guilty", "i4.0": "comment", "i5.0": "argument", "i6.0": "comfortable" }).correct, 6);
   assert.equal(markTask(fix, { i1: "The man whose car broke down called a taxi.", i2: "It really annoys me when people are late.", i3: "This is the book I told you about it.", i4: "I feel like going out tonight.", i5: "She did me a favour.", i6: "I cannot stand it when people jump the queue." }).correct, 5, "the third one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
+});
+
+test("general-b1-1-03 marks habit words and the present perfect continuous", () => {
+  const t = getHomeworkTemplate("general-b1-1-03");
+  assert.equal(t.topic, "Speexify General · B1.1 · Unit 03");
+  assert.equal(t.level, "B1");
+  assert.equal(t.tasks.length, 7);
+  const [words, form, since, changes, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "c", i2: "a", i3: "e", i4: "b", i5: "f", i6: "d" }).correct, 6);
+  assert.equal(markTask(form, { "i1.0": "'ve been learning", "i2.0": "has been working", "i3.0": "been waiting", "i4.0": "have not been sleeping", "i5.0": "have tried", "i6.0": "'s been raining" }).correct, 5, "have tried is not continuous");
+  assert.equal(markTask(since, { i1: "I have been learning the guitar since March.", i2: "We've been waiting for an hour.", i3: "She's been going to the gym since January.", i4: "He has been working here since two years.", i5: "They've been saving money since 2024.", i6: "I've been trying to get up earlier for three weeks." }).correct, 5, "since two years is wrong");
+  assert.equal(markTask(changes, { "i1.0": "off", "i2.0": "effort", "i3.0": "resist", "i4.0": "to", "i5.0": "goal", "i6.0": "habit" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "I have been learning English since 2020.", i2: "I've known my best friend for ten years.", i3: "She has been read three books this month.", i4: "I always put off doing my homework.", i5: "He has been trying to stick to his plan.", i6: "How long have you worked here?" }).correct, 5, "the third one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
 });
