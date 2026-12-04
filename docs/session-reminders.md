@@ -56,6 +56,10 @@ duplicate pop-ups from overlapping desktop/mobile headers or stream/poll events.
 1. Deploy the database migration `20261201190000_session_reminders_push` before
    starting the new backend. The normal `npm run prisma:migrate` deploy command
    applies it. Build/generate the Prisma client using the updated schema.
+   Also apply `20261204173000_reminder_delivery_constraints`: it expands the
+   original email-only outbox checks to allow website/device channels and
+   canceled, expired, or exhausted delivery states. Without it, a website
+   reminder rejects the entire scheduling batch, including its email rows.
 2. Keep the existing `RESEND_API_KEY`, `EMAIL_FROM`, and `FRONTEND_URL` configured
    on the backend. `FRONTEND_URL` must be the real website origin so email links
    point to the correct session pages.
