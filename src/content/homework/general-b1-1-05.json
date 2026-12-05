@@ -1,0 +1,455 @@
+{
+  "id": "general-b1-1-05",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 05",
+  "title": "Renting, Repairs & Your Landlord",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-05-lesson",
+    "resource-speexify-general-b1-1-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a tenant · a deposit · a lease",
+      "example": "We signed a one-year lease and paid a deposit."
+    },
+    {
+      "term": "damp · a dripping tap · a crack",
+      "example": "The bedroom wall is damp. There's a crack in the window."
+    },
+    {
+      "term": "the boiler · redecorate",
+      "example": "The boiler has stopped working. We're redecorating the living room."
+    },
+    {
+      "term": "have / get + thing + past participle",
+      "example": "We had the locks changed. I got my hair cut."
+    },
+    {
+      "term": "I'm having… done · I'm going to have… done",
+      "example": "I'm having the boiler fixed. I'm going to have it checked."
+    },
+    {
+      "term": "Have you had… done?",
+      "example": "Have you had the tap fixed yet?"
+    },
+    {
+      "term": "It keeps + -ing · It won't…",
+      "example": "The boiler keeps switching off. The window won't close."
+    },
+    {
+      "term": "I wonder if you could… · Do you think you could…?",
+      "example": "I wonder if you could send someone to look at it."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Home words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a crack"
+        },
+        {
+          "key": "b",
+          "label": "a deposit"
+        },
+        {
+          "key": "c",
+          "label": "a dripping tap"
+        },
+        {
+          "key": "d",
+          "label": "a lease"
+        },
+        {
+          "key": "e",
+          "label": "damp"
+        },
+        {
+          "key": "f",
+          "label": "the boiler"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Drip, drip, drip…",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "No hot water!",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Sign here, please.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Mind the glass!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Spots on the wall.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Paid at the start.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What did they have done?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with have something done. Use the words in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ last week. (the locks / change)",
+          "answers": [
+            [
+              "had the locks changed",
+              "got the locks changed"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm ___ tomorrow. (my hair / cut)",
+          "answers": [
+            [
+              "having my hair cut",
+              "getting my hair cut"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Rana ___ every month. (her car / wash)",
+          "answers": [
+            [
+              "has her car washed",
+              "gets her car washed"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Have you ___ yet? (the tap / fix)",
+          "answers": [
+            [
+              "had the tap fixed",
+              "got the tap fixed"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We're going to ___ next year. (the flat / redecorate)",
+          "answers": [
+            [
+              "have the flat redecorated",
+              "get the flat redecorated"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "They ___ while they were away. (the windows / clean)",
+          "answers": [
+            [
+              "had the windows cleaned",
+              "got the windows cleaned"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Rewrite each sentence with have something done. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "A mechanic repaired my car. (I …)",
+          "answer": [
+            "I had my car repaired.",
+            "I got my car repaired."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Someone is painting our kitchen. (We're …)",
+          "answer": [
+            "We're having our kitchen painted.",
+            "We're getting our kitchen painted."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "An electrician will check the lights. (I'm going to …)",
+          "answer": [
+            "I'm going to have the lights checked.",
+            "I'm going to get the lights checked."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Someone cleans Rana's flat every week. (Rana …)",
+          "answer": [
+            "Rana has her flat cleaned every week.",
+            "Rana gets her flat cleaned every week."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Did someone fix the window? (Did you …)",
+          "answer": [
+            "Did you have the window fixed?",
+            "Did you get the window fixed?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "A plumber has repaired our boiler. (We've …)",
+          "answer": [
+            "We've had our boiler repaired.",
+            "We have had our boiler repaired.",
+            "We've got our boiler repaired.",
+            "We've gotten our boiler repaired."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "A new flat",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with boiler, crack, damp, deposit, lease or tenants.",
+      "type": "gaps",
+      "bank": [
+        "boiler",
+        "crack",
+        "damp",
+        "deposit",
+        "lease",
+        "tenants"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We signed a two-year ___.",
+          "answers": [
+            [
+              "lease"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The ___ isn't working, so there's no hot water.",
+          "answers": [
+            [
+              "boiler"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "There's a ___ in the bathroom mirror.",
+          "answers": [
+            [
+              "crack"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The last ___ left the flat very clean.",
+          "answers": [
+            [
+              "tenants"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Open the windows, or the walls will get ___.",
+          "answers": [
+            [
+              "damp"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We got our ___ back when we moved out.",
+          "answers": [
+            [
+              "deposit"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I had cut my hair yesterday.",
+          "answer": [
+            "I had my hair cut yesterday.",
+            "I got my hair cut yesterday."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We're having painted the flat.",
+          "answer": [
+            "We're having the flat painted.",
+            "We're getting the flat painted."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I wonder if could you help me.",
+          "answer": [
+            "I wonder if you could help me."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The tap keeps to drip.",
+          "answer": [
+            "The tap keeps dripping."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Have you had fix the window yet?",
+          "answer": [
+            "Have you had the window fixed yet?",
+            "Have you got the window fixed yet?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "We had the locks change.",
+          "answer": [
+            "We had the locks changed.",
+            "We got the locks changed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "An email to your landlord",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write an email to your landlord about two problems in your flat (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Start",
+          "hint": "Dear …, I'm writing about some problems in Flat …"
+        },
+        {
+          "id": "p2",
+          "label": "Problem 1",
+          "hint": "The … keeps … / won't …"
+        },
+        {
+          "id": "p3",
+          "label": "Problem 2",
+          "hint": "Also, there's a … in the …"
+        },
+        {
+          "id": "p4",
+          "label": "Your request",
+          "hint": "I wonder if you could have it … this week."
+        }
+      ],
+      "checklist": [
+        "one sentence with have or get something done",
+        "a polite request: I wonder if you could…",
+        "a friendly start and end"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about your home",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a problem you've had at home.",
+        "Make two lists: what you do yourself, and what you have done.",
+        "Find three things in your home that need fixing. Say them in English.",
+        "Practise calling a landlord in English with a friend."
+      ],
+      "checklist": [],
+      "reflection": "What will you have done in your home next?"
+    }
+  ],
+  "minutes": 50
+}
