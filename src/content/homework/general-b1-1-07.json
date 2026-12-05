@@ -1,0 +1,446 @@
+{
+  "id": "general-b1-1-07",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 07",
+  "title": "Travel Beyond Tourism",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-07-lesson",
+    "resource-speexify-general-b1-1-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a tourist spot · off the beaten track",
+      "example": "We skipped the tourist spots and found a village off the beaten track."
+    },
+    {
+      "term": "a street market · a sense of community",
+      "example": "The street market opens at six. There's a real sense of community here."
+    },
+    {
+      "term": "lively nightlife · a local",
+      "example": "The old town has lively nightlife. Ask a local where to eat."
+    },
+    {
+      "term": "unfamiliar · step out of your comfort zone",
+      "example": "Everything felt unfamiliar at first. Travel helps you step out of your comfort zone."
+    },
+    {
+      "term": "so + adjective · so much / so many",
+      "example": "The people were so friendly. There's so much to do."
+    },
+    {
+      "term": "such (a) + adjective + noun",
+      "example": "It's such a lively place. They're such kind people."
+    },
+    {
+      "term": "so / such … that",
+      "example": "It was so hot that we stayed inside."
+    },
+    {
+      "term": "to · in order to · so as (not) to · so that",
+      "example": "We left early so as not to miss the bus. I learned Spanish so that I could chat."
+    },
+    {
+      "term": "You really must see… · It's worth visiting… · I'd avoid…",
+      "example": "It's worth visiting the market on Fridays."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Travel words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a local"
+        },
+        {
+          "key": "b",
+          "label": "a sense of community"
+        },
+        {
+          "key": "c",
+          "label": "a street market"
+        },
+        {
+          "key": "d",
+          "label": "a tourist spot"
+        },
+        {
+          "key": "e",
+          "label": "lively nightlife"
+        },
+        {
+          "key": "f",
+          "label": "off the beaten track"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Open till late.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "No tourists here.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Fresh fruit here!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Everyone says hi.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Ask me anything!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Crowds and selfies",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "So or such?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with so or such.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The view was ___ beautiful that we stayed for hours.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It was ___ a long journey that we slept on the train.",
+          "answers": [
+            [
+              "such"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "There were ___ many people that we couldn't see.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They're ___ friendly people!",
+          "answers": [
+            [
+              "such"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The museum was ___ interesting.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We had ___ a good time that we want to go back.",
+          "answers": [
+            [
+              "such"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Why did they do it?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Join the sentences with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I went to the market. I wanted to buy some spices. (to)",
+          "answer": [
+            "I went to the market to buy some spices.",
+            "I went to the market in order to buy some spices."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We left early. We didn't want to miss the bus. (so as not to)",
+          "answer": [
+            "We left early so as not to miss the bus."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Mona learned some Spanish. She wanted to chat with the locals. (so that she could)",
+          "answer": [
+            "Mona learned some Spanish so that she could chat with the locals."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I took a map. I didn't want to get lost. (so that I wouldn't)",
+          "answer": [
+            "I took a map so that I wouldn't get lost.",
+            "I took a map so that I would not get lost."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "They stayed with a family. They wanted to see local life. (in order to)",
+          "answer": [
+            "They stayed with a family in order to see local life."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Book early. Then you'll get a better price. (so that)",
+          "answer": [
+            "Book early so that you'll get a better price.",
+            "Book early so that you get a better price.",
+            "Book early so that you can get a better price."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Live like a local",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with comfort, community, local, nightlife, tourist or unfamiliar.",
+      "type": "gaps",
+      "bank": [
+        "comfort",
+        "community",
+        "local",
+        "nightlife",
+        "tourist",
+        "unfamiliar"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Try something new: step out of your ___ zone.",
+          "answers": [
+            [
+              "comfort"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "There's a great sense of ___ here: everyone helps.",
+          "answers": [
+            [
+              "community"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Ask a ___ where to eat: they know the best places.",
+          "answers": [
+            [
+              "local"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The old town has lively ___: cafés stay open till late.",
+          "answers": [
+            [
+              "nightlife"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The castle is a popular ___ spot, so it's always busy.",
+          "answers": [
+            [
+              "tourist"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Everything felt ___ at first: the food, the streets, the language.",
+          "answers": [
+            [
+              "unfamiliar"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "It was such beautiful.",
+          "answer": [
+            "It was so beautiful."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "They're so friendly people.",
+          "answer": [
+            "They're such friendly people."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I went there for to see the murals.",
+          "answer": [
+            "I went there to see the murals."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "We left early so as not miss the bus.",
+          "answer": [
+            "We left early so as not to miss the bus."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's worth to visit the old town.",
+          "answer": [
+            "It's worth visiting the old town.",
+            "The old town is worth visiting."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It was such a hot day so we stayed inside.",
+          "answer": [
+            "It was such a hot day that we stayed inside."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A guide to a hidden place",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a short guide to a place off the beaten track in your country for a visitor (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Where it is",
+          "hint": "… is a … off the beaten track, near …"
+        },
+        {
+          "id": "p2",
+          "label": "Why it's special",
+          "hint": "It has such a … The … is so …"
+        },
+        {
+          "id": "p3",
+          "label": "What to do",
+          "hint": "Go to the … to … / in order to …"
+        },
+        {
+          "id": "p4",
+          "label": "My tip",
+          "hint": "Go early so as not to … · You really must …"
+        }
+      ],
+      "checklist": [
+        "two sentences with so or such",
+        "two reasons with to, in order to or so that",
+        "one tip: You really must… / I'd avoid…"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about travel",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a place off the beaten track you love.",
+        "Find one place near you that tourists don't know. Describe it in English.",
+        "Ask a friend for their favourite hidden spot, in English.",
+        "Plan a day trip and say why you'll go to each place: I'll go to … to …"
+      ],
+      "checklist": [],
+      "reflection": "Where would you like to go off the beaten track, and why?"
+    }
+  ],
+  "minutes": 50
+}
