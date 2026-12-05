@@ -1,0 +1,448 @@
+{
+  "id": "general-b1-1-04",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 04",
+  "title": "At the Doctor's",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-04-lesson",
+    "resource-speexify-general-b1-1-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "make an appointment (with) · a check-up",
+      "example": "I've made an appointment with Dr Samir. I have a check-up once a year."
+    },
+    {
+      "term": "a prescription · an injection",
+      "example": "Take this prescription to the pharmacy. The nurse gave me an injection."
+    },
+    {
+      "term": "be allergic to · a rash",
+      "example": "I'm allergic to nuts. I've got an itchy rash on my arm."
+    },
+    {
+      "term": "an infection · sprain your ankle",
+      "example": "I've got an ear infection. I sprained my ankle playing football."
+    },
+    {
+      "term": "unless = if … not",
+      "example": "Don't take them unless the doctor says so."
+    },
+    {
+      "term": "in case = because it might happen",
+      "example": "Take water in case you get thirsty."
+    },
+    {
+      "term": "even if = it doesn't matter if",
+      "example": "Finish the tablets even if you feel better."
+    },
+    {
+      "term": "in case of + noun",
+      "example": "In case of fire, use the stairs."
+    },
+    {
+      "term": "It's been hurting since… · Is it serious? · How often should I take them?",
+      "example": "I've had a pain since Monday. Are there any side effects?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Doctor words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a check-up"
+        },
+        {
+          "key": "b",
+          "label": "a prescription"
+        },
+        {
+          "key": "c",
+          "label": "a rash"
+        },
+        {
+          "key": "d",
+          "label": "an injection"
+        },
+        {
+          "key": "e",
+          "label": "be allergic"
+        },
+        {
+          "key": "f",
+          "label": "sprain an ankle"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Itchy red spots.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Just a scratch!",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "All looks fine.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Ouch, my foot!",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Twice a day.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "No nuts, please!",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Unless, in case or even if?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with unless, in case or even if.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Take some water ___ you get thirsty.",
+          "answers": [
+            [
+              "in case"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'll go to the gym ___ it rains.",
+          "answers": [
+            [
+              "even if"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Don't call an ambulance ___ it's an emergency.",
+          "answers": [
+            [
+              "unless"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Write down the address ___ you get lost.",
+          "answers": [
+            [
+              "in case"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The doctor won't see you ___ you have an appointment.",
+          "answers": [
+            [
+              "unless"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "He never stays in bed, ___ he has a temperature.",
+          "answers": [
+            [
+              "even if"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Rewrite each sentence with the word in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "If you don't rest, you won't get better. (unless)",
+          "answer": [
+            "Unless you rest, you won't get better.",
+            "You won't get better unless you rest."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Take an umbrella because it might rain. (in case)",
+          "answer": [
+            "Take an umbrella in case it rains.",
+            "In case it rains, take an umbrella."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It doesn't matter if it's expensive. I'll buy it. (even if)",
+          "answer": [
+            "I'll buy it even if it's expensive.",
+            "Even if it's expensive, I'll buy it."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I won't go if you don't come with me. (unless)",
+          "answer": [
+            "I won't go unless you come with me.",
+            "Unless you come with me, I won't go."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Keep my number because you might need help. (in case)",
+          "answer": [
+            "Keep my number in case you need help.",
+            "In case you need help, keep my number."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It doesn't matter if you feel better. Finish the tablets. (even if)",
+          "answer": [
+            "Finish the tablets even if you feel better.",
+            "Even if you feel better, finish the tablets."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "At the clinic",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with allergic, appointment, check-up, infection, prescription or sprained.",
+      "type": "gaps",
+      "bank": [
+        "allergic",
+        "appointment",
+        "check-up",
+        "infection",
+        "prescription",
+        "sprained"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'd like to make an ___ with Dr Samir.",
+          "answers": [
+            [
+              "appointment"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm ___ to cats: I can't stop sneezing.",
+          "answers": [
+            [
+              "allergic"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I ___ my ankle playing football.",
+          "answers": [
+            [
+              "sprained"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The doctor gave me a ___ for some tablets.",
+          "answers": [
+            [
+              "prescription"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You should have a ___ once a year.",
+          "answers": [
+            [
+              "check-up"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The cut got dirty, and now it has an ___.",
+          "answers": [
+            [
+              "infection"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Take a jacket in case it will be cold.",
+          "answer": [
+            "Take a jacket in case it's cold."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You can't come in unless you don't have a ticket.",
+          "answer": [
+            "You can't come in unless you have a ticket."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I'll go even it rains.",
+          "answer": [
+            "I'll go even if it rains.",
+            "Even if it rains, I'll go."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm allergic for nuts.",
+          "answer": [
+            "I'm allergic to nuts."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I have a pain since Monday.",
+          "answer": [
+            "I've had a pain since Monday."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The doctor gave me a recipe for some tablets.",
+          "answer": [
+            "The doctor gave me a prescription for some tablets."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Health tips for a visitor",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "A friend is coming to visit your country. Write a message with health tips for the trip (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Before you go",
+          "hint": "Have a check-up in case …"
+        },
+        {
+          "id": "p2",
+          "label": "What to pack",
+          "hint": "Take … in case …"
+        },
+        {
+          "id": "p3",
+          "label": "What to avoid",
+          "hint": "Don't … unless …"
+        },
+        {
+          "id": "p4",
+          "label": "If you get ill",
+          "hint": "Even if it seems small, …"
+        }
+      ],
+      "checklist": [
+        "one sentence each with unless, in case and even if",
+        "two doctor words: a prescription, a check-up…",
+        "a friendly start and end"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about your health",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a time you were ill or hurt.",
+        "Find the emergency number where you live and save it in your phone.",
+        "Check your first-aid box at home. What's missing?",
+        "Practise booking a doctor's appointment in English with a friend."
+      ],
+      "checklist": [],
+      "reflection": "What will you always carry in case you feel ill?"
+    }
+  ],
+  "minutes": 50
+}

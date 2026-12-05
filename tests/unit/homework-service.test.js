@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -996,5 +996,19 @@ test("general-b1-1-03 marks habit words and the present perfect continuous", () 
   assert.equal(markTask(since, { i1: "I have been learning the guitar since March.", i2: "We've been waiting for an hour.", i3: "She's been going to the gym since January.", i4: "He has been working here since two years.", i5: "They've been saving money since 2024.", i6: "I've been trying to get up earlier for three weeks." }).correct, 5, "since two years is wrong");
   assert.equal(markTask(changes, { "i1.0": "off", "i2.0": "effort", "i3.0": "resist", "i4.0": "to", "i5.0": "goal", "i6.0": "habit" }).correct, 6);
   assert.equal(markTask(fix, { i1: "I have been learning English since 2020.", i2: "I've known my best friend for ten years.", i3: "She has been read three books this month.", i4: "I always put off doing my homework.", i5: "He has been trying to stick to his plan.", i6: "How long have you worked here?" }).correct, 5, "the third one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
+});
+
+test("general-b1-1-04 marks doctor words and unless, in case, even if", () => {
+  const t = getHomeworkTemplate("general-b1-1-04");
+  assert.equal(t.topic, "Speexify General · B1.1 · Unit 04");
+  assert.equal(t.level, "B1");
+  assert.equal(t.tasks.length, 7);
+  const [words, choose, rewrite, clinic, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "c", i2: "d", i3: "a", i4: "f", i5: "b", i6: "e" }).correct, 6);
+  assert.equal(markTask(choose, { "i1.0": "in case", "i2.0": "even if", "i3.0": "unless", "i4.0": "in case", "i5.0": "unless", "i6.0": "in case" }).correct, 5, "the last one is even if");
+  assert.equal(markTask(rewrite, { i1: "You will not get better unless you rest.", i2: "In case it rains take an umbrella.", i3: "I'll buy it even if it is expensive.", i4: "I won't go unless you don't come with me.", i5: "Keep my number in case you need help.", i6: "Even if you feel better, finish the tablets." }).correct, 5, "unless you don't is wrong");
+  assert.equal(markTask(clinic, { "i1.0": "appointment", "i2.0": "allergic", "i3.0": "sprained", "i4.0": "prescription", "i5.0": "check-up", "i6.0": "infection" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "Take a jacket in case it is cold.", i2: "You cannot come in unless you have a ticket.", i3: "I'll go even it rains.", i4: "I'm allergic to nuts.", i5: "I have had a pain since Monday.", i6: "The doctor gave me a prescription for some tablets." }).correct, 5, "the third one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
 });
