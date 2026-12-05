@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -1024,5 +1024,19 @@ test("general-b1-1-05 marks home words and have something done", () => {
   assert.equal(markTask(rewrite, { i1: "I got my car repaired.", i2: "We are having our kitchen painted.", i3: "I'm going to have the lights checked.", i4: "Rana has cleaned her flat every week.", i5: "Did you get the window fixed?", i6: "We have had our boiler repaired." }).correct, 5, "Rana has cleaned her flat is wrong");
   assert.equal(markTask(flat, { "i1.0": "lease", "i2.0": "boiler", "i3.0": "crack", "i4.0": "tenants", "i5.0": "damp", "i6.0": "deposit" }).correct, 6);
   assert.equal(markTask(fix, { i1: "I had my hair cut yesterday.", i2: "We're having the flat painted.", i3: "I wonder if could you help me.", i4: "The tap keeps dripping.", i5: "Have you had the window fixed yet?", i6: "We got the locks changed." }).correct, 5, "the third one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
+});
+
+test("general-b1-1-06 marks money words and comparative structures", () => {
+  const t = getHomeworkTemplate("general-b1-1-06");
+  assert.equal(t.topic, "Speexify General · B1.1 · Unit 06");
+  assert.equal(t.level, "B1");
+  assert.equal(t.tasks.length, 7);
+  const [words, compare, rewrite, spend, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "d", i2: "c", i3: "a", i4: "f", i5: "e", i6: "b" }).correct, 6);
+  assert.equal(markTask(compare, { "i1.0": "far", "i2.0": "as", "i3.0": "up", "i4.0": "the", "i5.0": "never", "i6.0": "little" }).correct, 5, "never is wrong");
+  assert.equal(markTask(rewrite, { i1: "The taxi is not as cheap as the bus.", i2: "Prices are getting higher and higher.", i3: "The more you spend, the less you have.", i4: "This is the best deal I have ever had.", i5: "My flat is a bit more smaller than yours.", i6: "Tea isn't as expensive as coffee." }).correct, 5, "more smaller is wrong");
+  assert.equal(markTask(spend, { "i1.0": "fee", "i2.0": "withdraw", "i3.0": "fare", "i4.0": "budget", "i5.0": "offer", "i6.0": "overpriced" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "This phone is cheaper than that one.", i2: "Rent is much higher now.", i3: "The bus isn't as fast than the train.", i4: "The more you save, the more you have.", i5: "It's the best deal I've ever had.", i6: "I think it's overpriced." }).correct, 5, "the third one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
 });

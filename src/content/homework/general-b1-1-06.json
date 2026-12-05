@@ -1,0 +1,447 @@
+{
+  "id": "general-b1-1-06",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 06",
+  "title": "Money, Value & the Cost of Living",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-06-lesson",
+    "resource-speexify-general-b1-1-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a budget · a fee · a fare",
+      "example": "I'm on a tight budget. Bus fares have gone up again."
+    },
+    {
+      "term": "on offer · a good deal · overpriced",
+      "example": "Coffee is on offer this week. Two for one? That's a good deal."
+    },
+    {
+      "term": "withdraw cash · a bank statement",
+      "example": "I withdrew some cash at the airport. I check my bank statement every week."
+    },
+    {
+      "term": "much / a bit + comparative",
+      "example": "Rent is much higher now. Fruit is a bit cheaper at the market."
+    },
+    {
+      "term": "not as … as",
+      "example": "Taxis aren't as cheap as buses."
+    },
+    {
+      "term": "-er and -er · more and more",
+      "example": "Prices are getting higher and higher."
+    },
+    {
+      "term": "the + comparative, the + comparative",
+      "example": "The more I plan, the less I spend."
+    },
+    {
+      "term": "the best … ever",
+      "example": "This is the best deal I've ever had."
+    },
+    {
+      "term": "According to… · The only thing is… · It all comes down to…",
+      "example": "Taking everything into account, let's go with the cheaper one."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Money words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a bank statement"
+        },
+        {
+          "key": "b",
+          "label": "a budget"
+        },
+        {
+          "key": "c",
+          "label": "a fare"
+        },
+        {
+          "key": "d",
+          "label": "a good deal"
+        },
+        {
+          "key": "e",
+          "label": "overpriced"
+        },
+        {
+          "key": "f",
+          "label": "withdraw cash"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Great price!",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "One ticket, please.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Money in and out.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Just 40, please.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "That much?!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Plan your month.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Complete the comparisons",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with one word.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Rent is ___ more expensive than last year.",
+          "answers": [
+            [
+              "much",
+              "far"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The train isn't as fast ___ the plane.",
+          "answers": [
+            [
+              "as"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Prices keep going up and ___.",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The more you save, ___ richer you get.",
+          "answers": [
+            [
+              "the"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "This is the cheapest phone I've ___ bought.",
+          "answers": [
+            [
+              "ever"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Fruit is a ___ cheaper at the market.",
+          "answers": [
+            [
+              "bit",
+              "little"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Rewrite each sentence with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The bus is cheaper than the taxi. (The taxi … as … as)",
+          "answer": [
+            "The taxi isn't as cheap as the bus."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Prices keep getting higher. (higher and)",
+          "answer": [
+            "Prices keep getting higher and higher.",
+            "Prices are getting higher and higher."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "If you spend more, you have less. (The more …)",
+          "answer": [
+            "The more you spend, the less you have."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I've never had a better deal. (This is … ever)",
+          "answer": [
+            "This is the best deal I've ever had.",
+            "This is the best deal I have ever had."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My flat is a little smaller than yours. (a bit)",
+          "answer": [
+            "My flat is a bit smaller than yours."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Coffee is more expensive than tea. (Tea … as … as)",
+          "answer": [
+            "Tea isn't as expensive as coffee."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Spending wisely",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with budget, fare, fee, offer, overpriced or withdraw.",
+      "type": "gaps",
+      "bank": [
+        "budget",
+        "fare",
+        "fee",
+        "offer",
+        "overpriced",
+        "withdraw"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "There's a small ___ for using another bank's machine.",
+          "answers": [
+            [
+              "fee"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I usually ___ some cash on Fridays.",
+          "answers": [
+            [
+              "withdraw"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The taxi ___ was more than the meal!",
+          "answers": [
+            [
+              "fare"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Sorry, I can't come. I'm on a tight ___.",
+          "answers": [
+            [
+              "budget"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Shoes are on ___: two pairs for the price of one.",
+          "answers": [
+            [
+              "offer"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Fifty for a small coffee? That's ___!",
+          "answers": [
+            [
+              "overpriced"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "This phone is more cheaper than that one.",
+          "answer": [
+            "This phone is cheaper than that one."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Rent is much more high now.",
+          "answer": [
+            "Rent is much higher now."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The bus isn't as fast than the train.",
+          "answer": [
+            "The bus isn't as fast as the train."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "More you save, the more you have.",
+          "answer": [
+            "The more you save, the more you have."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's the best deal I've never had.",
+          "answer": [
+            "It's the best deal I've ever had.",
+            "It's the best deal I have ever had."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "According to me, it's overpriced.",
+          "answer": [
+            "In my opinion, it's overpriced.",
+            "I think it's overpriced."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Money tips for a newcomer",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "A friend is moving to your city. Write a message comparing prices and giving money tips (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What's expensive",
+          "hint": "… is much more expensive than …"
+        },
+        {
+          "id": "p2",
+          "label": "What's cheaper",
+          "hint": "… isn't as expensive as …"
+        },
+        {
+          "id": "p3",
+          "label": "Where to shop",
+          "hint": "The market is a bit cheaper, and …"
+        },
+        {
+          "id": "p4",
+          "label": "My best tip",
+          "hint": "The more you …, the more you save."
+        }
+      ],
+      "checklist": [
+        "three comparisons: much, a bit, not as … as",
+        "one sentence with the more …, the …",
+        "two money words: a budget, a fare…"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about prices",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds comparing prices now and five years ago.",
+        "Compare the price of one thing in two shops this week.",
+        "Make a weekly budget in English.",
+        "Ask a friend in English: What's the best deal you've ever had?"
+      ],
+      "checklist": [],
+      "reflection": "What is one thing you will spend less on next month?"
+    }
+  ],
+  "minutes": 50
+}
