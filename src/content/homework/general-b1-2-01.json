@@ -1,0 +1,453 @@
+{
+  "id": "general-b1-2-01",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 01",
+  "title": "Change, Setbacks & Resilience",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-01-lesson",
+    "resource-speexify-general-b1-2-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "go through a hard time · a turning point",
+      "example": "She went through a hard time last year. That trip was a turning point."
+    },
+    {
+      "term": "bounce back · get over (something)",
+      "example": "Don't worry. You'll bounce back. It took me months to get over it."
+    },
+    {
+      "term": "a fresh start · learn the hard way",
+      "example": "A new city was a fresh start. I learnt the hard way."
+    },
+    {
+      "term": "look on the bright side · it turned out for the best",
+      "example": "I lost the job, but it turned out for the best."
+    },
+    {
+      "term": "If + had done, would have done",
+      "example": "If I'd known, I'd have called you."
+    },
+    {
+      "term": "should have · shouldn't have + done",
+      "example": "I should have saved more money. You shouldn't have shouted."
+    },
+    {
+      "term": "Don't be afraid to… · Stop worrying about… · Make the most of…",
+      "example": "Don't be afraid to ask for help."
+    },
+    {
+      "term": "devastated · bewildered · astonished · overwhelmed",
+      "example": "I was devastated at first, but now I'm delighted."
+    },
+    {
+      "term": "That sounds tough. · Don't be too hard on yourself. · At least…",
+      "example": "At least you learnt something."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Words for hard times",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a fresh start"
+        },
+        {
+          "key": "b",
+          "label": "a turning point"
+        },
+        {
+          "key": "c",
+          "label": "bounce back"
+        },
+        {
+          "key": "d",
+          "label": "get over"
+        },
+        {
+          "key": "e",
+          "label": "go through a hard time"
+        },
+        {
+          "key": "f",
+          "label": "look on the bright side"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Down, then up again.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "There's some good in it.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "A difficult year.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "From here, everything changed.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Begin again.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Feel better after something sad.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "If I'd known…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the right form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "If I'd known about the party, I ___. (come)",
+          "answers": [
+            [
+              "would have come",
+              "'d have come"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "If we ___ earlier, we wouldn't have missed the bus. (leave)",
+          "answers": [
+            [
+              "had left",
+              "'d left"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She wouldn't have been so tired if she ___ to bed earlier. (go)",
+          "answers": [
+            [
+              "had gone",
+              "'d gone"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "You ___ so much cake. Now you feel sick! (shouldn't / eat)",
+          "answers": [
+            [
+              "shouldn't have eaten"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I ___ my umbrella. Now I'm wet! (should / bring)",
+          "answers": [
+            [
+              "should have brought"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "If he ___ the job, he wouldn't have moved to Dubai. (not / get)",
+          "answers": [
+            [
+              "hadn't got",
+              "hadn't gotten"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I didn't know it was your birthday, so I didn't buy you a present. (If I'd known…)",
+          "answer": [
+            "If I'd known it was your birthday, I would have bought you a present.",
+            "If I'd known it was your birthday, I'd have bought you a present.",
+            "If I'd known it was your birthday, I would have bought a present for you.",
+            "If I had known it was your birthday, I would have bought you a present.",
+            "If I had known it was your birthday, I'd have bought you a present."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I'm sorry I didn't listen to you. (I should have…)",
+          "answer": [
+            "I should have listened to you."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It was a mistake to tell him the secret. (I shouldn't have…)",
+          "answer": [
+            "I shouldn't have told him the secret."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She missed the train because she got up late. (If she hadn't…)",
+          "answer": [
+            "If she hadn't got up late, she wouldn't have missed the train.",
+            "If she hadn't gotten up late, she wouldn't have missed the train."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We took a taxi, so we arrived on time. (If we hadn't…)",
+          "answer": [
+            "If we hadn't taken a taxi, we wouldn't have arrived on time.",
+            "If we hadn't taken a taxi, we might not have arrived on time."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It was a hard time, but it was good in the end. (It turned out…)",
+          "answer": [
+            "It turned out for the best."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Advice that helps",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with afraid, careful, hard, most, sorry or worrying.",
+      "type": "gaps",
+      "bank": [
+        "afraid",
+        "careful",
+        "hard",
+        "most",
+        "sorry",
+        "worrying"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Don't be ___ to try something new.",
+          "answers": [
+            [
+              "afraid"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Stop ___ about things you can't change.",
+          "answers": [
+            [
+              "worrying"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Make the ___ of every chance you get.",
+          "answers": [
+            [
+              "most"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Be ___ not to make the same mistake again.",
+          "answers": [
+            [
+              "careful"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I'm so ___ to hear about your job.",
+          "answers": [
+            [
+              "sorry"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Don't be too ___ on yourself.",
+          "answers": [
+            [
+              "hard"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "If I would have known, I'd have told you.",
+          "answer": [
+            "If I had known, I'd have told you.",
+            "If I had known, I would have told you.",
+            "If I'd known, I'd have told you."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I should have went to bed earlier.",
+          "answer": [
+            "I should have gone to bed earlier."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "If she had studied, she would passed.",
+          "answer": [
+            "If she had studied, she would have passed."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You shouldn't have say that.",
+          "answer": [
+            "You shouldn't have said that."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I'm sorry for hear that.",
+          "answer": [
+            "I'm sorry to hear that."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Don't be afraid of try again.",
+          "answer": [
+            "Don't be afraid to try again."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My turning point",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about a hard time or a big change in your life (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What happened",
+          "hint": "A few years ago, I went through a hard time when…"
+        },
+        {
+          "id": "p2",
+          "label": "How you felt",
+          "hint": "At first, I was devastated / bewildered…"
+        },
+        {
+          "id": "p3",
+          "label": "Looking back",
+          "hint": "If I'd…, I would have… / I should have…"
+        },
+        {
+          "id": "p4",
+          "label": "What you learnt",
+          "hint": "It turned out for the best because… / Don't be afraid to…"
+        }
+      ],
+      "checklist": [
+        "one third conditional sentence",
+        "should have or shouldn't have",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about a change",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a turning point in your life.",
+        "Ask an older person in your family for their best advice. Say it in English.",
+        "Write three sentences: I should have… · If I'd…, I would have…",
+        "Send a kind message in English to a friend who's having a hard time."
+      ],
+      "checklist": [],
+      "reflection": "What's one thing you learnt from a hard time in your life?"
+    }
+  ],
+  "minutes": 51
+}
