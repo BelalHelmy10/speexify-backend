@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09", "general-b1-1-10"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -1080,5 +1080,19 @@ test("general-b1-1-09 marks book and show words, negative and indirect questions
   assert.equal(markTask(polite, { i1: "Can I ask where you bought the book?", i2: "Do you know whether the series is on TV?", i3: "Could you tell me who wrote it?", i4: "Do you know how many episodes are there?", i5: "Can I ask what you thought of the ending?", i6: "Do you know if the film has subtitles?" }).correct, 5, "are there keeps question order");
   assert.equal(markTask(talk, { "i1.0": "binge-watched", "i2.0": "spoilers", "i3.0": "page-turner", "i4.0": "disappointing", "i5.0": "powerful", "i6.0": "thought-provoking" }).correct, 6);
   assert.equal(markTask(fix, { i1: "Could you tell me what it's about?", i2: "Do you know where can I watch it?", i3: "Can I ask when you read it?", i4: "Didn't you like the ending?", i5: "I found the film very boring.", i6: "The film is based on a true story." }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
+});
+
+test("general-b1-1-10 marks online words and the passive", () => {
+  const t = getHomeworkTemplate("general-b1-1-10");
+  assert.equal(t.topic, "Speexify General · B1.1 · Unit 10");
+  assert.equal(t.level, "B1");
+  assert.equal(t.tasks.length, 7);
+  const [words, passive, rewrite, safe, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "f", i2: "c", i3: "e", i4: "a", i5: "b", i6: "d" }).correct, 6);
+  assert.equal(markTask(passive, { "i1.0": "is spoken", "i2.0": "are being uploaded", "i3.0": "has been hacked", "i4.0": "was posted", "i5.0": "should be changed", "i6.0": "will send" }).correct, 5, "will send is active");
+  assert.equal(markTask(rewrite, { i1: "I have been tagged in a photo.", i2: "Our data is collected every day.", i3: "My phone got stolen yesterday.", i4: "The privacy rules are changing.", i5: "Old posts can be seen by employers.", i6: "Your account will be deleted." }).correct, 5, "are changing is active");
+  assert.equal(markTask(safe, { "i1.0": "footprint", "i2.0": "settings", "i3.0": "overshare", "i4.0": "hacked", "i5.0": "screenshot", "i6.0": "password" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "My photo has been shared online.", i2: "Our data is collect every day.", i3: "The app is being updated right now.", i4: "I was hacked last year.", i5: "The video was posted by my brother.", i6: "Old posts can be seen by anyone." }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
 });

@@ -1,0 +1,451 @@
+{
+  "id": "general-b1-1-10",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 10",
+  "title": "Your Digital Footprint",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-10-lesson",
+    "resource-speexify-general-b1-1-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "your digital footprint · tag someone",
+      "example": "Your digital footprint stays for years. My friend tagged me in a photo."
+    },
+    {
+      "term": "privacy settings · a screenshot",
+      "example": "Check your privacy settings. She took a screenshot of the message."
+    },
+    {
+      "term": "overshare · a profile",
+      "example": "Try not to overshare. Employers often check your profile."
+    },
+    {
+      "term": "get hacked · personal data",
+      "example": "My email got hacked. Apps collect a lot of personal data."
+    },
+    {
+      "term": "is / are being + past participle",
+      "example": "Your data is being collected right now."
+    },
+    {
+      "term": "has / have been + past participle",
+      "example": "I've just been tagged in a photo."
+    },
+    {
+      "term": "will be · can be · should be + past participle",
+      "example": "Old posts can be seen by employers."
+    },
+    {
+      "term": "get + past participle",
+      "example": "My account got hacked last year."
+    },
+    {
+      "term": "The way I see it… · I see what you mean, but…",
+      "example": "The way I see it, nothing online is really private."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Online words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a profile"
+        },
+        {
+          "key": "b",
+          "label": "a screenshot"
+        },
+        {
+          "key": "c",
+          "label": "get hacked"
+        },
+        {
+          "key": "d",
+          "label": "personal data"
+        },
+        {
+          "key": "e",
+          "label": "privacy settings"
+        },
+        {
+          "key": "f",
+          "label": "tag someone"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Who's in the photo?",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Password stolen!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Only friends can see.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Name, photo, job.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Saved in a second.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Address, birthday…",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What's happening to it?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the passive form of the verb.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "English ___ in many countries. (speak · present simple)",
+          "answers": [
+            [
+              "is spoken"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Our photos ___ right now. (upload · present continuous)",
+          "answers": [
+            [
+              "are being uploaded"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "My account ___ twice this year. (hack · present perfect)",
+          "answers": [
+            [
+              "has been hacked"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The video ___ last night. (post · past simple)",
+          "answers": [
+            [
+              "was posted"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Your password ___ every month. (change · should)",
+          "answers": [
+            [
+              "should be changed"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The results ___ tomorrow. (send · will)",
+          "answers": [
+            [
+              "will be sent"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Make it passive",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Rewrite each sentence in the passive. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Someone has tagged me in a photo. (I…)",
+          "answer": [
+            "I've been tagged in a photo.",
+            "I've been tagged in a photo by someone.",
+            "I got tagged in a photo."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Apps collect our data every day. (Our data…)",
+          "answer": [
+            "Our data is collected every day.",
+            "Our data is collected by apps every day.",
+            "Our data is collected every day by apps.",
+            "Our data are collected every day."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Someone stole my phone yesterday. (My phone…)",
+          "answer": [
+            "My phone was stolen yesterday.",
+            "My phone got stolen yesterday.",
+            "My phone was stolen by someone yesterday."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "They are changing the privacy rules. (The privacy rules…)",
+          "answer": [
+            "The privacy rules are being changed."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Employers can see old posts. (Old posts…)",
+          "answer": [
+            "Old posts can be seen by employers."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The company will delete your account. (Your account…)",
+          "answer": [
+            "Your account will be deleted.",
+            "Your account will be deleted by the company."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Stay safe online",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with footprint, hacked, overshare, password, screenshot or settings.",
+      "type": "gaps",
+      "bank": [
+        "footprint",
+        "hacked",
+        "overshare",
+        "password",
+        "screenshot",
+        "settings"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Everything you post is part of your digital ___.",
+          "answers": [
+            [
+              "footprint"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Change your privacy ___ so only friends can see your posts.",
+          "answers": [
+            [
+              "settings"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Don't ___: your holiday dates don't need to be online!",
+          "answers": [
+            [
+              "overshare"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My account got ___, so I couldn't log in.",
+          "answers": [
+            [
+              "hacked"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "She took a ___ of the message before it was deleted.",
+          "answers": [
+            [
+              "screenshot"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Use a strong ___ with numbers and symbols.",
+          "answers": [
+            [
+              "password"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "My photo has been share online.",
+          "answer": [
+            "My photo has been shared online."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Our data is collect every day.",
+          "answer": [
+            "Our data is collected every day.",
+            "Our data are collected every day."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The app is be updated right now.",
+          "answer": [
+            "The app is being updated right now."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I was get hacked last year.",
+          "answer": [
+            "I got hacked last year.",
+            "I was hacked last year."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The video was posted from my brother.",
+          "answer": [
+            "The video was posted by my brother."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Old posts can seen by anyone.",
+          "answer": [
+            "Old posts can be seen by anyone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My digital footprint",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a short post about your online life and your rules for staying safe (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Where I am online",
+          "hint": "I'm on… / My profile can be seen by…"
+        },
+        {
+          "id": "p2",
+          "label": "What I share",
+          "hint": "I usually post… / I've been tagged in…"
+        },
+        {
+          "id": "p3",
+          "label": "A problem",
+          "hint": "Once, my… got hacked / was shared…"
+        },
+        {
+          "id": "p4",
+          "label": "My rules",
+          "hint": "Photos should be… / I think twice before…"
+        }
+      ],
+      "checklist": [
+        "three passive sentences",
+        "one sentence with get + past participle",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about your online life",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about your digital footprint.",
+        "Check the privacy settings on one app. Say what you changed, in English.",
+        "Search your name online. Tell your trainer what can be seen.",
+        "Ask a friend: Have you ever been hacked? What happened?"
+      ],
+      "checklist": [],
+      "reflection": "What will you change about your digital footprint this week?"
+    }
+  ],
+  "minutes": 50
+}
