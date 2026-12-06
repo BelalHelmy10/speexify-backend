@@ -1,0 +1,454 @@
+{
+  "id": "general-b1-2-09",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 09",
+  "title": "Sport, Fitness & Staying Active",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-09-lesson",
+    "resource-speexify-general-b1-2-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "warm up · cool down",
+      "example": "Always warm up for ten minutes. Walk for five minutes to cool down."
+    },
+    {
+      "term": "get in shape · out of breath",
+      "example": "I want to get in shape this year. I was out of breath after the stairs."
+    },
+    {
+      "term": "pull a muscle · a personal trainer",
+      "example": "He pulled a muscle in his leg. My personal trainer pushes me hard."
+    },
+    {
+      "term": "stamina · a personal best",
+      "example": "Swimming builds stamina. I ran a personal best on Sunday!"
+    },
+    {
+      "term": "remember / forget + to (a job to do)",
+      "example": "Remember to bring water. I forgot to stretch."
+    },
+    {
+      "term": "remember / never forget + -ing (a memory)",
+      "example": "I remember running my first race. I'll never forget winning."
+    },
+    {
+      "term": "try to (an effort) · try + -ing (to see if it helps) · stop + -ing / stop to · regret + -ing",
+      "example": "Try stretching. I stopped eating sweets. We stopped to drink water. I regret not starting sooner."
+    },
+    {
+      "term": "I'm aiming to… · I find it hard to stay motivated. · Keep it up!",
+      "example": "I'm aiming to run 5K by June."
+    },
+    {
+      "term": "Is there a beginners' class? · What would you recommend for…? · Should I avoid…?",
+      "example": "Should I avoid running?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Fitness words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a personal best"
+        },
+        {
+          "key": "b",
+          "label": "a personal trainer"
+        },
+        {
+          "key": "c",
+          "label": "cool down"
+        },
+        {
+          "key": "d",
+          "label": "get in shape"
+        },
+        {
+          "key": "e",
+          "label": "out of breath"
+        },
+        {
+          "key": "f",
+          "label": "pull a muscle"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Give me a minute… I can't talk!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Ten more! You can do it!",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Ouch! My leg!",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "My fastest time ever!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "A slow walk and gentle stretches after the run.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Fitter and stronger than last year.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "To or -ing?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the verb in brackets: to + verb or -ing.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Don't forget ___ your water bottle. (bring)",
+          "answers": [
+            [
+              "to bring"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'll never forget ___ the marathon in the rain. (run)",
+          "answers": [
+            [
+              "running"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "If you can't sleep, try ___ a hot bath. (have)",
+          "answers": [
+            [
+              "having"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I tried ___ the box, but it was too heavy. (lift)",
+          "answers": [
+            [
+              "to lift"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "He stopped ___ two years ago, and he feels great. (smoke)",
+          "answers": [
+            [
+              "smoking"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We stopped ___ a photo of the view. (take)",
+          "answers": [
+            [
+              "to take"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I didn't remember to lock my locker. (I forgot…)",
+          "answer": [
+            "I forgot to lock my locker."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I don't eat sugar any more. (I've stopped…)",
+          "answer": [
+            "I've stopped eating sugar.",
+            "I have stopped eating sugar."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I can still see myself scoring that goal. (I remember…)",
+          "answer": [
+            "I remember scoring that goal."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm sorry I didn't start earlier. (I regret…)",
+          "answer": [
+            "I regret not starting earlier.",
+            "I regret not starting sooner.",
+            "I regret that I didn't start earlier.",
+            "I regret not having started earlier."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Why don't you do yoga? It might help your back. (Try…)",
+          "answer": [
+            "Try doing yoga.",
+            "Try doing yoga. It might help your back.",
+            "Try yoga.",
+            "Try doing yoga, it might help your back."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "On the way, we stopped because we wanted to buy water. (We stopped…)",
+          "answer": [
+            "We stopped to buy water.",
+            "On the way, we stopped to buy water.",
+            "We stopped on the way to buy water."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Keep it up!",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with aiming, give, hard, recommend, up or week.",
+      "type": "gaps",
+      "bank": [
+        "aiming",
+        "give",
+        "hard",
+        "recommend",
+        "up",
+        "week"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'm ___ to run 5K by June.",
+          "answers": [
+            [
+              "aiming"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I try to go to the gym three times a ___.",
+          "answers": [
+            [
+              "week"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I find it ___ to stay motivated in winter.",
+          "answers": [
+            [
+              "hard"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Don't ___ up now. You're nearly there!",
+          "answers": [
+            [
+              "give"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "What would you ___ for building stamina?",
+          "answers": [
+            [
+              "recommend"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Keep it ___! You're doing really well.",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'll never forget to win my first medal.",
+          "answer": [
+            "I'll never forget winning my first medal.",
+            "I will never forget winning my first medal."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Remember warming up before you run.",
+          "answer": [
+            "Remember to warm up before you run."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I stopped to eat fast food last year, and I feel great.",
+          "answer": [
+            "I stopped eating fast food last year, and I feel great."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Should I avoid to run?",
+          "answer": [
+            "Should I avoid running?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I regret not to start sooner.",
+          "answer": [
+            "I regret not starting sooner.",
+            "I regret not having started sooner."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm aiming run a marathon.",
+          "answer": [
+            "I'm aiming to run a marathon.",
+            "I am aiming to run a marathon."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My fitness story",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a post about sport and exercise in your life: a memory, what you tried, a change and your goal (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "A memory",
+          "hint": "I'll never forget …ing… · I remember …ing…"
+        },
+        {
+          "id": "p2",
+          "label": "What I tried",
+          "hint": "I tried to… · Then I tried …ing…"
+        },
+        {
+          "id": "p3",
+          "label": "A change",
+          "hint": "I stopped …ing… · I don't regret …ing…"
+        },
+        {
+          "id": "p4",
+          "label": "My goal",
+          "hint": "I'm aiming to… · I must remember to…"
+        }
+      ],
+      "checklist": [
+        "remember or forget + -ing or to",
+        "try or stop with the right form",
+        "regret + -ing",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Get moving",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: a sports memory, something you tried, something you stopped, and your goal.",
+        "Watch a short workout video in English and follow it. Write down three instructions you heard.",
+        "Read a sports centre's or a gym's website in English and find a class for beginners.",
+        "Write three sentences: I'll never forget …ing… · I tried …ing… · I must remember to…"
+      ],
+      "checklist": [],
+      "reflection": "What will you try doing this week to stay active?"
+    }
+  ],
+  "minutes": 51
+}
