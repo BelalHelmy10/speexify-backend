@@ -1,0 +1,459 @@
+{
+  "id": "general-b1-2-03",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 03",
+  "title": "Complaints That Get Results",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-03-lesson",
+    "resource-speexify-general-b1-2-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "make a formal complaint · put it in writing",
+      "example": "I made a formal complaint to the bank. Always put it in writing."
+    },
+    {
+      "term": "keep your cool · lose your temper",
+      "example": "She kept her cool. Don't lose your temper with the staff."
+    },
+    {
+      "term": "a replacement · a reference number",
+      "example": "They sent me a replacement. Can I have a reference number?"
+    },
+    {
+      "term": "escalate a complaint · live up to",
+      "example": "I'll escalate my complaint. The hotel didn't live up to the photos."
+    },
+    {
+      "term": "although · even though + clause",
+      "example": "Although it was new, it broke."
+    },
+    {
+      "term": "despite · in spite of + noun / -ing",
+      "example": "Despite calling three times, I got nowhere."
+    },
+    {
+      "term": "However, … · whereas · …, though.",
+      "example": "It was cheap. However, it broke."
+    },
+    {
+      "term": "I'd like to make a complaint about… · What I'd like is…",
+      "example": "What I'd like is a replacement."
+    },
+    {
+      "term": "Could I have a reference number? · Could you confirm that in writing?",
+      "example": "When can I expect a reply?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Complaint words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a reference number"
+        },
+        {
+          "key": "b",
+          "label": "a replacement"
+        },
+        {
+          "key": "c",
+          "label": "escalate a complaint"
+        },
+        {
+          "key": "d",
+          "label": "keep your cool"
+        },
+        {
+          "key": "e",
+          "label": "lose your temper"
+        },
+        {
+          "key": "f",
+          "label": "put it in writing"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Suddenly get very angry.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Send an email, not a call.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Your case: No. 48213.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Stay calm.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Take it to the manager.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "A new one for the broken one.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Although or despite?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with although, even though, though, despite, in spite of, however or even so.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ it was expensive, it broke in a week.",
+          "answers": [
+            [
+              "Although",
+              "Even though",
+              "Though"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We enjoyed the meal ___ the slow service.",
+          "answers": [
+            [
+              "despite",
+              "in spite of"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She stayed calm ___ she was very angry.",
+          "answers": [
+            [
+              "although",
+              "even though",
+              "though"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ calling three times, I didn't get an answer.",
+          "answers": [
+            [
+              "Despite",
+              "In spite of"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The flight was late. ___, we got there on time.",
+          "answers": [
+            [
+              "However",
+              "Even so"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I had the receipt. They didn't give me a refund, ___.",
+          "answers": [
+            [
+              "though"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Join the sentences",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Join the two sentences. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The phone was new. The screen broke. (Although…)",
+          "answer": [
+            "Although the phone was new, the screen broke.",
+            "Although the phone was new, its screen broke.",
+            "Although it was new, the screen broke."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I had a warranty. They refused to help. (Despite the fact that…)",
+          "answer": [
+            "Despite the fact that I had a warranty, they refused to help."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The food was cold. We didn't complain. (Even though…)",
+          "answer": [
+            "Even though the food was cold, we didn't complain."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It rained all day. We had a great time. (In spite of the rain…)",
+          "answer": [
+            "In spite of the rain, we had a great time."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The hotel was cheap. It was very clean. (The hotel was cheap. However…)",
+          "answer": [
+            "The hotel was cheap. However, it was very clean."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I was angry. I kept my cool. (Although…)",
+          "answer": [
+            "Although I was angry, I kept my cool."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Say it clearly",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with confirm, expect, like, number, replaced or speak.",
+      "type": "gaps",
+      "bank": [
+        "confirm",
+        "expect",
+        "like",
+        "number",
+        "replaced",
+        "speak"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'd ___ to make a complaint about my order.",
+          "answers": [
+            [
+              "like"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Could I ___ to a manager, please?",
+          "answers": [
+            [
+              "speak"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The heater is faulty. I'd like it ___.",
+          "answers": [
+            [
+              "replaced"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Could I have a reference ___?",
+          "answers": [
+            [
+              "number"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "When can I ___ a reply?",
+          "answers": [
+            [
+              "expect"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Could you ___ that in writing?",
+          "answers": [
+            [
+              "confirm"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Although the delay, we arrived on time.",
+          "answer": [
+            "Despite the delay, we arrived on time.",
+            "In spite of the delay, we arrived on time."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "In spite of call twice, nobody answered.",
+          "answer": [
+            "In spite of calling twice, nobody answered.",
+            "In spite of calling twice, no one answered."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Despite it was new, it broke.",
+          "answer": [
+            "Although it was new, it broke.",
+            "Even though it was new, it broke.",
+            "Despite being new, it broke.",
+            "In spite of being new, it broke."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "However it was cheap, it was good.",
+          "answer": [
+            "Although it was cheap, it was good.",
+            "Even though it was cheap, it was good.",
+            "It was cheap. However, it was good."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "When I can expect a reply?",
+          "answer": [
+            "When can I expect a reply?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I want speak to the manager.",
+          "answer": [
+            "I want to speak to the manager.",
+            "I'd like to speak to the manager.",
+            "I would like to speak to the manager."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A complaint email",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write an email to a company about something that went wrong (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What happened",
+          "hint": "I bought… on… Although…, …"
+        },
+        {
+          "id": "p2",
+          "label": "What's wrong",
+          "hint": "It's faulty. / It keeps… / It snapped."
+        },
+        {
+          "id": "p3",
+          "label": "What I'd like",
+          "hint": "What I'd like is a replacement / my money back."
+        },
+        {
+          "id": "p4",
+          "label": "Next steps",
+          "hint": "Could I have a reference number? Could you confirm that in writing?"
+        }
+      ],
+      "checklist": [
+        "although, even though or despite",
+        "a clear sentence about what you want",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Complain for real",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: complain about a faulty product on the phone.",
+        "Write a short, polite online review of a product that didn't live up to expectations.",
+        "Write three sentences about your week with although, despite and however.",
+        "Next time something goes wrong, plan your complaint in English first."
+      ],
+      "checklist": [],
+      "reflection": "What will you do differently the next time you complain?"
+    }
+  ],
+  "minutes": 51
+}
