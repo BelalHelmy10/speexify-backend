@@ -1,0 +1,446 @@
+{
+  "id": "general-b1-1-11",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 11",
+  "title": "Invitations, Visits & Being a Good Guest",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-11-lesson",
+    "resource-speexify-general-b1-1-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "have people over · a housewarming",
+      "example": "We're having people over on Friday. They're having a housewarming next week."
+    },
+    {
+      "term": "drop by · reply to an invitation",
+      "example": "Drop by if you're in the area. Please reply to the invitation by Monday."
+    },
+    {
+      "term": "turn up empty-handed · be running late",
+      "example": "I never turn up empty-handed. Sorry, I'm running late."
+    },
+    {
+      "term": "Make yourself at home. · outstay your welcome",
+      "example": "Come in! Make yourself at home. Let's not outstay our welcome."
+    },
+    {
+      "term": "be supposed to + verb",
+      "example": "What time are we supposed to arrive?"
+    },
+    {
+      "term": "be allowed to · needn't",
+      "example": "Are we allowed to bring the kids? You needn't bring anything."
+    },
+    {
+      "term": "Can you make it? · I'd better get going. · Thanks for having me.",
+      "example": "We're having a few people over on Friday. Can you make it?"
+    },
+    {
+      "term": "How did you get into that? · Such as? · How come?",
+      "example": "You've started a cooking course? How did you get into that?"
+    },
+    {
+      "term": "extremely · particularly · totally · fairly + adjective",
+      "example": "The food's extremely good. That's totally fine."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Visit words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a housewarming"
+        },
+        {
+          "key": "b",
+          "label": "be running late"
+        },
+        {
+          "key": "c",
+          "label": "drop by"
+        },
+        {
+          "key": "d",
+          "label": "have people over"
+        },
+        {
+          "key": "e",
+          "label": "outstay your welcome"
+        },
+        {
+          "key": "f",
+          "label": "turn up empty-handed"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "No gift for the host.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "A party in a new flat.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Stuck in traffic.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Dinner for six at home.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's 1 a.m. and they're still here.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Just passing!",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Supposed to, allowed to or needn't?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the right form of the words in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ arrive at eight. (be supposed to)",
+          "answers": [
+            [
+              "are supposed to"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Guests ___ bring their children. (be allowed to)",
+          "answers": [
+            [
+              "are allowed to"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "You ___ bring anything. Everything's ready. (needn't)",
+          "answers": [
+            [
+              "needn't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I ___ be at work early tomorrow. (be supposed to)",
+          "answers": [
+            [
+              "am supposed to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "We ___ park in front of the building. (be allowed to · negative)",
+          "answers": [
+            [
+              "aren't allowed to"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "You ___ dress up. It's a casual party. (needn't)",
+          "answers": [
+            [
+              "needn't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "It isn't necessary to bring a gift. (You needn't…)",
+          "answer": [
+            "You needn't bring a gift.",
+            "You need not bring a gift."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "People expect guests to reply by Friday. (Guests are supposed to…)",
+          "answer": [
+            "Guests are supposed to reply by Friday."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The host says we can bring friends. (We're allowed to…)",
+          "answer": [
+            "We're allowed to bring friends.",
+            "We're allowed to bring our friends."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You can't smoke inside. (You aren't allowed to…)",
+          "answer": [
+            "You aren't allowed to smoke inside.",
+            "You're not allowed to smoke inside."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The food was very, very good. (The food was extremely…)",
+          "answer": [
+            "The food was extremely good."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "A few minutes late is completely fine. (A few minutes late is totally…)",
+          "answer": [
+            "A few minutes late is totally fine.",
+            "Being a few minutes late is totally fine."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Keep it going",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with come, feel, instance, interesting, like or mean.",
+      "type": "gaps",
+      "bank": [
+        "come",
+        "feel",
+        "instance",
+        "interesting",
+        "like",
+        "mean"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "That sounds ___. Tell me more!",
+          "answers": [
+            [
+              "interesting"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "You went to Japan? What was it ___?",
+          "answers": [
+            [
+              "like"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "How ___? I thought you loved your job.",
+          "answers": [
+            [
+              "come"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What do you ___ by 'a small party'?",
+          "answers": [
+            [
+              "mean"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You do lots of sports? For ___?",
+          "answers": [
+            [
+              "instance"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "You lost your bag? How did that make you ___?",
+          "answers": [
+            [
+              "feel"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You needn't to bring anything.",
+          "answer": [
+            "You needn't bring anything.",
+            "You don't need to bring anything."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Are we suppose to arrive at seven?",
+          "answer": [
+            "Are we supposed to arrive at seven?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Children aren't allow to play here.",
+          "answer": [
+            "Children aren't allowed to play here."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Thank you for invite me.",
+          "answer": [
+            "Thank you for inviting me."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The food was extreme good.",
+          "answer": [
+            "The food was extremely good."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "How did that make you to feel?",
+          "answer": [
+            "How did that make you feel?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A visit I remember",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about a visit or party you remember as a guest (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The invitation",
+          "hint": "… invited me to… / We were supposed to arrive at…"
+        },
+        {
+          "id": "p2",
+          "label": "Arriving",
+          "hint": "I brought… / I was running late, so…"
+        },
+        {
+          "id": "p3",
+          "label": "The conversation",
+          "hint": "I met… We talked about… It was extremely / fairly…"
+        },
+        {
+          "id": "p4",
+          "label": "Leaving",
+          "hint": "I said: I'd better get going. Thanks for having me."
+        }
+      ],
+      "checklist": [
+        "one sentence with supposed to, allowed to or needn't",
+        "one adverb + adjective (extremely good, totally fine…)",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Be a great guest",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a visit you remember.",
+        "Practise three follow-up questions: Such as? · How come? · What was it like?",
+        "Invite a friend over in English, by message or face to face.",
+        "After your next visit, send a thank-you message in English."
+      ],
+      "checklist": [],
+      "reflection": "Which follow-up question will you use at your next visit?"
+    }
+  ],
+  "minutes": 50
+}

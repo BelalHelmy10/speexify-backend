@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09", "general-b1-1-10"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09", "general-b1-1-10", "general-b1-1-11"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -1094,5 +1094,19 @@ test("general-b1-1-10 marks online words and the passive", () => {
   assert.equal(markTask(rewrite, { i1: "I have been tagged in a photo.", i2: "Our data is collected every day.", i3: "My phone got stolen yesterday.", i4: "The privacy rules are changing.", i5: "Old posts can be seen by employers.", i6: "Your account will be deleted." }).correct, 5, "are changing is active");
   assert.equal(markTask(safe, { "i1.0": "footprint", "i2.0": "settings", "i3.0": "overshare", "i4.0": "hacked", "i5.0": "screenshot", "i6.0": "password" }).correct, 6);
   assert.equal(markTask(fix, { i1: "My photo has been shared online.", i2: "Our data is collect every day.", i3: "The app is being updated right now.", i4: "I was hacked last year.", i5: "The video was posted by my brother.", i6: "Old posts can be seen by anyone." }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
+});
+
+test("general-b1-1-11 marks visit words, supposed to and conversation savers", () => {
+  const t = getHomeworkTemplate("general-b1-1-11");
+  assert.equal(t.topic, "Speexify General · B1.1 · Unit 11");
+  assert.equal(t.level, "B1");
+  assert.equal(t.tasks.length, 7);
+  const [words, rules, rewrite, savers, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "f", i2: "a", i3: "b", i4: "d", i5: "e", i6: "c" }).correct, 6);
+  assert.equal(markTask(rules, { "i1.0": "are supposed to", "i2.0": "are allowed to", "i3.0": "needn't", "i4.0": "am supposed to", "i5.0": "are not allowed to", "i6.0": "need" }).correct, 5, "need alone is wrong");
+  assert.equal(markTask(rewrite, { i1: "You needn't bring a gift.", i2: "Guests are supposed to reply by Friday.", i3: "We are allowed to bring friends.", i4: "You're not allowed to smoke inside.", i5: "The food was extremely good.", i6: "A few minutes late is fine." }).correct, 5, "totally is missing");
+  assert.equal(markTask(savers, { "i1.0": "interesting", "i2.0": "like", "i3.0": "come", "i4.0": "mean", "i5.0": "instance", "i6.0": "feel" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "You needn't bring anything.", i2: "Are we suppose to arrive at seven?", i3: "Children aren't allowed to play here.", i4: "Thank you for inviting me.", i5: "The food was extremely good.", i6: "How did that make you feel?" }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
 });
