@@ -1,0 +1,452 @@
+{
+  "id": "general-b1-2-07",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 07",
+  "title": "Talking with Your Child's School",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-07-lesson",
+    "resource-speexify-general-b1-2-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a parents' evening · a school report",
+      "example": "Parents' evening is on Thursday. Her school report was excellent."
+    },
+    {
+      "term": "fall behind · catch up",
+      "example": "He fell behind after he was ill. She soon caught up with her class."
+    },
+    {
+      "term": "a permission slip · attendance",
+      "example": "Please sign the permission slip. His attendance is 98%."
+    },
+    {
+      "term": "bullying · extra support",
+      "example": "The school takes bullying seriously. She gets extra support in reading."
+    },
+    {
+      "term": "agree / offer / promise / refuse to + verb",
+      "example": "He refused to go."
+    },
+    {
+      "term": "advise / remind / warn / persuade + person + (not) to",
+      "example": "She reminded me to sign it. She advised us not to worry."
+    },
+    {
+      "term": "admit / deny / suggest + -ing · apologise for · insist on · accuse someone of",
+      "example": "He denied forgetting it. She apologised for being late."
+    },
+    {
+      "term": "I wanted to have a word about… · I'm a bit worried that… · How is she / he getting on?",
+      "example": "Is there anything we can do at home?"
+    },
+    {
+      "term": "Could we keep in touch about it? · So, to sum up… · Shall we meet again in…?",
+      "example": "Let's see how it goes."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "School words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a parents' evening"
+        },
+        {
+          "key": "b",
+          "label": "a permission slip"
+        },
+        {
+          "key": "c",
+          "label": "a school report"
+        },
+        {
+          "key": "d",
+          "label": "attendance"
+        },
+        {
+          "key": "e",
+          "label": "catch up"
+        },
+        {
+          "key": "f",
+          "label": "fall behind"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Sign here: yes, she can go.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The others are ahead.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Parents meet the teachers.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Now he's with the others again.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Maths A, English B.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "At school 98% of the days.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What did they say?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with a reporting verb in the past.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "‘I'll help you with your project, I promise.’ Dad ___ to help me.",
+          "answers": [
+            [
+              "promised"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "‘No, I won't do my homework!’ Omar ___ to do his homework.",
+          "answers": [
+            [
+              "refused"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "‘Don't forget the trip money!’ The teacher ___ us to bring the money.",
+          "answers": [
+            [
+              "reminded"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "‘I didn't take her pen!’ Sami ___ taking her pen.",
+          "answers": [
+            [
+              "denied"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "‘Why don't we meet next week?’ The teacher ___ meeting the next week.",
+          "answers": [
+            [
+              "suggested"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "‘I'm sorry I'm late.’ She ___ for being late.",
+          "answers": [
+            [
+              "apologised",
+              "apologized"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "‘You should read with him every day,’ the teacher told us. (The teacher advised us…)",
+          "answer": [
+            "The teacher advised us to read with him every day."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "‘Yes, I broke the window,’ said Sami. (Sami admitted…)",
+          "answer": [
+            "Sami admitted breaking the window.",
+            "Sami admitted that he broke the window.",
+            "Sami admitted that he had broken the window.",
+            "Sami admitted he broke the window.",
+            "Sami admitted having broken the window."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "‘Shall I call the school?’ asked my husband. (My husband offered…)",
+          "answer": [
+            "My husband offered to call the school."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "‘Don't be late again,’ the teacher told Adam. (The teacher warned Adam…)",
+          "answer": [
+            "The teacher warned Adam not to be late again."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "‘You lost my book!’ Lina said to her brother. (Lina accused her brother…)",
+          "answer": [
+            "Lina accused her brother of losing her book."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "‘Are you free on Thursday?’ the teacher asked me. (The teacher asked me if…)",
+          "answer": [
+            "The teacher asked me if I was free on Thursday."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Talking to the teacher",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with getting, home, sum, touch, word or worried.",
+      "type": "gaps",
+      "bank": [
+        "getting",
+        "home",
+        "sum",
+        "touch",
+        "word",
+        "worried"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I wanted to have a ___ about Adam.",
+          "answers": [
+            [
+              "word"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm a bit ___ that he's falling behind.",
+          "answers": [
+            [
+              "worried"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "How is he ___ on in class?",
+          "answers": [
+            [
+              "getting"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Is there anything we can do at ___?",
+          "answers": [
+            [
+              "home"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Could we keep in ___ about it?",
+          "answers": [
+            [
+              "touch"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "So, to ___ up, we'll read every evening.",
+          "answers": [
+            [
+              "sum"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "She suggested me to read more.",
+          "answer": [
+            "She suggested reading more.",
+            "She suggested that I read more.",
+            "She suggested I read more.",
+            "She suggested that I should read more.",
+            "She suggested that we read more."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "He denied to take the money.",
+          "answer": [
+            "He denied taking the money.",
+            "He denied having taken the money."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The teacher advised us be patient.",
+          "answer": [
+            "The teacher advised us to be patient."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She refused helping us.",
+          "answer": [
+            "She refused to help us."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "He apologised to be late.",
+          "answer": [
+            "He apologised for being late.",
+            "He apologized for being late."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "They insisted to pay.",
+          "answer": [
+            "They insisted on paying."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "After parents' evening",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a message to your partner or a friend about a parents' evening: what the teacher said and the plan (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "How it's going",
+          "hint": "The teacher said that… / explained that…"
+        },
+        {
+          "id": "p2",
+          "label": "The worry",
+          "hint": "She / He admitted… · denied…"
+        },
+        {
+          "id": "p3",
+          "label": "The advice",
+          "hint": "She / He advised us to… · suggested…"
+        },
+        {
+          "id": "p4",
+          "label": "The plan",
+          "hint": "We agreed to… · She / He promised to…"
+        }
+      ],
+      "checklist": [
+        "four different reporting verbs",
+        "one verb + to and one verb + -ing",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Keep in touch",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: report a conversation with a teacher, a doctor or a boss.",
+        "Write a short, polite email to a teacher asking for a meeting.",
+        "Read your school's (or a school's) website in English and find three new words.",
+        "Write three sentences: … advised me to… · … suggested… · … promised to…"
+      ],
+      "checklist": [],
+      "reflection": "What will you say first the next time you talk to a teacher?"
+    }
+  ],
+  "minutes": 51
+}
