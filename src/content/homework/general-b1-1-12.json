@@ -1,0 +1,448 @@
+{
+  "id": "general-b1-1-12",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 12",
+  "title": "Plan a Weekend Away Together",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-12-lesson",
+    "resource-speexify-general-b1-1-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a getaway · a city break",
+      "example": "We need a quiet getaway. We went on a city break to Rome."
+    },
+    {
+      "term": "split the cost · an itinerary",
+      "example": "Let's split the cost of the car. Lina made an itinerary."
+    },
+    {
+      "term": "pack light · a last-minute deal",
+      "example": "It's only two nights, so pack light. I found a last-minute deal."
+    },
+    {
+      "term": "book in advance · a short drive away",
+      "example": "Book in advance. The lake is a short drive away."
+    },
+    {
+      "term": "would rather (not) + verb",
+      "example": "I'd rather take the train. I'd rather not fly."
+    },
+    {
+      "term": "prefer + -ing · let + person + verb",
+      "example": "I prefer staying near the sea. My boss won't let me leave."
+    },
+    {
+      "term": "will · Shall I…? · be going to",
+      "example": "I'll book it now. Shall I check the trains? We're going to leave at six."
+    },
+    {
+      "term": "That works for me. · I don't mind either way.",
+      "example": "Friday at six? That works for me."
+    },
+    {
+      "term": "What a good idea! · I hope so. · I don't think so, either.",
+      "example": "It'll be sunny. I hope so!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Trip words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a city break"
+        },
+        {
+          "key": "b",
+          "label": "a getaway"
+        },
+        {
+          "key": "c",
+          "label": "a last-minute deal"
+        },
+        {
+          "key": "d",
+          "label": "an itinerary"
+        },
+        {
+          "key": "e",
+          "label": "pack light"
+        },
+        {
+          "key": "f",
+          "label": "split the cost"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Half each.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Day 1: museum. Day 2: beach.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Just one small bag.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "50% off, leave tomorrow!",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Two nights in Rome.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "A quiet weekend by a lake.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Rather, prefer or let?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the right form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'd rather ___ the train. (take)",
+          "answers": [
+            [
+              "take"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We don't feel like ___ tonight. (cook)",
+          "answers": [
+            [
+              "cooking"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "She prefers ___ near the beach. (stay)",
+          "answers": [
+            [
+              "staying",
+              "to stay"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "My parents won't let me ___ alone. (go)",
+          "answers": [
+            [
+              "go"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I'd rather not ___ too early. (leave)",
+          "answers": [
+            [
+              "leave"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Do you want me ___ the tickets? (book)",
+          "answers": [
+            [
+              "to book"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I want to stay in, not go out. (I'd rather…)",
+          "answer": [
+            "I'd rather stay in.",
+            "I'd rather stay in than go out.",
+            "I would rather stay in."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Do you want me to check the hotel prices? (Shall I…)",
+          "answer": [
+            "Shall I check the hotel prices?",
+            "Shall I check the hotel prices for you?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We decided last week to visit Aswan. (We're going to…)",
+          "answer": [
+            "We're going to visit Aswan."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I don't want to go hiking today. (I don't feel like…)",
+          "answer": [
+            "I don't feel like going hiking today.",
+            "I don't feel like hiking today."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My boss says I can leave early on Friday. (My boss will let me…)",
+          "answer": [
+            "My boss will let me leave early on Friday."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Is it OK if we each pay half? (Shall we split…)",
+          "answer": [
+            "Shall we split the cost?",
+            "Shall we split the cost in half?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Agree the plan",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with advance, drive, either, hope, light or works.",
+      "type": "gaps",
+      "bank": [
+        "advance",
+        "drive",
+        "either",
+        "hope",
+        "light",
+        "works"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Let's book in ___. It's cheaper.",
+          "answers": [
+            [
+              "advance"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The lake is only a short ___ away.",
+          "answers": [
+            [
+              "drive"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Train or bus? I don't mind ___ way.",
+          "answers": [
+            [
+              "either"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "It'll be sunny on Saturday. · I ___ so!",
+          "answers": [
+            [
+              "hope"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Just take a small bag. Let's pack ___.",
+          "answers": [
+            [
+              "light"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Friday at six? That ___ for me.",
+          "answers": [
+            [
+              "works"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'd rather to stay at home.",
+          "answer": [
+            "I'd rather stay at home.",
+            "I would rather stay at home."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I don't feel like to go out.",
+          "answer": [
+            "I don't feel like going out."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My parents didn't let me to travel alone.",
+          "answer": [
+            "My parents didn't let me travel alone."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Do I book the hotel for you?",
+          "answer": [
+            "Shall I book the hotel for you?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I don't think so, too.",
+          "answer": [
+            "I don't think so, either."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I don't mind to drive.",
+          "answer": [
+            "I don't mind driving."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Our weekend away",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a message to friends with a plan for a weekend away (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Where and when",
+          "hint": "We're going to… on… / It's a short drive away."
+        },
+        {
+          "id": "p2",
+          "label": "Getting there and staying",
+          "hint": "We'd rather… / We're going to book…"
+        },
+        {
+          "id": "p3",
+          "label": "Things to do",
+          "hint": "We feel like… / I'd rather not…"
+        },
+        {
+          "id": "p4",
+          "label": "Money and packing",
+          "hint": "We'll split the cost. / I'm going to pack light."
+        }
+      ],
+      "checklist": [
+        "one sentence with would rather or prefer",
+        "will, shall and going to",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Plan a real trip",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about your plan for a weekend away.",
+        "Find a real last-minute deal online. Say why you'd book it or not.",
+        "Ask a friend in English: Shall we go away one weekend?",
+        "Write an itinerary for two days, in English."
+      ],
+      "checklist": [],
+      "reflection": "Where will you go on your next weekend away, and who with?"
+    }
+  ],
+  "minutes": 50
+}
