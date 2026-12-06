@@ -1,0 +1,459 @@
+{
+  "id": "general-b1-2-04",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 04",
+  "title": "AI in Everyday Life",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-04-lesson",
+    "resource-speexify-general-b1-2-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "rely on · keep up with",
+      "example": "I rely on my phone. It's hard to keep up with new apps."
+    },
+    {
+      "term": "automate · generate",
+      "example": "We automated our reports. AI can generate a picture in seconds."
+    },
+    {
+      "term": "a voice assistant · a chatbot",
+      "example": "My voice assistant plays music. The bank's chatbot helped me."
+    },
+    {
+      "term": "a deepfake · fact-check",
+      "example": "That video was a deepfake. Always fact-check what AI tells you."
+    },
+    {
+      "term": "will be + -ing (in progress)",
+      "example": "This time next year, I'll be using AI."
+    },
+    {
+      "term": "will have + past participle (finished by then)",
+      "example": "By 2035, AI will have changed my job."
+    },
+    {
+      "term": "except (for) · apart from · even · not even",
+      "example": "I use AI for everything except for emails. He doesn't even have a smartphone."
+    },
+    {
+      "term": "It'll definitely… · It probably won't… · a real possibility · far-fetched · a long way off",
+      "example": "Robot teachers are far-fetched."
+    },
+    {
+      "term": "I'm pretty sure… will… · I don't think… will ever… · On the plus side… · On the downside…",
+      "example": "I don't think AI will ever feel emotions."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "AI words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a chatbot"
+        },
+        {
+          "key": "b",
+          "label": "a deepfake"
+        },
+        {
+          "key": "c",
+          "label": "a voice assistant"
+        },
+        {
+          "key": "d",
+          "label": "automate"
+        },
+        {
+          "key": "e",
+          "label": "fact-check"
+        },
+        {
+          "key": "f",
+          "label": "keep up with"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "It looks real, but it isn't.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Is this really true?",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "“Play my music, please.”",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It answers your messages.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The machine does it for you.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Learn the new things.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Will be doing or will have done?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with will be + -ing or will have + past participle.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "This time next week, I ___ on holiday. (relax)",
+          "answers": [
+            [
+              "will be relaxing",
+              "'ll be relaxing"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "By 2030, I ___ my degree. (finish)",
+          "answers": [
+            [
+              "will have finished",
+              "'ll have finished"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Don't call at eight. I ___ the football. (watch)",
+          "answers": [
+            [
+              "will be watching",
+              "'ll be watching"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "By the time you arrive, we ___ dinner. (cook)",
+          "answers": [
+            [
+              "will have cooked",
+              "'ll have cooked"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "In ten years, robots ___ in many homes. (work)",
+          "answers": [
+            [
+              "will be working",
+              "'ll be working"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "By June, they ___ the new app. (launch)",
+          "answers": [
+            [
+              "will have launched",
+              "'ll have launched"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'll finish the report before 5 p.m. (By 5 p.m., I'll have…)",
+          "answer": [
+            "By 5 p.m., I'll have finished the report.",
+            "By 5 pm, I'll have finished the report.",
+            "By 5 p.m., I'll have finished it."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I use AI for everything, but not for emails. (I use AI for everything except…)",
+          "answer": [
+            "I use AI for everything except for emails.",
+            "I use AI for everything except emails."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My grandfather uses a chatbot. Surprising! (My grandfather even…)",
+          "answer": [
+            "My grandfather even uses a chatbot.",
+            "My grandfather even uses a chatbot!"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "At 8 tonight, I'm going to be in the middle of my exam. (At 8 tonight, I'll be…)",
+          "answer": [
+            "At 8 tonight, I'll be doing my exam.",
+            "At 8 tonight, I'll be taking my exam.",
+            "At 8 tonight, I'll be sitting my exam.",
+            "At 8 tonight, I'll be writing my exam.",
+            "At 8 tonight, I'll be in the middle of my exam."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I'm almost sure that AI will be everywhere. (I'm pretty sure…)",
+          "answer": [
+            "I'm pretty sure AI will be everywhere.",
+            "I'm pretty sure that AI will be everywhere."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Robots with feelings won't happen for a long time. (Robots with feelings are a long…)",
+          "answer": [
+            "Robots with feelings are a long way off."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "How likely is it?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with definitely, ever, far-fetched, possibility, probably or side.",
+      "type": "gaps",
+      "bank": [
+        "definitely",
+        "ever",
+        "far-fetched",
+        "possibility",
+        "probably",
+        "side"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "It'll ___ happen. I'm 100% sure.",
+          "answers": [
+            [
+              "definitely"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It ___ won't happen, but you never know.",
+          "answers": [
+            [
+              "probably"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Robot doctors are a real ___.",
+          "answers": [
+            [
+              "possibility"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Time travel? That's ___!",
+          "answers": [
+            [
+              "far-fetched"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I don't think AI will ___ feel emotions.",
+          "answers": [
+            [
+              "ever"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "On the plus ___, it saves time.",
+          "answers": [
+            [
+              "side"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "By 2030, AI will replace many jobs.",
+          "answer": [
+            "By 2030, AI will have replaced many jobs."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "This time tomorrow, I will lie on the beach.",
+          "answer": [
+            "This time tomorrow, I will be lying on the beach."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Except my phone, I don't need gadgets.",
+          "answer": [
+            "Except for my phone, I don't need gadgets.",
+            "Apart from my phone, I don't need gadgets."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "He doesn't have even a smartphone.",
+          "answer": [
+            "He doesn't even have a smartphone."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "AI won't probably replace us.",
+          "answer": [
+            "AI probably won't replace us.",
+            "AI will probably not replace us."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I don't think AI will never feel.",
+          "answer": [
+            "I don't think AI will ever feel.",
+            "I think AI will never feel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My life in 2035",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about your life in 2035 and the part AI will play in it (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Work",
+          "hint": "In 2035, I'll be… AI will have…"
+        },
+        {
+          "id": "p2",
+          "label": "At home",
+          "hint": "I'll probably… · I don't think… will ever…"
+        },
+        {
+          "id": "p3",
+          "label": "Apart from AI",
+          "hint": "Apart from…, I'll still… / I won't even…"
+        },
+        {
+          "id": "p4",
+          "label": "My view",
+          "hint": "On the plus side… · On the downside…"
+        }
+      ],
+      "checklist": [
+        "will be + -ing and will have + past participle",
+        "one phrase for how likely",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "AI and me",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: how will AI change your job by 2035?",
+        "Ask an AI tool a question in English, then fact-check the answer.",
+        "Change your phone's voice assistant to English for one day.",
+        "Write three predictions: definitely, probably and far-fetched."
+      ],
+      "checklist": [],
+      "reflection": "Which of your three predictions do you think is most likely, and why?"
+    }
+  ],
+  "minutes": 51
+}
