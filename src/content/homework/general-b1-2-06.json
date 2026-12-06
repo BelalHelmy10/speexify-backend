@@ -1,0 +1,453 @@
+{
+  "id": "general-b1-2-06",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 06",
+  "title": "Stories That Shape Us",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-06-lesson",
+    "resource-speexify-general-b1-2-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "inspire · a lifelong passion",
+      "example": "My teacher inspired me to write. Football became a lifelong passion."
+    },
+    {
+      "term": "a role model · a mentor",
+      "example": "My aunt was my role model. My first boss was a great mentor."
+    },
+    {
+      "term": "pass on · a bedtime story",
+      "example": "She passed on her recipes to me. Dad read me a bedtime story."
+    },
+    {
+      "term": "make a lasting impression · stick with you",
+      "example": "That trip made a lasting impression. His words have stuck with me."
+    },
+    {
+      "term": "would / 'd / wouldn't + verb (past habits)",
+      "example": "Every Friday, she'd tell us a story."
+    },
+    {
+      "term": "used to (not would) for states",
+      "example": "We used to have a dog."
+    },
+    {
+      "term": "adverbs: Luckily, … · always before the main verb · quietly after the object · incredibly + adjective",
+      "example": "Luckily, she kept the letters. She told the story quietly."
+    },
+    {
+      "term": "I'll never forget the day… · Every Friday, without fail, … · It taught me to…",
+      "example": "It made a lasting impression on me."
+    },
+    {
+      "term": "What a lovely memory! · No wonder you… · I can just imagine it! · That reminds me of…",
+      "example": "No wonder you love cooking!"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Story words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a bedtime story"
+        },
+        {
+          "key": "b",
+          "label": "a lifelong passion"
+        },
+        {
+          "key": "c",
+          "label": "a mentor"
+        },
+        {
+          "key": "d",
+          "label": "a role model"
+        },
+        {
+          "key": "e",
+          "label": "inspire"
+        },
+        {
+          "key": "f",
+          "label": "pass on"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Give it to the next person.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Before you go to sleep.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Someone who guides you.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You'll love it forever.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Now I want to try it too!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I want to be like her.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Would or used to?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with would or used to + the verb. Both are possible in some sentences.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Every summer, my grandfather ___ us to the sea. (take)",
+          "answers": [
+            [
+              "would take",
+              "'d take",
+              "used to take"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We ___ a big garden with an orange tree. (have)",
+          "answers": [
+            [
+              "used to have"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "My mum ___ me a story every night. (read)",
+          "answers": [
+            [
+              "would read",
+              "'d read",
+              "used to read"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I ___ very shy when I was little. (be)",
+          "answers": [
+            [
+              "used to be"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "After dinner, we ___ for hours. (talk)",
+          "answers": [
+            [
+              "would talk",
+              "'d talk",
+              "used to talk"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "My uncle ___ in Alexandria. (live)",
+          "answers": [
+            [
+              "used to live"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Every night, my dad read me a story. (Every night, my dad would…)",
+          "answer": [
+            "Every night, my dad would read me a story.",
+            "Every night, my dad would read a story to me."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It's lucky that I kept her letters. (Luckily, …)",
+          "answer": [
+            "Luckily, I kept her letters."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We almost never watched TV. (We hardly ever…)",
+          "answer": [
+            "We hardly ever watched TV."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She told the story in a quiet voice. (She told the story…)",
+          "answer": [
+            "She told the story quietly."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "People say that he was a great storyteller. (Apparently, …)",
+          "answer": [
+            "Apparently, he was a great storyteller."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I had a dog when I was a child, but now I don't. (I used to…)",
+          "answer": [
+            "I used to have a dog.",
+            "I used to have a dog when I was a child.",
+            "I used to have a dog, but now I don't."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Share it, react to it",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with forget, imagine, impression, lovely, reminds or wonder.",
+      "type": "gaps",
+      "bank": [
+        "forget",
+        "imagine",
+        "impression",
+        "lovely",
+        "reminds",
+        "wonder"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'll never ___ the day I met her.",
+          "answers": [
+            [
+              "forget"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It made a lasting ___ on me.",
+          "answers": [
+            [
+              "impression"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I can just ___ it!",
+          "answers": [
+            [
+              "imagine"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What a ___ memory!",
+          "answers": [
+            [
+              "lovely"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "That ___ me of my grandmother.",
+          "answers": [
+            [
+              "reminds"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "No ___ you love cooking!",
+          "answers": [
+            [
+              "wonder"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "When I was a child, I would live in Cairo.",
+          "answer": [
+            "When I was a child, I used to live in Cairo.",
+            "When I was a child, I lived in Cairo."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "My grandfather would have a beard.",
+          "answer": [
+            "My grandfather used to have a beard.",
+            "My grandfather had a beard."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "He speaks fluently French.",
+          "answer": [
+            "He speaks French fluently."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I go hardly ever to the cinema.",
+          "answer": [
+            "I hardly ever go to the cinema."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "She always was kind to us.",
+          "answer": [
+            "She was always kind to us."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It taught me never give up.",
+          "answer": [
+            "It taught me never to give up.",
+            "It taught me to never give up."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A story that shaped me",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write about a person or a story that shaped you (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Who or what",
+          "hint": "The person was… / It was a story about…"
+        },
+        {
+          "id": "p2",
+          "label": "What would happen",
+          "hint": "Every…, she / he / they'd…"
+        },
+        {
+          "id": "p3",
+          "label": "One moment",
+          "hint": "I'll never forget the day…"
+        },
+        {
+          "id": "p4",
+          "label": "What it taught me",
+          "hint": "It made a lasting impression on me. It taught me to…"
+        }
+      ],
+      "checklist": [
+        "would for two past habits",
+        "two adverbs in the right place",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Pass it on",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: a person who inspired you, and what they'd do.",
+        "Ask an older family member for a family story. Retell it in English.",
+        "Read or listen to a short story in English this week.",
+        "Write three sentences: Every…, she'd… · We used to… · Luckily, …"
+      ],
+      "checklist": [],
+      "reflection": "Who will you pass your story on to?"
+    }
+  ],
+  "minutes": 51
+}
