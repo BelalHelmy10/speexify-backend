@@ -1,0 +1,444 @@
+{
+  "id": "general-b1-1-08",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 08",
+  "title": "When Things Go Wrong Abroad",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-08-lesson",
+    "resource-speexify-general-b1-1-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a delayed flight · miss a connection",
+      "example": "Our flight was delayed, so we missed our connection in Rome."
+    },
+    {
+      "term": "a stopover · lost luggage",
+      "example": "We had a night's stopover in Dubai. I went to the lost luggage desk."
+    },
+    {
+      "term": "have something stolen · report something",
+      "example": "I had my phone stolen on the metro, so I reported it to the police."
+    },
+    {
+      "term": "travel insurance · compensation",
+      "example": "Our travel insurance paid for the hotel, and the airline gave us compensation."
+    },
+    {
+      "term": "was / were going to + verb",
+      "example": "We were going to walk, but it rained."
+    },
+    {
+      "term": "was / were supposed to + verb",
+      "example": "The bus was supposed to leave at nine."
+    },
+    {
+      "term": "planned to · intended to · wasn't expecting",
+      "example": "I planned to see three museums. I wasn't expecting the delay."
+    },
+    {
+      "term": "I'm calling about… · Do you think you could…?",
+      "example": "I'm calling about my suitcase. Do you think you could find out what's happening?"
+    },
+    {
+      "term": "Sorry, I didn't catch… · So let me just check…",
+      "example": "Sorry, I didn't catch that. So let me just check I've got this right."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Travel problems",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a delayed flight"
+        },
+        {
+          "key": "b",
+          "label": "a stopover"
+        },
+        {
+          "key": "c",
+          "label": "compensation"
+        },
+        {
+          "key": "d",
+          "label": "lost luggage"
+        },
+        {
+          "key": "e",
+          "label": "miss a connection"
+        },
+        {
+          "key": "f",
+          "label": "travel insurance"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Two hours in Doha.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Money for the delay.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "At two, not nine.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It pays the hotel.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Where's my bag?",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Next plane? Gone!",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Going to or supposed to?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the verb and the words in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "We ___ to the beach, but it rained. (go · going to)",
+          "answers": [
+            [
+              "were going to go"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The train ___ at six, but it was late. (arrive · supposed to)",
+          "answers": [
+            [
+              "was supposed to arrive"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I ___ you, but my phone died. (call · going to)",
+          "answers": [
+            [
+              "was going to call"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "You ___ online. Didn't you know? (check in · supposed to)",
+          "answers": [
+            [
+              "were supposed to check in"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "She ___ long, but she missed her flight. (not stay · going to)",
+          "answers": [
+            [
+              "wasn't going to stay"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Who ___ us at the airport? (meet · supposed to)",
+          "answers": [
+            [
+              "was supposed to meet"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Rewrite each sentence with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I wanted to fly direct, but there were no seats. (planned)",
+          "answer": [
+            "I planned to fly direct, but there were no seats."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We had a plan to visit the castle, but it was closed. (were going to)",
+          "answer": [
+            "We were going to visit the castle, but it was closed."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The timetable said the bus left at ten. (was supposed to)",
+          "answer": [
+            "The bus was supposed to leave at ten."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "My plan was to stay for a week. (intended)",
+          "answer": [
+            "I intended to stay for a week."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I didn't expect the delay. (wasn't expecting)",
+          "answer": [
+            "I wasn't expecting the delay."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The guide had to meet us at the hotel. (was supposed to)",
+          "answer": [
+            "The guide was supposed to meet us at the hotel."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "What went wrong?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with compensation, connection, insurance, report, stolen or stopover.",
+      "type": "gaps",
+      "bank": [
+        "compensation",
+        "connection",
+        "insurance",
+        "report",
+        "stolen",
+        "stopover"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Our first flight was late, so we missed our ___.",
+          "answers": [
+            [
+              "connection"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We had a four-hour ___ in Dubai.",
+          "answers": [
+            [
+              "stopover"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Someone took my phone on the bus. It was ___.",
+          "answers": [
+            [
+              "stolen"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "You need to ___ it to the police.",
+          "answers": [
+            [
+              "report"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Luckily, our travel ___ paid for the new tickets.",
+          "answers": [
+            [
+              "insurance"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The airline gave us some ___ for the delay.",
+          "answers": [
+            [
+              "compensation"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The train supposed to arrive at six.",
+          "answer": [
+            "The train was supposed to arrive at six."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I was going to calling you.",
+          "answer": [
+            "I was going to call you."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We were going visit the museum.",
+          "answer": [
+            "We were going to visit the museum."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Sorry, I didn't catch what did you say.",
+          "answer": [
+            "Sorry, I didn't catch what you said.",
+            "Sorry, I didn't catch that."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My wallet stolen on the metro.",
+          "answer": [
+            "My wallet was stolen on the metro.",
+            "I had my wallet stolen on the metro.",
+            "My wallet got stolen on the metro."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm calling for my lost luggage.",
+          "answer": [
+            "I'm calling about my lost luggage."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "The trip that went wrong",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write the story of a trip or day out that didn't go to plan (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The plan",
+          "hint": "We were going to… / I'd planned to…"
+        },
+        {
+          "id": "p2",
+          "label": "What went wrong",
+          "hint": "The … was supposed to…, but…"
+        },
+        {
+          "id": "p3",
+          "label": "What I did",
+          "hint": "I reported it to… / I asked them to…"
+        },
+        {
+          "id": "p4",
+          "label": "In the end",
+          "hint": "In the end… · I wasn't expecting…"
+        }
+      ],
+      "checklist": [
+        "two sentences with was going to or was supposed to",
+        "two travel words from the lesson",
+        "one sentence with but to say what really happened"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Talk about travel problems",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about a trip or day that didn't go to plan.",
+        "Practise a phone call to report a lost bag, in English.",
+        "Listen to an airport announcement online and write down two details.",
+        "Tell a friend about something you were going to do this week, but didn't."
+      ],
+      "checklist": [],
+      "reflection": "What will you say next time something goes wrong on a trip?"
+    }
+  ],
+  "minutes": 50
+}
