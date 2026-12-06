@@ -18,7 +18,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09", "general-b1-1-10", "general-b1-1-11", "general-b1-1-12", "general-b1-2-01"]
+    ["first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1", "general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09", "general-b1-1-10", "general-b1-1-11", "general-b1-1-12", "general-b1-2-01", "general-b1-2-02"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -1136,5 +1136,19 @@ test("general-b1-2-01 marks resilience words, the third conditional and should h
   assert.equal(markTask(rewrite, { i1: "If I had known it was your birthday, I would have bought you a present.", i2: "I should have listened to you.", i3: "I should not have told him the secret.", i4: "If she hadn't got up late, she wouldn't have missed the train.", i5: "If we hadn't taken a taxi, we would have arrived on time.", i6: "It turned out for the best." }).correct, 5, "would have arrived is wrong");
   assert.equal(markTask(advice, { "i1.0": "afraid", "i2.0": "worrying", "i3.0": "most", "i4.0": "careful", "i5.0": "sorry", "i6.0": "hard" }).correct, 6);
   assert.equal(markTask(fix, { i1: "If I had known, I would have told you.", i2: "I should have went to bed earlier.", i3: "If she had studied, she would have passed.", i4: "You shouldn't have said that.", i5: "I'm sorry to hear that.", i6: "Don't be afraid to try again." }).correct, 5, "the second one is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
+});
+
+test("general-b1-2-02 marks words for too much, short answers and saying no", () => {
+  const t = getHomeworkTemplate("general-b1-2-02");
+  assert.equal(t.topic, "Speexify General · B1.2 · Unit 02");
+  assert.equal(t.level, "B1");
+  assert.equal(t.tasks.length, 7);
+  const [words, short, rewrite, kindly, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "c", i2: "f", i3: "a", i4: "d", i5: "b", i6: "e" }).correct, 6);
+  assert.equal(markTask(short, { "i1.0": "so", "i2.0": "not", "i3.0": "to", "i4.0": "so", "i5.0": "to", "i6.0": "so" }).correct, 5, "afraid so for no coffee is wrong");
+  assert.equal(markTask(rewrite, { i1: "I think so.", i2: "I'm afraid not.", i3: "I would love to, but I'm busy.", i4: "I'd rather not.", i5: "Yes, I called.", i6: "I am trying to be." }).correct, 5, "Yes, I called is not the short answer");
+  assert.equal(markTask(kindly, { "i1.0": "appreciate", "i2.0": "back", "i3.0": "commit", "i4.0": "thin", "i5.0": "could", "i6.0": "instead" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "I hope not.", i2: "I'd love, but I'm busy.", i3: "I'll get back to you tomorrow.", i4: "I'm afraid so.", i5: "I felt obliged to help him.", i6: "I can't commit to working every weekend." }).correct, 5, "the second one is unchanged");
   assert.deepEqual([writing.minWords, writing.maxWords], [80, 120]);
 });

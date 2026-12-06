@@ -1,0 +1,446 @@
+{
+  "id": "general-b1-2-02",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 02",
+  "title": "Saying No Without Guilt",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-02-lesson",
+    "resource-speexify-general-b1-2-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "take on · be stretched too thin",
+      "example": "I can't take on another project. I'm stretched too thin this month."
+    },
+    {
+      "term": "feel obliged to · put pressure on",
+      "example": "I felt obliged to help. Don't put pressure on her."
+    },
+    {
+      "term": "commit to · get back to (someone)",
+      "example": "I can't commit to working Fridays. Can I get back to you tomorrow?"
+    },
+    {
+      "term": "a white lie · burn out",
+      "example": "I told a white lie. If you never rest, you'll burn out."
+    },
+    {
+      "term": "I guess so. · I'm afraid so / not. · I hope not.",
+      "example": "Is the meeting cancelled? I'm afraid so."
+    },
+    {
+      "term": "I'd love to. · I'm trying to. · I didn't mean to. · I'd rather not.",
+      "example": "Can you come? I'd love to, but I can't."
+    },
+    {
+      "term": "I appreciate you asking, but… · I'm going to have to say no this time.",
+      "example": "I appreciate you asking, but I can't this time."
+    },
+    {
+      "term": "Can I get back to you? · I can't…, but I could…",
+      "example": "I can't babysit, but I could help on Sunday."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Words for too much",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a white lie"
+        },
+        {
+          "key": "b",
+          "label": "be stretched too thin"
+        },
+        {
+          "key": "c",
+          "label": "burn out"
+        },
+        {
+          "key": "d",
+          "label": "get back to someone"
+        },
+        {
+          "key": "e",
+          "label": "put pressure on"
+        },
+        {
+          "key": "f",
+          "label": "take on"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Totally tired from doing too much.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Say yes to more work.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "“Sorry, I'm busy!” (You aren't.)",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Answer later.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Too many things at once.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Come on! You have to!",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "So, not or to?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete each answer with so, not or to.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Is the shop closed? · I'm afraid ___.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Will it rain at the wedding? · I hope ___.",
+          "answers": [
+            [
+              "not"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Can you come to my party? · I'd love ___, but I can't.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Is Sara coming? · I think ___.",
+          "answers": [
+            [
+              "so"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You hurt her feelings. · I didn't mean ___.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Is there any coffee left? · I'm afraid ___. Sorry!",
+          "answers": [
+            [
+              "not"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it shorter",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Make the answer shorter. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Will he be late? · I think he'll be late. (I think…)",
+          "answer": [
+            "I think so."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Is the report finished? · I'm sorry, but it isn't finished. (I'm afraid…)",
+          "answer": [
+            "I'm afraid not.",
+            "I'm afraid it isn't."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Do you want to come with us? · I'd love to come with you, but I'm busy. (I'd love…)",
+          "answer": [
+            "I'd love to, but I'm busy.",
+            "I would love to, but I'm busy.",
+            "I'd love to but I'm busy."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Are you going to tell her? · I'd prefer not to tell her. (I'd rather…)",
+          "answer": [
+            "I'd rather not.",
+            "I would rather not."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Did you call the bank? · Yes, I called the bank. (Yes, I…)",
+          "answer": [
+            "Yes, I did."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Are you good at saying no? · I'm trying to be good at saying no. (I'm trying…)",
+          "answer": [
+            "I'm trying to be.",
+            "I am trying to be."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "No, kindly",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with appreciate, back, commit, could, instead or thin.",
+      "type": "gaps",
+      "bank": [
+        "appreciate",
+        "back",
+        "commit",
+        "could",
+        "instead",
+        "thin"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ you asking, but I can't this time.",
+          "answers": [
+            [
+              "appreciate"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Can I get ___ to you tomorrow?",
+          "answers": [
+            [
+              "back"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I'm sorry, I can't ___ to every Saturday.",
+          "answers": [
+            [
+              "commit"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm stretched too ___ this month.",
+          "answers": [
+            [
+              "thin"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I can't babysit, but I ___ help on Sunday.",
+          "answers": [
+            [
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "How about next week ___?",
+          "answers": [
+            [
+              "instead"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Will it be expensive? · I don't hope so.",
+          "answer": [
+            "Will it be expensive? · I hope not.",
+            "I hope not."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I'd love, but I'm busy.",
+          "answer": [
+            "I'd love to, but I'm busy.",
+            "I would love to, but I'm busy."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I'll get back you tomorrow.",
+          "answer": [
+            "I'll get back to you tomorrow.",
+            "I will get back to you tomorrow."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Is it true? · I'm afraid yes.",
+          "answer": [
+            "Is it true? · I'm afraid so.",
+            "I'm afraid so."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I felt obliged help him.",
+          "answer": [
+            "I felt obliged to help him."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I can't commit to work every weekend.",
+          "answer": [
+            "I can't commit to working every weekend."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A kind no",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "A friend or colleague asked for a favour. Write a message to say no kindly (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Thank them",
+          "hint": "Thanks for thinking of me. / I appreciate you asking."
+        },
+        {
+          "id": "p2",
+          "label": "Say no clearly",
+          "hint": "I'm going to have to say no this time."
+        },
+        {
+          "id": "p3",
+          "label": "A short reason",
+          "hint": "I'm stretched too thin at the moment."
+        },
+        {
+          "id": "p4",
+          "label": "Offer something else",
+          "hint": "I can't…, but I could… / How about…?"
+        }
+      ],
+      "checklist": [
+        "one short answer with so, not or to",
+        "a clear no and one short reason",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Practise saying no",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 60 seconds: say no to a request from your manager.",
+        "This week, say Can I get back to you? before you say yes.",
+        "Write three short answers: I'm afraid… · I'd love to… · I'd rather not.",
+        "Say no to one small thing you don't want to do, with no white lie."
+      ],
+      "checklist": [],
+      "reflection": "Who will you practise saying no to this week?"
+    }
+  ],
+  "minutes": 51
+}
