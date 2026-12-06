@@ -1,0 +1,455 @@
+{
+  "id": "general-b1-2-10",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 10",
+  "title": "Neighbours & Community Life",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-10-lesson",
+    "resource-speexify-general-b1-2-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "keep an eye on · keep yourself to yourself",
+      "example": "Can you keep an eye on my flat? The man upstairs keeps himself to himself."
+    },
+    {
+      "term": "nosy · get on with",
+      "example": "Our nosy neighbour watches everyone. We get on well with the family next door."
+    },
+    {
+      "term": "fall out (with) · clear the air",
+      "example": "They fell out over a parking space. We had coffee to clear the air."
+    },
+    {
+      "term": "jump to conclusions · a residents' group",
+      "example": "Don't jump to conclusions! The residents' group meets monthly."
+    },
+    {
+      "term": "must have + past participle (almost certain: yes)",
+      "example": "He must have gone on holiday."
+    },
+    {
+      "term": "can't have / couldn't have + past participle (almost certain: no)",
+      "example": "He can't have driven: his car's here."
+    },
+    {
+      "term": "might / may / could have + past participle (possible) · should have (criticism)",
+      "example": "It could have been the wind. You should have told me!"
+    },
+    {
+      "term": "Have you got a minute? · I'm not sure if you've noticed, but… · Would you mind + -ing?",
+      "example": "Would you mind turning it down after ten?"
+    },
+    {
+      "term": "I'm really sorry about… · I didn't realise… · Don't worry about it. These things happen.",
+      "example": "I didn't realise the walls were so thin."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Neighbour words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a residents' group"
+        },
+        {
+          "key": "b",
+          "label": "clear the air"
+        },
+        {
+          "key": "c",
+          "label": "fall out"
+        },
+        {
+          "key": "d",
+          "label": "jump to conclusions"
+        },
+        {
+          "key": "e",
+          "label": "keep an eye on"
+        },
+        {
+          "key": "f",
+          "label": "nosy"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Always watching from the window.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Can you check my flat while I'm away?",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "They don't speak to each other now.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Meeting on Thursday: the garden and the bins.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Let's talk about it and be friends again.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Burglars! … Oh, it's only the cat.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Must, might or can't?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with must, might or can't.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The lights are on. They ___ have come home.",
+          "answers": [
+            [
+              "must"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm not sure where Sara is. She ___ have gone to the shop.",
+          "answers": [
+            [
+              "might",
+              "may",
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "He ___ have heard the doorbell. He was in the shower.",
+          "answers": [
+            [
+              "can't",
+              "couldn't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Everything is white. It ___ have snowed all night.",
+          "answers": [
+            [
+              "must"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I don't know who left the flowers. It ___ have been Mrs Lee.",
+          "answers": [
+            [
+              "might",
+              "may",
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "She ___ have seen us. She was facing the other way.",
+          "answers": [
+            [
+              "can't",
+              "couldn't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'm sure they moved out last month. (They must…)",
+          "answer": [
+            "They must have moved out last month."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Perhaps she didn't get my message. (She might not…)",
+          "answer": [
+            "She might not have got my message.",
+            "She might not have gotten my message.",
+            "She might not have received my message."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It's impossible that he broke the window. He was away. (He can't…)",
+          "answer": [
+            "He can't have broken the window.",
+            "He can't have broken the window. He was away.",
+            "He can't have broken the window, he was away.",
+            "He can't have broken the window because he was away."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Maybe the noise was the wind. (It could…)",
+          "answer": [
+            "It could have been the wind."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It was wrong of you not to tell me. (You should…)",
+          "answer": [
+            "You should have told me."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'm sure she was surprised. (She must…)",
+          "answer": [
+            "She must have been surprised."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Have you got a minute?",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with happen, mind, minute, noticed, realise or sorry.",
+      "type": "gaps",
+      "bank": [
+        "happen",
+        "mind",
+        "minute",
+        "noticed",
+        "realise",
+        "sorry"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Have you got a ___? It's about the noise.",
+          "answers": [
+            [
+              "minute"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'm not sure if you've ___, but the music is quite loud.",
+          "answers": [
+            [
+              "noticed"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Would you ___ turning it down after ten?",
+          "answers": [
+            [
+              "mind"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm really ___ about the party on Saturday.",
+          "answers": [
+            [
+              "sorry"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I didn't ___ the walls were so thin.",
+          "answers": [
+            [
+              "realise",
+              "realize"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Don't worry about it. These things ___.",
+          "answers": [
+            [
+              "happen"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "He must have went out.",
+          "answer": [
+            "He must have gone out."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She can't has seen us.",
+          "answer": [
+            "She can't have seen us.",
+            "She couldn't have seen us."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "They might of forgotten.",
+          "answer": [
+            "They might have forgotten."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It must be the wind last night.",
+          "answer": [
+            "It must have been the wind last night."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "You should told me.",
+          "answer": [
+            "You should have told me."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Would you mind to turn it down?",
+          "answer": [
+            "Would you mind turning it down?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A message to the group",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a message to your residents' group about a problem or a mystery in your building, and suggest a solution (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What happened",
+          "hint": "Hi everyone. On Saturday, I noticed…"
+        },
+        {
+          "id": "p2",
+          "label": "Possible reasons",
+          "hint": "It might have been… · It can't have been…"
+        },
+        {
+          "id": "p3",
+          "label": "How I feel",
+          "hint": "I'm sure nobody meant to… but…"
+        },
+        {
+          "id": "p4",
+          "label": "A solution",
+          "hint": "Would anyone mind…? · Shall we…?"
+        }
+      ],
+      "checklist": [
+        "must have or can't have",
+        "might have or could have",
+        "a polite request",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Good neighbours",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: a neighbour mystery or misunderstanding. What did you think had happened, and what really happened?",
+        "Write three guesses about a photo of a street: … must have… · … might have… · … can't have…",
+        "Find a neighbourhood forum or group online in English and read three posts.",
+        "Write a short, polite note to a neighbour asking them to keep an eye on your home."
+      ],
+      "checklist": [],
+      "reflection": "What could you do this week to get on better with a neighbour?"
+    }
+  ],
+  "minutes": 51
+}
