@@ -1,0 +1,460 @@
+{
+  "id": "general-b1-2-05",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 05",
+  "title": "Banks, Bills & Paperwork",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-05-lesson",
+    "resource-speexify-general-b1-2-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "open an account · proof of address",
+      "example": "I opened an account online. A gas bill is proof of address."
+    },
+    {
+      "term": "set up a direct debit · transfer money",
+      "example": "I set up a direct debit for my phone. I transferred the rent this morning."
+    },
+    {
+      "term": "overdue · a late fee",
+      "example": "My electricity bill is overdue. They charged me a £10 late fee."
+    },
+    {
+      "term": "block your card · the small print",
+      "example": "Block your card if you lose it. Always read the small print."
+    },
+    {
+      "term": "when / as soon as / until / before + present (future)",
+      "example": "As soon as I get paid, I'll pay the rent."
+    },
+    {
+      "term": "once / until / after + present perfect",
+      "example": "Once you've signed, we'll open your account."
+    },
+    {
+      "term": "I'm calling about… · I'd like to report… · Could you put a block on it?",
+      "example": "I'd like to report a lost card."
+    },
+    {
+      "term": "How long will it take? · Is there a fee for that? · Can I check that I've understood?",
+      "example": "How long will a new card take?"
+    },
+    {
+      "term": "What does this part mean? · Do I need to fill in all of it? · Where do I sign? · What happens if I miss the deadline?",
+      "example": "Where do I sign?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Paperwork words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a late fee"
+        },
+        {
+          "key": "b",
+          "label": "block your card"
+        },
+        {
+          "key": "c",
+          "label": "open an account"
+        },
+        {
+          "key": "d",
+          "label": "proof of address"
+        },
+        {
+          "key": "e",
+          "label": "set up a direct debit"
+        },
+        {
+          "key": "f",
+          "label": "the small print"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Nobody can use it now.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Tiny letters at the bottom.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You paid late: +£10.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "It shows where you live.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Your first day at a bank.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The bill pays itself every month.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Which form?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the present or will.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "As soon as I ___ paid, I'll transfer the money. (get)",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'll call you when the new card ___. (arrive)",
+          "answers": [
+            [
+              "arrives"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Before you ___ the form, check your address. (send)",
+          "answers": [
+            [
+              "send"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We ___ the account once you've signed. (open)",
+          "answers": [
+            [
+              "will open",
+              "'ll open"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I won't relax until the bill ___ paid. (be)",
+          "answers": [
+            [
+              "is",
+              "has been"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "When I find my proof of address, I ___ it to you. (email)",
+          "answers": [
+            [
+              "will email",
+              "'ll email"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'll get paid, and then I'll pay the rent immediately. (As soon as I…)",
+          "answer": [
+            "As soon as I get paid, I'll pay the rent.",
+            "As soon as I get paid, I'll pay the rent immediately.",
+            "As soon as I've been paid, I'll pay the rent."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Read the small print first. Then sign. (Before you…)",
+          "answer": [
+            "Before you sign, read the small print.",
+            "Before you sign it, read the small print.",
+            "Before you sign, you should read the small print."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You'll sign. After that, we'll open your account. (Once you've…)",
+          "answer": [
+            "Once you've signed, we'll open your account.",
+            "Once you've signed, we'll open the account.",
+            "Once you have signed, we'll open your account."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Wait for our letter. Don't pay before that. (Don't pay until…)",
+          "answer": [
+            "Don't pay until you get our letter.",
+            "Don't pay until you've got our letter.",
+            "Don't pay until you've received our letter.",
+            "Don't pay until you receive our letter.",
+            "Don't pay until our letter arrives.",
+            "Don't pay until you've had our letter."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Where is the place for my signature? (Where do…)",
+          "answer": [
+            "Where do I sign?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Is it necessary to complete every part? (Do I need to…)",
+          "answer": [
+            "Do I need to fill in all of it?",
+            "Do I need to complete every part?",
+            "Do I need to fill in every part?",
+            "Do I need to fill it all in?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Calling the bank",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with block, calling, fee, report, take or understood.",
+      "type": "gaps",
+      "bank": [
+        "block",
+        "calling",
+        "fee",
+        "report",
+        "take",
+        "understood"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Hello. I'm ___ about my account.",
+          "answers": [
+            [
+              "calling"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'd like to ___ a lost card.",
+          "answers": [
+            [
+              "report"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Could you put a ___ on it?",
+          "answers": [
+            [
+              "block"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "How long will it ___?",
+          "answers": [
+            [
+              "take"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Is there a ___ for a new card?",
+          "answers": [
+            [
+              "fee"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Can I check that I've ___?",
+          "answers": [
+            [
+              "understood"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "When I will get paid, I'll pay the rent.",
+          "answer": [
+            "When I get paid, I'll pay the rent."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I'll call you as soon as the card will arrive.",
+          "answer": [
+            "I'll call you as soon as the card arrives."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Don't sign until you will read the small print.",
+          "answer": [
+            "Don't sign until you've read the small print.",
+            "Don't sign until you read the small print."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Once you will have signed, we'll open the account.",
+          "answer": [
+            "Once you've signed, we'll open the account.",
+            "Once you sign, we'll open the account."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "How long it will take?",
+          "answer": [
+            "How long will it take?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Where I sign?",
+          "answer": [
+            "Where do I sign?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My paperwork plan",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a message to a friend about the paperwork you need to do this month and your plan (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Bills",
+          "hint": "As soon as I get paid, I'll…"
+        },
+        {
+          "id": "p2",
+          "label": "The bank",
+          "hint": "Once I've…, I'll…"
+        },
+        {
+          "id": "p3",
+          "label": "Forms",
+          "hint": "Before I sign anything, I'll…"
+        },
+        {
+          "id": "p4",
+          "label": "Deadlines",
+          "hint": "I won't relax until…"
+        }
+      ],
+      "checklist": [
+        "three time words: when, as soon as, once, until, before",
+        "the present after each time word",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Sort it out",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: you call the bank about a lost card. Say both parts.",
+        "Find one form or bill at home. Read the small print and find three new words.",
+        "Change your banking app to English for a week.",
+        "Write three sentences: As soon as…, Once I've…, I won't… until…"
+      ],
+      "checklist": [],
+      "reflection": "Which piece of paperwork will you sort out first, and when?"
+    }
+  ],
+  "minutes": 51
+}
