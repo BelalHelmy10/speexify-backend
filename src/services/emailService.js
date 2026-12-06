@@ -319,6 +319,10 @@ export async function processNotificationDeliveryBatch({
         await finish(eligibility.status, eligibility.nextAttemptAt ? { nextAttemptAt: eligibility.nextAttemptAt } : {});
         return;
       }
+      if (eligibility.refresh) {
+        await prisma.notificationDelivery.update({ where: { id: candidate.id }, data: eligibility.refresh });
+        Object.assign(candidate, eligibility.refresh);
+      }
       let providerMessageId = null;
       let notificationId = candidate.notificationId;
       if (candidate.channel === "IN_APP") {

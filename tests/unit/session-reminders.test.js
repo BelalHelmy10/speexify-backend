@@ -7,7 +7,7 @@ const start = new Date("2026-12-05T18:00:00Z");
 function session(overrides = {}) {
   return { id: 10, title: "Conversation practice", status: "scheduled", type: "GROUP", startAt: start, endAt: new Date("2026-12-05T19:00:00Z"), createdAt: new Date("2026-12-01T12:00:00Z"), teacherId: 2, participants: [{ userId: 1, status: "booked", user: { name: "Learner" } }, { userId: 3, status: "canceled" }], teacher: { name: "Trainer" }, ...overrides };
 }
-const person = (id, extra = {}) => ({ id, name: `Person ${id}`, email: `${id}@example.test`, timezone: "Africa/Cairo", language: "en", notificationPreferences: {}, pushSubscriptions: [{ id: id + 100 }], ...extra });
+const person = (id, extra = {}) => ({ id, role: id === 1 ? "learner" : "teacher", name: `Person ${id}`, email: `${id}@example.test`, timezone: "Africa/Cairo", language: "en", notificationPreferences: {}, pushSubscriptions: [{ id: id + 100 }], ...extra });
 
 test("standard reminders honor channel opt-outs and a previous do-not-remind choice", () => {
   assert.deepEqual(reminderTimes(), ["1h", "15m", "start"]);
@@ -100,5 +100,35 @@ test("English and Arabic emails link to the protected session page and escape ti
     assert.ok(!content.html.includes("<script>"));
     assert.ok(content.html.includes("&lt;script&gt;"));
     assert.ok(content.subject.includes(language === "ar" ? "الآن" : "now"));
+  }
+});
+
+test("every learner reminder is Arabic first and English second across all channels", () => {
+  for (const language of ["en", "ar", null]) {
+    for (const kind of ["24h", "6h", "1h", "30m", "15m", "start"]) {
+      const content = buildSessionReminder(session(), person(1, { language }), kind);
+      assert.ok(content.html.indexOf('lang="ar" dir="rtl"') < content.html.indexOf('lang="en" dir="ltr"'));
+      assert.match(content.html, /href="[^"]*\/ar\/dashboard\/sessions\/10"/);
+      assert.match(content.html, /href="[^"]*[^r]\/dashboard\/sessions\/10"/);
+      assert.match(content.title, /[\u0600-\u06ff]/);
+      assert.match(content.title, /session/i);
+      assert.equal(content.locale, "ar");
+      assert.equal(content.path, "/ar/dashboard/sessions/10");
+      assert.equal(content.data.learnerBilingual, true);
+      assert.match(content.body, /Africa\/Cairo, UTC\+02:00/);
+    }
+  }
+});
+
+test("teacher participants and organizers retain their reminder language", () => {
+  const training = session({ type: "TRAINING", trainingAdminId: 4 });
+  for (const [id, role] of [[2, "teacher"], [3, "teacher"], [4, "admin"]]) {
+    for (const language of ["en", "ar"]) {
+      const content = buildSessionReminder(training, person(id, { role, language }), "15m");
+      assert.equal([...content.html.matchAll(/lang="(ar|en)"/g)].length, 1);
+      assert.match(content.html, new RegExp(`lang="${language}"`));
+      assert.equal(content.locale, language);
+      assert.equal(content.data.learnerBilingual, undefined);
+    }
   }
 });

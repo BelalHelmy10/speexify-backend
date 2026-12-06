@@ -1,28 +1,32 @@
 import { prisma } from "../lib/prisma.js";
 import { allowsReminder, reminderTimes, reminderWindow, sessionRecipientIds, sessionReminderPath, reminderMatchesSession } from "../lib/sessionReminderPolicy.js";
-import { emailCopy, formatEmailDate, normalizeEmailLocale, reminderEmail } from "./emailTemplates.js";
+import { bilingualLearnerEmail, emailCopy, formatEmailDate, normalizeEmailLocale, reminderEmail } from "./emailTemplates.js";
 import { pushConfiguration } from "./pushNotificationService.js";
 
 export function buildSessionReminder(session, person, kind) {
-  const locale = normalizeEmailLocale(person.language);
+  const isLearner = person.role === "learner";
+  const locale = isLearner ? "ar" : normalizeEmailLocale(person.language);
   const path = sessionReminderPath(session.id, locale);
   const origin = String(process.env.FRONTEND_URL || "https://speexify.com").replace(/\/+$/, "");
   const when = formatEmailDate(session.startAt, person.timezone, locale);
   const time = {
     en: { "24h": "24 hours", "6h": "6 hours", "1h": "about an hour", "30m": "30 minutes", "15m": "15 minutes", start: "now" },
     ar: { "24h": "24 ساعة", "6h": "6 ساعات", "1h": "ساعة تقريبًا", "30m": "30 دقيقة", "15m": "15 دقيقة", start: "الآن" },
-  }[locale][kind];
-  const email = reminderEmail({
+  };
+  const render = (language) => reminderEmail({
     role: person.id === session.teacherId ? "teacher" : "learner",
     kind, name: person.name, sessionTitle: session.title,
-    teacherName: session.teacher?.name || session.trainingAdmin?.name || (locale === "ar" ? "مدرّبك" : "your trainer"),
+    teacherName: session.teacher?.name || session.trainingAdmin?.name || (language === "ar" ? "مدرّبك" : "your trainer"),
     learnerNames: (session.participants || []).filter((p) => p.status !== "canceled").map((p) => p.user?.name).filter(Boolean).join(", ") || (locale === "ar" ? "المشاركون" : "your participants"),
     learnerCount: sessionRecipientIds(session).length - 1,
-    when, timeUntil: time, joinUrl: `${origin}${path}`, locale,
+    when: formatEmailDate(session.startAt, person.timezone, language),
+    timeUntil: time[language][kind], joinUrl: `${origin}${sessionReminderPath(session.id, language)}`, locale: language,
   });
+  const email = isLearner ? bilingualLearnerEmail(render) : render(locale);
   return { ...email,
-    title: emailCopy(locale, "reminderTitle")[kind], body: `${session.title} · ${when}`,
-    data: { sessionId: session.id, startAt: session.startAt.toISOString(), endAt: session.endAt?.toISOString() || null, sessionType: session.type, href: path },
+    title: isLearner ? `${emailCopy("ar", "reminderTitle")[kind]} | ${emailCopy("en", "reminderTitle")[kind]}` : emailCopy(locale, "reminderTitle")[kind],
+    body: isLearner ? `${session.title}\n${when}\n${formatEmailDate(session.startAt, person.timezone, "en")}` : `${session.title} · ${when}`,
+    data: { sessionId: session.id, startAt: session.startAt.toISOString(), endAt: session.endAt?.toISOString() || null, sessionType: session.type, href: path, ...(isLearner ? { learnerBilingual: true } : {}) },
     locale, path,
   };
 }
@@ -45,7 +49,7 @@ export async function scheduleSessionReminders({ db = prisma, now = new Date(), 
     for (const session of sessions) {
       const people = await db.user.findMany({
         where: { id: { in: sessionRecipientIds(session) }, isDisabled: false },
-        select: { id: true, name: true, email: true, language: true, timezone: true, notificationPreferences: true, pushSubscriptions: pushEnabled },
+        select: { id: true, role: true, name: true, email: true, language: true, timezone: true, notificationPreferences: true, pushSubscriptions: pushEnabled },
       });
       const rows = [];
       for (const person of people) {
@@ -92,13 +96,22 @@ export async function checkReminderDelivery(delivery, { db = prisma, now = new D
   if (!Number.isFinite(dueAt.getTime())) return { allowed: false, status: "CANCELED" };
   if (dueAt > now) return { allowed: false, status: "PENDING", nextAttemptAt: dueAt };
   const [session, person] = await Promise.all([
-    db.session.findUnique({ where: { id: delivery.sessionId }, include: { participants: true } }),
-    db.user.findUnique({ where: { id: delivery.userId }, select: { isDisabled: true, email: true, notificationPreferences: true } }),
+    db.session.findUnique({ where: { id: delivery.sessionId }, include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true } }, trainingAdmin: { select: { name: true } } } }),
+    db.user.findUnique({ where: { id: delivery.userId }, select: { id: true, role: true, name: true, language: true, timezone: true, isDisabled: true, email: true, notificationPreferences: true } }),
   ]);
   if (!person || person.isDisabled || !reminderMatchesSession(delivery, session, now)
     || !allowsReminder(person.notificationPreferences || {}, kind, delivery.channel)
     || (delivery.channel === "EMAIL" && person.email?.toLowerCase() !== delivery.recipient.toLowerCase())) {
     return { allowed: false, status: "CANCELED" };
+  }
+  // Upgrade reminders queued before bilingual delivery was deployed. Freeze
+  // content after the first attempt so provider idempotency remains valid.
+  if (person.role === "learner" && Number(delivery.attempts || 0) === 0 && !delivery.payload?.data?.learnerBilingual) {
+    const content = buildSessionReminder(session, person, kind);
+    return { allowed: true, refresh: {
+      subject: content.subject, bodyHtml: content.html,
+      payload: { ...delivery.payload, title: content.title, body: content.body, data: content.data, locale: content.locale, url: content.path, expiresAt: new Date(delivery.expiresAt).toISOString(), userId: delivery.userId },
+    } };
   }
   return { allowed: true };
 }

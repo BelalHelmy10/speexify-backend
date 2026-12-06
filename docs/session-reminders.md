@@ -13,8 +13,18 @@ times and independently disable email, website, or device reminders. A previous
 use the new standard schedule until the user chooses explicit `reminderTimes`.
 An explicit empty `reminderTimes` array disables every reminder.
 
-Emails, website notifications, and device notifications link to the protected
-session details page, localized to Arabic or English. The existing login `next`
+Learners receive one email per event with Arabic first (RTL), then English
+(LTR), regardless of their saved account language. This covers booking,
+rescheduling, cancellation, feedback, homework assignment/review, and every
+session reminder stage. Website alerts and device reminders also contain both
+languages. Teachers and training organizers keep their existing language behavior,
+including teachers attending training as participants.
+
+Session emails, website notifications, and device notifications link to the protected
+session details page. Each language section in an email opens the matching
+Arabic or English page; learner device reminders open the Arabic page. Homework
+links open the exact assignment, and feedback links open the session's lesson
+recap. The existing login `next`
 parameter returns signed-out users to that same page. Classroom joining rules
 still apply. Start-time messages describe the scheduled time, not a claim that
 the trainer has connected.
@@ -50,6 +60,10 @@ and bounded manual retry. A retry cannot force a future reminder to send early.
 Website alerts reconnect after stream interruptions and check recent reminders
 through the existing 30-second polling fallback. A shared client guard prevents
 duplicate pop-ups from overlapping desktop/mobile headers or stream/poll events.
+
+Reminders queued before bilingual delivery was deployed are refreshed just
+before their first delivery attempt. Content from an already attempted delivery
+stays unchanged so retries retain the same provider idempotency key and body.
 
 ## Deployment
 

@@ -46,9 +46,9 @@ test("Arabic transactional email is RTL and uses localized copy", () => {
 
   assert.match(email.html, /lang="ar"/);
   assert.match(email.html, /dir="rtl"/);
-  assert.match(email.html, /تم تأكيد الحصة/);
+  assert.match(email.html, /تم تأكيد الجلسة/);
   assert.match(email.html, /ادخل إلى الفصل/);
-  assert.match(email.subject, /تم تأكيد الحصة/);
+  assert.match(email.subject, /تم تأكيد الجلسة/);
 });
 
 test("email templates escape dynamic content before durable delivery", () => {
@@ -82,6 +82,6 @@ test("password reset and reminder templates support both delivery languages", ()
 
   assert.match(reset.html, /dir="rtl"/);
   assert.match(reset.html, /رمز إعادة تعيين/);
-  assert.match(reminder.html, /حصتك تبدأ بعد ساعة/);
+  assert.match(reminder.html, /جلستك تبدأ بعد ساعة/);
   assert.match(reminder.html, /dir="rtl"/);
 });

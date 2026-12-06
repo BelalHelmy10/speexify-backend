@@ -80,46 +80,46 @@ const COPY = {
   ar: {
     team: "فريق Speexify",
     hi: "مرحبًا",
-    bookingLearnerSubject: "Speexify — تم تأكيد الحصة! 🎉",
-    bookingLearnerTitle: "🎉 تم تأكيد الحصة!",
-    bookingLearnerIntro: "خبر رائع! تم حجز حصتك بنجاح.",
-    bookingTeacherSubject: "Speexify — تم حجز حصة جديدة",
-    bookingTeacherTitle: "📅 تم حجز حصة جديدة",
-    bookingTeacherIntro: "تم جدولة حصة جديدة معك.",
-    session: "الحصة",
+    bookingLearnerSubject: "Speexify — تم تأكيد الجلسة! 🎉",
+    bookingLearnerTitle: "🎉 تم تأكيد الجلسة!",
+    bookingLearnerIntro: "خبر رائع! تم حجز جلستك بنجاح.",
+    bookingTeacherSubject: "Speexify — تم حجز جلسة جديدة",
+    bookingTeacherTitle: "📅 تم حجز جلسة جديدة",
+    bookingTeacherIntro: "تم جدولة جلسة جديدة معك.",
+    session: "الجلسة",
     teacher: "المدرب",
     learner: "المتعلم",
     learners: "المتعلمون",
     when: "الموعد",
     scheduledFor: "كان موعدها",
     joinClassroom: "ادخل إلى الفصل",
-    viewSession: "عرض تفاصيل الحصة",
-    bookingLearnerNote: "ستصلك رسائل تذكير قبل بدء الحصة.",
-    sessionUpdatedSubject: "Speexify — تم تحديث موعد الحصة",
-    sessionUpdatedTitle: "🕒 تم تحديث موعد الحصة",
-    sessionUpdatedLearnerIntro: "تم تحديث موعد حصتك.",
-    sessionUpdatedTeacherIntro: "تم تحديث موعد حصة في جدولك.",
+    viewSession: "عرض تفاصيل الجلسة",
+    bookingLearnerNote: "ستصلك رسائل تذكير قبل بدء الجلسة.",
+    sessionUpdatedSubject: "Speexify — تم تحديث موعد الجلسة",
+    sessionUpdatedTitle: "🕒 تم تحديث موعد الجلسة",
+    sessionUpdatedLearnerIntro: "تم تحديث موعد جلستك.",
+    sessionUpdatedTeacherIntro: "تم تحديث موعد جلسة في جدولك.",
     previousTime: "الموعد السابق",
     newTime: "الموعد الجديد",
-    sessionUpdatedNote: "يرجى اعتماد الموعد الجديد أدناه. تفاصيل الحصة الأخرى لم تتغير.",
-    canceledSubject: "Speexify — تم إلغاء الحصة",
-    canceledTitle: "❌ تم إلغاء الحصة",
-    canceledIntro: "للأسف، تم إلغاء حصتك.",
+    sessionUpdatedNote: "يرجى اعتماد الموعد الجديد أدناه. تفاصيل الجلسة الأخرى لم تتغير.",
+    canceledSubject: "Speexify — تم إلغاء الجلسة",
+    canceledTitle: "❌ تم إلغاء الجلسة",
+    canceledIntro: "للأسف، تم إلغاء جلستك.",
     refund: "✅ تمت إعادة الرصيد إلى حسابك.",
-    canceledLearnerNote: "نعتذر عن أي إزعاج. يمكنك حجز حصة جديدة من لوحة التحكم في أي وقت.",
-    canceledTeacherIntro: "تم إلغاء حصة",
+    canceledLearnerNote: "نعتذر عن أي إزعاج. يمكنك حجز جلسة جديدة من لوحة التحكم في أي وقت.",
+    canceledTeacherIntro: "تم إلغاء جلسة",
     canceledTeacherNote: "تم تحديث جدولك تلقائيًا.",
     byAdmin: "بواسطة الإدارة",
     byLearner: "بواسطة المتعلم",
     feedbackSubject: (teacher) => `Speexify — ${teacher} أرسل لك ملاحظات! 💬`,
     feedbackTitle: "💬 وصلتك ملاحظات جديدة!",
-    feedbackIntro: (teacher, session) => `${teacher} أرسل ملاحظات عن حصتك “${session}”.`,
+    feedbackIntro: (teacher, session) => `${teacher} أرسل ملاحظات عن جلستك “${session}”.`,
     messageFrom: (teacher) => `رسالة من ${teacher}:`,
     viewDashboard: "عرضها في لوحة التحكم",
     feedbackNote: "سجّل الدخول وافتح جلساتك السابقة لعرض الملاحظات كاملة.",
-    openLessonRecap: "افتح ملخص الحصة",
-    lessonRecapNote: "ستجد في الملخص تصحيحات الحصة، وتمارين مبنية عليها، والواجب إن وُجد.",
-    feedbackTip: "💡 مراجعة الملاحظات تساعدك على متابعة تقدمك والاستعداد للحصص القادمة.",
+    openLessonRecap: "افتح ملخص الجلسة",
+    lessonRecapNote: "ستجد في الملخص تصحيحات الجلسة، وتمارين مبنية عليها، والواجب إن وُجد.",
+    feedbackTip: "💡 مراجعة الملاحظات تساعدك على متابعة تقدمك والاستعداد للجلسات القادمة.",
     homeworkAssignedSubject: (teacher) => `Speexify: واجب جديد من ${teacher} 📝`,
     homeworkAssignedTitle: "📝 لديك واجب جديد",
     homeworkAssignedIntro: (teacher, title) => `أرسل لك ${teacher} واجب “${title}”. يمكنك حله على المنصة، ويُحفظ تلقائيًا أثناء الحل.`,
@@ -141,16 +141,16 @@ const COPY = {
     placementReportIntro: "نشر مدرّبك تقرير تحديد مستواك. مستواك الآن:",
     placementReportBody: "يعرض التقرير مهاراتك، وما يمكنك فعله الآن، وخطتك للتعلّم. ويمكنك تحميله بالعربية أو بالإنجليزية.",
     placementReportButton: "عرض التقرير",
-    reminderTitle: { "24h": "تذكير بالحصة (غدًا)", "6h": "تذكير بالحصة (اليوم)", "1h": "حصتك تبدأ بعد ساعة", "30m": "حصتك تبدأ بعد 30 دقيقة", "15m": "حصتك تبدأ بعد 15 دقيقة", start: "حان موعد حصتك الآن" },
+    reminderTitle: { "24h": "تذكير بالجلسة (غدًا)", "6h": "تذكير بالجلسة (اليوم)", "1h": "جلستك تبدأ بعد ساعة", "30m": "جلستك تبدأ بعد 30 دقيقة", "15m": "جلستك تبدأ بعد 15 دقيقة", start: "حان موعد جلستك الآن" },
     reminderSubject: (title) => `Speexify — ${title}`,
-    reminderLearnerIntro: (time) => `موعد حصتك سيبدأ خلال ${time}!`,
-    reminderReady: "⚡ ستبدأ حصتك قريبًا جدًا. كن مستعدًا!",
-    reminderPrepare: "💡 جهّز أي أسئلة أو مواد تحتاجها قبل الحصة.",
-    startSession: "ابدأ الحصة",
+    reminderLearnerIntro: (time) => `موعد جلستك سيبدأ خلال ${time}!`,
+    reminderReady: "⚡ ستبدأ جلستك قريبًا جدًا. كن مستعدًا!",
+    reminderPrepare: "💡 جهّز أي أسئلة أو مواد تحتاجها قبل الجلسة.",
+    startSession: "ابدأ الجلسة",
     confirmSubject: "أكّد بريدك الإلكتروني على Speexify",
     confirmTitle: "أكّد بريدك الإلكتروني",
     confirmIntro: (name) => `أهلًا بك في Speexify${name ? ` يا ${name}` : ""}! حسابك جاهز.`,
-    confirmBody: "اضغط على الزر بالأسفل لتأكيد بريدك الإلكتروني، حتى تصلك تذكيرات الحصص والإيصالات.",
+    confirmBody: "اضغط على الزر بالأسفل لتأكيد بريدك الإلكتروني، حتى تصلك تذكيرات الجلسات والإيصالات.",
     confirmButton: "تأكيد بريدي",
     confirmIgnore: "إذا لم تنشئ حسابًا على Speexify، تجاهل هذه الرسالة.",
     resetSubject: "رمز إعادة تعيين كلمة مرور Speexify",
@@ -265,6 +265,17 @@ function layout(locale, title, body, color = "#1a1a1a") {
   `, locale);
 }
 
+// Learners receive one email with independent reading directions and links
+// for each language, regardless of their saved website language.
+export function bilingualLearnerEmail(render) {
+  const arabic = render("ar");
+  const english = render("en");
+  return {
+    subject: `${arabic.subject} | ${english.subject.replace(/^Speexify\s*[—:]\s*/, "")}`,
+    html: `${arabic.html}<hr style="border:0;border-top:1px solid #e2e8f0;max-width:600px;margin:32px auto;" />${english.html}`,
+  };
+}
+
 // Sent right after sign-up. The account already works; the link only marks
 // the email as confirmed so the dashboard reminder goes away.
 export function confirmEmailLinkEmail({ url, name = "", locale = "en" }) {
@@ -337,7 +348,7 @@ export function passwordResetEmail({ code, locale = "en" }) {
   };
 }
 
-export function bookingLearnerEmail({ name, sessionTitle, teacherName, when, joinUrl, locale }) {
+export function bookingLearnerEmail({ name, sessionTitle, teacherName, when, joinUrl, sessionId, locale }) {
   const l = normalizeEmailLocale(locale);
   return {
     subject: emailCopy(l, "bookingLearnerSubject"),
@@ -349,7 +360,7 @@ export function bookingLearnerEmail({ name, sessionTitle, teacherName, when, joi
         <p><strong>👨‍🏫 ${emailCopy(l, "teacher")}:</strong> ${escapeHtml(teacherName)}</p>
         <p><strong>📅 ${emailCopy(l, "when")}:</strong> ${escapeHtml(when)}</p>
       </div>
-      ${safeHref(joinUrl) ? `<p><a href="${safeHref(joinUrl)}" style="display:inline-block;padding:12px 24px;background:#0066ff;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">${emailCopy(l, "joinClassroom")}</a></p>` : ""}
+      ${sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : safeHref(joinUrl) ? emailButton(joinUrl, emailCopy(l, "joinClassroom")) : ""}
       <p style="color:#666;font-size:14px;margin-top:30px;">${emailCopy(l, "bookingLearnerNote")}</p>
     `),
   };
@@ -379,6 +390,7 @@ export function sessionUpdatedLearnerEmail({
   previousWhen,
   when,
   joinUrl,
+  sessionId,
   locale,
 }) {
   const l = normalizeEmailLocale(locale);
@@ -393,7 +405,7 @@ export function sessionUpdatedLearnerEmail({
         <p style="color:#64748b;"><strong>${emailCopy(l, "previousTime")}:</strong> ${escapeHtml(previousWhen)}</p>
         <p style="color:#c2410c;font-weight:700;"><strong>📅 ${emailCopy(l, "newTime")}:</strong> ${escapeHtml(when)}</p>
       </div>
-      ${safeHref(joinUrl) ? `<p><a href="${safeHref(joinUrl)}" style="display:inline-block;padding:12px 24px;background:#0066ff;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">${emailCopy(l, "joinClassroom")}</a></p>` : ""}
+      ${sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : safeHref(joinUrl) ? emailButton(joinUrl, emailCopy(l, "joinClassroom")) : ""}
       <p style="color:#64748b;font-size:14px;margin-top:30px;">${emailCopy(l, "sessionUpdatedNote")}</p>
     `, "#c2410c"),
   };
@@ -427,7 +439,7 @@ export function sessionUpdatedTeacherEmail({
   };
 }
 
-export function cancellationLearnerEmail({ name, sessionTitle, when, refunded, locale }) {
+export function cancellationLearnerEmail({ name, sessionTitle, when, refunded, sessionId, locale }) {
   const l = normalizeEmailLocale(locale);
   return {
     subject: emailCopy(l, "canceledSubject"),
@@ -439,6 +451,7 @@ export function cancellationLearnerEmail({ name, sessionTitle, when, refunded, l
         <p><strong>📅 ${emailCopy(l, "scheduledFor")}:</strong> ${escapeHtml(when)}</p>
       </div>
       ${refunded ? `<p style="color:#22c55e;font-weight:600;">${emailCopy(l, "refund")}</p>` : ""}
+      ${sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : ""}
       <p>${emailCopy(l, "canceledLearnerNote")}</p>
     `, "#dc2626"),
   };
@@ -466,6 +479,11 @@ export function siteUrl() {
   return String(process.env.FRONTEND_URL || "https://speexify.com").replace(/\/+$/, "");
 }
 
+export function sessionDetailsUrl(sessionId, locale) {
+  const prefix = normalizeEmailLocale(locale) === "ar" ? "/ar" : "";
+  return `${siteUrl()}${prefix}/dashboard/sessions/${encodeURIComponent(sessionId)}`;
+}
+
 // The lesson page is where the learner reads the report, practises it and
 // opens the homework, so the email links there.
 export function lessonRecapUrl(sessionId, locale) {
@@ -482,7 +500,7 @@ export function feedbackEmail({ name, teacherName, sessionTitle, messagePreview,
     html: layout(l, emailCopy(l, "feedbackTitle"), `
       <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
       <p>${escapeHtml(emailCopy(l, "feedbackIntro", teacherName, sessionTitle))}</p>
-      ${messagePreview ? `<div style="background:#f0fdf4;border-left:4px solid #22c55e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#166534;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p style="font-style:italic;">“${escapeHtml(messagePreview)}”</p></div>` : ""}
+      ${messagePreview ? `<div style="background:#f0fdf4;border-left:4px solid #22c55e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#166534;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p dir="auto" style="font-style:italic;">“${escapeHtml(messagePreview)}”</p></div>` : ""}
       ${emailButton(lessonRecapUrl(sessionId, l), emailCopy(l, "openLessonRecap"))}
       <p style="color:#64748b;font-size:13px;">${emailCopy(l, "lessonRecapNote")}</p>
       <p style="color:#64748b;font-size:13px;">${emailCopy(l, "feedbackTip")}</p>
@@ -490,10 +508,11 @@ export function feedbackEmail({ name, teacherName, sessionTitle, messagePreview,
   };
 }
 
-const homeworkUrl = () => `${siteUrl()}/dashboard/homework`;
+const homeworkUrl = (locale = "en") => `${siteUrl()}${normalizeEmailLocale(locale) === "ar" ? "/ar" : ""}/dashboard/homework`;
 
 function emailButton(href, label) {
-  return `<p><a href="${href}" style="display:inline-block;padding:14px 28px;background:#f25c2e;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;">${escapeHtml(label)}</a></p>`;
+  const url = safeHref(href);
+  return url ? `<p><a href="${url}" style="display:inline-block;padding:14px 28px;background:#f25c2e;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;">${escapeHtml(label)}</a></p>` : "";
 }
 
 export function homeworkAssignedEmail({ name, teacherName, title, dueLabel, note, assignmentId, locale }) {
@@ -504,8 +523,8 @@ export function homeworkAssignedEmail({ name, teacherName, title, dueLabel, note
       <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
       <p>${escapeHtml(emailCopy(l, "homeworkAssignedIntro", teacherName, title))}</p>
       ${dueLabel ? `<p><strong>${escapeHtml(emailCopy(l, "homeworkDue", dueLabel))}</strong></p>` : ""}
-      ${note ? `<div style="background:#fdf0eb;border-left:4px solid #f25c2e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#c2431b;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p style="font-style:italic;">“${escapeHtml(note)}”</p></div>` : ""}
-      ${emailButton(`${homeworkUrl()}/${encodeURIComponent(assignmentId)}`, emailCopy(l, "homeworkOpen"))}
+      ${note ? `<div style="background:#fdf0eb;border-left:4px solid #f25c2e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#c2431b;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p dir="auto" style="font-style:italic;">“${escapeHtml(note)}”</p></div>` : ""}
+      ${emailButton(`${homeworkUrl(l)}/${encodeURIComponent(assignmentId)}`, emailCopy(l, "homeworkOpen"))}
       <p style="color:#64748b;font-size:13px;">${emailCopy(l, "homeworkAssignedNote")}</p>
     `),
   };
@@ -530,8 +549,8 @@ export function homeworkReviewedEmail({ name, teacherName, title, overall, assig
     html: layout(l, emailCopy(l, "homeworkReviewedTitle"), `
       <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
       <p>${escapeHtml(emailCopy(l, "homeworkReviewedIntro", teacherName, title))}</p>
-      ${overall ? `<div style="background:#e7f3f1;border-left:4px solid #0f766e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#0f766e;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p style="font-style:italic;">“${escapeHtml(overall)}”</p></div>` : ""}
-      ${emailButton(`${homeworkUrl()}/${encodeURIComponent(assignmentId)}`, emailCopy(l, "homeworkSeeComments"))}
+      ${overall ? `<div style="background:#e7f3f1;border-left:4px solid #0f766e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#0f766e;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p dir="auto" style="font-style:italic;">“${escapeHtml(overall)}”</p></div>` : ""}
+      ${emailButton(`${homeworkUrl(l)}/${encodeURIComponent(assignmentId)}`, emailCopy(l, "homeworkSeeComments"))}
     `),
   };
 }
@@ -559,7 +578,7 @@ export function reminderEmail({ role, kind, name, sessionTitle, teacherName, lea
   const l = normalizeEmailLocale(locale);
   const title = emailCopy(l, "reminderTitle")[kind] || emailCopy(l, "reminderTitle")["24h"];
   const intro = kind === "start"
-    ? (l === "ar" ? "حان موعد حصتك. افتح تفاصيل الحصة للدخول." : "It is time for your session. Open the session page to join.")
+    ? (l === "ar" ? "حان موعد جلستك. افتح تفاصيل الجلسة للدخول." : "It is time for your session. Open the session page to join.")
     : emailCopy(l, "reminderLearnerIntro", timeUntil);
   const buttonLabel = emailCopy(l, "viewSession");
   return {

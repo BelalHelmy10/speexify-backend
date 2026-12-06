@@ -127,3 +127,26 @@ test("ordinary queued emails still send without session reminder metadata", asyn
     assert.equal(row.status, "SENT"); assert.equal(sent.length, 1);
   });
 });
+
+test("unattempted learner reminders already in the queue switch to bilingual content before sending", async () => {
+  await withDelivery(emailRow(), async ({ row, sent, setUser }) => {
+    setUser({ id: 1, role: "learner", name: "Learner", language: "en", email: row.recipient, notificationPreferences: {} });
+    await processNotificationDeliveryBatch();
+    assert.equal(row.status, "SENT");
+    assert.equal(sent.length, 1);
+    assert.match(sent[0][1].html, /lang="ar" dir="rtl"/);
+    assert.match(sent[0][1].html, /lang="en" dir="ltr"/);
+    assert.equal(row.payload.data.learnerBilingual, true);
+    assert.equal(sent[0][2].headers["Idempotency-Key"], "delivery/44");
+  });
+});
+
+test("previously attempted reminder content remains stable on retry", async () => {
+  await withDelivery(emailRow({ attempts: 1, status: "FAILED" }), async ({ row, sent, setUser }) => {
+    setUser({ id: 1, role: "learner", language: "en", email: row.recipient, notificationPreferences: {} });
+    await processNotificationDeliveryBatch();
+    assert.equal(row.status, "SENT");
+    assert.equal(sent[0][1].html, "<p>Reminder</p>");
+    assert.equal(sent[0][2].headers["Idempotency-Key"], "delivery/44");
+  });
+});
