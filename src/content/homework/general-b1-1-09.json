@@ -1,0 +1,444 @@
+{
+  "id": "general-b1-1-09",
+  "version": 1,
+  "topic": "Speexify General · B1.1 · Unit 09",
+  "title": "Sharing What You've Read & Watched",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-1-09-lesson",
+    "resource-speexify-general-b1-1-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a page-turner · binge-watch",
+      "example": "It's a real page-turner. I binge-watched the whole series."
+    },
+    {
+      "term": "a spoiler · be based on",
+      "example": "No spoilers, please! It's based on a true story."
+    },
+    {
+      "term": "gripping · disappointing",
+      "example": "The last episode was gripping, but I found the film disappointing."
+    },
+    {
+      "term": "powerful · thought-provoking",
+      "example": "It's a powerful documentary. The ending was thought-provoking."
+    },
+    {
+      "term": "Could you tell me what… / who…?",
+      "example": "Could you tell me what it's about?"
+    },
+    {
+      "term": "Do you know if… · Can I ask when…?",
+      "example": "Do you know if it's online? Can I ask when you read it?"
+    },
+    {
+      "term": "Didn't you…? · Isn't that…? · Don't you think…?",
+      "example": "Didn't you like it? Isn't that the one about a photographer?"
+    },
+    {
+      "term": "You've got to watch… · I couldn't put it down",
+      "example": "You've got to read it. I couldn't put it down."
+    },
+    {
+      "term": "It's not really my kind of thing",
+      "example": "It's not really my kind of thing. I found it a bit slow."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Books and shows",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a page-turner"
+        },
+        {
+          "key": "b",
+          "label": "a spoiler"
+        },
+        {
+          "key": "c",
+          "label": "based on a true story"
+        },
+        {
+          "key": "d",
+          "label": "binge-watch"
+        },
+        {
+          "key": "e",
+          "label": "disappointing"
+        },
+        {
+          "key": "f",
+          "label": "gripping"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Don't tell me!",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Ten episodes today.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I can't stop reading.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Only two stars.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It really happened.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "So exciting!",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Didn't you like it?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with Didn't, Don't, Isn't, Wasn't or Wouldn't.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ you like the book? Everyone loved it.",
+          "answers": [
+            [
+              "Didn't"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ that the actor from the series we watched?",
+          "answers": [
+            [
+              "Isn't",
+              "Wasn't"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ you think the film was too long?",
+          "answers": [
+            [
+              "Don't"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ the ending a big surprise?",
+          "answers": [
+            [
+              "Wasn't"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ you say it's his best book?",
+          "answers": [
+            [
+              "Wouldn't"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ you finish the series last week?",
+          "answers": [
+            [
+              "Didn't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Ask politely",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Make polite questions with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Where did you buy the book? (Can I ask…)",
+          "answer": [
+            "Can I ask where you bought the book?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Is the series on TV? (Do you know if…)",
+          "answer": [
+            "Do you know if the series is on TV?",
+            "Do you know whether the series is on TV?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Who wrote it? (Could you tell me…)",
+          "answer": [
+            "Could you tell me who wrote it?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "How many episodes are there? (Do you know…)",
+          "answer": [
+            "Do you know how many episodes there are?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "What did you think of the ending? (Can I ask…)",
+          "answer": [
+            "Can I ask what you thought of the ending?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Does the film have subtitles? (Do you know whether…)",
+          "answer": [
+            "Do you know whether the film has subtitles?",
+            "Do you know if the film has subtitles?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Talk about it",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with binge-watched, disappointing, page-turner, powerful, spoilers or thought-provoking.",
+      "type": "gaps",
+      "bank": [
+        "binge-watched",
+        "disappointing",
+        "page-turner",
+        "powerful",
+        "spoilers",
+        "thought-provoking"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I ___ the whole series in one weekend.",
+          "answers": [
+            [
+              "binge-watched"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Please don't post ___ online!",
+          "answers": [
+            [
+              "spoilers"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It's a real ___: I read it in a day.",
+          "answers": [
+            [
+              "page-turner"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The film was ___: the book was much better.",
+          "answers": [
+            [
+              "disappointing"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It's a ___ documentary: it made me cry.",
+          "answers": [
+            [
+              "powerful"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "It's a ___ book: it makes you see the world differently.",
+          "answers": [
+            [
+              "thought-provoking"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Could you tell me what is it about?",
+          "answer": [
+            "Could you tell me what it is about?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Do you know where can I watch it?",
+          "answer": [
+            "Do you know where I can watch it?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Can I ask when did you read it?",
+          "answer": [
+            "Can I ask when you read it?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Didn't you liked the ending?",
+          "answer": [
+            "Didn't you like the ending?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I found the film very bored.",
+          "answer": [
+            "I found the film very boring."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The film is based in a true story.",
+          "answer": [
+            "The film is based on a true story."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A review for friends",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a short review of a book, series or documentary for a group chat (80–120 words). No spoilers!",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What it is",
+          "hint": "It's a … based on … / It's about …"
+        },
+        {
+          "id": "p2",
+          "label": "When I read or saw it",
+          "hint": "I read it last … / I've seen it twice."
+        },
+        {
+          "id": "p3",
+          "label": "What I thought",
+          "hint": "It was gripping / a bit disappointing because…"
+        },
+        {
+          "id": "p4",
+          "label": "Would I recommend it?",
+          "hint": "You've got to… / It's not really my kind of thing."
+        }
+      ],
+      "checklist": [
+        "one indirect or negative question",
+        "three words from the lesson",
+        "no spoilers!"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Share what you love",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds about something you've read or watched recently.",
+        "Read or watch a short review in English and note three useful phrases.",
+        "Ask a friend two polite questions about what they're watching, in English.",
+        "Recommend one book or show to someone, with no spoilers."
+      ],
+      "checklist": [],
+      "reflection": "What will you read or watch next, and who will you tell about it?"
+    }
+  ],
+  "minutes": 50
+}
