@@ -1,0 +1,458 @@
+{
+  "id": "general-b1-2-08",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 08",
+  "title": "Settling into a New City",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-08-lesson",
+    "resource-speexify-general-b1-2-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "homesick · culture shock",
+      "example": "I was homesick for the first month. Everyone gets some culture shock."
+    },
+    {
+      "term": "find your feet · get your bearings",
+      "example": "It took me a while to find my feet. Walk around to get your bearings."
+    },
+    {
+      "term": "a social circle · register with a doctor",
+      "example": "My social circle is growing. Register with a doctor in your first week."
+    },
+    {
+      "term": "the rush hour · a sense of belonging",
+      "example": "Avoid the metro in the rush hour. The club gave me a sense of belonging."
+    },
+    {
+      "term": "used to + verb (a past habit)",
+      "example": "I used to cycle to school."
+    },
+    {
+      "term": "be used to + noun / -ing (normal now)",
+      "example": "I'm used to the rain. She's used to working late."
+    },
+    {
+      "term": "get used to (it's becoming normal)",
+      "example": "I'm getting used to the buses. You'll soon get used to it. I can't get used to eating so late."
+    },
+    {
+      "term": "The hardest thing was… · What I miss most is… · It took me a while to…",
+      "example": "I'm starting to find my feet."
+    },
+    {
+      "term": "Sorry to bother you, but… · Do you know where I can…? · Have you got any tips for…?",
+      "example": "You'll soon get used to it. Give it time."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "New city words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a social circle"
+        },
+        {
+          "key": "b",
+          "label": "culture shock"
+        },
+        {
+          "key": "c",
+          "label": "get your bearings"
+        },
+        {
+          "key": "d",
+          "label": "homesick"
+        },
+        {
+          "key": "e",
+          "label": "register with a doctor"
+        },
+        {
+          "key": "f",
+          "label": "the rush hour"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Packed trains at 8 a.m.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I miss my family.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Where's the station? Where's the bank?",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "My new friends from the club.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Name, address, sign here.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Why is everything so different?",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Used to, be or get?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with one or two words.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "It took me months to ___ used to driving on the right.",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Don't worry. You'll soon ___ used to the food.",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Lina grew up on a farm, so she ___ used to getting up early.",
+          "answers": [
+            [
+              "is",
+              "'s"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "When I was a student, I ___ live in a tiny flat.",
+          "answers": [
+            [
+              "used to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Are you ___ used to your new job yet?",
+          "answers": [
+            [
+              "getting"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We ___ to have a car, but now we cycle everywhere.",
+          "answers": [
+            [
+              "used"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Driving on the left is normal for me now. (I'm used to…)",
+          "answer": [
+            "I'm used to driving on the left.",
+            "I am used to driving on the left."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Living alone was strange at first, but now it's fine. (I got used to…)",
+          "answer": [
+            "I got used to living alone.",
+            "I got used to living alone and now it's fine."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Eating dinner so late still feels strange to me. (I'm not used to…)",
+          "answer": [
+            "I'm not used to eating dinner so late.",
+            "I am not used to eating dinner so late.",
+            "I'm not used to eating so late."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "In my old city, I went cycling every weekend. I don't now. (I used to…)",
+          "answer": [
+            "I used to go cycling every weekend.",
+            "I used to go cycling every weekend in my old city.",
+            "In my old city, I used to go cycling every weekend.",
+            "I used to cycle every weekend.",
+            "I used to go cycling every weekend in my old city, but I don't now."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The noise is strange for you now, but soon it'll feel normal. (You'll soon get used to…)",
+          "answer": [
+            "You'll soon get used to the noise.",
+            "You will soon get used to the noise."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Is the weather still difficult for you? (Have you got used to…?)",
+          "answer": [
+            "Have you got used to the weather?",
+            "Have you got used to the weather yet?",
+            "Have you gotten used to the weather?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "How's it going?",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with bother, feet, hardest, miss, tips or while.",
+      "type": "gaps",
+      "bank": [
+        "bother",
+        "feet",
+        "hardest",
+        "miss",
+        "tips",
+        "while"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The ___ thing was the language.",
+          "answers": [
+            [
+              "hardest"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "What I ___ most is my mum's cooking.",
+          "answers": [
+            [
+              "miss"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It took me a ___ to get used to the buses.",
+          "answers": [
+            [
+              "while"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm slowly finding my ___.",
+          "answers": [
+            [
+              "feet"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Sorry to ___ you, but where's the nearest pharmacy?",
+          "answers": [
+            [
+              "bother"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Have you got any ___ for a newcomer?",
+          "answers": [
+            [
+              "tips"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'm used to get up early.",
+          "answer": [
+            "I'm used to getting up early.",
+            "I am used to getting up early."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I can't get use to the cold.",
+          "answer": [
+            "I can't get used to the cold."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I used to living in a village.",
+          "answer": [
+            "I used to live in a village.",
+            "I'm used to living in a village.",
+            "I am used to living in a village."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She is used to work at night.",
+          "answer": [
+            "She is used to working at night.",
+            "She's used to working at night."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Did you got used to the food?",
+          "answer": [
+            "Did you get used to the food?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "It took me months to used to the traffic.",
+          "answer": [
+            "It took me months to get used to the traffic."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My first months",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write an email to a friend about your first months in a new city, real or imagined (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The first weeks",
+          "hint": "The hardest thing was… I felt…"
+        },
+        {
+          "id": "p2",
+          "label": "Normal now",
+          "hint": "I'm used to… now."
+        },
+        {
+          "id": "p3",
+          "label": "Still new",
+          "hint": "I'm getting used to… I can't get used to…"
+        },
+        {
+          "id": "p4",
+          "label": "Back home",
+          "hint": "I used to… · What I miss most is…"
+        }
+      ],
+      "checklist": [
+        "be used to + -ing or a noun",
+        "get used to (any form)",
+        "used to + verb about home",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Find your feet",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: something you're used to now, something you're still getting used to, and what you used to do.",
+        "Write five tips for a newcomer to your city.",
+        "Find your city's tourist or council website in English and note three useful things for a newcomer.",
+        "Write three sentences: I'm used to… · I'm getting used to… · I can't get used to…"
+      ],
+      "checklist": [],
+      "reflection": "What is one thing you're used to now that felt strange at first?"
+    }
+  ],
+  "minutes": 51
+}
