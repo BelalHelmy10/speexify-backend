@@ -1,0 +1,497 @@
+{
+  "id": "general-b2-1-04",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 04",
+  "title": "The Psychology of Choice",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-04-lesson",
+    "resource-speexify-general-b2-1-04-homework"
+  ],
+  "vocab": [
+    {
+      "term": "be spoilt for choice · be torn between",
+      "example": "In this city, you're spoilt for choice. I'm torn between Rome and Lisbon."
+    },
+    {
+      "term": "have second thoughts · a gut feeling",
+      "example": "I'm having second thoughts about the trip. My gut feeling says no."
+    },
+    {
+      "term": "the pros and cons · settle for",
+      "example": "Let's list the pros and cons. Don't settle for a job you hate."
+    },
+    {
+      "term": "overthink · get cold feet",
+      "example": "Stop overthinking it and choose! I got cold feet and cancelled."
+    },
+    {
+      "term": "terrified of · passionate about · nervous about · keen on · fond of · thrilled by",
+      "example": "I'm terrified of the traffic. I'm not keen on museums."
+    },
+    {
+      "term": "If + past perfect, would + verb (past → now)",
+      "example": "If I'd gone, I'd be rich now. If I hadn't moved, I wouldn't be here now."
+    },
+    {
+      "term": "If + past simple, would have + pp (now → past)",
+      "example": "If I were braver, I'd have gone."
+    },
+    {
+      "term": "I'm really into… · I'm not a big fan of… · I'd much rather… · I'd be happy to…, but… · The thing I like about it is…",
+      "example": "I'm not a big fan of shopping. I'd much rather go to the beach."
+    },
+    {
+      "term": "So, we need to…, right? · Shall we each… and then compare? · It's going to take too long if… · Let's just… first.",
+      "example": "Shall we each make a list and then compare?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Choice words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a gut feeling"
+        },
+        {
+          "key": "b",
+          "label": "get cold feet"
+        },
+        {
+          "key": "c",
+          "label": "overthink"
+        },
+        {
+          "key": "d",
+          "label": "settle for"
+        },
+        {
+          "key": "e",
+          "label": "spoilt for choice"
+        },
+        {
+          "key": "f",
+          "label": "torn between"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Fifty kinds of coffee on the menu!",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Rome or Lisbon? I can't decide.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I booked the bungee jump, then cancelled it.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I can't explain it, but I know it's the right flat.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I spent three hours choosing a T-shirt.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I wanted a sea view, but I took the cheaper room.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Which preposition?",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with about, by, of or on.",
+      "type": "gaps",
+      "bank": [
+        "about",
+        "by",
+        "of",
+        "on"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'm terrified ___ flying.",
+          "answers": [
+            [
+              "of"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Ali is really passionate ___ photography.",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I'm not very keen ___ horror films.",
+          "answers": [
+            [
+              "on"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm a big fan ___ street food.",
+          "answers": [
+            [
+              "of"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I'm always nervous ___ job interviews.",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We were thrilled ___ the chance to explore.",
+          "answers": [
+            [
+              "by"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "What if?",
+      "skill": "Grammar",
+      "minutes": 8,
+      "instructions": "Rewrite each sentence as a mixed conditional. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I didn't save money, so I can't travel now. (If I'd…)",
+          "answer": [
+            "If I'd saved money, I could travel now.",
+            "If I'd saved money, I'd be able to travel now.",
+            "If I'd saved money, I would be able to travel now.",
+            "If I'd saved money, I'd travel now.",
+            "If I'd saved money, I would travel now.",
+            "If I had saved money, I could travel now.",
+            "If I had saved money, I'd be able to travel now.",
+            "If I had saved money, I would be able to travel now.",
+            "If I had saved money, I'd travel now.",
+            "If I had saved money, I would travel now."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I'm shy, so I didn't speak at the meeting. (If I weren't…)",
+          "answer": [
+            "If I weren't shy, I'd have spoken at the meeting.",
+            "If I weren't shy, I would have spoken at the meeting.",
+            "If I wasn't shy, I'd have spoken at the meeting.",
+            "If I wasn't shy, I would have spoken at the meeting.",
+            "If I were not shy, I'd have spoken at the meeting.",
+            "If I were not shy, I would have spoken at the meeting.",
+            "If I was not shy, I'd have spoken at the meeting.",
+            "If I was not shy, I would have spoken at the meeting."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I took the job in Cairo, so I live here now. (If I hadn't…)",
+          "answer": [
+            "If I hadn't taken the job in Cairo, I wouldn't live here now.",
+            "If I hadn't taken the job in Cairo, I wouldn't be living here now.",
+            "If I hadn't taken the job in Cairo, I would not live here now.",
+            "If I hadn't taken the job in Cairo, I would not be living here now.",
+            "If I had not taken the job in Cairo, I wouldn't live here now.",
+            "If I had not taken the job in Cairo, I wouldn't be living here now.",
+            "If I had not taken the job in Cairo, I would not live here now.",
+            "If I had not taken the job in Cairo, I would not be living here now."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "We missed the train, so we aren't at the party. (If we hadn't…)",
+          "answer": [
+            "If we hadn't missed the train, we'd be at the party now.",
+            "If we hadn't missed the train, we'd be at the party.",
+            "If we hadn't missed the train, we would be at the party now.",
+            "If we hadn't missed the train, we would be at the party.",
+            "If we had not missed the train, we'd be at the party now.",
+            "If we had not missed the train, we'd be at the party.",
+            "If we had not missed the train, we would be at the party now.",
+            "If we had not missed the train, we would be at the party."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I'm not good at maths, so I didn't study engineering. (If I were…)",
+          "answer": [
+            "If I were good at maths, I'd have studied engineering.",
+            "If I were good at maths, I would have studied engineering.",
+            "If I was good at maths, I'd have studied engineering.",
+            "If I was good at maths, I would have studied engineering."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I didn't go to bed early, so I'm tired now. (If I'd…)",
+          "answer": [
+            "If I'd gone to bed early, I wouldn't be tired now.",
+            "If I'd gone to bed early, I wouldn't feel tired now.",
+            "If I'd gone to bed early, I would not be tired now.",
+            "If I'd gone to bed early, I would not feel tired now.",
+            "If I had gone to bed early, I wouldn't be tired now.",
+            "If I had gone to bed early, I wouldn't feel tired now.",
+            "If I had gone to bed early, I would not be tired now.",
+            "If I had gone to bed early, I would not feel tired now."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Say what you prefer",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with fan, happy, much, prefer, really or thing.",
+      "type": "gaps",
+      "bank": [
+        "fan",
+        "happy",
+        "much",
+        "prefer",
+        "really",
+        "thing"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'm not a big ___ of museums.",
+          "answers": [
+            [
+              "fan"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I'd ___ rather walk than take a taxi.",
+          "answers": [
+            [
+              "much"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I'd be ___ to go for an hour, but not all day.",
+          "answers": [
+            [
+              "happy"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The ___ I like about it is the people.",
+          "answers": [
+            [
+              "thing"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I'd ___ to stay in than go out tonight.",
+          "answers": [
+            [
+              "prefer"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I'm ___ into live music.",
+          "answers": [
+            [
+              "really"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "If I would have taken the job, I'd be rich now.",
+          "answer": [
+            "If I'd taken the job, I'd be rich now.",
+            "If I'd taken the job, I would be rich now.",
+            "If I had taken the job, I'd be rich now.",
+            "If I had taken the job, I would be rich now."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "If I were braver, I'd go to the party last night.",
+          "answer": [
+            "If I were braver, I'd have gone to the party last night.",
+            "If I were braver, I would have gone to the party last night.",
+            "If I was braver, I'd have gone to the party last night.",
+            "If I was braver, I would have gone to the party last night."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I'm torn from the two flats.",
+          "answer": [
+            "I'm torn between the two flats.",
+            "I am torn between the two flats."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm not a big fan to shopping.",
+          "answer": [
+            "I'm not a big fan of shopping.",
+            "I am not a big fan of shopping."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Shall we each to make a list?",
+          "answer": [
+            "Shall we each make a list?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Don't settle with a job you hate.",
+          "answer": [
+            "Don't settle for a job you hate.",
+            "Do not settle for a job you hate."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Torn between two",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "You're torn between two choices: two jobs, two flats or two trips. Write to a friend. Say what you like about each, and ask for advice (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The choice",
+          "hint": "I'm torn between… and…"
+        },
+        {
+          "id": "p2",
+          "label": "Option A",
+          "hint": "The thing I like about it is…"
+        },
+        {
+          "id": "p3",
+          "label": "Option B",
+          "hint": "I'm not a big fan of…, but…"
+        },
+        {
+          "id": "p4",
+          "label": "What if?",
+          "hint": "If I'd…, I'd… now."
+        }
+      ],
+      "checklist": [
+        "torn between or second thoughts",
+        "two preference phrases",
+        "a mixed conditional",
+        "a question asking for advice"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "A choice that changed my life",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: a choice that changed your life. Use a mixed conditional: If I hadn't…, I wouldn't… now.",
+        "Say the six adjective + preposition phrases with the stress on the adjective: TERRIFIED of…",
+        "Next time you choose from a menu, notice: do you overthink, or go with your gut?",
+        "Plan a day out with a friend in English: agree how to decide first."
+      ],
+      "checklist": [],
+      "reflection": "Are you an overthinker, or do you go with your gut? Give one example."
+    }
+  ],
+  "minutes": 54
+}
