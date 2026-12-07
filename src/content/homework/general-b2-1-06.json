@@ -1,0 +1,443 @@
+{
+  "id": "general-b2-1-06",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 06",
+  "title": "Phone Calls You've Been Avoiding",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-06-lesson",
+    "resource-speexify-general-b2-1-06-homework"
+  ],
+  "vocab": [
+    {
+      "term": "dread (doing) · pluck up the courage (to)",
+      "example": "I've been dreading this call. I finally plucked up the courage to call."
+    },
+    {
+      "term": "get it over with · be on hold",
+      "example": "Just call them and get it over with. I was on hold for 40 minutes."
+    },
+    {
+      "term": "get through (to) · get cut off",
+      "example": "I couldn't get through to anyone. We got cut off halfway through."
+    },
+    {
+      "term": "chase (something) up · you're breaking up",
+      "example": "I need to chase up my refund. Sorry, you're breaking up."
+    },
+    {
+      "term": "was meant to + verb · was thinking of + -ing · was planning on + -ing · was hoping / about to + verb",
+      "example": "I was meant to call in March. I was thinking of quitting. I was about to call you!"
+    },
+    {
+      "term": "I was hoping to sort out… · I was wondering if you could… · I was meant to call you… · I was thinking we could…",
+      "example": "Hi, I was hoping to sort out my bill. I was wondering if you could check my account."
+    },
+    {
+      "term": "There seems to be a problem with… · I can't get the … working. · It might be worth + -ing",
+      "example": "There seems to be a problem with my connection. It might be worth restarting it."
+    },
+    {
+      "term": "It sometimes helps if you… · Maybe you could…? · Why don't you try + -ing? · That might work because…",
+      "example": "It sometimes helps if you log off and on again."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Call words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "be on hold"
+        },
+        {
+          "key": "b",
+          "label": "chase up"
+        },
+        {
+          "key": "c",
+          "label": "dread"
+        },
+        {
+          "key": "d",
+          "label": "get cut off"
+        },
+        {
+          "key": "e",
+          "label": "get through"
+        },
+        {
+          "key": "f",
+          "label": "pluck up the courage"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "After six tries, I finally spoke to a real person.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I listened to music for 40 minutes before anyone answered.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I was scared, but in the end I found the confidence to call.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'm really not looking forward to calling my boss tomorrow.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "They still haven't paid me, so I'm calling them again.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "We were talking, and suddenly the line went dead.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Plans that changed",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the correct form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I was thinking of ___ (call) you last night.",
+          "answers": [
+            [
+              "calling"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We were planning on ___ (leave) early.",
+          "answers": [
+            [
+              "leaving"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I was meant ___ (send) the form on Monday.",
+          "answers": [
+            [
+              "to send"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "They were hoping ___ (speak) to a manager.",
+          "answers": [
+            [
+              "to speak"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I was planning ___ (cancel) my contract.",
+          "answers": [
+            [
+              "to cancel",
+              "on cancelling"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I was about ___ (hang) up when someone answered.",
+          "answers": [
+            [
+              "to hang"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Problems and solutions",
+      "skill": "Useful language",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "My camera doesn't work. (I can't get)",
+          "answer": [
+            "I can't get my camera working.",
+            "I can't get my camera to work."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I think my connection has a problem. (There seems)",
+          "answer": [
+            "There seems to be a problem with my connection."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Restart it. That might help. (It might be worth)",
+          "answer": [
+            "It might be worth restarting it."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Turn down the volume! (Why don't you try)",
+          "answer": [
+            "Why don't you try turning down the volume?",
+            "Why don't you try turning the volume down?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Log off and on again. It sometimes works. (It sometimes helps if)",
+          "answer": [
+            "It sometimes helps if you log off and on again."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Send a link, maybe? (Maybe you could)",
+          "answer": [
+            "Maybe you could send a link?",
+            "Maybe you could send a link."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Opening the call",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with about, hoping, meant, through, up or wondering.",
+      "type": "gaps",
+      "bank": [
+        "about",
+        "hoping",
+        "meant",
+        "through",
+        "up",
+        "wondering"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Hi, I was ___ to sort out my bill.",
+          "answers": [
+            [
+              "hoping"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I was ___ if you could help me.",
+          "answers": [
+            [
+              "wondering"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Sorry, I was ___ to call you last week.",
+          "answers": [
+            [
+              "meant"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Oh, hi! I was just ___ to call you!",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I finally got ___ to someone after an hour.",
+          "answers": [
+            [
+              "through"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Sorry, you're breaking ___. Can you repeat that?",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I was thinking to call the bank.",
+          "answer": [
+            "I was thinking of calling the bank."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It might be worth to restart it.",
+          "answer": [
+            "It might be worth restarting it."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I was wondering if you can help me.",
+          "answer": [
+            "I was wondering if you could help me."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I was on hold during 40 minutes.",
+          "answer": [
+            "I was on hold for 40 minutes."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We got cut out halfway through.",
+          "answer": [
+            "We got cut off halfway through."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I've been dreading to make this call.",
+          "answer": [
+            "I've been dreading making this call.",
+            "I have been dreading making this call."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Email about a problem",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write to a company about a problem you've been putting off: a refund, a wrong bill or something that doesn't work. Explain it, say what you've tried and ask for the next step (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Why you're writing",
+          "hint": "I was hoping to sort out…"
+        },
+        {
+          "id": "p2",
+          "label": "What went wrong",
+          "hint": "There seems to be a problem with…"
+        },
+        {
+          "id": "p3",
+          "label": "What you tried",
+          "hint": "I was meant to… · I was planning on…"
+        },
+        {
+          "id": "p4",
+          "label": "Next step",
+          "hint": "It might be worth… · Could you call me back…?"
+        }
+      ],
+      "checklist": [
+        "a plan that changed (I was meant to…)",
+        "There seems to be… or I can't get…",
+        "I was hoping to… or I was wondering if…",
+        "a clear next step"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Make the call",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: tell the story of a call you were dreading. What were you meant to do, and how did it go?",
+        "Say the four suggestions from the lesson the confident way: Maybe you could send a link…",
+        "Say I was going to ask, I was meant to email and I was hoping to order with a /w/ after to.",
+        "Make one call you've been avoiding this week. Before you call, write your first sentence: I was hoping to…"
+      ],
+      "checklist": [],
+      "reflection": "Which call did you make, and what helped you pluck up the courage?"
+    }
+  ],
+  "minutes": 54
+}
