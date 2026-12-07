@@ -30,7 +30,7 @@ function makeSession(overrides = {}) {
   };
 }
 
-function setup({ session = makeSession() } = {}) {
+function setup({ session = makeSession(), reports = [] } = {}) {
   const rows = new Map();
   let seq = 0;
   const sent = { assigned: [], submitted: [], reviewed: [] };
@@ -52,6 +52,7 @@ function setup({ session = makeSession() } = {}) {
     sessionFindUnique: prisma.session.findUnique,
     sessionFindFirst: prisma.session.findFirst,
     hw: { ...prisma.homeworkAssignment },
+    reportFindMany: prisma.placementReport.findMany,
     notifier: { ...homeworkNotifier },
   };
 
@@ -96,6 +97,8 @@ function setup({ session = makeSession() } = {}) {
     return withRelations(rows.get(where.id));
   };
   prisma.homeworkAssignment.delete = async ({ where }) => rows.delete(where.id);
+  prisma.placementReport.findMany = async ({ where }) =>
+    reports.filter((r) => where.learnerId.in.includes(r.learnerId) && r.status === where.status);
   homeworkNotifier.assigned = async (args) => sent.assigned.push(args);
   homeworkNotifier.submitted = async (args) => sent.submitted.push(args);
   homeworkNotifier.reviewed = async (args) => sent.reviewed.push(args);
@@ -114,11 +117,37 @@ function setup({ session = makeSession() } = {}) {
     prisma.session.findUnique = originals.sessionFindUnique;
     prisma.session.findFirst = originals.sessionFindFirst;
     Object.assign(prisma.homeworkAssignment, originals.hw);
+    prisma.placementReport.findMany = originals.reportFindMany;
     Object.assign(homeworkNotifier, originals.notifier);
   };
   const as = (userId, extra = {}) => ({ "x-test-user": String(userId), ...extra });
   return { app, rows, sent, restore, as };
 }
+
+test("picker suggests the learner's next unit and lists what they already had", async () => {
+  const t = setup({
+    session: makeSession({ resourcesUsed: [] }),
+    reports: [{ learnerId: 10, band: "A1.2", status: "published", publishedAt: new Date() }],
+  });
+  try {
+    // Placement only: the first unit of the learner's band.
+    let res = await request(t.app).get("/sessions/42/homework").set(t.as(20));
+    assert.equal(res.body.learners[0].band, "A1.2");
+    assert.equal(res.body.suggestedTemplateId, "general-a1-2-01");
+    assert.equal(res.body.suggestedReason, "next");
+    const unit = res.body.templates.find((tpl) => tpl.id === "general-a1-2-01");
+    assert.deepEqual([unit.course, unit.band, unit.unit], ["general", "A1.2", 1]);
+    assert.equal(res.body.templates[0].id, "general-a0-01");
+
+    // After Unit 01 (assigned in an earlier session), Unit 02 is next.
+    t.rows.set("old", { id: "old", sessionId: 7, learnerId: 10, templateId: "general-a1-2-01", createdAt: new Date() });
+    res = await request(t.app).get("/sessions/42/homework").set(t.as(20));
+    assert.deepEqual(res.body.learners[0].doneTemplateIds, ["general-a1-2-01"]);
+    assert.equal(res.body.suggestedTemplateId, "general-a1-2-02");
+  } finally {
+    t.restore();
+  }
+});
 
 test("teacher sees assign defaults: suggested homework, learners and a due date", async () => {
   const t = setup();
@@ -127,7 +156,8 @@ test("teacher sees assign defaults: suggested homework, learners and a due date"
     assert.equal(res.statusCode, 200);
     assert.equal(res.body.canAssign, true);
     assert.equal(res.body.suggestedTemplateId, "first-impressions-b1");
-    assert.deepEqual(res.body.learners, [{ id: 10, name: "Nour" }]);
+    assert.equal(res.body.suggestedReason, "class");
+    assert.deepEqual(res.body.learners, [{ id: 10, name: "Nour", band: null, doneTemplateIds: [], nextTemplateId: null }]);
     assert.ok(new Date(res.body.defaultDueAt) > new Date());
     assert.equal(res.body.templates.length, 89);
 

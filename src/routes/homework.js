@@ -28,6 +28,7 @@ import {
   listHomeworkTemplates,
   markAll,
   markTask,
+  nextTemplateFor,
   sanitizeAnswers,
   suggestTemplateId,
 } from "../services/homeworkService.js";
@@ -244,10 +245,52 @@ router.get(
       const people = new Map();
       if (session.user) people.set(session.user.id, session.user);
       for (const p of session.participants) if (p.status !== "canceled" && p.user) people.set(p.user.id, p.user);
+      // Where each learner is in the course: every homework they were given
+      // (from any session or teacher) and their latest published placement band.
+      const [history, reports] = await Promise.all([
+        learnerIds.length
+          ? prisma.homeworkAssignment.findMany({
+              where: { learnerId: { in: learnerIds } },
+              select: { learnerId: true, templateId: true, createdAt: true },
+            })
+          : [],
+        learnerIds.length
+          ? prisma.placementReport
+              .findMany({
+                where: { learnerId: { in: learnerIds }, status: "published" },
+                select: { learnerId: true, band: true, publishedAt: true },
+                orderBy: { publishedAt: "desc" },
+              })
+              .catch((e) => {
+                logger.warn({ err: e, sessionId: session.id }, "homework picker: placement bands unavailable");
+                return [];
+              })
+          : [],
+      ]);
       const learners = learnerIds
         .map((id) => people.get(id))
         .filter(Boolean)
-        .map((u) => ({ id: u.id, name: u.name || u.email }));
+        .map((u) => {
+          const mine = history.filter((h) => h.learnerId === u.id);
+          const band =
+            reports
+              .filter((r) => r.learnerId === u.id)
+              .sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0))[0]?.band || null;
+          return {
+            id: u.id,
+            name: u.name || u.email,
+            band,
+            doneTemplateIds: [...new Set(mine.map((h) => h.templateId))],
+            nextTemplateId: nextTemplateFor({ history: mine, band }),
+          };
+        });
+
+      // What was opened in class wins; otherwise the next unit most of the
+      // session's learners are due.
+      const openedInClass = suggestTemplateId(session.resourcesUsed);
+      const nextCounts = new Map();
+      for (const l of learners) if (l.nextTemplateId) nextCounts.set(l.nextTemplateId, (nextCounts.get(l.nextTemplateId) || 0) + 1);
+      const nextUnit = [...nextCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || null;
 
       const nextSession = learnerIds.length
         ? await prisma.session.findFirst({
@@ -266,7 +309,8 @@ router.get(
         assignments: assignments.map(toSummary),
         canAssign: session.type !== "TRAINING" && session.status !== "canceled" && new Date(session.startAt) <= new Date(),
         learners,
-        suggestedTemplateId: suggestTemplateId(session.resourcesUsed),
+        suggestedTemplateId: openedInClass || nextUnit,
+        suggestedReason: openedInClass ? "class" : nextUnit ? "next" : null,
         defaultDueAt: defaultDueAt(nextSession?.startAt),
         nextSessionAt: nextSession?.startAt || null,
         templates: listHomeworkTemplates(),

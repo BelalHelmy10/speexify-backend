@@ -41,17 +41,71 @@ export function getHomeworkTemplate(id) {
   return loadHomeworkTemplates().find((t) => t.id === id) || null;
 }
 
-/** Short list for the teacher's "Assign homework" picker. */
+// The Speexify General course in teaching order. Placement reports use the same bands.
+export const COURSE_BANDS = ["A0", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2", "B2.1", "B2.2", "C1.1", "C1.2"];
+
+/**
+ * Where a template sits in the course, read from its id:
+ *   general-a0-05   → { course: "general", band: "A0",   unit: 5 }
+ *   general-a1-1-10 → { course: "general", band: "A1.1", unit: 10 }
+ * Anything else is a stand-alone set, grouped by its topic and level.
+ */
+export function templatePlace(template) {
+  const id = String(template?.id || "");
+  const a0 = /^general-a0-(\d+)$/.exec(id);
+  if (a0) return { course: "general", band: "A0", unit: Number(a0[1]) };
+  const banded = /^general-([abc]\d)-(\d)-(\d+)$/.exec(id);
+  if (banded) return { course: "general", band: `${banded[1].toUpperCase()}.${banded[2]}`, unit: Number(banded[3]) };
+  return { course: "extra", band: template?.level || null, unit: null };
+}
+
+function courseOrder(template) {
+  const place = templatePlace(template);
+  const band = COURSE_BANDS.indexOf(place.band);
+  return place.course === "general" ? (band < 0 ? 99 : band) * 100 + place.unit : 10_000;
+}
+
+/** The General course units in teaching order (A0 Unit 01 … B1.2 Unit 12). */
+function courseSequence() {
+  return loadHomeworkTemplates()
+    .filter((t) => templatePlace(t).course === "general")
+    .sort((a, b) => courseOrder(a) - courseOrder(b));
+}
+
+/** Short list for the teacher's "Assign homework" picker, in teaching order. */
 export function listHomeworkTemplates() {
-  return loadHomeworkTemplates().map((t) => ({
-    id: t.id,
-    title: t.title,
-    topic: t.topic,
-    level: t.level,
-    minutes: t.minutes,
-    taskCount: t.tasks.length,
-    resourceIds: t.resourceIds || [],
-  }));
+  return [...loadHomeworkTemplates()]
+    .sort((a, b) => courseOrder(a) - courseOrder(b) || String(a.id).localeCompare(String(b.id)))
+    .map((t) => ({
+      id: t.id,
+      title: t.title,
+      topic: t.topic,
+      level: t.level,
+      ...templatePlace(t),
+      minutes: t.minutes,
+      taskCount: t.tasks.length,
+      resourceIds: t.resourceIds || [],
+    }));
+}
+
+/**
+ * The General unit a learner should get next: the first unit after the latest
+ * one they were given that they have not had yet. With no course homework so
+ * far, the first unit of their placement band they have not had.
+ *   history: [{ templateId, createdAt }], any order
+ */
+export function nextTemplateFor({ history = [], band = null } = {}) {
+  const sequence = courseSequence();
+  const done = new Set(history.map((h) => h.templateId));
+  const latest = [...history]
+    .filter((h) => sequence.some((t) => t.id === h.templateId))
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt))[0];
+  if (latest) {
+    const from = sequence.findIndex((t) => t.id === latest.templateId);
+    return sequence.slice(from + 1).find((t) => !done.has(t.id))?.id || null;
+  }
+  if (band) return sequence.find((t) => templatePlace(t).band === band && !done.has(t.id))?.id || null;
+  return null;
 }
 
 /**
