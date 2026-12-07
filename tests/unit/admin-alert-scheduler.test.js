@@ -151,3 +151,23 @@ test("admin notification preferences are enabled by default", () => {
   assert.equal(DEFAULT_NOTIFICATION_PREFERENCES.adminEmailCriticalAlerts, true);
   assert.equal(DEFAULT_NOTIFICATION_PREFERENCES.adminDailyDigest, true);
 });
+
+test("missing-feedback alerts check the trainer's written feedback, last 7 days only", async () => {
+  const queries = [];
+  const db = emptyDb({
+    session: {
+      findMany: async (args) => (queries.push(args), []),
+      count: async () => 0,
+    },
+  });
+  await runAdminAlertSweep({ db, now: NOW, deliver: async () => {} });
+  const missing = queries.find((q) => q.where?.status === "completed");
+  assert.ok(missing, "the sweep asks for completed sessions without feedback");
+  assert.equal("feedbackScore" in missing.where, false);
+  assert.deepEqual(missing.where.feedback, { is: null });
+  assert.equal(missing.where.teacherFeedbackComments, null);
+  assert.equal(missing.where.teacherFeedbackFutureSteps, null);
+  assert.equal(missing.where.teacherFeedbackMessageToLearner, null);
+  assert.equal(NOW - missing.where.completedAt.gte, 7 * 24 * 60 * 60 * 1000);
+  assert.equal(NOW - missing.where.completedAt.lte, 12 * 60 * 60 * 1000);
+});

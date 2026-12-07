@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import os from "node:os";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
+import { noTeacherFeedback } from "./teacherActionItems.js";
 import {
   acquireDistributedLock,
   releaseDistributedLock,
@@ -77,6 +78,9 @@ async function alertOverdueSupport({ db, now, deliver }) {
 async function alertSessionAttention({ db, now, deliver }) {
   const nextDay = new Date(now.getTime() + DAY_MS);
   const missingFeedbackBefore = new Date(now.getTime() - 12 * HOUR_MS);
+  // Only recent sessions: older ones are on the trainer's and admin's lists,
+  // and alerting on them would only send a burst of stale emails.
+  const missingFeedbackAfter = new Date(now.getTime() - 7 * DAY_MS);
   const [unassigned, missingFeedback] = await Promise.all([
     db.session.findMany({
       where: {
@@ -93,8 +97,8 @@ async function alertSessionAttention({ db, now, deliver }) {
       where: {
         status: "completed",
         type: { not: "TRAINING" },
-        feedbackScore: null,
-        completedAt: { lte: missingFeedbackBefore },
+        ...noTeacherFeedback,
+        completedAt: { gte: missingFeedbackAfter, lte: missingFeedbackBefore },
       },
       orderBy: { completedAt: "asc" },
       take: 100,
