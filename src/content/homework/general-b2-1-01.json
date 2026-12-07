@@ -1,0 +1,449 @@
+{
+  "id": "general-b2-1-01",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 01",
+  "title": "Sounding Like Yourself in English",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-01-lesson",
+    "resource-speexify-general-b2-1-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "curious · ambitious",
+      "example": "She's curious about other cultures. He's ambitious: he wants his own company."
+    },
+    {
+      "term": "outgoing · stubborn",
+      "example": "My sister is very outgoing. He's too stubborn to say sorry."
+    },
+    {
+      "term": "argumentative · rebellious",
+      "example": "I get argumentative when I'm tired. I was a rebellious teenager."
+    },
+    {
+      "term": "down-to-earth · come across (as)",
+      "example": "She's famous, but very down-to-earth. I come across as shy in English."
+    },
+    {
+      "term": "reply questions: auxiliary + subject?",
+      "example": "“I've met him.” “Have you?” “I can't swim.” “Can't you?”"
+    },
+    {
+      "term": "So / Neither + auxiliary + I · I do / I don't",
+      "example": "“I'm tired.” “So am I.” “I don't cook.” “I do.”"
+    },
+    {
+      "term": "do / does / did + verb for emphasis",
+      "example": "I do like your idea! I did call you. Twice!"
+    },
+    {
+      "term": "fillers: Well,… · I mean,… · sort of · Anyway,… · As I say,… · Mind you,…",
+      "example": "Well, it's a long story. Mind you, it was cheap."
+    },
+    {
+      "term": "That's a good point. · That's a difficult question for me to answer. · I'm just trying to remember.",
+      "example": "I'm just trying to remember. Was it in 2019?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Personality words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is the person like? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "argumentative"
+        },
+        {
+          "key": "b",
+          "label": "curious"
+        },
+        {
+          "key": "c",
+          "label": "down-to-earth"
+        },
+        {
+          "key": "d",
+          "label": "outgoing"
+        },
+        {
+          "key": "e",
+          "label": "rebellious"
+        },
+        {
+          "key": "f",
+          "label": "stubborn"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Sami asks questions about everything.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Dev never changes his mind.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Mia loves meeting new people.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Leo and Ben disagree about everything!",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Tariq never follows the rules.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Rosa is rich, but simple and easy to talk to.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Reply and react",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete each reply with one word.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "“I've never tried sushi.” “___ you? It's delicious!”",
+          "answers": [
+            [
+              "Haven't"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "“I can't stand horror films.” “Neither ___ I.”",
+          "answers": [
+            [
+              "can"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "“I love jazz.” “So ___ I.”",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "“I didn't enjoy the film.” “Didn't you? I ___. I loved it.”",
+          "answers": [
+            [
+              "did"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "“I'm really tired today.” “___ you? Why?”",
+          "answers": [
+            [
+              "Are"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "“Kim's from Seoul, ___ she?” “Yes, she is.”",
+          "answers": [
+            [
+              "isn't"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Add emphasis",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence with do, does or did to make it stronger.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I like your new haircut.",
+          "answer": [
+            "I do like your new haircut."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I called you yesterday!",
+          "answer": [
+            "I did call you yesterday!",
+            "I did call you yesterday."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "She works hard.",
+          "answer": [
+            "She does work hard."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I don't eat meat, but I eat fish.",
+          "answer": [
+            "I don't eat meat, but I do eat fish.",
+            "I don't eat meat but I do eat fish."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We enjoyed the party.",
+          "answer": [
+            "We did enjoy the party."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Come in and sit down.",
+          "answer": [
+            "Do come in and sit down.",
+            "Do come in and do sit down.",
+            "Do come in and sit down!",
+            "Do come in and do sit down!"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Well, I mean…",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with anyway, mean, mind, point, remember or well.",
+      "type": "gaps",
+      "bank": [
+        "anyway",
+        "mean",
+        "mind",
+        "point",
+        "remember",
+        "well"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___, that's a difficult question for me to answer.",
+          "answers": [
+            [
+              "Well"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The trip was great. I ___, the hotel wasn't amazing, but the people were lovely.",
+          "answers": [
+            [
+              "mean"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It's expensive. ___ you, it's very good.",
+          "answers": [
+            [
+              "Mind"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___, where was I? Oh yes, the airport.",
+          "answers": [
+            [
+              "Anyway"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "That's a good ___. I didn't think of that.",
+          "answers": [
+            [
+              "point"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I'm just trying to ___. Was it in 2019?",
+          "answers": [
+            [
+              "remember"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I did called you three times.",
+          "answer": [
+            "I did call you three times."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She's very stubborn, doesn't she?",
+          "answer": [
+            "She's very stubborn, isn't she?"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I'm not hungry. Neither I am.",
+          "answer": [
+            "I'm not hungry. Neither am I.",
+            "I'm not hungry. Nor am I."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "He comes across like very shy.",
+          "answer": [
+            "He comes across as very shy."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My brother is very curious of other cultures.",
+          "answer": [
+            "My brother is very curious about other cultures."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I don't like coffee, but I do likes tea.",
+          "answer": [
+            "I don't like coffee, but I do like tea.",
+            "I don't like coffee but I do like tea."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Who am I?",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write a Who am I? post for a language-exchange website: your background, your personality, how you come across in English, and the people you'd like to meet (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Background",
+          "hint": "I grew up in… · My family…"
+        },
+        {
+          "id": "p2",
+          "label": "Personality",
+          "hint": "I'd say I'm… For example,…"
+        },
+        {
+          "id": "p3",
+          "label": "In English",
+          "hint": "In English, I come across as… I do…, though."
+        },
+        {
+          "id": "p4",
+          "label": "Looking for",
+          "hint": "I'd love to meet people who…"
+        }
+      ],
+      "checklist": [
+        "three personality adjectives",
+        "come across as",
+        "do or did for emphasis",
+        "an example for each adjective"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Tell a story",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: tell a strange story about you, true or false. Use two or three fillers. Your trainer guesses!",
+        "Ask a friend three questions in English and react to each answer with a reply question.",
+        "Write five sentences about you. Next to each, write a friend's reply: So do I / Neither am I / I don't.",
+        "Watch a short interview in English. Write down three fillers you hear."
+      ],
+      "checklist": [],
+      "reflection": "When do you feel most like yourself in English?"
+    }
+  ],
+  "minutes": 54
+}
