@@ -1,0 +1,464 @@
+{
+  "id": "general-b2-1-05",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 05",
+  "title": "Navigating Healthcare & Insurance",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-05-lesson",
+    "resource-speexify-general-b2-1-05-homework"
+  ],
+  "vocab": [
+    {
+      "term": "be covered (for) · a premium",
+      "example": "Am I covered for dental care? My premium went up this year."
+    },
+    {
+      "term": "the excess · a pre-existing condition",
+      "example": "The excess is €100 per claim. Asthma is a pre-existing condition."
+    },
+    {
+      "term": "a referral · a specialist",
+      "example": "I need a referral from my GP. She's a skin specialist."
+    },
+    {
+      "term": "a waiting list · pay out of pocket",
+      "example": "The waiting list is three months. I paid for the scan out of pocket."
+    },
+    {
+      "term": "be permitted / forbidden / required to · allow / permit + person + to",
+      "example": "You're required to sign. It allows you to see a GP. Phones are forbidden."
+    },
+    {
+      "term": "need to + verb · need + -ing · need to be + past participle",
+      "example": "I need to fill in a form. The form needs signing. It needs to be signed."
+    },
+    {
+      "term": "Am I covered for…? · Do I need a referral for that? · How much is the excess? · How do I make a claim?",
+      "example": "Am I covered for physiotherapy? How much is the excess?"
+    },
+    {
+      "term": "Do you accept my insurance? · How long is the waiting list? · Does this need signing? · Can I pay now and claim it back?",
+      "example": "Can I pay now and claim it back? I'll need a receipt."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Insurance words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a premium"
+        },
+        {
+          "key": "b",
+          "label": "a referral"
+        },
+        {
+          "key": "c",
+          "label": "a specialist"
+        },
+        {
+          "key": "d",
+          "label": "a waiting list"
+        },
+        {
+          "key": "e",
+          "label": "be covered"
+        },
+        {
+          "key": "f",
+          "label": "the excess"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I pay €45 every month for my health insurance.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The scan cost €400. I paid the first €100 myself.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My GP wrote a letter so I could see a knee doctor.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Dr Rossi only treats skin problems.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The hospital said I'll have to wait three months.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Good news: my insurance will pay for the X-ray.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Needs doing",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the correct form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "This form needs ___ (sign) before you leave.",
+          "answers": [
+            [
+              "signing",
+              "to be signed"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The policy needs to ___ (renew) every year.",
+          "answers": [
+            [
+              "be renewed"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "My address needs ___ (update).",
+          "answers": [
+            [
+              "updating",
+              "to be updated"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I need ___ (call) the insurer today.",
+          "answers": [
+            [
+              "to call"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The receipt needed ___ (send) within 30 days.",
+          "answers": [
+            [
+              "to be sent",
+              "sending"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Do these documents need ___ (translate)?",
+          "answers": [
+            [
+              "translating",
+              "to be translated"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "The rules",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each rule with the word in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You can't smoke in the hospital. (forbidden)",
+          "answer": [
+            "Smoking is forbidden in the hospital.",
+            "You are forbidden to smoke in the hospital.",
+            "You are forbidden from smoking in the hospital.",
+            "You're forbidden to smoke in the hospital.",
+            "You're forbidden from smoking in the hospital."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The card lets you see any GP. (allows)",
+          "answer": [
+            "The card allows you to see any GP."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You must bring your passport. (required)",
+          "answer": [
+            "You are required to bring your passport.",
+            "You're required to bring your passport."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Visitors can park here for two hours. (permitted)",
+          "answer": [
+            "Visitors are permitted to park here for two hours."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "You can't eat for six hours before the operation. (allowed)",
+          "answer": [
+            "You aren't allowed to eat for six hours before the operation.",
+            "You are not allowed to eat for six hours before the operation.",
+            "You 're not allowed to eat for six hours before the operation.",
+            "Eating isn't allowed for six hours before the operation.",
+            "Eating is not allowed for six hours before the operation."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The plan lets members change their GP once a year. (permits)",
+          "answer": [
+            "The plan permits members to change their GP once a year."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Calling the insurer",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with back, covered, excess, make, need or waiting.",
+      "type": "gaps",
+      "bank": [
+        "back",
+        "covered",
+        "excess",
+        "make",
+        "need",
+        "waiting"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Am I ___ for dental treatment?",
+          "answers": [
+            [
+              "covered"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Do I ___ a referral for that?",
+          "answers": [
+            [
+              "need"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "How much is the ___?",
+          "answers": [
+            [
+              "excess"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "How do I ___ a claim?",
+          "answers": [
+            [
+              "make"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Can I pay now and claim it ___?",
+          "answers": [
+            [
+              "back"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "How long is the ___ list?",
+          "answers": [
+            [
+              "waiting"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The form needs to sign by Friday.",
+          "answer": [
+            "The form needs to be signed by Friday.",
+            "The form needs signing by Friday."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The plan allows to see a specialist.",
+          "answer": [
+            "The plan allows you to see a specialist.",
+            "The plan allows me to see a specialist.",
+            "The plan allows members to see a specialist.",
+            "The plan allows people to see a specialist."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You are required show your card.",
+          "answer": [
+            "You are required to show your card.",
+            "You're required to show your card."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Am I covered of physiotherapy?",
+          "answer": [
+            "Am I covered for physiotherapy?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Visitors are not permitted stay after 8 p.m.",
+          "answer": [
+            "Visitors are not permitted to stay after 8 p.m.",
+            "Visitors are not permitted to stay after 8 pm",
+            "Visitors are not permitted to stay after 8pm",
+            "Visitors are not permitted to stay after 8",
+            "Visitors aren't permitted to stay after 8 p.m.",
+            "Visitors aren't permitted to stay after 8 pm",
+            "Visitors aren't permitted to stay after 8pm",
+            "Visitors aren't permitted to stay after 8"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I paid it out from pocket.",
+          "answer": [
+            "I paid it out of pocket.",
+            "I paid for it out of pocket."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Email your insurer",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "You paid for some treatment yourself. Write to your insurer: check you're covered and ask how to claim the money back (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Reason",
+          "hint": "I'm writing about my policy…"
+        },
+        {
+          "id": "p2",
+          "label": "What happened",
+          "hint": "Last week, I…"
+        },
+        {
+          "id": "p3",
+          "label": "Questions",
+          "hint": "Am I covered for…? Do I need…?"
+        },
+        {
+          "id": "p4",
+          "label": "Paperwork",
+          "hint": "Does the form need signing by…?"
+        }
+      ],
+      "checklist": [
+        "two questions about cover",
+        "need + -ing or need to be + pp",
+        "required, allowed or permitted",
+        "a polite ending"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "How to see a doctor here",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: explain how to see a doctor in your country to someone who's just arrived. Use required, allowed and permitted.",
+        "Find a health or travel insurance policy in English. Find the excess, one thing that's covered and one that isn't.",
+        "Say uninsured, pre-existing, reschedule and misdiagnosed with the stress on the root word.",
+        "Next time you fill in a form, ask: Does this need signing?"
+      ],
+      "checklist": [],
+      "reflection": "What surprised you most about how healthcare works in another country? Give one example."
+    }
+  ],
+  "minutes": 54
+}
