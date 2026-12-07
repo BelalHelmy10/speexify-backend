@@ -40,6 +40,7 @@ import {
 import { getTeacherEarningsReconciliation } from "./services/teacherEarningsService.js";
 import { getPaymobWebhookReconciliationSummary } from "./services/paymentReconciliationService.js";
 import { enqueueEmail } from "./services/emailService.js";
+import { teacherActionItems } from "./services/teacherActionItems.js";
 import { requireAuth, requireAdmin } from "./middleware/auth-helpers.js";
 import { csrfMiddleware, csrfErrorHandler } from "./middleware/csrf.js";
 import { validateRequest, formatZodError } from "./middleware/validateRequest.js";
@@ -1035,11 +1036,19 @@ app.get("/api/teacher/summary", requireAuth, async (req, res) => {
       select: { timezone: true },
     });
 
+    // Feedback still to write and homework waiting for review. Never let it
+    // take the rest of the summary down with it.
+    const actionItems = await teacherActionItems(prisma, userId, now).catch((e) => {
+      console.error("GET /api/teacher/summary action items failed:", e);
+      return null;
+    });
+
     res.json({
       nextTeach: nextTeachShaped,
       upcomingTeachCount,
       taughtCount,
       timezone: user?.timezone || null,
+      actionItems,
     });
   } catch (e) {
     console.error("GET /api/teacher/summary failed:", e);
