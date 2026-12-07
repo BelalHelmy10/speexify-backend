@@ -1,0 +1,451 @@
+{
+  "id": "general-b1-2-11",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 11",
+  "title": "Hosting Friends from Abroad",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-11-lesson",
+    "resource-speexify-general-b1-2-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "pick someone up · jet-lagged",
+      "example": "I'll pick you up at the airport. She was jet-lagged for two days."
+    },
+    {
+      "term": "a spare room · show someone around",
+      "example": "You can sleep in the spare room. I'll show you around the old town."
+    },
+    {
+      "term": "see the sights · a local speciality",
+      "example": "We saw the sights on Saturday. Fish soup is the local speciality."
+    },
+    {
+      "term": "go out of your way · hospitality",
+      "example": "They went out of their way for us. Thank you for your hospitality!"
+    },
+    {
+      "term": "It is said / believed / thought / known that + clause",
+      "example": "It is believed that pirates hid gold here."
+    },
+    {
+      "term": "is said / thought + to + verb · are known to be",
+      "example": "The lighthouse is said to be the oldest on the coast."
+    },
+    {
+      "term": "is thought + to have + past participle · isn't thought to…",
+      "example": "He is thought to have left. The water isn't thought to be safe."
+    },
+    {
+      "term": "How was the journey? · You must be exhausted! · Help yourself to… · Shout if you need anything.",
+      "example": "Help yourself to anything in the fridge."
+    },
+    {
+      "term": "You can't leave without + -ing · Apparently,… · Watch out for… · Shall we get a taxi?",
+      "example": "You can't leave without trying the grilled fish."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Hosting words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a local speciality"
+        },
+        {
+          "key": "b",
+          "label": "a spare room"
+        },
+        {
+          "key": "c",
+          "label": "jet-lagged"
+        },
+        {
+          "key": "d",
+          "label": "pick someone up"
+        },
+        {
+          "key": "e",
+          "label": "see the sights"
+        },
+        {
+          "key": "f",
+          "label": "show someone around"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "After a 12-hour flight, I can't stop yawning.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I'll meet you at arrivals with the car.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "There's an extra bed for guests.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Every visitor should try our fish soup.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Come with me. I'll take you to the old town.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The lighthouse, the castle and the market.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Said, thought, believed",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with be, have, is, it, that or to.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ is said that the market is the oldest in Europe.",
+          "answers": [
+            [
+              "It"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "It is believed ___ pirates hid gold in the caves.",
+          "answers": [
+            [
+              "that"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The castle is said to ___ haunted.",
+          "answers": [
+            [
+              "be"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The lighthouse is thought ___ have stood here for 300 years.",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The dish is believed to ___ come from Spain.",
+          "answers": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The café ___ known to have the best coffee in town.",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "People say the castle is haunted. (The castle is said…)",
+          "answer": [
+            "The castle is said to be haunted."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "People believe the soup is 300 years old. (It is believed…)",
+          "answer": [
+            "It is believed that the soup is 300 years old.",
+            "It is believed the soup is 300 years old.",
+            "It is believed that the soup is three hundred years old."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "People think the Romans built the bridge. (The Romans are thought…)",
+          "answer": [
+            "The Romans are thought to have built the bridge."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Everyone knows the market is very busy on Saturdays. (The market is known…)",
+          "answer": [
+            "The market is known to be very busy on Saturdays.",
+            "The market is known to be very busy on Saturday."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "People say the café has the best cakes in town. (It is said…)",
+          "answer": [
+            "It is said that the café has the best cakes in town.",
+            "It is said the café has the best cakes in town.",
+            "It is said that the cafe has the best cakes in town.",
+            "It is said the cafe has the best cakes in town."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "People think the old tower was a prison. (The old tower is thought…)",
+          "answer": [
+            "The old tower is thought to have been a prison."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Welcome!",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with exhausted, help, journey, leave, need or show.",
+      "type": "gaps",
+      "bank": [
+        "exhausted",
+        "help",
+        "journey",
+        "leave",
+        "need",
+        "show"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "How was the ___?",
+          "answers": [
+            [
+              "journey"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "You must be ___!",
+          "answers": [
+            [
+              "exhausted"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Shout if you ___ anything.",
+          "answers": [
+            [
+              "need"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Please ___ yourself to anything in the fridge.",
+          "answers": [
+            [
+              "help"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You can't ___ without trying the fish soup.",
+          "answers": [
+            [
+              "leave"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Tomorrow, I'll ___ you around the old town.",
+          "answers": [
+            [
+              "show"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The castle is said be haunted.",
+          "answer": [
+            "The castle is said to be haunted.",
+            "It is said that the castle is haunted."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It is believed what the bridge is very old.",
+          "answer": [
+            "It is believed that the bridge is very old.",
+            "It is believed the bridge is very old."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The pirates are thought to have hide gold in the caves.",
+          "answer": [
+            "The pirates are thought to have hidden gold in the caves."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Help yourself anything in the fridge.",
+          "answer": [
+            "Help yourself to anything in the fridge."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "You can't leave without try the soup.",
+          "answer": [
+            "You can't leave without trying the soup."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'll pick up you at the airport.",
+          "answer": [
+            "I'll pick you up at the airport.",
+            "I'll pick you up from the airport."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "An email to your guest",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "A friend from abroad is coming to stay with you next week. Write an email to welcome them and tell them about your plans (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Welcome",
+          "hint": "Hi…! I can't wait to see you. I'll pick you up…"
+        },
+        {
+          "id": "p2",
+          "label": "Your room",
+          "hint": "The spare room is ready. Help yourself to…"
+        },
+        {
+          "id": "p3",
+          "label": "Places",
+          "hint": "I'll show you around… It's said to be…"
+        },
+        {
+          "id": "p4",
+          "label": "Tips",
+          "hint": "Bring… · Watch out for… · You can't leave without…"
+        }
+      ],
+      "checklist": [
+        "It is said that… or is said to be…",
+        "Help yourself to…",
+        "You can't leave without + -ing",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Show me your town",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: a friend from abroad is visiting your town for a weekend. Where will you take them, and why?",
+        "Write three sentences about places in your town: … is said to be… · It is thought that… · Apparently,…",
+        "Find a travel guide page about your town in English and note two useful phrases.",
+        "Write a short welcome note for a guest's room: Help yourself to… · Shout if…"
+      ],
+      "checklist": [],
+      "reflection": "What will you say first when a friend from abroad arrives?"
+    }
+  ],
+  "minutes": 51
+}
