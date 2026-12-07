@@ -1,0 +1,452 @@
+{
+  "id": "general-b2-1-02",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 02",
+  "title": "Persuasion in Everyday Life",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-02-lesson",
+    "resource-speexify-general-b2-1-02-homework"
+  ],
+  "vocab": [
+    {
+      "term": "talk someone into · talk someone out of",
+      "example": "She talked me into joining the gym. He talked me out of quitting."
+    },
+    {
+      "term": "a claim · a slogan",
+      "example": "The advert makes some big claims. Their slogan is “Just glow!”"
+    },
+    {
+      "term": "an advertising campaign · fall for",
+      "example": "The campaign was everywhere. I fell for the “50% off” sign."
+    },
+    {
+      "term": "a hard sell · win someone over",
+      "example": "I hate the hard sell in that shop. Her smile won everyone over."
+    },
+    {
+      "term": "What + clause + is / was…",
+      "example": "What I need is a break. What surprised me was the price."
+    },
+    {
+      "term": "The best thing is… · It was … who / that…",
+      "example": "The best thing is the price. It was Sam who told me."
+    },
+    {
+      "term": "It's X that…, not Y (stress the focus)",
+      "example": "It's the price that matters, not the brand."
+    },
+    {
+      "term": "Have you ever thought about…? · The best thing about it is… · What have you got to lose? · Trust me, you'll love it.",
+      "example": "Trust me, you'll love it. What have you got to lose?"
+    },
+    {
+      "term": "You've talked me into it. · I'm not convinced. · It's not for me. · Let me sleep on it.",
+      "example": "I'm not convinced. Let me sleep on it."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Persuasion words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a claim"
+        },
+        {
+          "key": "b",
+          "label": "a hard sell"
+        },
+        {
+          "key": "c",
+          "label": "a slogan"
+        },
+        {
+          "key": "d",
+          "label": "an advertising campaign"
+        },
+        {
+          "key": "e",
+          "label": "talk someone out of it"
+        },
+        {
+          "key": "f",
+          "label": "win someone over"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "“Just glow!” Three words people remember.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The same advert on TV, online and on posters for a month.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "“Scientifically proven to work!” Is it true?",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The salesman didn't stop talking until I bought it.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Ali wanted to quit, but I persuaded him not to.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Rosa didn't like my idea at first. Now she loves it.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "What or it?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with what, it, is, was, who or that.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ I love about this city is the food.",
+          "answers": [
+            [
+              "What"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ was my brother who found the flat.",
+          "answers": [
+            [
+              "It"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "What I need ___ a long holiday.",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "What surprised me ___ the price.",
+          "answers": [
+            [
+              "was"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "It was Lena ___ talked me into it.",
+          "answers": [
+            [
+              "who",
+              "that"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "It's the slogan ___ people remember, not the product.",
+          "answers": [
+            [
+              "that",
+              "which"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Make it stronger",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I want a quiet weekend. (What…)",
+          "answer": [
+            "What I want is a quiet weekend."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The ending surprised me. (What…)",
+          "answer": [
+            "What surprised me was the ending."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "My dad taught me to cook. (It was…)",
+          "answer": [
+            "It was my dad who taught me to cook.",
+            "It was my dad that taught me to cook."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The early start puts me off. (It's…)",
+          "answer": [
+            "It's the early start that puts me off.",
+            "It's the early start which puts me off."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I like the people most. (What I like most…)",
+          "answer": [
+            "What I like most is the people.",
+            "What I like most are the people."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The price worries me, not the quality. (It's…)",
+          "answer": [
+            "It's the price that worries me, not the quality.",
+            "It's the price which worries me, not the quality.",
+            "It's the price that worries me not the quality."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Trust me!",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with convinced, into, lose, sleep, thought or trust.",
+      "type": "gaps",
+      "bank": [
+        "convinced",
+        "into",
+        "lose",
+        "sleep",
+        "thought",
+        "trust"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Have you ever ___ about learning to dance?",
+          "answers": [
+            [
+              "thought"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ me, you'll love it.",
+          "answers": [
+            [
+              "Trust"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Come on, what have you got to ___?",
+          "answers": [
+            [
+              "lose"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'm not ___. It sounds expensive.",
+          "answers": [
+            [
+              "convinced"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "OK, you've talked me ___ it!",
+          "answers": [
+            [
+              "into"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Let me ___ on it. I'll tell you tomorrow.",
+          "answers": [
+            [
+              "sleep"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "What I need it is more time.",
+          "answer": [
+            "What I need is more time."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It was my sister which talked me into it.",
+          "answer": [
+            "It was my sister who talked me into it.",
+            "It was my sister that talked me into it."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "What surprised me were the price.",
+          "answer": [
+            "What surprised me was the price."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I fell to the slogan completely.",
+          "answer": [
+            "I fell for the slogan completely.",
+            "I completely fell for the slogan."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "She talked me out to buying it.",
+          "answer": [
+            "She talked me out of buying it."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "What have you got for lose?",
+          "answer": [
+            "What have you got to lose?",
+            "What do you have to lose?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Talk a friend into it",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write a message to persuade a friend to join you for something: a class, a trip or an event. Answer their worry (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Hook",
+          "hint": "Have you ever thought about…?"
+        },
+        {
+          "id": "p2",
+          "label": "The best thing",
+          "hint": "What I love about it is…"
+        },
+        {
+          "id": "p3",
+          "label": "Their worry",
+          "hint": "I know it's … that worries you, but…"
+        },
+        {
+          "id": "p4",
+          "label": "Push",
+          "hint": "What have you got to lose? Trust me,…"
+        }
+      ],
+      "checklist": [
+        "What… is / was",
+        "It's / It was … that / who",
+        "two persuading phrases",
+        "a reply to their worry"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Make your pitch",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: persuade your trainer to try something you love. Use two cleft sentences.",
+        "Find an advert in English. Write down its slogan and its main claim. Is it misleading?",
+        "Next time someone tries to persuade you, notice the technique they use.",
+        "Say three cleft sentences with strong stress on the focus: What I NEED is…"
+      ],
+      "checklist": [],
+      "reflection": "What is the most persuasive thing you can say about learning English?"
+    }
+  ],
+  "minutes": 54
+}
