@@ -159,7 +159,7 @@ test("teacher sees assign defaults: suggested homework, learners and a due date"
     assert.equal(res.body.suggestedReason, "class");
     assert.deepEqual(res.body.learners, [{ id: 10, name: "Nour", band: null, doneTemplateIds: [], nextTemplateId: null }]);
     assert.ok(new Date(res.body.defaultDueAt) > new Date());
-    assert.equal(res.body.templates.length, 91);
+    assert.equal(res.body.templates.length, 92);
 
     const outsider = await request(t.app).get("/sessions/42/homework").set(t.as(21));
     assert.equal(outsider.statusCode, 403);

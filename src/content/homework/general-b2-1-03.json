@@ -1,0 +1,466 @@
+{
+  "id": "general-b2-1-03",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 03",
+  "title": "Making Up After an Argument",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-03-lesson",
+    "resource-speexify-general-b2-1-03-homework"
+  ],
+  "vocab": [
+    {
+      "term": "make up (with someone) · patch things up",
+      "example": "We made up the next day. They patched things up over coffee."
+    },
+    {
+      "term": "hold a grudge · swallow your pride",
+      "example": "Don't hold a grudge. I swallowed my pride and called first."
+    },
+    {
+      "term": "take something the wrong way · in the heat of the moment",
+      "example": "Don't take this the wrong way, but… I said it in the heat of the moment."
+    },
+    {
+      "term": "overreact · the silent treatment",
+      "example": "Sorry, I overreacted. They gave me the silent treatment."
+    },
+    {
+      "term": "call it a day · pull someone's leg · on the fence",
+      "example": "At eighteen, I decided to call it a day. I thought my tutor was pulling my leg."
+    },
+    {
+      "term": "a blessing in disguise · miss the boat · back to the drawing board · the grass is always greener",
+      "example": "Losing that job was a blessing in disguise. I applied too late and missed the boat."
+    },
+    {
+      "term": "I wish I'd… · If only I'd… · I wish I knew / could…",
+      "example": "I wish I hadn't said that. If only I'd stayed calm. I wish I could take it back."
+    },
+    {
+      "term": "I wish you'd / wouldn't…",
+      "example": "I wish you'd listen. I wish you wouldn't shout."
+    },
+    {
+      "term": "I was out of order. · I know I upset you when… · How can I make it up to you?",
+      "example": "I was out of order, and I'm really sorry."
+    },
+    {
+      "term": "Thanks for saying that. · Let's put it behind us. · I overreacted too. · I need a bit of time.",
+      "example": "Thanks for saying that. Let's put it behind us."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Making-up words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "hold a grudge"
+        },
+        {
+          "key": "b",
+          "label": "in the heat of the moment"
+        },
+        {
+          "key": "c",
+          "label": "make up"
+        },
+        {
+          "key": "d",
+          "label": "overreact"
+        },
+        {
+          "key": "e",
+          "label": "swallow your pride"
+        },
+        {
+          "key": "f",
+          "label": "the silent treatment"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Kai didn't say a word to me for two days.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Ten years later, Rosa is still angry about it.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It was hard, but I called first and said sorry.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I was so angry that I said it without thinking.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We had a fight, but we're friends again now.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Mo shouted because I was two minutes late.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Wish or if only?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the correct form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I wish I ___ (not say) that.",
+          "answers": [
+            [
+              "hadn't said"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "If only I ___ (listen) to you!",
+          "answers": [
+            [
+              "had listened",
+              "'d listened"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I wish you ___ (not interrupt) me all the time.",
+          "answers": [
+            [
+              "wouldn't interrupt"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I wish I ___ (can) take it back.",
+          "answers": [
+            [
+              "could"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I wish I ___ (know) what to say right now.",
+          "answers": [
+            [
+              "knew"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I wish my brother ___ (call) me more often.",
+          "answers": [
+            [
+              "would call",
+              "'d call"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Make it a wish",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I didn't apologise. (I wish…)",
+          "answer": [
+            "I wish I'd apologised.",
+            "I wish I had apologised.",
+            "I wish I'd apologized.",
+            "I wish I had apologized."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "You never tell me when something's wrong. (I wish you…)",
+          "answer": [
+            "I wish you'd tell me when something's wrong.",
+            "I wish you would tell me when something's wrong.",
+            "I wish you'd tell me when something is wrong.",
+            "I wish you would tell me when something is wrong."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I lost my temper. (If only…)",
+          "answer": [
+            "If only I hadn't lost my temper.",
+            "If only I had not lost my temper."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I can't forget what you said. (I wish…)",
+          "answer": [
+            "I wish I could forget what you said."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I'm so stubborn. (I wish…)",
+          "answer": [
+            "I wish I wasn't so stubborn.",
+            "I wish I weren't so stubborn.",
+            "I wish I was not so stubborn.",
+            "I wish I were not so stubborn."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I missed the chance to study abroad. (I wish…)",
+          "answer": [
+            "I wish I hadn't missed the chance to study abroad.",
+            "I wish I had not missed the chance to study abroad.",
+            "I wish I'd studied abroad.",
+            "I wish I had studied abroad."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Say it properly",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with behind, make, order, overreacted, saying or time.",
+      "type": "gaps",
+      "bank": [
+        "behind",
+        "make",
+        "order",
+        "overreacted",
+        "saying",
+        "time"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I was out of ___. I'm really sorry.",
+          "answers": [
+            [
+              "order"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "How can I ___ it up to you?",
+          "answers": [
+            [
+              "make"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Thanks for ___ that. It means a lot.",
+          "answers": [
+            [
+              "saying"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Let's put it ___ us.",
+          "answers": [
+            [
+              "behind"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I ___ too. We were both tired.",
+          "answers": [
+            [
+              "overreacted"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I need a bit of ___. Can we talk tomorrow?",
+          "answers": [
+            [
+              "time"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I wish I didn't say that yesterday.",
+          "answer": [
+            "I wish I hadn't said that yesterday.",
+            "I wish I had not said that yesterday."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "If only I listened to you last week.",
+          "answer": [
+            "If only I'd listened to you last week.",
+            "If only I had listened to you last week."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I wish I would be more patient.",
+          "answer": [
+            "I wish I were more patient.",
+            "I wish I was more patient.",
+            "I wish I could be more patient."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Sam is still holding a grudge to me.",
+          "answer": [
+            "Sam is still holding a grudge against me.",
+            "Sam's still holding a grudge against me."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Let's put it behind of us.",
+          "answer": [
+            "Let's put it behind us."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I took it the wrong side.",
+          "answer": [
+            "I took it the wrong way."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "The message I wish I'd sent",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write a message to make up with a friend after an argument. Say sorry properly and suggest a way to repair things (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Open",
+          "hint": "Can we talk? I was out of order…"
+        },
+        {
+          "id": "p2",
+          "label": "Name it",
+          "hint": "I know I upset you when…"
+        },
+        {
+          "id": "p3",
+          "label": "Regret",
+          "hint": "I wish I hadn't… · If only I'd…"
+        },
+        {
+          "id": "p4",
+          "label": "Repair",
+          "hint": "How can I make it up to you?"
+        }
+      ],
+      "checklist": [
+        "wish + past perfect",
+        "If only…",
+        "two phrases for saying sorry",
+        "no but in your apology"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Missed chances",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: tell your trainer about a missed chance. What do you wish you'd done?",
+        "Use three idioms from the lesson, said as one chunk: missed the boat, on the fence…",
+        "Say four wishes: two about the past, one about now, one about someone else (would).",
+        "Next time you say sorry, try: I was out of order. How can I make it up to you?"
+      ],
+      "checklist": [],
+      "reflection": "What's the best apology you've ever heard, and why did it work?"
+    }
+  ],
+  "minutes": 54
+}
