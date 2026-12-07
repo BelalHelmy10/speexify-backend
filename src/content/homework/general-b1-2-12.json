@@ -1,0 +1,452 @@
+{
+  "id": "general-b1-2-12",
+  "version": 1,
+  "topic": "Speexify General · B1.2 · Unit 12",
+  "title": "Organise a Group Event",
+  "level": "B1",
+  "resourceIds": [
+    "resource-speexify-general-b1-2-12-lesson",
+    "resource-speexify-general-b1-2-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a venue · a guest list",
+      "example": "We booked a venue by the river. Is Sara on the guest list?"
+    },
+    {
+      "term": "go over budget · catering",
+      "example": "We went over budget on the food. The café is doing the catering."
+    },
+    {
+      "term": "delegate · chip in",
+      "example": "Good organisers delegate. Let's all chip in for a present."
+    },
+    {
+      "term": "a head count · sort out",
+      "example": "What's the head count for Friday? Karim will sort out the music."
+    },
+    {
+      "term": "get + person + to + verb · have + person + verb",
+      "example": "I'll get Omar to call them. We'll have the café bring it."
+    },
+    {
+      "term": "have / get + thing + past participle (review)",
+      "example": "We're having a cake made."
+    },
+    {
+      "term": "myself · ourselves · by myself · each other",
+      "example": "We made the cake ourselves. I can't do it by myself."
+    },
+    {
+      "term": "Shall we start with…? · Can you take care of…? · Leave it to me. · Where are we with…?",
+      "example": "Can you take care of the invitations?"
+    },
+    {
+      "term": "To begin with,… · Moving on to… · As a final point,… · Just to recap,…",
+      "example": "Just to recap: the venue, the food and the music are done."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Event words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a guest list"
+        },
+        {
+          "key": "b",
+          "label": "a head count"
+        },
+        {
+          "key": "c",
+          "label": "a venue"
+        },
+        {
+          "key": "d",
+          "label": "catering"
+        },
+        {
+          "key": "e",
+          "label": "chip in"
+        },
+        {
+          "key": "f",
+          "label": "delegate"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The rooftop café, from 7 till 11.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Everyone gives £10 for the present.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Dina's family, the team and two old friends.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Sandwiches, salads and drinks for forty.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "So far, 32 people are coming.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Omar, the music. Sara, the cake. Leo, the photos.",
+          "answer": [
+            "f"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Get, have or ourselves?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with get, have, to, ourselves, myself or each other.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'll ___ Omar to book the venue.",
+          "answers": [
+            [
+              "get"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We'll ___ the café bring the food at six.",
+          "answers": [
+            [
+              "have"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Can you get Sara ___ send the invitations?",
+          "answers": [
+            [
+              "to"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We decorated the room ___. Nobody helped us.",
+          "answers": [
+            [
+              "ourselves"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I can't carry all these chairs by ___.",
+          "answers": [
+            [
+              "myself"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Hana and Karim help ___ a lot at work.",
+          "answers": [
+            [
+              "each other"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'll ask Leo to take the photos. (I'll get…)",
+          "answer": [
+            "I'll get Leo to take the photos."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The café will bring the cake. I'll arrange it. (I'll have the café…)",
+          "answer": [
+            "I'll have the café bring the cake.",
+            "I'll have the cafe bring the cake."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "A baker is making a cake for us. (We're having a cake…)",
+          "answer": [
+            "We're having a cake made.",
+            "We're having a cake made for us.",
+            "We're having a cake made by a baker."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Nobody helped us with the decorations. (We did the decorations…)",
+          "answer": [
+            "We did the decorations ourselves.",
+            "We did the decorations by ourselves.",
+            "We did the decorations on our own."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "She organised the party alone. (She organised the party by…)",
+          "answer": [
+            "She organised the party by herself.",
+            "She organized the party by herself."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I'll ask the hotel to send us the bill. (I'll have…)",
+          "answer": [
+            "I'll have the hotel send us the bill."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Shall we start?",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with care, leave, moving, point, recap or start.",
+      "type": "gaps",
+      "bank": [
+        "care",
+        "leave",
+        "moving",
+        "point",
+        "recap",
+        "start"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Shall we ___ with the venue?",
+          "answers": [
+            [
+              "start"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Can you take ___ of the music?",
+          "answers": [
+            [
+              "care"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I can do that. Just ___ it to me.",
+          "answers": [
+            [
+              "leave"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "And now, ___ on to the food…",
+          "answers": [
+            [
+              "moving"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "As a final ___, please keep it a secret.",
+          "answers": [
+            [
+              "point"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Just to ___: the venue, the food and the music are all done.",
+          "answers": [
+            [
+              "recap"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'll get Karim sort out the music.",
+          "answer": [
+            "I'll get Karim to sort out the music.",
+            "I'll get Karim to sort the music out."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "We'll have the café to bring the food.",
+          "answer": [
+            "We'll have the café bring the food.",
+            "We'll have the cafe bring the food.",
+            "We'll get the café to bring the food.",
+            "We'll get the cafe to bring the food."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We're having a cake make.",
+          "answer": [
+            "We're having a cake made."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "We decorated the room ourself.",
+          "answer": [
+            "We decorated the room ourselves."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Can you take care the invitations?",
+          "answer": [
+            "Can you take care of the invitations?"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Let's all chip on for a present.",
+          "answer": [
+            "Let's all chip in for a present."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A message to the group",
+      "skill": "Writing",
+      "minutes": 12,
+      "instructions": "Write a message to your group about an event you're organising: what's planned, who's doing what, and what you need from them (80–120 words).",
+      "type": "writing",
+      "minWords": 80,
+      "maxWords": 120,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The event",
+          "hint": "Hi everyone! We're having a … on …"
+        },
+        {
+          "id": "p2",
+          "label": "What's done",
+          "hint": "I've booked… · We're having … made."
+        },
+        {
+          "id": "p3",
+          "label": "Who's doing what",
+          "hint": "I'll get … to … · Can you take care of…?"
+        },
+        {
+          "id": "p4",
+          "label": "What I need",
+          "hint": "Can everyone chip in…? · Please let me know by…"
+        }
+      ],
+      "checklist": [
+        "get … to or have … + verb",
+        "myself or ourselves",
+        "a phrase for giving jobs",
+        "two words from the lesson"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Brief the group",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 90 seconds: brief your group on an event you're planning, with four signposts.",
+        "Write three jobs for an event and who you'll get to do them: I'll get … to…",
+        "Look back at B1.2: choose the three structures you use most now and write one example of each.",
+        "Plan a real get-together with friends or family in English: the venue, the guest list and the jobs."
+      ],
+      "checklist": [],
+      "reflection": "What is the first job you'll delegate the next time you plan an event?"
+    }
+  ],
+  "minutes": 51
+}
