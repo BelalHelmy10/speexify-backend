@@ -1,0 +1,461 @@
+{
+  "id": "general-b2-1-11",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 11",
+  "title": "Living Between Two Cultures",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-11-lesson",
+    "resource-speexify-general-b2-1-11-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a generation gap · pass something down",
+      "example": "There's a big generation gap in our family. My grandmother passed her recipes down to me."
+    },
+    {
+      "term": "keep a tradition alive · be under threat",
+      "example": "We keep the tradition alive with a big lunch. Small local markets are under threat."
+    },
+    {
+      "term": "adapt to · stand out",
+      "example": "It took me a year to adapt to life in Canada. At school, I hated standing out."
+    },
+    {
+      "term": "fit in · second-generation",
+      "example": "He fitted in quickly at his new job. She's a second-generation Australian."
+    },
+    {
+      "term": "adjectives as nouns: the young · the elderly · the rich · the poor · the homeless · the unemployed",
+      "example": "The elderly need more support. I helped an elderly man with his bags."
+    },
+    {
+      "term": "nationalities: the British · the French · the Japanese · the Swiss · the Egyptians",
+      "example": "The British drive on the left."
+    },
+    {
+      "term": "while · whereas · whilst",
+      "example": "I'm shy, whereas my sister isn't. I called while you were out."
+    },
+    {
+      "term": "Nowadays…, whereas in the past… · They would… · We still have…, but it's… · These days, it seems like…",
+      "example": "We still have the market, but it's much smaller."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Culture words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a generation gap"
+        },
+        {
+          "key": "b",
+          "label": "fit in"
+        },
+        {
+          "key": "c",
+          "label": "pass down"
+        },
+        {
+          "key": "d",
+          "label": "second-generation"
+        },
+        {
+          "key": "e",
+          "label": "stand out"
+        },
+        {
+          "key": "f",
+          "label": "under threat"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Everyone wore black, and I wore bright orange.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "My parents moved here before I was born.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The last bakery in the village may close.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Grandad gave me his watch, and I'll give it to my son.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My grandparents and I disagree about almost everything.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "After a month, I felt at home with my new team.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "The young, the elderly",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with the and the word in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ often feel lonely at Christmas. (elderly)",
+          "answers": [
+            [
+              "The elderly"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The government should do more for ___. (poor)",
+          "answers": [
+            [
+              "the poor"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ drive on the left. (British)",
+          "answers": [
+            [
+              "The British"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "There's a shelter for ___ near the station. (homeless)",
+          "answers": [
+            [
+              "the homeless"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ usually learn new languages quickly. (young)",
+          "answers": [
+            [
+              "The young"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Life is getting harder for ___. (unemployed)",
+          "answers": [
+            [
+              "the unemployed"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "While, whereas or however?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with while, whereas or however. Sometimes two answers are possible.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "My parents grew up in a village, ___ I grew up in a big city.",
+          "answers": [
+            [
+              "whereas",
+              "while",
+              "whilst"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I learned to cook ___ I was living with my grandmother.",
+          "answers": [
+            [
+              "while",
+              "whilst"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Mum loves the old songs. My brother, ___, can't stand them.",
+          "answers": [
+            [
+              "however"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ my sister enjoys family parties, I find them tiring.",
+          "answers": [
+            [
+              "While",
+              "Whereas",
+              "whilst"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "My phone rang ___ we were having dinner.",
+          "answers": [
+            [
+              "while",
+              "whilst"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The festival used to last a week. ___, now it's only a weekend.",
+          "answers": [
+            [
+              "However"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Then and now",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with appears, nowadays, still, than, used or would.",
+      "type": "gaps",
+      "bank": [
+        "appears",
+        "nowadays",
+        "still",
+        "than",
+        "used",
+        "would"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___, most people do their shopping in supermarkets.",
+          "answers": [
+            [
+              "Nowadays"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "My grandparents ___ to grow their own vegetables.",
+          "answers": [
+            [
+              "used"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "They ___ get up at five every morning.",
+          "answers": [
+            [
+              "would"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "We ___ have the village festival, but it's smaller.",
+          "answers": [
+            [
+              "still"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "These days, it ___ that nobody has time to cook.",
+          "answers": [
+            [
+              "appears"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Our lifestyle is much busier ___ in the past.",
+          "answers": [
+            [
+              "than"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The old needs more support.",
+          "answer": [
+            "The old need more support."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The elderlies in my village meet every morning.",
+          "answer": [
+            "The elderly in my village meet every morning."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Whereas I was at university, I lived with my aunt.",
+          "answer": [
+            "While I was at university, I lived with my aunt.",
+            "Whilst I was at university, I lived with my aunt."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Nowadays, it seems like nobody have time to cook.",
+          "answer": [
+            "Nowadays, it seems like nobody has time to cook."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We still have the market, but it's more small.",
+          "answer": [
+            "We still have the market, but it's smaller.",
+            "We still have the market, but it is smaller."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "My grandmother keeps alive the tradition.",
+          "answer": [
+            "My grandmother keeps the tradition alive."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A tradition in my family",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write about a tradition in your family or culture. How was it in the past, how is it now, and will it survive (100–150 words)?",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Then",
+          "hint": "Traditionally, … · People would…"
+        },
+        {
+          "id": "p2",
+          "label": "Now",
+          "hint": "Nowadays…, whereas in the past…"
+        },
+        {
+          "id": "p3",
+          "label": "What's left",
+          "hint": "We still have…, but it's…"
+        },
+        {
+          "id": "p4",
+          "label": "My view",
+          "hint": "These days, it seems like… · I'd say…"
+        }
+      ],
+      "checklist": [
+        "two adjectives as nouns (the young, the elderly…)",
+        "while or whereas",
+        "We still have…, but it's…",
+        "two culture words (a generation gap, keep … alive…)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "My family's story",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 60 seconds comparing your life with your grandparents' life. Use whereas and would.",
+        "Talk for one minute about a tradition in your country that is under threat.",
+        "Say three things about the young and three about the elderly where you live.",
+        "Ask an older relative how life was when they were young. Tell your trainer one surprise."
+      ],
+      "checklist": [],
+      "reflection": "Which tradition in your family would you most like to keep alive?"
+    }
+  ],
+  "minutes": 52
+}
