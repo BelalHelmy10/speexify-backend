@@ -8,6 +8,9 @@
 //   day's rate. The hold only stops it going into a payout.
 // • The hold lifts by itself once both steps are done. An admin can also
 //   release it by hand (for example, the learner stopped coming).
+// • When every learner was absent (marked from the after-class card or the
+//   session page), there is nothing to give feedback or homework on: the
+//   trainer is paid for the session and nothing is held.
 
 import { taughtLearnerIds } from "./placementReportAccess.js";
 
@@ -47,6 +50,11 @@ export function homeworkDone(session) {
   return taughtLearnerIds(session).every((id) => given.has(id));
 }
 
+/** Every learner missed the session, so no feedback or homework is due. */
+export function everyoneAbsent(session) {
+  return taughtLearnerIds(session).length === 0;
+}
+
 /** Does the hold rule apply to this session at all? */
 export function holdApplies(session) {
   return Boolean(session?.completedAt) && new Date(session.completedAt) >= PAY_HOLD_FROM;
@@ -59,6 +67,7 @@ export function holdApplies(session) {
 export function holdMissing(session, earning = null) {
   if (!holdApplies(session)) return [];
   if (earning && (earning.status !== "PENDING" || earning.holdReleasedAt)) return [];
+  if (everyoneAbsent(session)) return [];
   const missing = [];
   if (!hasTeacherFeedback(session)) missing.push("feedback");
   if (!homeworkDone(session)) missing.push("homework");

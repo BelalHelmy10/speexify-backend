@@ -641,12 +641,21 @@ export async function getTeacherEarningsSummary(
     else bucket.pendingMinor += entry.amountMinor;
   }
 
+  const pendingMinor = (pending._sum.amountMinor || 0) + (pendingAdjustments._sum.amountMinor || 0);
+  const pendingCount = pending._count._all + pendingAdjustments._count._all;
+  const { heldMinor, heldCount } = heldTotals(held);
+
   return {
     currencyCode: TEACHER_EARNINGS_CURRENCY,
-    pendingMinor: (pending._sum.amountMinor || 0) + (pendingAdjustments._sum.amountMinor || 0),
-    pendingCount: pending._count._all + pendingAdjustments._count._all,
+    pendingMinor,
+    pendingCount,
     // Part of pending: sessions waiting for the trainer's feedback or homework.
-    ...heldTotals(held),
+    heldMinor,
+    heldCount,
+    // The rest of pending: released and ready for the next payout. This is
+    // the trainer's "Awaiting payout" figure.
+    readyMinor: pendingMinor - heldMinor,
+    readyCount: pendingCount - heldCount,
     paidMinor: (paid._sum.amountMinor || 0) + (paidAdjustments._sum.amountMinor || 0),
     paidCount: paid._count._all + paidAdjustments._count._all,
     recentPayouts,

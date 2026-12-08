@@ -163,3 +163,25 @@ test("cards come newest first and homework to review keeps learner names", async
   assert.equal(items.homeworkToReview.count, 1);
   assert.deepEqual(items.homeworkToReview.items[0].learner, { id: 2, name: "nour@x.test" });
 });
+
+test("a session where every learner was absent leaves the stack; a partly absent group lists who was absent", async () => {
+  const db = fakeDb({
+    sessions: [
+      session({ id: 1, participants: [{ userId: 1, status: "no_show", user: omar }] }),
+      session({
+        id: 2,
+        type: "GROUP",
+        userId: null,
+        user: null,
+        participants: [
+          { userId: 1, status: "no_show", user: omar },
+          { userId: 2, status: "attended", user: nour },
+        ],
+      }),
+    ],
+  });
+  const { afterClass } = await teacherActionItems(db, 20, NOW);
+  assert.deepEqual(afterClass.items.map((c) => c.id), [2]);
+  assert.deepEqual(afterClass.items[0].learners, [{ id: 2, name: "nour@x.test" }]);
+  assert.deepEqual(afterClass.items[0].absent, [{ id: 1, name: "Omar" }]);
+});

@@ -11,7 +11,9 @@
 //
 // Coaches change only the reports they wrote. They can read other staff's
 // published reports for the same learner, but not their drafts.
-const ABSENT = new Set(["canceled", "no_show", "excused"]);
+/** Participant statuses that mean the learner wasn't in the lesson. */
+export const ABSENT_STATUSES = ["canceled", "no_show", "excused"];
+const ABSENT = new Set(ABSENT_STATUSES);
 
 export const isStaff = (user) => user?.role === "admin" || user?.role === "teacher";
 

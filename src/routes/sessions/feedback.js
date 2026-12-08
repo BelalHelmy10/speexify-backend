@@ -10,6 +10,7 @@ import {
 } from "./_shared.js";
 import { z } from "zod";
 import { validateRequest } from "../../middleware/validateRequest.js";
+import { feedbackHasContent } from "../../services/feedbackContent.js";
 
 const router = Router();
 
@@ -137,6 +138,14 @@ router.post(
         }
 
         const { messageToLearner, commentsOnSession, futureSteps } = req.body;
+
+        // Publishing sends this to the learner and counts toward releasing the
+        // trainer's pay, so it can't be empty.
+        if (!feedbackHasContent({ messageToLearner, commentsOnSession, futureSteps })) {
+            return res
+                .status(400)
+                .json({ error: "Write some feedback before publishing it." });
+        }
 
         // Check if feedback already exists (to know if this is new or update)
         const existingFeedback = await prisma.sessionFeedback.findUnique({

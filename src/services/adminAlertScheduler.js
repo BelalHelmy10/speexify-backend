@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import os from "node:os";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
-import { noTeacherFeedback } from "./teacherActionItems.js";
+import { feedbackStillDue } from "./teacherActionItems.js";
 import {
   acquireDistributedLock,
   releaseDistributedLock,
@@ -97,7 +97,7 @@ async function alertSessionAttention({ db, now, deliver }) {
       where: {
         status: "completed",
         type: { not: "TRAINING" },
-        ...noTeacherFeedback,
+        ...feedbackStillDue,
         completedAt: { gte: missingFeedbackAfter, lte: missingFeedbackBefore },
       },
       orderBy: { completedAt: "asc" },

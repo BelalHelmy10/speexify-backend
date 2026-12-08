@@ -27,6 +27,21 @@ test("pay is held until feedback and homework are both done", () => {
   assert.deepEqual(holdMissing(session({ teacherFeedbackComments: "ok", homeworkSkippedAt: after })), []);
 });
 
+test("nothing is held when every learner was absent; one absent learner needs no homework", () => {
+  const absent = { participants: [{ userId: 1, status: "no_show" }] };
+  assert.deepEqual(holdMissing(session(absent)), []);
+  assert.deepEqual(holdMissing(session({ participants: [{ userId: 1, status: "excused" }] })), []);
+  const group = session({
+    userId: null,
+    participants: [
+      { userId: 1, status: "no_show" },
+      { userId: 2, status: "attended" },
+    ],
+  });
+  assert.deepEqual(holdMissing(group), ["feedback", "homework"]);
+  assert.deepEqual(holdMissing({ ...group, feedback: { id: 1 }, homeworkAssignments: [{ learnerId: 2 }] }), []);
+});
+
 test("sessions completed before the rule started are never held", () => {
   assert.deepEqual(holdMissing(session({ completedAt: before })), []);
   assert.deepEqual(holdMissing(session({ completedAt: null })), []);

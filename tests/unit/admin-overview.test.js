@@ -20,6 +20,7 @@ function fakeDb(counts = {}) {
     freeSessionRequest: model("freeSessionRequest"),
     order: model("order"),
     trialBooking: model("trialBooking"),
+    sessionParticipant: model("sessionParticipant"),
   };
 }
 
@@ -31,6 +32,7 @@ test("overview returns each queue's count in its own place", async () => {
     freeSessionRequest: [7],
     order: [2],
     trialBooking: [3],
+    sessionParticipant: [2],
   });
   const o = await adminOverview(db, NOW);
   assert.deepEqual(o.sessions, { needsTeacher: 4, needsTeacherSoon: 1, missingFeedback: 9, next24h: 6 });
@@ -39,6 +41,7 @@ test("overview returns each queue's count in its own place", async () => {
   assert.deepEqual(o.freeSessions, { new: 7 });
   assert.deepEqual(o.payments, { stuck: 2 });
   assert.deepEqual(o.trials, { toLink: 3 });
+  assert.deepEqual(o.absences, { toReview: 2 });
 });
 
 test("overview counts use the same rules as the lists they link to", async () => {
@@ -56,6 +59,16 @@ test("overview counts use the same rules as the lists they link to", async () =>
   assert.equal(missingFeedback.status, "completed");
   assert.equal("feedbackScore" in missingFeedback, false);
   assert.deepEqual(missingFeedback.feedback, { is: null });
+  // A session where every learner was absent needs no feedback.
+  assert.deepEqual(missingFeedback.NOT, {
+    participants: { some: {}, every: { status: { in: ["canceled", "no_show", "excused"] } } },
+  });
+
+  // Absences a trainer marked that no admin has reviewed yet.
+  const absences = db.calls.find(([name]) => name === "sessionParticipant")[1];
+  assert.deepEqual(absences.status, { in: ["no_show", "excused"] });
+  assert.deepEqual(absences.absenceMarkedAt, { not: null });
+  assert.equal(absences.absenceReviewedAt, null);
 
   const order = db.calls.find(([name]) => name === "order")[1];
   assert.equal(order.status, "pending");

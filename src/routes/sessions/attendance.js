@@ -60,6 +60,27 @@ router.post("/sessions/:id/attendance", requireAuth, async (req, res) => {
 
                 if (!uid || !allowedStatuses.has(status)) continue;
 
+                // Record who marked an absence and when, for /admin/absences;
+                // clear it when the learner is marked present again.
+                const before = session.participants.find((row) => row.userId === uid)?.status;
+                const absent = status === "no_show" || status === "excused";
+                const absenceFields = !absent
+                    ? {
+                          absenceMarkedAt: null,
+                          absenceMarkedById: null,
+                          absenceNote: null,
+                          absenceReviewedAt: null,
+                          absenceReviewedById: null,
+                      }
+                    : before !== status
+                      ? {
+                            absenceMarkedAt: new Date(),
+                            absenceMarkedById: req.user.id,
+                            absenceReviewedAt: null,
+                            absenceReviewedById: null,
+                        }
+                      : {};
+
                 await tx.sessionParticipant.updateMany({
                     where: {
                         sessionId,
@@ -69,6 +90,7 @@ router.post("/sessions/:id/attendance", requireAuth, async (req, res) => {
                     data: {
                         status,
                         attendedAt: status === "attended" ? new Date() : null,
+                        ...absenceFields,
                     },
                 });
             }
@@ -88,7 +110,7 @@ router.post("/sessions/:id/attendance", requireAuth, async (req, res) => {
                 title: `${noShowIds.length} learner${noShowIds.length === 1 ? "" : "s"} marked no-show`,
                 body: `${learners.map((learner) => learner.name || learner.email).join(", ") || "Attendance"} for session #${sessionId}.`,
                 severity: "warning",
-                adminPath: `/admin?section=sessions&sessionId=${sessionId}`,
+                adminPath: "/admin/absences",
                 data: { sessionId, learnerIds: noShowIds },
                 dedupeKey: `session-no-show:${sessionId}:${noShowIds.sort((a, b) => a - b).join("-")}`,
                 dedupeWindowMs: null,

@@ -1,6 +1,6 @@
 // src/routes/sessions/admin/listRoutes.js
 
-import { noTeacherFeedback } from "../../../services/teacherActionItems.js";
+import { feedbackStillDue } from "../../../services/teacherActionItems.js";
 import {
   Router,
   prisma,
@@ -94,7 +94,8 @@ router.get("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       // The trainer has not written feedback. (feedbackScore is the
       // learner's star rating, so it can't tell us this.)
       where.status = "completed";
-      Object.assign(where, noTeacherFeedback);
+      // Sessions where every learner was absent need no feedback.
+      Object.assign(where, feedbackStillDue);
       where.type = { not: "TRAINING" };
     }
 

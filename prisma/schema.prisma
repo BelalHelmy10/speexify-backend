@@ -790,6 +790,14 @@ model SessionParticipant {
   status     String    @default("booked")
   attendedAt DateTime?
 
+  // Set when the trainer (or an admin) marks the learner absent: who, when and
+  // why. An admin ticks the absence as reviewed on /admin/absences.
+  absenceMarkedAt     DateTime?
+  absenceMarkedById   Int?
+  absenceNote         String?
+  absenceReviewedAt   DateTime?
+  absenceReviewedById Int?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -798,6 +806,7 @@ model SessionParticipant {
   @@index([sessionId])
   @@index([userId, status], map: "SessionParticipant_userId_status_idx")
   @@index([sessionId, status], map: "SessionParticipant_sessionId_status_idx")
+  @@index([absenceMarkedAt])
 }
 
 model ClassroomMessage {

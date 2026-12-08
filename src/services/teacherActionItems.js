@@ -4,10 +4,11 @@
 //     needs written feedback or homework, and one per trial they gave (linked
 //     to the learner's account) that still needs a level report. A card leaves
 //     the list once every step is done. Unlinked trials go to the admin instead.
+//     A session where every learner was marked absent leaves the list too.
 //   • homework a learner handed in that is waiting for review
 
-import { taughtLearnerIds, trialGiven } from "./placementReportAccess.js";
-import { PAY_HOLD_FROM, hasTeacherFeedback, holdMissing, homeworkDone } from "./payHold.js";
+import { ABSENT_STATUSES, taughtLearnerIds, trialGiven } from "./placementReportAccess.js";
+import { PAY_HOLD_FROM, everyoneAbsent, hasTeacherFeedback, holdMissing, homeworkDone } from "./payHold.js";
 
 export { hasTeacherFeedback, homeworkDone };
 
@@ -27,6 +28,25 @@ export const noTeacherFeedback = {
   teacherFeedbackFutureSteps: null,
   teacherFeedbackMessageToLearner: null,
 };
+
+/**
+ * Prisma filter: at least one learner was in the session, so feedback is due.
+ * (A session with no participant rows at all is the old one-to-one shape and
+ * counts as attended.)
+ */
+export const someoneAttended = {
+  NOT: { participants: { some: {}, every: { status: { in: ABSENT_STATUSES } } } },
+};
+
+/** Prisma filter: completed session still waiting for the trainer's feedback. */
+export const feedbackStillDue = { ...noTeacherFeedback, ...someoneAttended };
+
+/** Learners marked absent (not those who cancelled their booking). */
+function absentOf(session) {
+  return (session.participants || [])
+    .filter((p) => p.status === "no_show" || p.status === "excused")
+    .map((p) => ({ id: p.userId, name: p.user?.name || p.user?.email || "" }));
+}
 
 function learnersOf(session) {
   const attended = new Set(taughtLearnerIds(session));
@@ -91,6 +111,8 @@ async function afterClassCards(db, teacherId, now) {
 
   const cards = [];
   for (const s of sessions) {
+    // Nobody came: nothing to give feedback or homework on.
+    if (everyoneAbsent(s)) continue;
     const steps = { feedback: hasTeacherFeedback(s), homework: homeworkDone(s) };
     if (steps.feedback && steps.homework) continue;
     cards.push({
@@ -100,6 +122,7 @@ async function afterClassCards(db, teacherId, now) {
       type: s.type,
       startAt: s.startAt,
       learners: learnersOf(s),
+      absent: absentOf(s),
       steps,
       homeworkSkipped: Boolean(s.homeworkSkippedAt),
       // Pay for this session is on hold until both steps are done.
