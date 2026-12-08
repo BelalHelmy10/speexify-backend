@@ -1,0 +1,462 @@
+{
+  "id": "general-b2-1-08",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 08",
+  "title": "Checking What You Hear",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-08-lesson",
+    "resource-speexify-general-b2-1-08-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a rumour · a reliable source · gossip",
+      "example": "There's a rumour that the café is closing. Is that website a reliable source?"
+    },
+    {
+      "term": "take something with a pinch of salt · get the wrong end of the stick",
+      "example": "Take his stories with a pinch of salt. Sorry, I got the wrong end of the stick."
+    },
+    {
+      "term": "mishear · double-check · read between the lines",
+      "example": "I misheard. I thought you said fifteen. Let me double-check the date."
+    },
+    {
+      "term": "seem / appear + to + verb · seem / appear + to have + pp",
+      "example": "She seems to know him. He appears to have left."
+    },
+    {
+      "term": "It seems that… · look / sound as if…",
+      "example": "It seems that it's off. You sound as if you're ill."
+    },
+    {
+      "term": "I'd imagine… · I get the impression that… · clearly · bound to · There's no way…",
+      "example": "He's bound to be late. There's no way that's true."
+    },
+    {
+      "term": "what's her name? · about · -ish · sort of · or something · and stuff",
+      "example": "It's by, um, what's her name? About fifty people, six-ish."
+    },
+    {
+      "term": "When you say…, do you mean…? · Roughly how many…? · Where did you hear that? · So, just to be clear, …",
+      "example": "When you say \"soon\", do you mean today?"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Rumour words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a reliable source"
+        },
+        {
+          "key": "b",
+          "label": "a rumour"
+        },
+        {
+          "key": "c",
+          "label": "double-check"
+        },
+        {
+          "key": "d",
+          "label": "get the wrong end of the stick"
+        },
+        {
+          "key": "e",
+          "label": "mishear"
+        },
+        {
+          "key": "f",
+          "label": "take it with a pinch of salt"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I'm not sure it's true, but people say the café is closing.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The news came from the official website, so I trust it.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You said “thirteen”, but I heard “thirty”.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I'll check the time again before we leave.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My uncle tells crazy stories, so don't believe all of them.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I thought the party was for me, but it was for my sister!",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Seem and appear",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the correct form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "She seems ___ (know) everyone here.",
+          "answers": [
+            [
+              "to know"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "He appears ___ (forget) about the meeting yesterday.",
+          "answers": [
+            [
+              "to have forgotten"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "They seem ___ (be) very happy together.",
+          "answers": [
+            [
+              "to be"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The train appears ___ (leave) already.",
+          "answers": [
+            [
+              "to have left"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You seem ___ (lose) weight. You look great!",
+          "answers": [
+            [
+              "to have lost"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "There seems ___ (be) a mistake on the bill.",
+          "answers": [
+            [
+              "to be"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "How sure are you?",
+      "skill": "Useful language",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence with the word or words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I think it's probably difficult. (I'd imagine)",
+          "answer": [
+            "I'd imagine it's difficult.",
+            "I would imagine it's difficult.",
+            "I'd imagine it is difficult.",
+            "I would imagine it is difficult."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She will definitely be late. (bound)",
+          "answer": [
+            "She's bound to be late.",
+            "She is bound to be late."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It's impossible that he said that. (There's no way)",
+          "answer": [
+            "There's no way he said that.",
+            "There is no way he said that."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Obviously, he loves his job. (clearly)",
+          "answer": [
+            "He clearly loves his job.",
+            "Clearly, he loves his job.",
+            "Clearly he loves his job.",
+            "He loves his job, clearly.",
+            "He loves his job clearly."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It looks like the shop has closed. (appears to have)",
+          "answer": [
+            "The shop appears to have closed.",
+            "It appears that the shop has closed.",
+            "It appears the shop has closed."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "From your voice, I think you're stressed. (sound as if)",
+          "answer": [
+            "You sound as if you're stressed.",
+            "You sound as though you're stressed.",
+            "You sound as if you are stressed.",
+            "You sound as though you are stressed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Vague or exact?",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with about, ish, mean, name, roughly or stuff.",
+      "type": "gaps",
+      "bank": [
+        "about",
+        "ish",
+        "mean",
+        "name",
+        "roughly",
+        "stuff"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "It's by, um, what's her ___? You know, the French writer.",
+          "answers": [
+            [
+              "name"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "We'll be there at seven-___.",
+          "answers": [
+            [
+              "ish"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "There were ___ fifty people at the party.",
+          "answers": [
+            [
+              "about"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I bought bread, milk and ___.",
+          "answers": [
+            [
+              "stuff"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "When you say “soon”, do you ___ today?",
+          "answers": [
+            [
+              "mean"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ how many people are coming?",
+          "answers": [
+            [
+              "Roughly"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "He seems knowing the answer.",
+          "answer": [
+            "He seems to know the answer."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "She's bound to being late.",
+          "answer": [
+            "She's bound to be late.",
+            "She is bound to be late."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "It sounds as you're tired.",
+          "answer": [
+            "It sounds as if you're tired.",
+            "It sounds as though you're tired.",
+            "It sounds as if you are tired.",
+            "It sounds as though you are tired.",
+            "You sound as if you're tired.",
+            "You sound as though you're tired.",
+            "You sound as if you are tired.",
+            "You sound as though you are tired."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "What do you mean with “soon”?",
+          "answer": [
+            "What do you mean by “soon”?",
+            "What do you mean by \"soon\"?",
+            "What do you mean by soon?"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I took his story with a pinch of sugar.",
+          "answer": [
+            "I took his story with a pinch of salt."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "He appears to forget his keys yesterday.",
+          "answer": [
+            "He appears to have forgotten his keys yesterday."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Reply to a rumour",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "A friend messages you: “Apparently our favourite café is closing next month!” Reply. Say how sure you are, ask questions to check the details and suggest how to find out (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "React",
+          "hint": "Really? Where did you hear that?"
+        },
+        {
+          "id": "p2",
+          "label": "How sure you are",
+          "hint": "It seems… · I'd take it with a pinch of salt."
+        },
+        {
+          "id": "p3",
+          "label": "Check the details",
+          "hint": "When you say…, do you mean…? Roughly…?"
+        },
+        {
+          "id": "p4",
+          "label": "Next step",
+          "hint": "I'll double-check with…"
+        }
+      ],
+      "checklist": [
+        "seem, appear or sound as if",
+        "a phrase that shows how sure you are",
+        "two questions to check details",
+        "one rumour word (a rumour, a reliable source…)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Did I hear that right?",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 60 seconds about a piece of news you heard this week. Where did it come from? How sure are you?",
+        "Describe a show or film you like in 60 seconds, using vague language: sort of, or something, and stuff.",
+        "Say the four sentences from the lesson with the linking: It's based on a book by what's her name?",
+        "Next time someone tells you some news, ask: “Where did you hear that?”"
+      ],
+      "checklist": [],
+      "reflection": "Think of something you heard recently. How did you decide whether to believe it?"
+    }
+  ],
+  "minutes": 54
+}
