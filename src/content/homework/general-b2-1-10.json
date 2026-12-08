@@ -1,0 +1,457 @@
+{
+  "id": "general-b2-1-10",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 10",
+  "title": "Cities Designed for People",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-10-lesson",
+    "resource-speexify-general-b2-1-10-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a pedestrian street · a cycle lane",
+      "example": "The market is on a pedestrian street. There's a cycle lane all the way to work."
+    },
+    {
+      "term": "a high-rise · the outskirts",
+      "example": "They live in a high-rise by the river. Flats are cheaper on the outskirts."
+    },
+    {
+      "term": "sprawling · vibrant",
+      "example": "It's a sprawling city with no real centre. The old port is now a vibrant area."
+    },
+    {
+      "term": "run-down · overcrowded",
+      "example": "The station is old and run-down. The trains are overcrowded at rush hour."
+    },
+    {
+      "term": "uncountable nouns: advice · accommodation · traffic · luggage · furniture · news",
+      "example": "The traffic is awful. Can you give me a piece of advice?"
+    },
+    {
+      "term": "plural and group nouns: the outskirts · belongings · the police · staff",
+      "example": "The outskirts are quiet. The police are here."
+    },
+    {
+      "term": "prefixes and suffixes: mega- · multi- · over- · under- · anti- · un- · -ment · -ion · -ence · -hood",
+      "example": "It's overcrowded and multicultural. Pollution is a problem."
+    },
+    {
+      "term": "What I love about … is… · The only downside is… · It could do with more… · If it were up to me, I'd…",
+      "example": "It could do with more cycle lanes."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "City words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a cycle lane"
+        },
+        {
+          "key": "b",
+          "label": "a high-rise"
+        },
+        {
+          "key": "c",
+          "label": "a pedestrian street"
+        },
+        {
+          "key": "d",
+          "label": "overcrowded"
+        },
+        {
+          "key": "e",
+          "label": "run-down"
+        },
+        {
+          "key": "f",
+          "label": "the outskirts"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "We live on the edge of the city, near the fields.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The train was so full that I couldn't move.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Bikes have their own part of the road here.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The old cinema has broken windows and peeling paint.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Our flat is on the 32nd floor.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "No cars allowed: just people, cafés and trees.",
+          "answer": [
+            "c"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Is or are?",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with is or are.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The traffic ___ awful today.",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The outskirts ___ quieter than the centre.",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The police ___ looking for the driver.",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The news ___ good: the park is staying open.",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "All my belongings ___ in two boxes.",
+          "answers": [
+            [
+              "are"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Accommodation ___ very expensive in the centre.",
+          "answers": [
+            [
+              "is"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Add a prefix",
+      "skill": "Word building",
+      "minutes": 6,
+      "instructions": "Complete with the word in brackets and the right prefix: anti-, bi-, multi-, over-, un- or under-.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Too many people live here. It's ___. (crowded)",
+          "answers": [
+            [
+              "overcrowded"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "People here speak two languages. They're ___. (lingual)",
+          "answers": [
+            [
+              "bilingual"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "People from many cultures live here. It's very ___. (cultural)",
+          "answers": [
+            [
+              "multicultural"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Breaking bus shelters is ___ behaviour. (social)",
+          "answers": [
+            [
+              "antisocial",
+              "anti-social"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Many people can't find work, so ___ is high. (employment)",
+          "answers": [
+            [
+              "unemployment"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The area has no modern roads or services yet. It's ___. (developed)",
+          "answers": [
+            [
+              "underdeveloped"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Talking about a place",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with do, downside, lack, liking, love or up.",
+      "type": "gaps",
+      "bank": [
+        "do",
+        "downside",
+        "lack",
+        "liking",
+        "love",
+        "up"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "What I ___ about my town is the old market.",
+          "answers": [
+            [
+              "love"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "The only ___ is the noise at night.",
+          "answers": [
+            [
+              "downside"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "It could ___ with more cycle lanes.",
+          "answers": [
+            [
+              "do"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "There's a real ___ of affordable flats.",
+          "answers": [
+            [
+              "lack"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "If it were ___ to me, I'd close the main road to cars.",
+          "answers": [
+            [
+              "up"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "It's a bit too busy for my ___.",
+          "answers": [
+            [
+              "liking"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Can you give me an advice?",
+          "answer": [
+            "Can you give me some advice?",
+            "Can you give me a piece of advice?",
+            "Can you give me advice?"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The police is coming.",
+          "answer": [
+            "The police are coming."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We need some new furnitures.",
+          "answer": [
+            "We need some new furniture."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The outskirts of the city is quiet.",
+          "answer": [
+            "The outskirts of the city are quiet."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "There's a lot of pollute in the centre.",
+          "answer": [
+            "There's a lot of pollution in the centre.",
+            "There is a lot of pollution in the centre."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The news are really good today.",
+          "answer": [
+            "The news is really good today."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My city, redesigned",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write a short report about a city, town or area you know. Say what works, what the problems are and what you would change (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "What works",
+          "hint": "What I love about … is…"
+        },
+        {
+          "id": "p2",
+          "label": "The problems",
+          "hint": "The only downside is… · There's a lack of…"
+        },
+        {
+          "id": "p3",
+          "label": "What's missing",
+          "hint": "It could do with more…"
+        },
+        {
+          "id": "p4",
+          "label": "My idea",
+          "hint": "If it were up to me, I'd…"
+        }
+      ],
+      "checklist": [
+        "two uncountable or plural-only nouns (traffic, the outskirts…)",
+        "a word with a prefix or suffix",
+        "It could do with more…",
+        "two city words (vibrant, run-down…)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Around my neighbourhood",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 60 seconds describing your neighbourhood. Use at least four city words.",
+        "Talk for one minute, without stopping, about the traffic in your town.",
+        "Say the fourteen words from the lesson with the right stress: accommoDAtion, antiSOcial…",
+        "Walk around your area this week. Notice one thing it could do with, and tell your trainer."
+      ],
+      "checklist": [],
+      "reflection": "What one change would make your street a better place for people?"
+    }
+  ],
+  "minutes": 52
+}
