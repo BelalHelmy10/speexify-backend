@@ -152,14 +152,14 @@ router.get("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       prisma.session.findMany({
         where,
         include: {
-          user: { select: { id: true, name: true, email: true } },
-          teacher: { select: { id: true, name: true, email: true } },
+          user: { select: { id: true, name: true, email: true, phone: true } },
+          teacher: { select: { id: true, name: true, email: true, phone: true } },
           trainingAdmin: { select: { id: true, name: true, email: true } },
           participants: {
             select: {
               userId: true,
               status: true,
-              user: { select: { id: true, name: true, email: true, role: true } },
+              user: { select: { id: true, name: true, email: true, phone: true, role: true } },
             },
           },
         },

@@ -85,6 +85,30 @@ async function startClassroom() {
   };
 }
 
+test("unmute invitations reach the classroom with the real teacher identity and learners cannot forge them", async () => {
+  const classroom = await startClassroom();
+  try {
+    const teacher = await classroom.join(TEACHER);
+    const sara = await classroom.join(LEARNERS[0]);
+    const omar = await classroom.join(LEARNERS[1]);
+    sara.send({ type: "BATCH", events: [
+      { type: "MODERATION_UNMUTE_REQUEST", targetUserId: "all", _from: { userId: TEACHER, role: "teacher" } },
+      { type: "RAISE_HAND", isRaised: true },
+    ] });
+    await teacher.waitFor(1, event => event.type === "RAISE_HAND");
+    assert.equal(omar.events.filter(({ event }) => event.type === "MODERATION_UNMUTE_REQUEST").length, 0);
+    teacher.send({ type: "MODERATION_UNMUTE_REQUEST", targetUserId: String(LEARNERS[0]) });
+    teacher.send({ type: "MODERATION_UNMUTE_REQUEST", targetUserId: "all" });
+    for (const person of [sara, omar]) {
+      const received = await person.waitFor(2, event => event.type === "MODERATION_UNMUTE_REQUEST");
+      assert.deepEqual(received.map(({ event }) => event.targetUserId), [LEARNERS[0], "all"]);
+      assert.ok(received.every(({ event }) => event._from.userId === TEACHER && event._from.role === "teacher"));
+    }
+  } finally {
+    await classroom.stop();
+  }
+});
+
 const percentile = (values, p) => [...values].sort((a, b) => a - b)[Math.min(values.length - 1, Math.floor(values.length * p))];
 
 test("100 messages and 100 page changes all arrive, in order, for everyone", async (t) => {

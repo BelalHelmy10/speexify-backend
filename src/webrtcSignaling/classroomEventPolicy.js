@@ -31,6 +31,7 @@ export const TEACHER_ONLY_CLASSROOM_EVENTS = new Set([
   "LOBBY_ADMIT_ALL",
   "SESSION_NOTES_UPDATE",
   "MODERATION_MUTE",
+  "MODERATION_UNMUTE_REQUEST",
   "MODERATION_REMOVE",
   "VIDEO_PARTICIPANT_REQUEST",
   "SCREEN_RTC_STOP_REQUEST",
@@ -70,8 +71,8 @@ export function stampClassroomEvent(event, sender) {
   const stamped = { ...event };
   stamped[SENDER_STAMP_KEY] = { userId: sender?.userId ?? null, role };
 
-  if (event.type === "MODERATION_MUTE") {
-    if (!MODERATION_MEDIA.has(event.media)) return null;
+  if (event.type === "MODERATION_MUTE" || event.type === "MODERATION_UNMUTE_REQUEST") {
+    if (event.type === "MODERATION_MUTE" && !MODERATION_MEDIA.has(event.media)) return null;
     const target = event.targetUserId === "all" ? "all" : parsePositiveId(event.targetUserId);
     if (!target) return null;
     stamped.targetUserId = target;

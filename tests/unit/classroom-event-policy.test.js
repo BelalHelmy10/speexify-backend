@@ -111,6 +111,20 @@ test("video participant identity comes from the authenticated sender", () => {
   assert.equal(stampClassroomEvent({ type: "VIDEO_PARTICIPANT", participantId: "x".repeat(65) }, learner), null);
 });
 
+test("only the session teacher or admin can ask a valid participant or the class to unmute", () => {
+  const event = { type: "MODERATION_UNMUTE_REQUEST", targetUserId: "7", _from: teacher };
+  assert.equal(stampClassroomEvent(event, learner), null, "a forged teacher stamp does not grant permission");
+  for (const targetUserId of [null, 0, -1, "invalid"]) {
+    assert.equal(stampClassroomEvent({ ...event, targetUserId }, teacher), null);
+  }
+  const single = stampClassroomEvent(event, teacher);
+  assert.equal(single.targetUserId, 7);
+  assert.deepEqual(single._from, teacher);
+  const everyone = stampClassroomEvent({ ...event, targetUserId: "all" }, { userId: 99, role: "admin" });
+  assert.equal(everyone.targetUserId, "all");
+  assert.deepEqual(everyone._from, { userId: 99, role: "admin" });
+});
+
 test("removal is delivered only once the lobby denial is persisted", async () => {
   const prismaFor = (status) => ({
     classroomLobbyEntry: { findUnique: async () => (status ? { status } : null) },
