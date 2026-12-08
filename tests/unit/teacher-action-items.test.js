@@ -6,6 +6,7 @@ import {
   hasTeacherFeedback,
   FEEDBACK_WINDOW_DAYS,
 } from "../../src/services/teacherActionItems.js";
+import { PAY_HOLD_FROM } from "../../src/services/payHold.js";
 
 const NOW = new Date("2026-12-07T12:00:00Z");
 const DAY = 24 * 60 * 60 * 1000;
@@ -59,7 +60,9 @@ test("after-class cards ask for this trainer's finished sessions in the last 30 
   assert.equal(where.teacherId, 20);
   assert.equal(where.status, "completed");
   assert.deepEqual(where.type, { not: "TRAINING" });
-  assert.equal(NOW - where.startAt.gte, FEEDBACK_WINDOW_DAYS * DAY);
+  assert.equal(NOW - where.OR[0].startAt.gte, FEEDBACK_WINDOW_DAYS * DAY);
+  // Sessions whose pay is held stay on the stack past 30 days (from the rule's start date).
+  assert.deepEqual(where.OR[1], { completedAt: { gte: PAY_HOLD_FROM } });
   // It never looks at the learner's star rating (feedbackScore).
   assert.equal("feedbackScore" in where, false);
 

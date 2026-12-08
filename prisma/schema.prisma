@@ -629,6 +629,11 @@ model TeacherEarning {
   createdAt          DateTime  @default(now())
   paidAt             DateTime?
   payoutId           Int?
+  // Pay is held until the trainer writes feedback and gives homework (see
+  // src/services/payHold.js). An admin can release a held earning by hand.
+  holdReleasedAt     DateTime?
+  holdReleasedById   Int?
+  holdReleaseNote    String?
 
   // Keep historical earnings from disappearing if an account/session is removed.
   teacher User           @relation("TeacherEarningTeacher", fields: [teacherId], references: [id], onDelete: Restrict)

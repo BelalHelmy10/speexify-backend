@@ -4,6 +4,8 @@ import crypto from "node:crypto";
 import { getTeacherRateAt } from "./teacherRateService.js";
 import { notifyOperationalAlert } from "../observability/alerts.js";
 
+import { heldEarnings, heldTotals } from "./payHold.js";
+
 export const TEACHER_EARNINGS_CURRENCY = "EGP";
 export const TEACHER_EARNING_SNAPSHOT_JOB_STATUS = Object.freeze({
   PENDING: "PENDING",
@@ -549,7 +551,7 @@ export async function getTeacherEarningsSummary(
     Date.UTC(currentLocalMonth.year, currentLocalMonth.month - 1 - 5, 1) -
       36 * 60 * 60 * 1000
   );
-  const [pending, paid, pendingAdjustments, paidAdjustments, recentPayouts, trendEntries, adjustmentEntries] = await Promise.all([
+  const [pending, paid, pendingAdjustments, paidAdjustments, recentPayouts, trendEntries, adjustmentEntries, held] = await Promise.all([
     db.teacherEarning.aggregate({
       where: { teacherId: Number(teacherId), status: "PENDING" },
       _sum: { amountMinor: true },
@@ -610,6 +612,7 @@ export async function getTeacherEarningsSummary(
       select: { amountMinor: true, status: true, createdAt: true },
       orderBy: { createdAt: "asc" },
     }),
+    heldEarnings(db, { teacherId: Number(teacherId) }),
   ]);
 
   const now = new Date();
@@ -642,6 +645,8 @@ export async function getTeacherEarningsSummary(
     currencyCode: TEACHER_EARNINGS_CURRENCY,
     pendingMinor: (pending._sum.amountMinor || 0) + (pendingAdjustments._sum.amountMinor || 0),
     pendingCount: pending._count._all + pendingAdjustments._count._all,
+    // Part of pending: sessions waiting for the trainer's feedback or homework.
+    ...heldTotals(held),
     paidMinor: (paid._sum.amountMinor || 0) + (paidAdjustments._sum.amountMinor || 0),
     paidCount: paid._count._all + paidAdjustments._count._all,
     recentPayouts,

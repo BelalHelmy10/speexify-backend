@@ -11,6 +11,7 @@ import {
   validatePayoutEntries,
   TEACHER_EARNINGS_CURRENCY,
 } from "../services/teacherEarningsService.js";
+import { heldEarnings, heldTotals } from "../services/payHold.js";
 
 const router = Router();
 
@@ -61,6 +62,12 @@ const PayoutBodySchema = z.object({
   message: "Select at least one earning or adjustment",
 });
 
+const EarningParamsSchema = z.object({ id: z.coerce.number().int().positive() });
+
+const ReleaseHoldBodySchema = z.object({
+  note: z.string().trim().min(3, "Add a short reason").max(500),
+}).strict();
+
 const PayoutCorrectionBodySchema = z.object({
   payoutId: z.coerce.number().int().positive(),
   action: z.enum(["VOID", "REVERSE"]),
@@ -75,7 +82,8 @@ async function getTeacherViewUser(req) {
   return user?.role === "teacher" ? user : null;
 }
 
-function shapeEntry(entry) {
+function shapeEntry(entry, held = null) {
+  const hold = held?.get(entry.id);
   return {
     id: entry.id,
     entryType: "SESSION",
@@ -96,6 +104,10 @@ function shapeEntry(entry) {
     createdAt: entry.createdAt,
     paidAt: entry.paidAt,
     payoutId: entry.payoutId,
+    // Waiting for the trainer's feedback and/or homework before it can be paid.
+    hold: hold ? { missing: hold.missing } : null,
+    holdReleasedAt: entry.holdReleasedAt || null,
+    holdReleaseNote: entry.holdReleaseNote || null,
   };
 }
 
@@ -179,7 +191,7 @@ router.get(
         teacherId: teacher.id,
         ...(status ? { status: String(status) } : {}),
       };
-      const [entries, total, adjustments, adjustmentTotal, summary] = await Promise.all([
+      const [entries, total, adjustments, adjustmentTotal, summary, held] = await Promise.all([
         prisma.teacherEarning.findMany({
           where,
           orderBy: [{ createdAt: "desc" }, { id: "desc" }],
@@ -201,10 +213,11 @@ router.get(
           sync: false,
           timezone: teacher.timezone,
         }),
+        heldEarnings(prisma, { teacherId: teacher.id }),
       ]);
 
       const shapedEntries = [
-        ...entries.map(shapeEntry),
+        ...entries.map((entry) => shapeEntry(entry, held)),
         ...adjustments.map(shapeAdjustment),
       ].sort((left, right) => new Date(right.createdAt) - new Date(left.createdAt));
 
@@ -243,7 +256,7 @@ router.get(
         ...(teacherId ? { teacherId: Number(teacherId) } : {}),
         ...(status ? { status: String(status) } : {}),
       };
-      const [entries, total, adjustments, adjustmentTotal, pending, pendingAdjustments, snapshotJobs] = await Promise.all([
+      const [entries, total, adjustments, adjustmentTotal, pending, pendingAdjustments, snapshotJobs, held] = await Promise.all([
         prisma.teacherEarning.findMany({
           where,
           orderBy: [{ status: "asc" }, { createdAt: "desc" }],
@@ -295,10 +308,11 @@ router.get(
             updatedAt: true,
           },
         }),
+        heldEarnings(prisma, teacherId ? { teacherId: Number(teacherId) } : {}),
       ]);
 
       const shapedEntries = [
-        ...entries.map((entry) => ({ ...shapeEntry(entry), teacher: entry.teacher })),
+        ...entries.map((entry) => ({ ...shapeEntry(entry, held), teacher: entry.teacher })),
         ...adjustments.map((adjustment) => ({ ...shapeAdjustment(adjustment), teacher: adjustment.teacher })),
       ];
 
@@ -310,6 +324,7 @@ router.get(
         offset: pageOffset,
         pendingMinor: (pending._sum.amountMinor || 0) + (pendingAdjustments._sum.amountMinor || 0),
         pendingCount: pending._count._all + pendingAdjustments._count._all,
+        ...heldTotals(held),
         snapshotJobs,
       });
     } catch (err) {
@@ -321,6 +336,41 @@ router.get(
       }
       console.error("GET /api/admin/teacher-earnings failed:", err);
       return res.status(500).json({ error: "Failed to load teacher earnings" });
+    }
+  }
+);
+
+router.post(
+  "/admin/teacher-earnings/:id/release-hold",
+  requireAuth,
+  requireAdmin,
+  validateRequest({ params: EarningParamsSchema, body: ReleaseHoldBodySchema }),
+  async (req, res) => {
+    try {
+      const id = Number(req.params.id);
+      const held = await heldEarnings(prisma, { id });
+      if (!held.has(id)) {
+        return res.status(409).json({ error: "This earning isn't on hold" });
+      }
+      const releasedAt = new Date();
+      const released = await prisma.teacherEarning.updateMany({
+        where: { id, status: "PENDING", holdReleasedAt: null },
+        data: { holdReleasedAt: releasedAt, holdReleasedById: req.user.id, holdReleaseNote: req.body.note },
+      });
+      if (released.count !== 1) return res.status(409).json({ error: "This earning isn't on hold" });
+
+      await audit(req.user.id, "teacher_earning_hold_released", "TeacherEarning", id, {
+        missing: held.get(id).missing,
+        amountMinor: held.get(id).amountMinor,
+        note: req.body.note,
+      });
+      return res.json({ released: { id, holdReleasedAt: releasedAt, holdReleaseNote: req.body.note } });
+    } catch (err) {
+      if (isTeacherEarningsUnavailable(err)) {
+        return res.status(503).json({ code: "EARNINGS_NOT_READY", error: "Teacher earnings are being prepared." });
+      }
+      console.error("POST /api/admin/teacher-earnings/:id/release-hold failed:", err);
+      return res.status(500).json({ error: "Failed to release the hold" });
     }
   }
 );
@@ -573,6 +623,14 @@ router.post(
         });
         assertPayableSessionDurations(entries);
         const totalEarningMinor = validatePayoutEntries(earningIds, entries);
+        const held = earningIds.length ? await heldEarnings(tx, { id: { in: earningIds }, teacherId }) : new Map();
+        if (held.size) {
+          const error = new Error(
+            `${held.size === 1 ? "1 selected session is" : `${held.size} selected sessions are`} on hold until the trainer writes feedback and gives homework. Leave ${held.size === 1 ? "it" : "them"} out or release the hold first.`
+          );
+          error.code = "INVALID_EARNINGS";
+          throw error;
+        }
         const adjustments = await tx.teacherEarningAdjustment.findMany({
           where: {
             id: { in: adjustmentIds },

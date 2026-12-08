@@ -6,11 +6,16 @@
 //   • homework a learner handed in that is waiting for review
 
 import { taughtLearnerIds, trialGiven } from "./placementReportAccess.js";
+import { PAY_HOLD_FROM, hasTeacherFeedback, holdMissing, homeworkDone } from "./payHold.js";
+
+export { hasTeacherFeedback, homeworkDone };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const FEEDBACK_WINDOW_DAYS = 30;
 const LIST_LIMIT = 8;
 const CARD_LIMIT = 12;
+// Sessions whose pay is held stay on the stack past the 30 days, up to this long.
+const HELD_LOOKBACK_DAYS = 180;
 
 /** Prisma filter: a session the trainer has not written feedback for. */
 export const noTeacherFeedback = {
@@ -19,26 +24,6 @@ export const noTeacherFeedback = {
   teacherFeedbackFutureSteps: null,
   teacherFeedbackMessageToLearner: null,
 };
-
-/** The same rule as noTeacherFeedback, for a session already loaded. */
-export function hasTeacherFeedback(session) {
-  return Boolean(
-    session.feedback ||
-      session.teacherFeedbackComments != null ||
-      session.teacherFeedbackFutureSteps != null ||
-      session.teacherFeedbackMessageToLearner != null
-  );
-}
-
-/**
- * Homework is done when the trainer chose "no homework this time", or every
- * learner who attended has homework from this session.
- */
-export function homeworkDone(session) {
-  if (session.homeworkSkippedAt) return true;
-  const given = new Set((session.homeworkAssignments || []).map((a) => a.learnerId));
-  return taughtLearnerIds(session).every((id) => given.has(id));
-}
 
 function learnersOf(session) {
   const attended = new Set(taughtLearnerIds(session));
@@ -54,13 +39,15 @@ const person = { select: { id: true, name: true, email: true } };
 
 async function afterClassCards(db, teacherId, now) {
   const since = new Date(now.getTime() - FEEDBACK_WINDOW_DAYS * DAY_MS);
+  const heldSince = new Date(Math.max(PAY_HOLD_FROM.getTime(), now.getTime() - HELD_LOOKBACK_DAYS * DAY_MS));
   const [sessions, trials] = await Promise.all([
     db.session.findMany({
       where: {
         teacherId,
         status: "completed",
         type: { not: "TRAINING" },
-        startAt: { gte: since, lte: now },
+        startAt: { lte: now },
+        OR: [{ startAt: { gte: since } }, { completedAt: { gte: heldSince } }],
       },
       orderBy: { startAt: "desc" },
       select: {
@@ -68,6 +55,7 @@ async function afterClassCards(db, teacherId, now) {
         title: true,
         type: true,
         startAt: true,
+        completedAt: true,
         userId: true,
         user: person,
         participants: { select: { userId: true, status: true, user: person } },
@@ -77,6 +65,7 @@ async function afterClassCards(db, teacherId, now) {
         teacherFeedbackMessageToLearner: true,
         homeworkSkippedAt: true,
         homeworkAssignments: { select: { learnerId: true } },
+        teacherEarning: { select: { status: true, holdReleasedAt: true } },
       },
     }),
     db.trialBooking
@@ -110,6 +99,8 @@ async function afterClassCards(db, teacherId, now) {
       learners: learnersOf(s),
       steps,
       homeworkSkipped: Boolean(s.homeworkSkippedAt),
+      // Pay for this session is on hold until both steps are done.
+      payHeld: holdMissing(s, s.teacherEarning).length > 0,
     });
   }
   for (const t of trials) {

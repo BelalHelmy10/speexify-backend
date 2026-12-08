@@ -324,7 +324,8 @@ test("earnings summary is read-only by default and bounds trend history to six m
     session: { findMany: async () => { completedSessionScan = true; return []; } },
     teacherEarning: {
       aggregate: async () => ({ _sum: { amountMinor: 0 }, _count: { _all: 0 } }),
-      findMany: async ({ where }) => { trendQueries.push(where); return []; },
+      // The pay-hold lookup (unreleased pending earnings) isn't a trend query.
+      findMany: async ({ where }) => { if (!("holdReleasedAt" in where)) trendQueries.push(where); return []; },
     },
     teacherEarningAdjustment: {
       aggregate: async () => ({ _sum: { amountMinor: 0 }, _count: { _all: 0 } }),
@@ -337,6 +338,8 @@ test("earnings summary is read-only by default and bounds trend history to six m
 
   assert.equal(completedSessionScan, false);
   assert.equal(summary.monthlyTrend.length, 6);
+  assert.equal(summary.heldMinor, 0);
+  assert.equal(summary.heldCount, 0);
   assert.equal(trendQueries.length, 2);
   assert.ok(trendQueries[0].OR, "session earnings should use a bounded trend window");
   assert.ok(trendQueries[1].createdAt.gte, "adjustments should use a bounded trend window");
