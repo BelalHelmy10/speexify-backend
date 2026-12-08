@@ -73,6 +73,8 @@ function parseSchedule(body) {
 
   return {
     type,
+    // A trial: one learner, no credit used (see createRoutes.js).
+    isTrial: body.type === "TRIAL",
     learnerIds,
     teacherIds: type === "TRAINING" ? uniqueNumericIds([...(Array.isArray(body.teacherIds) ? body.teacherIds : []), ...(body.teacherId ? [body.teacherId] : [])]) : [],
     teacherId: body.teacherId ? Number(body.teacherId) : (type === "TRAINING" ? Number(body.teacherIds?.[0]) || null : null),
@@ -85,7 +87,7 @@ function parseSchedule(body) {
         : Number(body.capacity),
     title:
       String(body.title || "").trim() ||
-      (type === "GROUP" ? "Group Session" : type === "TRAINING" ? "Training Session" : "Lesson"),
+      (type === "GROUP" ? "Group Session" : type === "TRAINING" ? "Training Session" : body.type === "TRIAL" ? "Trial Session" : "Lesson"),
     joinUrl: String(body.joinUrl || body.meetingUrl || "").trim() || null,
     notes: String(body.notes || "").trim() || null,
     allowNoCredit: body.allowNoCredit === true || body.allowNoCredit === "true",
@@ -483,8 +485,8 @@ router.post(
           start: schedule.start,
           end: schedule.end,
         }),
-        schedule.type === "TRAINING"
-          ? Promise.resolve({ requiredCredits: 0, requiresOverride: false, learners: [] })
+        schedule.type === "TRAINING" || schedule.isTrial
+          ? Promise.resolve({ requiredCredits: 0, requiresOverride: false, learners: [], notUsed: schedule.isTrial ? "trial" : "training" })
           : getCreditPreview(learners, schedule),
       ]);
 
@@ -515,6 +517,7 @@ router.post(
         warnings,
         schedule: {
           type: schedule.type,
+          isTrial: schedule.isTrial,
           title: schedule.title,
           startAt: schedule.start,
           endAt: schedule.end,

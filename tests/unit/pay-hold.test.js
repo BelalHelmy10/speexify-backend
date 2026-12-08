@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PAY_HOLD_FROM, heldEarnings, heldTotals, holdMissing } from "../../src/services/payHold.js";
+import { PAY_HOLD_FROM, heldEarnings, heldTotals, holdMissing, markLevelReports } from "../../src/services/payHold.js";
 
 const after = new Date(PAY_HOLD_FROM.getTime() + 60 * 60 * 1000);
 const before = new Date(PAY_HOLD_FROM.getTime() - 60 * 60 * 1000);
@@ -75,4 +75,60 @@ test("heldEarnings looks only at unpaid, unreleased earnings under the rule", as
   assert.deepEqual([...held.keys()], [1, 3]);
   assert.deepEqual(held.get(3).missing, ["homework"]);
   assert.deepEqual(heldTotals(held), { heldMinor: 50000, heldCount: 2 });
+});
+
+// A trial session started an hour before it was completed, taught by trainer 20.
+function trial(over = {}) {
+  return session({ isTrial: true, teacherId: 20, startAt: new Date(after.getTime() - 30 * 60 * 1000), ...over });
+}
+const done = { feedback: { id: 1 }, homeworkAssignments: [{ learnerId: 1 }] };
+
+test("a trial session's pay also waits for the level report", () => {
+  assert.deepEqual(holdMissing(trial()), ["feedback", "homework", "report"]);
+  assert.deepEqual(holdMissing(trial(done)), ["report"]);
+  assert.deepEqual(holdMissing(trial({ ...done, levelReportDone: true })), []);
+  // Nobody came: nothing is owed, the report included.
+  assert.deepEqual(holdMissing(trial({ participants: [{ userId: 1, status: "no_show" }] })), []);
+  // Ordinary sessions never ask for a report.
+  assert.deepEqual(holdMissing(session(done)), []);
+});
+
+test("only this trainer's report, published on or after the trial, counts", async () => {
+  const start = new Date(after.getTime() - 30 * 60 * 1000);
+  let where;
+  const db = (reports) => ({
+    placementReport: { findMany: async (args) => ((where = args.where), reports) },
+  });
+  const check = async (reports) => {
+    const s = trial(done);
+    await markLevelReports(db(reports), [s, session()]);
+    return s.levelReportDone;
+  };
+  assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: after }]), true);
+  assert.deepEqual(where, { learnerId: { in: [1] }, authorId: { in: [20] }, publishedAt: { not: null } });
+  assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: start }]), true);
+  // An older report, or one by someone else, doesn't count.
+  assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: new Date(start.getTime() - 1) }]), false);
+  assert.equal(await check([{ learnerId: 1, authorId: 99, publishedAt: after }]), false);
+  assert.equal(await check([]), false);
+
+  // No trial sessions: no query at all.
+  let asked = false;
+  await markLevelReports({ placementReport: { findMany: async () => ((asked = true), []) } }, [session()]);
+  assert.equal(asked, false);
+});
+
+test("heldEarnings holds a trial until its report is published", async () => {
+  const db = {
+    teacherEarning: {
+      findMany: async () => [
+        { id: 1, amountMinor: 15000, status: "PENDING", holdReleasedAt: null, session: trial(done) },
+        { id: 2, amountMinor: 15000, status: "PENDING", holdReleasedAt: null, session: trial({ ...done, userId: 2, homeworkAssignments: [{ learnerId: 2 }] }) },
+      ],
+    },
+    placementReport: { findMany: async () => [{ learnerId: 2, authorId: 20, publishedAt: after }] },
+  };
+  const held = await heldEarnings(db, { teacherId: 20 });
+  assert.deepEqual([...held.keys()], [1]);
+  assert.deepEqual(held.get(1).missing, ["report"]);
 });

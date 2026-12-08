@@ -5,10 +5,11 @@
 //     to the learner's account) that still needs a level report. A card leaves
 //     the list once every step is done. Unlinked trials go to the admin instead.
 //     A session where every learner was marked absent leaves the list too.
+//     A trial session (set up as a trial by an admin) also needs a level report.
 //   • homework a learner handed in that is waiting for review
 
 import { ABSENT_STATUSES, taughtLearnerIds, trialGiven } from "./placementReportAccess.js";
-import { PAY_HOLD_FROM, everyoneAbsent, hasTeacherFeedback, holdMissing, homeworkDone } from "./payHold.js";
+import { PAY_HOLD_FROM, everyoneAbsent, hasTeacherFeedback, holdMissing, homeworkDone, markLevelReports } from "./payHold.js";
 
 export { hasTeacherFeedback, homeworkDone };
 
@@ -77,8 +78,10 @@ async function afterClassCards(db, teacherId, now) {
         id: true,
         title: true,
         type: true,
+        isTrial: true,
         startAt: true,
         completedAt: true,
+        teacherId: true,
         userId: true,
         user: person,
         participants: { select: { userId: true, status: true, user: person } },
@@ -99,6 +102,7 @@ async function afterClassCards(db, teacherId, now) {
       .catch(() => []),
   ]);
 
+  await markLevelReports(db, sessions);
   const linked = [...new Set(trials.map((t) => t.learnerId).filter(Boolean))];
   const reports = linked.length
     ? await db.placementReport
@@ -114,18 +118,20 @@ async function afterClassCards(db, teacherId, now) {
     // Nobody came: nothing to give feedback or homework on.
     if (everyoneAbsent(s)) continue;
     const steps = { feedback: hasTeacherFeedback(s), homework: homeworkDone(s) };
-    if (steps.feedback && steps.homework) continue;
+    if (s.isTrial) steps.report = Boolean(s.levelReportDone);
+    if (Object.values(steps).every(Boolean)) continue;
     cards.push({
       kind: "session",
       id: s.id,
       title: s.title,
       type: s.type,
+      isTrial: Boolean(s.isTrial),
       startAt: s.startAt,
       learners: learnersOf(s),
       absent: absentOf(s),
       steps,
       homeworkSkipped: Boolean(s.homeworkSkippedAt),
-      // Pay for this session is on hold until both steps are done.
+      // Pay for this session is on hold until every step is done.
       payHeld: holdMissing(s, s.teacherEarning).length > 0,
     });
   }

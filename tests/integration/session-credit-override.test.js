@@ -85,6 +85,24 @@ test("normal bookings require explicit credit approval, but no reason; conflicts
     assert.equal(groupCreated.statusCode, 201, JSON.stringify(groupCreated.body));
     assert.equal(groupCreated.body.session.type, "GROUP");
 
+    // A trial: a one-on-one that uses no credit, needs no approval, and is never
+    // recorded as a "without credits" override, even if the form sent one.
+    const trial = { type: "TRIAL", learnerId: 10, teacherId: 7, startAt: "2027-01-05T10:00:00Z", durationMin: 30 };
+    const trialPreview = await request(app).post("/admin/sessions/preview").send(trial);
+    assert.equal(trialPreview.body.canCreate, true, JSON.stringify(trialPreview.body));
+    assert.equal(trialPreview.body.schedule.isTrial, true);
+    assert.equal(trialPreview.body.schedule.title, "Trial Session");
+    assert.equal(trialPreview.body.credit.requiresOverride, false);
+    const trialCreated = await request(app).post("/admin/sessions").send({ ...trial, allowNoCredit: true });
+    assert.equal(trialCreated.statusCode, 201, JSON.stringify(trialCreated.body));
+    assert.equal(trialCreated.body.session.type, "ONE_ON_ONE");
+    assert.equal(trialCreated.body.session.isTrial, true);
+    assert.equal(trialCreated.body.session.title, "Trial Session");
+    const trialAudit = audits.findLast(row => row.action === "session_create");
+    assert.equal(trialAudit.meta.isTrial, true);
+    assert.equal(trialAudit.meta.creditOverrideAllowed, false);
+    assert.equal(trialAudit.meta.creditConsumed, false);
+
     pack = { id: 1, minutesPerSession: 60, sessionsTotal: 12, sessionsUsed: 0, partialMinutesUsed: 0, status: "active" };
     const singlePreview = await request(app).post("/admin/sessions/preview").send({ ...payload, durationMin: 30 });
     assert.equal(singlePreview.body.credit.requiredCredits, 0.5);

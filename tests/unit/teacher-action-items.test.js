@@ -185,3 +185,25 @@ test("a session where every learner was absent leaves the stack; a partly absent
   assert.deepEqual(afterClass.items[0].learners, [{ id: 2, name: "nour@x.test" }]);
   assert.deepEqual(afterClass.items[0].absent, [{ id: 1, name: "Omar" }]);
 });
+
+test("a trial session asks for feedback, homework and the level report, and clears once all three are done", async () => {
+  const startAt = new Date(NOW - DAY);
+  const trialSession = (over) => session({ isTrial: true, teacherId: 20, startAt, title: "Trial Session", ...over });
+  const db = fakeDb({
+    sessions: [
+      trialSession({ id: 1, feedback: { id: 1 }, homeworkAssignments: [{ learnerId: 1 }] }),
+      trialSession({ id: 2, userId: nour.id, user: nour, feedback: { id: 2 }, homeworkAssignments: [{ learnerId: 2 }] }),
+      session({ id: 3 }),
+    ],
+    // Nour's report is published after the trial; Omar has none yet.
+    reports: [{ learnerId: 2, authorId: 20, publishedAt: new Date(NOW - DAY / 2) }],
+  });
+  const { afterClass } = await teacherActionItems(db, 20, NOW);
+  assert.deepEqual(afterClass.items.map((c) => c.id), [1, 3]);
+  const [trialCard, plain] = afterClass.items;
+  assert.equal(trialCard.isTrial, true);
+  assert.deepEqual(trialCard.steps, { feedback: true, homework: true, report: false });
+  assert.equal(trialCard.payHeld, false, "pay hold starts on 9 December; these sessions have no completedAt");
+  assert.equal(plain.isTrial, false);
+  assert.deepEqual(plain.steps, { feedback: false, homework: false });
+});

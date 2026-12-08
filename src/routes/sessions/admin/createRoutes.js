@@ -242,11 +242,14 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
 
     const finalType = normalizeSessionType(type);
     const isTraining = finalType === "TRAINING";
+    // A trial is a one-on-one with its own rules: no learner credit is used,
+    // and the trainer's pay also waits for a level report (services/payHold.js).
+    const isTrial = type === "TRIAL";
     const finalTeacherId = teacherId ? Number(teacherId) : null;
     const finalCapacity = parseFinalCapacity(capacity);
     const finalTitle =
       String(title || "").trim() ||
-      (finalType === "GROUP" ? "Group Session" : isTraining ? "Training Session" : "Lesson");
+      (finalType === "GROUP" ? "Group Session" : isTraining ? "Training Session" : isTrial ? "Trial Session" : "Lesson");
     const finalJoinUrl = (joinUrl ?? meetingUrl ?? "").trim() || null;
     if (finalJoinUrl) {
       try {
@@ -257,7 +260,8 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       }
     }
     const finalNotes = (notes ?? "").trim() || null;
-    const allowCreditOverride = normalizeAllowNoCredit(allowNoCredit);
+    const allowCreditOverride = !isTrial && normalizeAllowNoCredit(allowNoCredit);
+    const noCreditUsed = isTraining || isTrial || allowCreditOverride;
     const overrideReason = String(
       allowNoCreditReason || creditOverrideReason || ""
     ).trim();
@@ -342,11 +346,12 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
         teacherId: finalTeacherId,
         capacity: finalCapacity,
         title: finalTitle,
+        isTrial,
         startAt: start.toISOString(),
         endAt: finalEndAt.toISOString(),
         joinUrl: finalJoinUrl,
         notes: finalNotes,
-        allowNoCredit: isTraining || allowCreditOverride,
+        allowNoCredit: noCreditUsed,
         allowNoCreditReason: !isTraining && allowCreditOverride ? overrideReason : null,
       },
     });
@@ -379,7 +384,7 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
         learnerIds: finalLearnerIds,
         sessionType: finalType,
         durationMin: sessionDurationMinutes(start, finalEndAt),
-        allowNoCredit: isTraining || allowCreditOverride,
+        allowNoCredit: noCreditUsed,
       });
 
       const createdSession = await tx.session.create({
@@ -390,6 +395,7 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
           teacherId: isTraining ? (trainingTeacherIds[0] || null) : finalTeacherId,
           trainingAdminId: isTraining ? req.user.id : null,
           title: finalTitle,
+          isTrial,
           startAt: start,
           endAt: finalEndAt,
           joinUrl: finalJoinUrl,
@@ -418,7 +424,7 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
         tx,
         learnerIds: finalLearnerIds,
         sessionId: createdSession.id,
-        allowNoCredit: isTraining || allowCreditOverride,
+        allowNoCredit: noCreditUsed,
       });
 
       return { session: createdSession, creditResults: consumedCredits };
@@ -426,6 +432,7 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
 
     await audit(req.user.id, "session_create", "Session", session.id, {
       type: finalType,
+      isTrial,
       learnerIds: finalLearnerIds,
       learnerId: finalType === "ONE_ON_ONE" ? finalLearnerIds[0] : undefined,
       teacherId: finalTeacherId,

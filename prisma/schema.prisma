@@ -491,6 +491,9 @@ model Session {
   // New: session kind + group capacity
   type     SessionType @default(ONE_ON_ONE)
   capacity Int?
+  // A trial (a one-on-one set up as one by an admin): no credit used, and the
+  // trainer's pay also waits for a published level report.
+  isTrial  Boolean     @default(false)
 
   // Legacy 1:1 learner owner (kept for compatibility + migration)
   // For GROUP sessions, this can be null.

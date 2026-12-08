@@ -11,6 +11,10 @@
 // • When every learner was absent (marked from the after-class card or the
 //   session page), there is nothing to give feedback or homework on: the
 //   trainer is paid for the session and nothing is held.
+// • A trial session (Session.isTrial, set up by an admin) also needs a level
+//   report: the trainer publishes a placement report for the learner on or
+//   after the session's start. Call markLevelReports() before holdMissing()
+//   for trial sessions; without it a trial counts as still missing the report.
 
 import { taughtLearnerIds } from "./placementReportAccess.js";
 
@@ -20,6 +24,9 @@ export const PAY_HOLD_FROM = new Date("2026-12-09T00:00:00+02:00");
 /** Session fields the hold rule needs. */
 export const holdSessionSelect = {
   completedAt: true,
+  startAt: true,
+  teacherId: true,
+  isTrial: true,
   userId: true,
   participants: { select: { userId: true, status: true } },
   feedback: { select: { id: true } },
@@ -55,13 +62,40 @@ export function everyoneAbsent(session) {
   return taughtLearnerIds(session).length === 0;
 }
 
+/**
+ * For trial sessions: sets `levelReportDone` when the session's trainer has
+ * published a level report for every learner who came, on or after the
+ * session's start. Other sessions are left as they are. Returns the sessions.
+ */
+export async function markLevelReports(db, sessions) {
+  const trials = (sessions || []).filter((s) => s?.isTrial);
+  if (!trials.length) return sessions;
+  const learnerIds = [...new Set(trials.flatMap((s) => taughtLearnerIds(s)))];
+  const teacherIds = [...new Set(trials.map((s) => s.teacherId).filter(Boolean))];
+  const reports =
+    learnerIds.length && teacherIds.length
+      ? await db.placementReport.findMany({
+          where: { learnerId: { in: learnerIds }, authorId: { in: teacherIds }, publishedAt: { not: null } },
+          select: { learnerId: true, authorId: true, publishedAt: true },
+        })
+      : [];
+  for (const s of trials) {
+    const start = new Date(s.startAt).getTime();
+    s.levelReportDone = Boolean(s.teacherId) && taughtLearnerIds(s).every((id) =>
+      reports.some((r) => r.learnerId === id && r.authorId === s.teacherId && new Date(r.publishedAt).getTime() >= start)
+    );
+  }
+  return sessions;
+}
+
 /** Does the hold rule apply to this session at all? */
 export function holdApplies(session) {
   return Boolean(session?.completedAt) && new Date(session.completedAt) >= PAY_HOLD_FROM;
 }
 
 /**
- * What still holds pay for this session: [], ["feedback"], ["homework"] or both.
+ * What still holds pay for this session: any of "feedback", "homework" and,
+ * for a trial, "report" (see markLevelReports).
  * Pass the earning row when there is one, so a paid or released earning is never held.
  */
 export function holdMissing(session, earning = null) {
@@ -71,6 +105,7 @@ export function holdMissing(session, earning = null) {
   const missing = [];
   if (!hasTeacherFeedback(session)) missing.push("feedback");
   if (!homeworkDone(session)) missing.push("homework");
+  if (session.isTrial && !session.levelReportDone) missing.push("report");
   return missing;
 }
 
@@ -94,6 +129,7 @@ export async function heldEarnings(db, where = {}) {
       session: { select: holdSessionSelect },
     },
   });
+  await markLevelReports(db, rows.map((row) => row.session));
   const held = new Map();
   for (const row of rows) {
     const missing = holdMissing(row.session, row);
