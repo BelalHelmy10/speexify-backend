@@ -20,7 +20,7 @@ function fakePrisma(rows) {
 }
 
 test("learner cannot emit teacher-only control events", () => {
-  for (const type of ["CLASSROOM_LOCK", "SET_RESOURCE", "SCREEN_SHARE_ALLOW", "LOBBY_ADMITTED", "TEACHER_POINTER_MOVE", "PDF_SET_PAGE"]) {
+  for (const type of ["CLASSROOM_LOCK", "SET_RESOURCE", "SCREEN_SHARE_ALLOW", "LOBBY_ADMITTED", "TEACHER_POINTER_MOVE", "PDF_SET_PAGE", "SESSION_ENDED"]) {
     assert.equal(stampClassroomEvent({ type, locked: true }, learner), null, type);
     assert.ok(stampClassroomEvent({ type }, teacher), type);
   }

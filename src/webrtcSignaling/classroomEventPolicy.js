@@ -34,6 +34,8 @@ export const TEACHER_ONLY_CLASSROOM_EVENTS = new Set([
   "MODERATION_REMOVE",
   "VIDEO_PARTICIPANT_REQUEST",
   "SCREEN_RTC_STOP_REQUEST",
+  // "End session for all": every learner hangs up and goes to the recap.
+  "SESSION_ENDED",
 ]);
 
 const MODERATION_MEDIA = new Set(["audio", "video"]);
