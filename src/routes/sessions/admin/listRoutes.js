@@ -15,6 +15,18 @@ import {
 
 const router = Router();
 
+// Always finish with a unique key so equal names/dates stay stable across pages.
+const SESSION_SORTS = new Map([
+  ["start_asc", [{ startAt: "asc" }, { id: "asc" }]],
+  ["start_desc", [{ startAt: "desc" }, { id: "desc" }]],
+  ["title_asc", [{ title: "asc" }, { startAt: "asc" }, { id: "asc" }]],
+  ["title_desc", [{ title: "desc" }, { startAt: "asc" }, { id: "asc" }]],
+  ["teacher_asc", [{ teacher: { name: { sort: "asc", nulls: "last" } } }, { startAt: "asc" }, { id: "asc" }]],
+  ["teacher_desc", [{ teacher: { name: { sort: "desc", nulls: "last" } } }, { startAt: "asc" }, { id: "asc" }]],
+  ["created_desc", [{ createdAt: "desc" }, { id: "desc" }]],
+  ["created_asc", [{ createdAt: "asc" }, { id: "asc" }]],
+]);
+
 function parseDateBoundary(value, boundary) {
   if (!value || typeof value !== "string") return null;
   const trimmed = value.trim();
@@ -143,10 +155,7 @@ router.get("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       ];
     }
 
-    const orderBy =
-      sort === "start_asc"
-        ? [{ startAt: "asc" }, { id: "asc" }]
-        : [{ startAt: "desc" }, { id: "desc" }];
+    const orderBy = SESSION_SORTS.get(sort) || SESSION_SORTS.get("start_asc");
 
     const [items, total] = await Promise.all([
       prisma.session.findMany({
