@@ -12,8 +12,10 @@ export { hasTeacherFeedback, homeworkDone };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 export const FEEDBACK_WINDOW_DAYS = 30;
-const LIST_LIMIT = 8;
-const CARD_LIMIT = 12;
+// The dashboard shows every item (15 at a time, then the list scrolls); these
+// caps only guard against an unusually long backlog.
+const LIST_LIMIT = 200;
+const CARD_LIMIT = 200;
 // Sessions whose pay is held stay on the stack past the 30 days, up to this long.
 const HELD_LOOKBACK_DAYS = 180;
 
