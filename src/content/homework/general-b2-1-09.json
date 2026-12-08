@@ -1,0 +1,454 @@
+{
+  "id": "general-b2-1-09",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 09",
+  "title": "Living More Sustainably",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-09-lesson",
+    "resource-speexify-general-b2-1-09-homework"
+  ],
+  "vocab": [
+    {
+      "term": "a carbon footprint · cut down on",
+      "example": "Taking the train cuts your carbon footprint. We're trying to cut down on plastic."
+    },
+    {
+      "term": "go to waste · leave something on standby",
+      "example": "Don't let that bread go to waste! Don't leave the TV on standby all night."
+    },
+    {
+      "term": "packaging · environmentally friendly",
+      "example": "This shop sells food with no packaging. Is that spray environmentally friendly?"
+    },
+    {
+      "term": "renewable energy · make do with",
+      "example": "Our building runs on renewable energy. I'll make do with my old phone."
+    },
+    {
+      "term": "the majority of · a good deal of · plenty of",
+      "example": "The majority of people recycle. Plenty of shops sell it."
+    },
+    {
+      "term": "a few · a little · several · a handful of",
+      "example": "I've got a few ideas. I grow a handful of herbs."
+    },
+    {
+      "term": "few · little · very little · a lack of · in a minority · each · every · no",
+      "example": "Few people recycle here. Every bag is reused. There's no plastic."
+    },
+    {
+      "term": "One of the biggest problems is… · According to our research, … · The purpose of … is to… · The project is run by…",
+      "example": "The purpose of the project is to cut down on waste."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Green words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "a carbon footprint"
+        },
+        {
+          "key": "b",
+          "label": "cut down on"
+        },
+        {
+          "key": "c",
+          "label": "go to waste"
+        },
+        {
+          "key": "d",
+          "label": "leave it on standby"
+        },
+        {
+          "key": "e",
+          "label": "make do with"
+        },
+        {
+          "key": "f",
+          "label": "packaging"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I take the train, not the plane, to keep mine small.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "The little red light on the TV is on all night.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Half the salad went in the bin. We never ate it.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Why does one small toy come in three boxes?",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "My jacket's old, but it's fine. I don't need a new one.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I used to drink five coffees a day. Now it's two.",
+          "answer": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Few or a few?",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with a few, few, a little, little, every or no.",
+      "type": "gaps",
+      "bank": [
+        "a few",
+        "few",
+        "a little",
+        "little",
+        "every",
+        "no"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Sadly, ___ people came to the clean-up, so we couldn't finish.",
+          "answers": [
+            [
+              "few"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "I've got ___ spare bags. Do you want one?",
+          "answers": [
+            [
+              "a few"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "There's ___ milk left: enough for your coffee.",
+          "answers": [
+            [
+              "a little"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "There's very ___ space in our flat for a recycling bin.",
+          "answers": [
+            [
+              "little"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ morning, I cycle to work.",
+          "answers": [
+            [
+              "Every"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "This shop uses ___ plastic at all.",
+          "answers": [
+            [
+              "no"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Say it another way",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Rewrite each sentence with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Most people in my town recycle. (The majority of)",
+          "answer": [
+            "The majority of people in my town recycles.",
+            "The majority of people in my town recycle."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "There isn't enough green space in the city. (a lack of)",
+          "answer": [
+            "There's a lack of green space in the city.",
+            "There is a lack of green space in the city."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "We waste a lot of time in traffic. (a good deal of)",
+          "answer": [
+            "We waste a good deal of time in traffic."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "I grow a small number of herbs on my balcony. (a handful of)",
+          "answer": [
+            "I grow a handful of herbs on my balcony."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "All the bottles are recycled. (Every)",
+          "answer": [
+            "Every bottle is recycled.",
+            "Every bottle gets recycled."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "There are lots of second-hand shops near me. (plenty of)",
+          "answer": [
+            "There are plenty of second-hand shops near me."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Present your project",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with According, biggest, impact, numbers, purpose or run.",
+      "type": "gaps",
+      "bank": [
+        "according",
+        "biggest",
+        "impact",
+        "numbers",
+        "purpose",
+        "run"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "One of the ___ problems in our town is food waste.",
+          "answers": [
+            [
+              "biggest"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ to our research, a third of all food is wasted.",
+          "answers": [
+            [
+              "According"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "There are large ___ of people who can't afford fresh food.",
+          "answers": [
+            [
+              "numbers"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The ___ of the project is to cut down on waste.",
+          "answers": [
+            [
+              "purpose"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "The project is ___ by volunteers.",
+          "answers": [
+            [
+              "run"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "We've already had a big ___ on the local community.",
+          "answers": [
+            [
+              "impact"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Every bottles are recycled.",
+          "answer": [
+            "Every bottle is recycled."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "There's a lack for green spaces in my city.",
+          "answer": [
+            "There's a lack of green spaces in my city.",
+            "There is a lack of green spaces in my city."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I've got few ideas. Do you want to hear them?",
+          "answer": [
+            "I've got a few ideas. Do you want to hear them?",
+            "I have got a few ideas. Do you want to hear them?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Don't let the food go to the waste.",
+          "answer": [
+            "Don't let the food go to waste.",
+            "Do not let the food go to waste."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We're trying to cut down plastic bags.",
+          "answer": [
+            "We're trying to cut down on plastic bags.",
+            "We are trying to cut down on plastic bags."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Little people know about the project.",
+          "answer": [
+            "Few people know about the project.",
+            "Very few people know about the project."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A green project",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write a short proposal for a green project in your area: a community fridge, a repair café, a tree-planting day… Say what the problem is, what the project does and who runs it (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The problem",
+          "hint": "One of the biggest problems here is…"
+        },
+        {
+          "id": "p2",
+          "label": "The facts",
+          "hint": "According to our research, the majority of…"
+        },
+        {
+          "id": "p3",
+          "label": "The project",
+          "hint": "The purpose of … is to…"
+        },
+        {
+          "id": "p4",
+          "label": "Who and how",
+          "hint": "The project is run by… Every week, …"
+        }
+      ],
+      "checklist": [
+        "three quantifiers",
+        "The purpose of … is to…",
+        "The project is run by…",
+        "two green words (cut down on, go to waste…)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "How green is your week?",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 60 seconds about how green your week was. Use at least four quantifiers.",
+        "Present your project idea from Task 6 in 60 seconds, using the phrases for presenting.",
+        "Say the six sentences from the lesson with the linking: The majority‿of the world's population…",
+        "This week, cut down on one thing. Tell your trainer how it went."
+      ],
+      "checklist": [],
+      "reflection": "What's one small change that would make your life greener? What stops you?"
+    }
+  ],
+  "minutes": 54
+}
