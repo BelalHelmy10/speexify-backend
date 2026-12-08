@@ -6,6 +6,7 @@ import { createRedisRateLimiter } from "../services/rateLimitService.js";
 import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
+import { trialsToLink } from "../services/placementReportAccess.js";
 import { adminTrialBookingEmail, formatTrialPhone } from "../services/emailTemplates.js";
 import { settings, mutateTrial, reserveTrial, changeTrial, changeOwnTrial, learnerTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, learnerMatches, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
 
@@ -96,8 +97,10 @@ router.post("/trial-bookings/mine/change", requireAuth, writeLimiter, async (req
 });
 router.use("/admin/trial-bookings", requireAuth, requireAdmin);
 router.get("/admin/trial-bookings", async (req, res) => {
-  const query = parse(z.object({ q: z.string().max(120).default(""), status: z.enum(["", "RESERVED", "CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"]).default(""), from: z.string().datetime().optional(), to: z.string().datetime().optional(), page: z.coerce.number().int().min(0).max(100000).default(0), export: z.enum(["1"]).optional() }), req.query);
-  const where = { ...(query.status ? { status: query.status } : {}), ...(query.q ? { OR: [{ name: { contains: query.q, mode: "insensitive" } }, { phone: { contains: query.q } }] } : {}), ...((query.from || query.to) ? { slot: { startAt: { ...(query.from ? { gte: new Date(query.from) } : {}), ...(query.to ? { lt: new Date(query.to) } : {}) } } } : {}) };
+  const query = parse(z.object({ q: z.string().max(120).default(""), status: z.enum(["", "RESERVED", "CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"]).default(""), from: z.string().datetime().optional(), to: z.string().datetime().optional(), page: z.coerce.number().int().min(0).max(100000).default(0), export: z.enum(["1"]).optional(), needsLink: z.enum(["1"]).optional() }), req.query);
+  const filters = { ...(query.status ? { status: query.status } : {}), ...(query.q ? { OR: [{ name: { contains: query.q, mode: "insensitive" } }, { phone: { contains: query.q } }] } : {}), ...((query.from || query.to) ? { slot: { startAt: { ...(query.from ? { gte: new Date(query.from) } : {}), ...(query.to ? { lt: new Date(query.to) } : {}) } } } : {}) };
+  // "To link": trials that took place but aren't on a learner account yet (the date range doesn't apply).
+  const where = query.needsLink ? { AND: [{ ...filters, slot: undefined }, trialsToLink(new Date())] } : filters;
   const [items, total] = await Promise.all([
     prisma.trialBooking.findMany({ where, orderBy: [{ slot: { startAt: "asc" } }, { createdAt: "asc" }], skip: query.export ? 0 : query.page * 30, take: query.export ? 10000 : 30, omit: { tokenHash: true }, include: { slot: true, trainer: { select: { id: true, name: true } }, learner: { select: { id: true, name: true, email: true } } } }),
     prisma.trialBooking.count({ where }),

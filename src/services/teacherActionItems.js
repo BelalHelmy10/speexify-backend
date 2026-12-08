@@ -1,8 +1,9 @@
 // src/services/teacherActionItems.js
 // What a trainer still has to do after class, for the dashboard:
 //   • after-class cards: one per finished session (last 30 days) that still
-//     needs written feedback or homework, and one per trial they gave that
-//     still needs a level report. A card leaves the list once every step is done.
+//     needs written feedback or homework, and one per trial they gave (linked
+//     to the learner's account) that still needs a level report. A card leaves
+//     the list once every step is done. Unlinked trials go to the admin instead.
 //   • homework a learner handed in that is waiting for review
 
 import { taughtLearnerIds, trialGiven } from "./placementReportAccess.js";
@@ -72,7 +73,7 @@ async function afterClassCards(db, teacherId, now) {
     }),
     db.trialBooking
       .findMany({
-        where: { trainerId: teacherId, ...trialGiven(now), slot: { startAt: { gte: since, lte: now } } },
+        where: { trainerId: teacherId, learnerId: { not: null }, ...trialGiven(now), slot: { startAt: { gte: since, lte: now } } },
         select: { id: true, name: true, learnerId: true, learner: person, slot: { select: { startAt: true } } },
       })
       .catch(() => []),
@@ -107,9 +108,7 @@ async function afterClassCards(db, teacherId, now) {
   }
   for (const t of trials) {
     const start = new Date(t.slot.startAt);
-    const report = Boolean(
-      t.learnerId && reports.some((r) => r.learnerId === t.learnerId && new Date(r.publishedAt) >= start)
-    );
+    const report = reports.some((r) => r.learnerId === t.learnerId && new Date(r.publishedAt) >= start);
     if (report) continue;
     cards.push({
       kind: "trial",
@@ -117,9 +116,6 @@ async function afterClassCards(db, teacherId, now) {
       title: t.learner?.name || t.name,
       startAt: t.slot.startAt,
       learnerId: t.learnerId,
-      // The trainer can only write the report once an admin links the trial
-      // to the learner's account.
-      waitingForLink: !t.learnerId,
       steps: { report },
     });
   }
@@ -127,8 +123,7 @@ async function afterClassCards(db, teacherId, now) {
 
   return {
     windowDays: FEEDBACK_WINDOW_DAYS,
-    // Cards the trainer can act on now; waiting-for-link trials aren't theirs to finish.
-    count: cards.filter((c) => !c.waitingForLink).length,
+    count: cards.length,
     total: cards.length,
     items: cards.slice(0, CARD_LIMIT),
   };

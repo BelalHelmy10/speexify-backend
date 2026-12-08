@@ -124,13 +124,12 @@ test("a session drops off once feedback and homework are both done; partial ones
   assert.equal(afterClass.count, 2);
 });
 
-test("a trial needs this trainer's report published after the trial; unlinked trials wait for the admin", async () => {
+test("a trial needs this trainer's report published after the trial; only linked trials are asked for", async () => {
   const trialAt = new Date(NOW - 2 * DAY);
   const db = fakeDb({
     trials: [
       { id: "t-done", name: "Salma", learnerId: 5, learner: { id: 5, name: "Salma Y" }, slot: { startAt: trialAt } },
       { id: "t-old", name: "Mona", learnerId: 6, learner: { id: 6, name: "Mona" }, slot: { startAt: trialAt } },
-      { id: "t-unlinked", name: "Hany", learnerId: null, learner: null, slot: { startAt: trialAt } },
     ],
     reports: [
       { learnerId: 5, publishedAt: new Date(NOW - DAY) },
@@ -139,26 +138,24 @@ test("a trial needs this trainer's report published after the trial; unlinked tr
     ],
   });
   const { afterClass } = await teacherActionItems(db, 20, NOW);
+  // Trials not yet linked to an account go to the admin, not the trainer.
+  const trialWhere = db.calls.find(([name]) => name === "trial.findMany")[1].where;
+  assert.deepEqual(trialWhere.learnerId, { not: null });
   const reportWhere = db.calls.find(([name]) => name === "report.findMany")[1].where;
   assert.equal(reportWhere.authorId, 20);
   assert.deepEqual(reportWhere.learnerId, { in: [5, 6] });
 
   assert.deepEqual(
-    afterClass.items.map((c) => [c.id, c.title, c.waitingForLink, c.steps.report]),
-    [
-      ["t-old", "Mona", false, false],
-      ["t-unlinked", "Hany", true, false],
-    ]
+    afterClass.items.map((c) => [c.id, c.title, c.steps.report]),
+    [["t-old", "Mona", false]]
   );
-  // The unlinked trial isn't the trainer's to finish, so it isn't counted.
   assert.equal(afterClass.count, 1);
-  assert.equal(afterClass.total, 2);
 });
 
 test("cards come newest first and homework to review keeps learner names", async () => {
   const db = fakeDb({
     sessions: [session({ id: 1, startAt: new Date(NOW - 3 * DAY) })],
-    trials: [{ id: "t", name: "Hany", learnerId: null, learner: null, slot: { startAt: new Date(NOW - DAY) } }],
+    trials: [{ id: "t", name: "Hany", learnerId: 8, learner: { id: 8, name: "Hany" }, slot: { startAt: new Date(NOW - DAY) } }],
     homework: [{ id: "hw1", title: "Unit 02", level: "A1", submittedAt: NOW, learner: nour }],
   });
   const items = await teacherActionItems(db, 20, NOW);

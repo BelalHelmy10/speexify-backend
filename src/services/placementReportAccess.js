@@ -29,6 +29,20 @@ export const trialGiven = (now) => ({
   OR: [{ status: "COMPLETED" }, { status: "CONFIRMED", slot: { startAt: { lte: now } } }],
 });
 
+export const TRIAL_LINK_WINDOW_DAYS = 30;
+
+/**
+ * Trials given in the last 30 days that aren't linked to a learner account yet.
+ * Until an admin links one, its trainer can't write the level report.
+ */
+export const trialsToLink = (now) => ({
+  AND: [
+    { learnerId: null },
+    trialGiven(now),
+    { slot: { startAt: { gte: new Date(now.getTime() - TRIAL_LINK_WINDOW_DAYS * 86400000), lte: now } } },
+  ],
+});
+
 /**
  * The learners a coach has taught: Map(learnerId → { kind, lastAt }).
  * Pass learnerId to check one learner. The list and every permission check

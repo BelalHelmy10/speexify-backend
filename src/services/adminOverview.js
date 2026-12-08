@@ -3,6 +3,7 @@
 // the list it links to, so the number matches what the admin sees on click.
 
 import { noTeacherFeedback } from "./teacherActionItems.js";
+import { trialsToLink } from "./placementReportAccess.js";
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -21,6 +22,7 @@ export async function adminOverview(db, now = new Date()) {
     freeRequestsNew,
     paymentsStuck,
     sessionsToday,
+    trialsUnlinked,
   ] = await Promise.all([
     // Upcoming sessions nobody is teaching yet (/admin sessions, "needs teacher").
     db.session.count({
@@ -55,6 +57,9 @@ export async function adminOverview(db, now = new Date()) {
     db.session.count({
       where: { status: "scheduled", startAt: { gt: now, lte: new Date(now.getTime() + DAY_MS) } },
     }),
+    // Trials given in the last 30 days not yet linked to an account; their
+    // trainers can't write the level report until then (/admin/free-sessions bookings, "to link").
+    db.trialBooking.count({ where: trialsToLink(now) }),
   ]);
 
   return {
@@ -63,6 +68,7 @@ export async function adminOverview(db, now = new Date()) {
     assessments: { toReview: assessmentsToReview },
     support: { active: ticketsActive, overdue: ticketsOverdue, unassigned: ticketsUnassigned },
     freeSessions: { new: freeRequestsNew },
+    trials: { toLink: trialsUnlinked },
     payments: { stuck: paymentsStuck },
   };
 }

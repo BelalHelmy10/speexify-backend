@@ -19,6 +19,7 @@ function fakeDb(counts = {}) {
     supportTicket: model("supportTicket"),
     freeSessionRequest: model("freeSessionRequest"),
     order: model("order"),
+    trialBooking: model("trialBooking"),
   };
 }
 
@@ -29,6 +30,7 @@ test("overview returns each queue's count in its own place", async () => {
     supportTicket: [5, 2, 1],
     freeSessionRequest: [7],
     order: [2],
+    trialBooking: [3],
   });
   const o = await adminOverview(db, NOW);
   assert.deepEqual(o.sessions, { needsTeacher: 4, needsTeacherSoon: 1, missingFeedback: 9, next24h: 6 });
@@ -36,6 +38,7 @@ test("overview returns each queue's count in its own place", async () => {
   assert.deepEqual(o.support, { active: 5, overdue: 2, unassigned: 1 });
   assert.deepEqual(o.freeSessions, { new: 7 });
   assert.deepEqual(o.payments, { stuck: 2 });
+  assert.deepEqual(o.trials, { toLink: 3 });
 });
 
 test("overview counts use the same rules as the lists they link to", async () => {
@@ -60,4 +63,10 @@ test("overview counts use the same rules as the lists they link to", async () =>
 
   const freeRequests = db.calls.find(([name]) => name === "freeSessionRequest")[1];
   assert.deepEqual(freeRequests, { status: "NEW" });
+
+  // Trials given in the last 30 days that aren't on a learner account yet.
+  const trials = db.calls.find(([name]) => name === "trialBooking")[1];
+  assert.deepEqual(trials.AND[0], { learnerId: null });
+  assert.equal(NOW - trials.AND[2].slot.startAt.gte, 30 * 24 * 60 * 60 * 1000);
+  assert.equal(trials.AND[2].slot.startAt.lte, NOW);
 });
