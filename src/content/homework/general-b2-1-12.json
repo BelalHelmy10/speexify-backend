@@ -1,0 +1,471 @@
+{
+  "id": "general-b2-1-12",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 12",
+  "title": "The Big Debate",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-12-lesson",
+    "resource-speexify-general-b2-1-12-homework"
+  ],
+  "vocab": [
+    {
+      "term": "literacy · justice",
+      "example": "Literacy opens the door to better jobs. They're fighting for justice for the workers."
+    },
+    {
+      "term": "civil rights · endangered languages",
+      "example": "Voting is one of our basic civil rights. Many endangered languages have few speakers left."
+    },
+    {
+      "term": "global warming · housing",
+      "example": "Global warming is causing extreme weather. There isn't enough cheap housing in the city."
+    },
+    {
+      "term": "a standard of living · tackle",
+      "example": "A good job gives you a better standard of living. The project aims to tackle poverty."
+    },
+    {
+      "term": "as long as · provided / providing (that) · on condition that",
+      "example": "As long as young people learn it, the language will survive."
+    },
+    {
+      "term": "unless · otherwise · supposing + past",
+      "example": "Act now, otherwise it'll be too late. Supposing money didn't exist?"
+    },
+    {
+      "term": "I'd like to start off by saying that… · This is true for three main reasons. Firstly, …",
+      "example": "This is true for three main reasons. Firstly, it would tackle poverty."
+    },
+    {
+      "term": "The evidence suggests that… · A good example of this is… · As a result, … · The obvious impact of this is…",
+      "example": "The evidence suggests that most people want to work."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "World issues",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "civil rights"
+        },
+        {
+          "key": "b",
+          "label": "endangered languages"
+        },
+        {
+          "key": "c",
+          "label": "global warming"
+        },
+        {
+          "key": "d",
+          "label": "housing"
+        },
+        {
+          "key": "e",
+          "label": "justice"
+        },
+        {
+          "key": "f",
+          "label": "literacy"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "The ice is melting, and summers are hotter every year.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Adults are learning to read and write at the library.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Only a few old people still speak it.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Everyone should be free to vote and to speak.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The city is building 2,000 new flats.",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "The judge treated both sides fairly.",
+          "answer": [
+            "e"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "As long as, unless…",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with as long as, otherwise, supposing or unless. Use each one at least once.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ we act now, many languages will die out.",
+          "answers": [
+            [
+              "Unless"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "A language survives ___ young people learn it.",
+          "answers": [
+            [
+              "as long as",
+              "provided",
+              "provided that",
+              "providing",
+              "providing that",
+              "on condition that"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Save some money every month. ___, you'll have problems later.",
+          "answers": [
+            [
+              "Otherwise"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ everyone earned the same, would people still work hard?",
+          "answers": [
+            [
+              "Supposing"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You can use my car ___ you fill it up with petrol.",
+          "answers": [
+            [
+              "as long as",
+              "provided",
+              "provided that",
+              "providing",
+              "providing that",
+              "on condition that"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I won't vote for the plan ___ it's tested first.",
+          "answers": [
+            [
+              "unless"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "World issues in context",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "Complete with endangered, global warming, housing, literacy, standard or tackle.",
+      "type": "gaps",
+      "bank": [
+        "endangered",
+        "global warming",
+        "housing",
+        "literacy",
+        "standard",
+        "tackle"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "Reading clubs help improve ___ in poor areas.",
+          "answers": [
+            [
+              "literacy"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Rising sea levels are caused by ___.",
+          "answers": [
+            [
+              "global warming"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "The new mayor promised to ___ poverty.",
+          "answers": [
+            [
+              "tackle"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "A good job usually gives you a better ___ of living.",
+          "answers": [
+            [
+              "standard"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "Over 3,000 languages are ___.",
+          "answers": [
+            [
+              "endangered"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "A lack of cheap ___ means young people can't leave home.",
+          "answers": [
+            [
+              "housing"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Building an argument",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with evidence, example, impact, reasons, result or start.",
+      "type": "gaps",
+      "bank": [
+        "evidence",
+        "example",
+        "impact",
+        "reasons",
+        "result",
+        "start"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "I'd like to ___ off by saying that I agree.",
+          "answers": [
+            [
+              "start"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "This is true for two main ___.",
+          "answers": [
+            [
+              "reasons"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "A good ___ of this is my own town.",
+          "answers": [
+            [
+              "example"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "The ___ suggests that most people want to work.",
+          "answers": [
+            [
+              "evidence"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "As a ___, fewer people live in poverty.",
+          "answers": [
+            [
+              "result"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "The obvious ___ of this is a better standard of living.",
+          "answers": [
+            [
+              "impact"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "As long as we will act now, the language will survive.",
+          "answer": [
+            "As long as we act now, the language will survive."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Unless we don't act, many languages will die.",
+          "answer": [
+            "Unless we act, many languages will die."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Supposing everyone earns the same, would people still work?",
+          "answer": [
+            "Supposing everyone earned the same, would people still work?"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "This is true for three main reason.",
+          "answer": [
+            "This is true for three main reasons."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "The evidence suggest that most people want to work.",
+          "answer": [
+            "The evidence suggests that most people want to work."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Literacy are a serious problem in many countries.",
+          "answer": [
+            "Literacy is a serious problem in many countries."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "My argument",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Choose a statement: “Social media does more harm than good.” or “Every child should learn a second language.” Write your argument for or against it (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "My claim",
+          "hint": "I'd like to start off by saying that…"
+        },
+        {
+          "id": "p2",
+          "label": "Reason and evidence",
+          "hint": "Firstly, … The evidence suggests that…"
+        },
+        {
+          "id": "p3",
+          "label": "Example",
+          "hint": "Secondly, … A good example of this is…"
+        },
+        {
+          "id": "p4",
+          "label": "The impact",
+          "hint": "As a result, … The obvious impact of this is…"
+        }
+      ],
+      "checklist": [
+        "a clear claim at the start",
+        "as long as, provided, unless or supposing",
+        "The evidence suggests that… or A good example of this is…",
+        "two world-issue words (literacy, tackle…)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Make your case",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 60 seconds arguing for or against your Task 6 statement. Use the claim, evidence and impact structure.",
+        "Talk for one minute about a world issue and how we could tackle it.",
+        "Say the three conditional sentences from the lesson with the right stress: Provided the language is actually used…",
+        "Watch or listen to a debate in English this week. Tell your trainer which side convinced you and why."
+      ],
+      "checklist": [],
+      "reflection": "Which argument from the lesson would you most like to win, and why?"
+    }
+  ],
+  "minutes": 52
+}
