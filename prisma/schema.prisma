@@ -524,6 +524,10 @@ model Session {
   teacherFeedbackComments         String?
   teacherFeedbackFutureSteps      String?
   teacherFeedbackMessageToLearner String?
+  // The trainer chose to give no homework for this session (with a reason),
+  // which counts as the homework step being done.
+  homeworkSkippedAt               DateTime?
+  homeworkSkipReason              String?
   classroomState                  Json?
   classroomStateVersion           Int           @default(0)
 

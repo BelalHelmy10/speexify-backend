@@ -1,14 +1,27 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { teacherActionItems, FEEDBACK_WINDOW_DAYS } from "../../src/services/teacherActionItems.js";
+import {
+  teacherActionItems,
+  homeworkDone,
+  hasTeacherFeedback,
+  FEEDBACK_WINDOW_DAYS,
+} from "../../src/services/teacherActionItems.js";
 
-function fakeDb({ sessions = [], homework = [] } = {}) {
+const NOW = new Date("2026-12-07T12:00:00Z");
+const DAY = 24 * 60 * 60 * 1000;
+
+function fakeDb({ sessions = [], trials = [], reports = [], homework = [] } = {}) {
   const calls = [];
   return {
     calls,
     session: {
-      count: async (args) => (calls.push(["session.count", args]), sessions.length),
       findMany: async (args) => (calls.push(["session.findMany", args]), sessions),
+    },
+    trialBooking: {
+      findMany: async (args) => (calls.push(["trial.findMany", args]), trials),
+    },
+    placementReport: {
+      findMany: async (args) => (calls.push(["report.findMany", args]), reports),
     },
     homeworkAssignment: {
       count: async (args) => (calls.push(["hw.count", args]), homework.length),
@@ -17,50 +30,136 @@ function fakeDb({ sessions = [], homework = [] } = {}) {
   };
 }
 
-test("action items ask only for this trainer's sessions without written feedback, last 30 days", async () => {
-  const now = new Date("2026-12-07T12:00:00Z");
+const omar = { id: 1, name: "Omar", email: "o@x.test" };
+const nour = { id: 2, name: null, email: "nour@x.test" };
+
+function session(over = {}) {
+  return {
+    id: 10,
+    title: "1:1",
+    type: "ONE_ON_ONE",
+    startAt: new Date(NOW - DAY),
+    userId: omar.id,
+    user: omar,
+    participants: [],
+    feedback: null,
+    teacherFeedbackComments: null,
+    teacherFeedbackFutureSteps: null,
+    teacherFeedbackMessageToLearner: null,
+    homeworkSkippedAt: null,
+    homeworkAssignments: [],
+    ...over,
+  };
+}
+
+test("after-class cards ask for this trainer's finished sessions in the last 30 days", async () => {
   const db = fakeDb();
-  await teacherActionItems(db, 20, now);
+  await teacherActionItems(db, 20, NOW);
   const where = db.calls.find(([name]) => name === "session.findMany")[1].where;
   assert.equal(where.teacherId, 20);
   assert.equal(where.status, "completed");
   assert.deepEqual(where.type, { not: "TRAINING" });
-  assert.deepEqual(where.feedback, { is: null });
-  assert.equal(where.teacherFeedbackComments, null);
-  assert.equal(where.teacherFeedbackFutureSteps, null);
-  assert.equal(where.teacherFeedbackMessageToLearner, null);
-  assert.equal(now - where.startAt.gte, FEEDBACK_WINDOW_DAYS * 24 * 60 * 60 * 1000);
+  assert.equal(NOW - where.startAt.gte, FEEDBACK_WINDOW_DAYS * DAY);
   // It never looks at the learner's star rating (feedbackScore).
   assert.equal("feedbackScore" in where, false);
+
+  const trialWhere = db.calls.find(([name]) => name === "trial.findMany")[1].where;
+  assert.equal(trialWhere.trainerId, 20);
 
   const hwWhere = db.calls.find(([name]) => name === "hw.findMany")[1].where;
   assert.deepEqual(hwWhere, { teacherId: 20, status: "SUBMITTED" });
 });
 
-test("action items list learners once and fall back to email for names", async () => {
+test("feedback counts as written from the new form or any legacy field", () => {
+  assert.equal(hasTeacherFeedback(session()), false);
+  assert.equal(hasTeacherFeedback(session({ feedback: { id: 1 } })), true);
+  assert.equal(hasTeacherFeedback(session({ teacherFeedbackComments: "Good" })), true);
+  assert.equal(hasTeacherFeedback(session({ teacherFeedbackMessageToLearner: "" })), true);
+});
+
+test("homework is done when every learner who attended has some, or it was skipped", () => {
+  const group = session({
+    type: "GROUP",
+    userId: null,
+    user: null,
+    participants: [
+      { userId: 1, status: "booked", user: omar },
+      { userId: 2, status: "no_show", user: nour },
+    ],
+  });
+  assert.equal(homeworkDone(group), false);
+  // Nour missed the class, so only Omar needs homework.
+  assert.equal(homeworkDone({ ...group, homeworkAssignments: [{ learnerId: 1 }] }), true);
+  assert.equal(homeworkDone({ ...group, homeworkSkippedAt: NOW }), true);
+});
+
+test("a session drops off once feedback and homework are both done; partial ones show their steps", async () => {
   const db = fakeDb({
     sessions: [
-      {
-        id: 5,
-        title: "Group",
+      session({ id: 1, teacherFeedbackComments: "ok", homeworkAssignments: [{ learnerId: 1 }] }),
+      session({ id: 2, feedback: { id: 9 } }),
+      session({
+        id: 3,
         type: "GROUP",
-        startAt: new Date(),
+        userId: null,
         user: null,
         participants: [
-          { user: { id: 1, name: "Nour", email: "n@x.test" } },
-          { user: { id: 2, name: null, email: "ali@x.test" } },
-          { user: { id: 1, name: "Nour", email: "n@x.test" } },
+          { userId: 1, status: "booked", user: omar },
+          { userId: 2, status: "booked", user: nour },
+          { userId: 1, status: "booked", user: omar },
         ],
-      },
+      }),
     ],
-    homework: [{ id: "hw1", title: "Unit 02", level: "A1", submittedAt: new Date(), learner: { id: 2, name: null, email: "ali@x.test" } }],
   });
-  const items = await teacherActionItems(db, 20);
-  assert.equal(items.feedbackDue.count, 1);
-  assert.deepEqual(items.feedbackDue.items[0].learners, [
-    { id: 1, name: "Nour" },
-    { id: 2, name: "ali@x.test" },
+  const { afterClass } = await teacherActionItems(db, 20, NOW);
+  assert.deepEqual(afterClass.items.map((c) => c.id), [2, 3]);
+  assert.deepEqual(afterClass.items[0].steps, { feedback: true, homework: false });
+  assert.deepEqual(afterClass.items[1].learners, [
+    { id: 1, name: "Omar" },
+    { id: 2, name: "nour@x.test" },
   ]);
+  assert.equal(afterClass.count, 2);
+});
+
+test("a trial needs this trainer's report published after the trial; unlinked trials wait for the admin", async () => {
+  const trialAt = new Date(NOW - 2 * DAY);
+  const db = fakeDb({
+    trials: [
+      { id: "t-done", name: "Salma", learnerId: 5, learner: { id: 5, name: "Salma Y" }, slot: { startAt: trialAt } },
+      { id: "t-old", name: "Mona", learnerId: 6, learner: { id: 6, name: "Mona" }, slot: { startAt: trialAt } },
+      { id: "t-unlinked", name: "Hany", learnerId: null, learner: null, slot: { startAt: trialAt } },
+    ],
+    reports: [
+      { learnerId: 5, publishedAt: new Date(NOW - DAY) },
+      // Published before the trial: an older report doesn't count.
+      { learnerId: 6, publishedAt: new Date(NOW - 10 * DAY) },
+    ],
+  });
+  const { afterClass } = await teacherActionItems(db, 20, NOW);
+  const reportWhere = db.calls.find(([name]) => name === "report.findMany")[1].where;
+  assert.equal(reportWhere.authorId, 20);
+  assert.deepEqual(reportWhere.learnerId, { in: [5, 6] });
+
+  assert.deepEqual(
+    afterClass.items.map((c) => [c.id, c.title, c.waitingForLink, c.steps.report]),
+    [
+      ["t-old", "Mona", false, false],
+      ["t-unlinked", "Hany", true, false],
+    ]
+  );
+  // The unlinked trial isn't the trainer's to finish, so it isn't counted.
+  assert.equal(afterClass.count, 1);
+  assert.equal(afterClass.total, 2);
+});
+
+test("cards come newest first and homework to review keeps learner names", async () => {
+  const db = fakeDb({
+    sessions: [session({ id: 1, startAt: new Date(NOW - 3 * DAY) })],
+    trials: [{ id: "t", name: "Hany", learnerId: null, learner: null, slot: { startAt: new Date(NOW - DAY) } }],
+    homework: [{ id: "hw1", title: "Unit 02", level: "A1", submittedAt: NOW, learner: nour }],
+  });
+  const items = await teacherActionItems(db, 20, NOW);
+  assert.deepEqual(items.afterClass.items.map((c) => c.id), ["t", 1]);
   assert.equal(items.homeworkToReview.count, 1);
-  assert.deepEqual(items.homeworkToReview.items[0].learner, { id: 2, name: "ali@x.test" });
+  assert.deepEqual(items.homeworkToReview.items[0].learner, { id: 2, name: "nour@x.test" });
 });

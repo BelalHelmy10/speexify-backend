@@ -24,7 +24,8 @@ export function taughtLearnerIds(session) {
   return [...new Set(ids)].filter((id) => !absent.has(id));
 }
 
-const trialGiven = (now) => ({
+/** A trial that took place: completed, or confirmed and already started. */
+export const trialGiven = (now) => ({
   OR: [{ status: "COMPLETED" }, { status: "CONFIRMED", slot: { startAt: { lte: now } } }],
 });
 

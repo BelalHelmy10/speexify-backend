@@ -5,6 +5,8 @@
 //   GET    /homework/templates             teacher/admin: homework they can assign
 //   GET    /sessions/:id/homework          homework for a session (+ assign defaults for teachers)
 //   POST   /sessions/:id/homework          teacher/admin: assign to the session's learners
+//   PUT    /sessions/:id/homework/skip     teacher/admin: "no homework this time", with a reason
+//   DELETE /sessions/:id/homework/skip     teacher/admin: undo that
 //   GET    /homework                       learner: my homework · teacher: homework I gave
 //   GET    /homework/:id                   one assignment (answer keys hidden from learners)
 //   PATCH  /homework/:id/answers           learner: autosave (optimistic version check)
@@ -59,6 +61,12 @@ const AssignBody = z
     dueAt: z.union([z.string().datetime({ offset: true }), z.null()]).optional(),
     note: z.string().trim().max(1000).optional().default(""),
     learnerIds: z.array(z.number().int().positive()).max(50).optional(),
+  })
+  .strict();
+
+const SkipBody = z
+  .object({
+    reason: z.string().trim().min(3, "Add a short reason").max(300),
   })
   .strict();
 
@@ -223,6 +231,8 @@ router.get(
           userId: true,
           teacherId: true,
           resourcesUsed: true,
+          homeworkSkippedAt: true,
+          homeworkSkipReason: true,
           participants: { select: { userId: true, status: true, user: { select: { id: true, name: true, email: true } } } },
           user: { select: { id: true, name: true, email: true } },
         },
@@ -308,6 +318,9 @@ router.get(
       res.json({
         assignments: assignments.map(toSummary),
         canAssign: session.type !== "TRAINING" && session.status !== "canceled" && new Date(session.startAt) <= new Date(),
+        skipped: session.homeworkSkippedAt
+          ? { at: session.homeworkSkippedAt, reason: session.homeworkSkipReason || "" }
+          : null,
         learners,
         suggestedTemplateId: openedInClass || nextUnit,
         suggestedReason: openedInClass ? "class" : nextUnit ? "next" : null,
@@ -409,6 +422,74 @@ router.post(
     } catch (e) {
       logger.error({ err: e }, "POST /sessions/:id/homework error");
       res.status(500).json({ error: "Failed to assign homework" });
+    }
+  }
+);
+
+// ─── no homework this time ───────────────────────────────────────────────
+
+/** Load a session for the skip routes; sends the error response and returns null if not allowed. */
+async function sessionForSkip(req, res) {
+  const session = await prisma.session.findUnique({
+    where: { id: req.params.id },
+    select: { id: true, type: true, status: true, startAt: true, teacherId: true },
+  });
+  if (!session) {
+    res.status(404).json({ error: "Session not found" });
+    return null;
+  }
+  if (!(isAdmin(req) || session.teacherId === req.user.id)) {
+    res.status(403).json({ error: "Only this session's teacher can change its homework" });
+    return null;
+  }
+  if (session.type === "TRAINING" || session.status === "canceled") {
+    res.status(400).json({ error: "This session doesn't take homework" });
+    return null;
+  }
+  if (new Date(session.startAt) > new Date()) {
+    res.status(400).json({ error: "You can decide on homework once the session has started" });
+    return null;
+  }
+  return session;
+}
+
+router.put(
+  "/sessions/:id/homework/skip",
+  requireAuth,
+  validateRequest({ params: SessionParams, body: SkipBody }),
+  async (req, res) => {
+    try {
+      const session = await sessionForSkip(req, res);
+      if (!session) return;
+      const updated = await prisma.session.update({
+        where: { id: session.id },
+        data: { homeworkSkippedAt: new Date(), homeworkSkipReason: req.body.reason },
+        select: { homeworkSkippedAt: true, homeworkSkipReason: true },
+      });
+      res.json({ skipped: { at: updated.homeworkSkippedAt, reason: updated.homeworkSkipReason || "" } });
+    } catch (e) {
+      logger.error({ err: e }, "PUT /sessions/:id/homework/skip error");
+      res.status(500).json({ error: "Failed to save" });
+    }
+  }
+);
+
+router.delete(
+  "/sessions/:id/homework/skip",
+  requireAuth,
+  validateRequest({ params: SessionParams }),
+  async (req, res) => {
+    try {
+      const session = await sessionForSkip(req, res);
+      if (!session) return;
+      await prisma.session.update({
+        where: { id: session.id },
+        data: { homeworkSkippedAt: null, homeworkSkipReason: null },
+      });
+      res.json({ skipped: null });
+    } catch (e) {
+      logger.error({ err: e }, "DELETE /sessions/:id/homework/skip error");
+      res.status(500).json({ error: "Failed to save" });
     }
   }
 );

@@ -196,6 +196,60 @@ test("only the session's teacher can assign; duplicates are skipped; learner is 
   }
 });
 
+test("the teacher can mark a session as no homework, with a reason, and undo it", async () => {
+  const ctx = setup();
+  const updates = [];
+  const originalUpdate = prisma.session.update;
+  prisma.session.update = async ({ where, data }) => {
+    updates.push({ where, data });
+    return { homeworkSkippedAt: data.homeworkSkippedAt, homeworkSkipReason: data.homeworkSkipReason };
+  };
+  try {
+    const noReason = await request(ctx.app).put("/sessions/42/homework/skip").set(ctx.as(20)).send({ reason: "" });
+    assert.equal(noReason.statusCode, 400);
+
+    const other = await request(ctx.app).put("/sessions/42/homework/skip").set(ctx.as(21)).send({ reason: "Last session" });
+    assert.equal(other.statusCode, 403);
+    const learner = await request(ctx.app).put("/sessions/42/homework/skip").set(ctx.as(10)).send({ reason: "Last session" });
+    assert.equal(learner.statusCode, 403);
+    assert.equal(updates.length, 0);
+
+    const ok = await request(ctx.app).put("/sessions/42/homework/skip").set(ctx.as(20)).send({ reason: "Last session" });
+    assert.equal(ok.statusCode, 200);
+    assert.equal(ok.body.skipped.reason, "Last session");
+    assert.deepEqual(updates[0].where, { id: 42 });
+    assert.ok(updates[0].data.homeworkSkippedAt instanceof Date);
+
+    const undo = await request(ctx.app).delete("/sessions/42/homework/skip").set(ctx.as(30));
+    assert.equal(undo.statusCode, 200);
+    assert.deepEqual(updates[1].data, { homeworkSkippedAt: null, homeworkSkipReason: null });
+  } finally {
+    prisma.session.update = originalUpdate;
+    ctx.restore();
+  }
+});
+
+test("no-homework can't be set before the session starts", async () => {
+  const ctx = setup({ session: makeSession({ startAt: new Date(Date.now() + 60 * 60 * 1000) }) });
+  try {
+    const res = await request(ctx.app).put("/sessions/42/homework/skip").set(ctx.as(20)).send({ reason: "Holiday" });
+    assert.equal(res.statusCode, 400);
+  } finally {
+    ctx.restore();
+  }
+});
+
+test("the teacher view says when a session was marked as no homework", async () => {
+  const ctx = setup({ session: makeSession({ homeworkSkippedAt: new Date("2026-12-07T10:00:00Z"), homeworkSkipReason: "Holiday" }) });
+  try {
+    const res = await request(ctx.app).get("/sessions/42/homework").set(ctx.as(20));
+    assert.equal(res.statusCode, 200);
+    assert.equal(res.body.skipped.reason, "Holiday");
+  } finally {
+    ctx.restore();
+  }
+});
+
 test("homework can't be assigned before the session or on training sessions", async () => {
   const future = setup({ session: makeSession({ startAt: new Date(Date.now() + 60 * 60 * 1000) }) });
   try {
