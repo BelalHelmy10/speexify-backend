@@ -20,7 +20,7 @@ test("all homework templates load with consistent tasks", () => {
   const templates = listHomeworkTemplates();
   assert.deepEqual(
     templates.map((t) => t.id),
-    ["general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09", "general-b1-1-10", "general-b1-1-11", "general-b1-1-12", "general-b1-2-01", "general-b1-2-02", "general-b1-2-03", "general-b1-2-04", "general-b1-2-05", "general-b1-2-06", "general-b1-2-07", "general-b1-2-08", "general-b1-2-09", "general-b1-2-10", "general-b1-2-11", "general-b1-2-12", "general-b2-1-01", "general-b2-1-02", "general-b2-1-03", "general-b2-1-04", "general-b2-1-05", "general-b2-1-06", "general-b2-1-07", "general-b2-1-08", "general-b2-1-09", "general-b2-1-10", "general-b2-1-11", "general-b2-1-12", "first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1"]
+    ["general-a0-01", "general-a0-02", "general-a0-03", "general-a0-04", "general-a0-05", "general-a0-06", "general-a0-07", "general-a0-08", "general-a0-09", "general-a0-10", "general-a0-11", "general-a0-12", "general-a1-1-01", "general-a1-1-02", "general-a1-1-03", "general-a1-1-04", "general-a1-1-05", "general-a1-1-06", "general-a1-1-07", "general-a1-1-08", "general-a1-1-09", "general-a1-1-10", "general-a1-1-11", "general-a1-1-12", "general-a1-2-01", "general-a1-2-02", "general-a1-2-03", "general-a1-2-04", "general-a1-2-05", "general-a1-2-06", "general-a1-2-07", "general-a1-2-08", "general-a1-2-09", "general-a1-2-10", "general-a1-2-11", "general-a1-2-12", "general-a2-1-01", "general-a2-1-02", "general-a2-1-03", "general-a2-1-04", "general-a2-1-05", "general-a2-1-06", "general-a2-1-07", "general-a2-1-08", "general-a2-1-09", "general-a2-1-10", "general-a2-1-11", "general-a2-1-12", "general-a2-2-01", "general-a2-2-02", "general-a2-2-03", "general-a2-2-04", "general-a2-2-05", "general-a2-2-06", "general-a2-2-07", "general-a2-2-08", "general-a2-2-09", "general-a2-2-10", "general-a2-2-11", "general-a2-2-12", "general-b1-1-01", "general-b1-1-02", "general-b1-1-03", "general-b1-1-04", "general-b1-1-05", "general-b1-1-06", "general-b1-1-07", "general-b1-1-08", "general-b1-1-09", "general-b1-1-10", "general-b1-1-11", "general-b1-1-12", "general-b1-2-01", "general-b1-2-02", "general-b1-2-03", "general-b1-2-04", "general-b1-2-05", "general-b1-2-06", "general-b1-2-07", "general-b1-2-08", "general-b1-2-09", "general-b1-2-10", "general-b1-2-11", "general-b1-2-12", "general-b2-1-01", "general-b2-1-02", "general-b2-1-03", "general-b2-1-04", "general-b2-1-05", "general-b2-1-06", "general-b2-1-07", "general-b2-1-08", "general-b2-1-09", "general-b2-1-10", "general-b2-1-11", "general-b2-1-12", "general-b2-2-01", "first-impressions-a1", "first-impressions-a2", "first-impressions-b1", "first-impressions-b2", "first-impressions-c1"]
   );
   for (const summary of templates) {
     const t = getHomeworkTemplate(summary.id);
@@ -1463,6 +1463,20 @@ test("general-b2-1-12 marks world issues, conditional conjunctions and argument 
   assert.deepEqual([writing.minWords, writing.maxWords], [100, 150]);
 });
 
+test("general-b2-2-01 marks values phrases, no matter and -ever words, and feelings idioms", () => {
+  const t = getHomeworkTemplate("general-b2-2-01");
+  assert.equal(t.topic, "Speexify General · B2.2 · Unit 01");
+  assert.equal(t.level, "B2");
+  assert.equal(t.tasks.length, 7);
+  const [words, nomatter, ever, feel, fix, writing] = t.tasks;
+  assert.equal(markTask(words, { i1: "e", i2: "b", i3: "c", i4: "a", i5: "f", i6: "d" }).correct, 6);
+  assert.equal(markTask(nomatter, { "i1.0": "what", "i2.0": "how", "i3.0": "where", "i4.0": "who", "i5.0": "when", "i6.0": "what" }).correct, 5, "what is wrong in item 6");
+  assert.equal(markTask(ever, { "i1.0": "whatever", "i2.0": "However", "i3.0": "Wherever", "i4.0": "Whoever", "i5.0": "wherever", "i6.0": "whatever" }).correct, 6, "capitals do not matter");
+  assert.equal(markTask(feel, { "i1.0": "wall", "i2.0": "pain", "i3.0": "butterflies", "i4.0": "edge", "i5.0": "hair", "i6.0": "kicked" }).correct, 6);
+  assert.equal(markTask(fix, { i1: "No matter what will happen, I'll tell the truth.", i2: "He always wants to win at all costs.", i3: "I kicked myself for missing the train.", i4: "She got away with cheating in the exam.", i5: "It's not the done thing to take credit for other people's work.", i6: "My little brother drives me up the wall." }).correct, 5, "will happen is unchanged");
+  assert.deepEqual([writing.minWords, writing.maxWords], [100, 150]);
+});
+
 test("templatePlace reads the course band and unit from the template id", () => {
   assert.deepEqual(templatePlace({ id: "general-a0-05" }), { course: "general", band: "A0", unit: 5 });
   assert.deepEqual(templatePlace({ id: "general-b1-2-12" }), { course: "general", band: "B1.2", unit: 12 });
@@ -1496,5 +1510,6 @@ test("nextTemplateFor follows the course and skips units already given", () => {
   assert.equal(nextTemplateFor({ history: [{ templateId: "general-b2-1-09", createdAt: at(1) }] }), "general-b2-1-10");
   assert.equal(nextTemplateFor({ history: [{ templateId: "general-b2-1-10", createdAt: at(1) }] }), "general-b2-1-11");
   assert.equal(nextTemplateFor({ history: [{ templateId: "general-b2-1-11", createdAt: at(1) }] }), "general-b2-1-12");
-  assert.equal(nextTemplateFor({ history: [{ templateId: "general-b2-1-12", createdAt: at(1) }] }), null);
+  assert.equal(nextTemplateFor({ history: [{ templateId: "general-b2-1-12", createdAt: at(1) }] }), "general-b2-2-01");
+  assert.equal(nextTemplateFor({ history: [{ templateId: "general-b2-2-01", createdAt: at(1) }] }), null);
 });

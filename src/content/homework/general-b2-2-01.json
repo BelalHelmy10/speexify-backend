@@ -1,0 +1,468 @@
+{
+  "id": "general-b2-2-01",
+  "version": 1,
+  "topic": "Speexify General · B2.2 · Unit 01",
+  "title": "Values Under Pressure",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-2-01-lesson",
+    "resource-speexify-general-b2-2-01-homework"
+  ],
+  "vocab": [
+    {
+      "term": "win at all costs · play fair",
+      "example": "He wants to win at all costs. Our coach taught us to play fair."
+    },
+    {
+      "term": "get away with · come out on top",
+      "example": "She cheated and got away with it. After a tough game, we came out on top."
+    },
+    {
+      "term": "not the done thing · bend the rules",
+      "example": "Taking credit for others' work isn't the done thing. Could you bend the rules just this once?"
+    },
+    {
+      "term": "hold your head up · let someone win",
+      "example": "We lost, but we can hold our heads up. I always let my nephew win at chess."
+    },
+    {
+      "term": "no matter what / who / where / how + clause",
+      "example": "No matter what happens, I'll tell the truth."
+    },
+    {
+      "term": "no matter how + adjective · whatever · whoever · wherever · however",
+      "example": "No matter how tired I am, I go running. Whatever you do, play fair."
+    },
+    {
+      "term": "drive someone up the wall · be a real pain · have butterflies in your stomach · be on edge",
+      "example": "Queues drive me up the wall. I was on edge all day."
+    },
+    {
+      "term": "tear your hair out · kick yourself · kill yourself laughing",
+      "example": "I was tearing my hair out! I could have kicked myself."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Winning and losing",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "bend the rules"
+        },
+        {
+          "key": "b",
+          "label": "come out on top"
+        },
+        {
+          "key": "c",
+          "label": "get away with"
+        },
+        {
+          "key": "d",
+          "label": "hold your head up"
+        },
+        {
+          "key": "e",
+          "label": "let someone win"
+        },
+        {
+          "key": "f",
+          "label": "play fair"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I lost the game on purpose so my little cousin was happy.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It was close, but we won in the end.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "He copied the answers, and nobody noticed.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The rule says 6 p.m., but they let us in at 6.15.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We followed every rule, even when it was hard.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "We lost, but we're proud: we did nothing wrong.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "No matter…",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with how, what, when, where, who or why.",
+      "type": "gaps",
+      "bank": [
+        "how",
+        "what",
+        "when",
+        "where",
+        "who",
+        "why"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "No matter ___ I say, it's never right.",
+          "answers": [
+            [
+              "what"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "No matter ___ tired I am, I'll help you.",
+          "answers": [
+            [
+              "how"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "No matter ___ you are in the world, we'll stay in touch.",
+          "answers": [
+            [
+              "where"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "I'll be polite, no matter ___ I'm talking to.",
+          "answers": [
+            [
+              "who"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "No matter ___ you call, I'll answer.",
+          "answers": [
+            [
+              "when"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "No matter ___ you chose this restaurant, I'm not going in!",
+          "answers": [
+            [
+              "why"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Whatever, whoever…",
+      "skill": "Grammar",
+      "minutes": 5,
+      "instructions": "Complete with however, whatever, wherever or whoever. Use two of them twice.",
+      "type": "gaps",
+      "bank": [
+        "however",
+        "whatever",
+        "wherever",
+        "whoever"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ happens, I'll support you.",
+          "answers": [
+            [
+              "Whatever"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ hard it is, play fair.",
+          "answers": [
+            [
+              "However"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ you go, I'll find you.",
+          "answers": [
+            [
+              "Wherever"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ wins, we'll all celebrate.",
+          "answers": [
+            [
+              "Whoever"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You can sit ___ you like.",
+          "answers": [
+            [
+              "wherever"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Take ___ you need from the fridge.",
+          "answers": [
+            [
+              "whatever"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "How did it feel?",
+      "skill": "Vocabulary",
+      "minutes": 6,
+      "instructions": "Complete with butterflies, edge, hair, kicked, pain or wall.",
+      "type": "gaps",
+      "bank": [
+        "butterflies",
+        "edge",
+        "hair",
+        "kicked",
+        "pain",
+        "wall"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "The noise from next door drives me up the ___.",
+          "answers": [
+            [
+              "wall"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "Filling in tax forms is a real ___.",
+          "answers": [
+            [
+              "pain"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "I always get ___ in my stomach before a match.",
+          "answers": [
+            [
+              "butterflies"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Everyone was on ___ waiting for the results.",
+          "answers": [
+            [
+              "edge"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "I've been tearing my ___ out trying to fix this laptop.",
+          "answers": [
+            [
+              "hair"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "I ___ myself for forgetting her birthday.",
+          "answers": [
+            [
+              "kicked"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "No matter what will happen, I'll tell the truth.",
+          "answer": [
+            "No matter what happens, I'll tell the truth.",
+            "Whatever happens, I'll tell the truth."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "He always wants to win at all cost.",
+          "answer": [
+            "He always wants to win at all costs."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I kicked me for missing the train.",
+          "answer": [
+            "I kicked myself for missing the train."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "She got away from cheating in the exam.",
+          "answer": [
+            "She got away with cheating in the exam."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "It's not done thing to take credit for other people's work.",
+          "answer": [
+            "It's not the done thing to take credit for other people's work."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "My little brother drives me up to the wall.",
+          "answer": [
+            "My little brother drives me up the wall."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Under pressure",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write about a time you, or someone you know, felt pressure to bend the rules. What happened, what did you do, and how do you feel now (100–150 words)?",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "The situation",
+          "hint": "Last year, at work / at school, …"
+        },
+        {
+          "id": "p2",
+          "label": "The pressure",
+          "hint": "Everyone said… · No matter what I…"
+        },
+        {
+          "id": "p3",
+          "label": "What I did",
+          "hint": "I decided to… · I played fair / bent the rules…"
+        },
+        {
+          "id": "p4",
+          "label": "Looking back",
+          "hint": "I can hold my head up because… · I kick myself for…"
+        }
+      ],
+      "checklist": [
+        "no matter + a question word",
+        "an -ever word (whatever, whoever…)",
+        "two winning-and-losing phrases (play fair, get away with…)",
+        "one idiom for feelings (on edge, kick yourself…)"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Where I stand",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record 60 seconds about a time you felt under pressure. Use two idioms for feelings.",
+        "Talk for one minute about something you'd never do, no matter what.",
+        "Say the six no matter sentences from the lesson. Which /t/ do you use in matter?",
+        "This week, notice one situation where someone bends the rules. Tell your trainer what you think."
+      ],
+      "checklist": [],
+      "reflection": "Which value would you never give up, no matter what, and why?"
+    }
+  ],
+  "minutes": 52
+}
