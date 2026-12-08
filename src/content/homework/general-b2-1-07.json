@@ -1,0 +1,447 @@
+{
+  "id": "general-b2-1-07",
+  "version": 1,
+  "topic": "Speexify General · B2.1 · Unit 07",
+  "title": "Telling a Story People Remember",
+  "level": "B2",
+  "resourceIds": [
+    "resource-speexify-general-b2-1-07-lesson",
+    "resource-speexify-general-b2-1-07-homework"
+  ],
+  "vocab": [
+    {
+      "term": "an anecdote · out of the blue",
+      "example": "Dad has an anecdote for every situation. Out of the blue, my old boss called."
+    },
+    {
+      "term": "to make matters worse · believe it or not",
+      "example": "To make matters worse, it started to rain. Believe it or not, we won!"
+    },
+    {
+      "term": "keep someone in suspense · get to the point",
+      "example": "Don't keep me in suspense! Sorry, I'll get to the point."
+    },
+    {
+      "term": "ramble (on) · exaggerate",
+      "example": "He rambled on for twenty minutes. The fish wasn't that big. You're exaggerating!"
+    },
+    {
+      "term": "participle clauses: -ing · not + -ing · having + pp · past participle",
+      "example": "Walking home, I saw a fox. Having missed the bus, I ran. Told well, it's hilarious."
+    },
+    {
+      "term": "You'll never guess what happened… · So there I was, …-ing · Just as I was…, … · Anyway, long story short, …",
+      "example": "So there I was, holding the rings."
+    },
+    {
+      "term": "Wait, it gets worse. · And this is where it gets funny. · Go on, what happened? · You're kidding!",
+      "example": "Wait, it gets worse. — Go on, what happened?"
+    },
+    {
+      "term": "From then on, I was hooked.",
+      "example": "The second gig was a lot better. From then on, I was hooked."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Story words",
+      "skill": "Vocabulary",
+      "minutes": 5,
+      "instructions": "What is it? Choose the words.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "an anecdote"
+        },
+        {
+          "key": "b",
+          "label": "exaggerate"
+        },
+        {
+          "key": "c",
+          "label": "get to the point"
+        },
+        {
+          "key": "d",
+          "label": "keep someone in suspense"
+        },
+        {
+          "key": "e",
+          "label": "out of the blue"
+        },
+        {
+          "key": "f",
+          "label": "ramble on"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I hadn't heard from my old teacher for years. Then suddenly, she called.",
+          "answer": [
+            "e"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "My uncle talked for twenty minutes about his breakfast.",
+          "answer": [
+            "f"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "The fish was small, but in my story it's two metres long!",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "“Please, just tell me the important part!”",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "Nadia smiled: “I'll tell you the ending tomorrow.”",
+          "answer": [
+            "d"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Dad's short, funny story about getting lost in Rome.",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Participle clauses",
+      "skill": "Grammar",
+      "minutes": 6,
+      "instructions": "Complete with the correct form of the verb in brackets.",
+      "type": "gaps",
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "___ (walk) home, I found a wallet on the pavement.",
+          "answers": [
+            [
+              "Walking"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "___ (finish) my work, I went out with friends.",
+          "answers": [
+            [
+              "Having finished"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "___ (not know) what to say, I just smiled.",
+          "answers": [
+            [
+              "Not knowing"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "___ (write) in 1920, the letter was hard to read.",
+          "answers": [
+            [
+              "Written"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "___ (hear) the news, we called our parents.",
+          "answers": [
+            [
+              "Having heard",
+              "Hearing"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "___ (feel) tired, I went to bed early.",
+          "answers": [
+            [
+              "Feeling"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t3",
+      "title": "Join the sentences",
+      "skill": "Grammar",
+      "minutes": 7,
+      "instructions": "Join the sentences. Start with the words in brackets.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "I was waiting for the bus. I met an old friend. (Waiting…)",
+          "answer": [
+            "Waiting for the bus, I met an old friend.",
+            "Waiting for the bus I met an old friend."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "I had read the reviews. I booked the hotel. (Having…)",
+          "answer": [
+            "Having read the reviews, I booked the hotel.",
+            "Having read the reviews I booked the hotel."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "I didn't have a map. I got lost. (Not having…)",
+          "answer": [
+            "Not having a map, I got lost.",
+            "Not having a map I got lost."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "The photo was taken in 1985. It shows my parents. (Taken…)",
+          "answer": [
+            "Taken in 1985, the photo shows my parents.",
+            "Taken in 1985 the photo shows my parents."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "We had missed the last train. We walked home. (Having…)",
+          "answer": [
+            "Having missed the last train, we walked home.",
+            "Having missed the last train we walked home."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "I opened the box. I found a letter. (Opening…)",
+          "answer": [
+            "Opening the box, I found a letter.",
+            "Opening the box I found a letter."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t4",
+      "title": "Telling it well",
+      "skill": "Useful language",
+      "minutes": 5,
+      "instructions": "Complete with blue, guess, kidding, long, there or worse.",
+      "type": "gaps",
+      "bank": [
+        "blue",
+        "guess",
+        "kidding",
+        "long",
+        "there",
+        "worse"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "lead": "",
+          "text": "You'll never ___ what happened to me yesterday.",
+          "answers": [
+            [
+              "guess"
+            ]
+          ]
+        },
+        {
+          "id": "i2",
+          "lead": "",
+          "text": "So ___ I was, standing in the rain.",
+          "answers": [
+            [
+              "there"
+            ]
+          ]
+        },
+        {
+          "id": "i3",
+          "lead": "",
+          "text": "Then, out of the ___, my phone rang.",
+          "answers": [
+            [
+              "blue"
+            ]
+          ]
+        },
+        {
+          "id": "i4",
+          "lead": "",
+          "text": "Wait, it gets ___.",
+          "answers": [
+            [
+              "worse"
+            ]
+          ]
+        },
+        {
+          "id": "i5",
+          "lead": "",
+          "text": "You're ___! What did you do?",
+          "answers": [
+            [
+              "kidding"
+            ]
+          ]
+        },
+        {
+          "id": "i6",
+          "lead": "",
+          "text": "Anyway, ___ story short, we got home at 3 a.m.",
+          "answers": [
+            [
+              "long"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Find and fix the mistake",
+      "skill": "Accuracy",
+      "minutes": 6,
+      "instructions": "Each sentence has one mistake. Write it correctly.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "Having finish my work, I went home.",
+          "answer": [
+            "Having finished my work, I went home."
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Not know the answer, I said nothing.",
+          "answer": [
+            "Not knowing the answer, I said nothing."
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "So there I was, stand in the rain.",
+          "answer": [
+            "So there I was, standing in the rain."
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "To make matter worse, it started to rain.",
+          "answer": [
+            "To make matters worse, it started to rain.",
+            "To make matters worse, it started raining."
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "I couldn't stop to laugh.",
+          "answer": [
+            "I couldn't stop laughing.",
+            "I could not stop laughing."
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "Believe or not, we won the game.",
+          "answer": [
+            "Believe it or not, we won the game."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Write an anecdote",
+      "skill": "Writing",
+      "minutes": 15,
+      "instructions": "Write about a time something went wrong, but ended well. Hook the reader and finish with a strong line (100–150 words).",
+      "type": "writing",
+      "minWords": 100,
+      "maxWords": 150,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "Hook",
+          "hint": "You'll never guess what happened…"
+        },
+        {
+          "id": "p2",
+          "label": "Set the scene",
+          "hint": "Having…, I… · So there I was, …"
+        },
+        {
+          "id": "p3",
+          "label": "The twist",
+          "hint": "Out of the blue, … To make matters worse, …"
+        },
+        {
+          "id": "p4",
+          "label": "The end",
+          "hint": "Believe it or not, … Long story short, …"
+        }
+      ],
+      "checklist": [
+        "two participle clauses",
+        "out of the blue or to make matters worse",
+        "past tenses for the story",
+        "a strong last line"
+      ]
+    },
+    {
+      "id": "t7",
+      "title": "Tell your story",
+      "skill": "Speaking",
+      "minutes": 10,
+      "instructions": "Record a short video or voice note. Then use your English for real.",
+      "type": "checklist",
+      "steps": [
+        "Record your anecdote from the lesson in 90 seconds. Start with a hook and finish with a strong line.",
+        "Say Having lived in…, Moving to… and Having decided to… with a higher pitch on the participle clause.",
+        "Listen to your recording. Did you ramble anywhere? Record it again, shorter.",
+        "Tell your story to a friend or colleague this week. Did they say “No way!”?"
+      ],
+      "checklist": [],
+      "reflection": "What makes a story memorable for you? Think of one you've never forgotten."
+    }
+  ],
+  "minutes": 54
+}
