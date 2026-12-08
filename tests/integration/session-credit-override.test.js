@@ -16,6 +16,8 @@ test("normal bookings require explicit credit approval, but no reason; conflicts
   };
   const audits = [];
   const sessions = [];
+  const debits = [];
+  let pack;
   let conflicts = false;
   stub(prisma.user, "findUnique", async ({ where }) => ({ id: where.id, name: `User ${where.id}`, email: `user${where.id}@example.test`, role: where.id === 99 ? "admin" : where.id === 7 ? "teacher" : "learner", isDisabled: false, timezone: "Africa/Cairo" }));
   stub(prisma.user, "findMany", async ({ where }) => (where.id?.in || []).map(id => ({ id, name: `Learner ${id}`, email: `user${id}@example.test`, role: "learner", timezone: "Africa/Cairo" })));
@@ -26,9 +28,17 @@ test("normal bookings require explicit credit approval, but no reason; conflicts
   stub(prisma.session, "findUnique", async ({ where }) => sessions.find(session => session.id === where.id));
   stub(prisma.sessionParticipant, "create", async ({ data }) => data);
   stub(prisma.sessionParticipant, "createMany", async ({ data }) => ({ count: data.length }));
-  stub(prisma.userPackage, "findMany", async () => []);
-  stub(prisma.userPackage, "update", async () => { throw new Error("Override must not debit credits"); });
-  stub(prisma.creditDebit, "create", async () => { throw new Error("Override must not create credit debits"); });
+  stub(prisma.userPackage, "findMany", async () => pack ? [{ ...pack }] : []);
+  stub(prisma.userPackage, "findUnique", async () => pack ? { ...pack } : null);
+  stub(prisma.userPackage, "update", async ({ data }) => {
+    if (!pack) throw new Error("Override must not debit credits");
+    return { ...Object.assign(pack, data) };
+  });
+  stub(prisma.creditDebit, "create", async ({ data }) => {
+    if (!pack) throw new Error("Override must not create credit debits");
+    debits.push(data);
+    return data;
+  });
   stub(prisma.creditDebit, "findFirst", async () => null);
   stub(prisma, "$transaction", async work => work(prisma));
   stub(prisma, "$queryRaw", async () => []);
@@ -74,6 +84,23 @@ test("normal bookings require explicit credit approval, but no reason; conflicts
     const groupCreated = await request(app).post("/admin/sessions").send(group);
     assert.equal(groupCreated.statusCode, 201, JSON.stringify(groupCreated.body));
     assert.equal(groupCreated.body.session.type, "GROUP");
+
+    pack = { id: 1, minutesPerSession: 60, sessionsTotal: 12, sessionsUsed: 0, partialMinutesUsed: 0, status: "active" };
+    const singlePreview = await request(app).post("/admin/sessions/preview").send({ ...payload, durationMin: 30 });
+    assert.equal(singlePreview.body.credit.requiredCredits, 0.5);
+    assert.equal(singlePreview.body.credit.learners[0].afterBooking, 11.5);
+
+    const shortSeries = { ...series, numberOfSessions: 6, durationMin: 30 };
+    const bulkPreview = await request(app).get("/admin/sessions/bulk-credit-preview")
+      .query({ learnerIds: "10", type: "ONE_ON_ONE", durationMin: 30, count: 6 }).expect(200);
+    assert.equal(bulkPreview.body[0].bookableSessions, 24);
+    assert.equal(bulkPreview.body[0].requiredCredits, 3);
+
+    const shortBookings = await request(app).post("/admin/sessions/bulk-create").send(shortSeries).expect(201);
+    assert.equal(shortBookings.body.created, 6);
+    assert.equal(shortBookings.body.creditsConsumed, 3);
+    assert.equal(shortBookings.body.creditsAfter, 9);
+    assert.deepEqual(debits.map(debit => debit.minutes), [30, 30, 30, 30, 30, 30]);
 
     conflicts = true;
     const conflictPreview = await request(app).post("/admin/sessions/preview").send({ ...payload, allowNoCredit: true });

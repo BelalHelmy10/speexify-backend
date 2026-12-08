@@ -7,7 +7,6 @@ import {
   requireAdmin,
   findSessionConflictsWithClient,
   lockSchedulingResources,
-  getRemainingCredits,
   consumeOneCreditWithClient,
   sendBookingNotifications,
   logger,
@@ -23,6 +22,9 @@ import {
   ADMIN_ALERT_TYPES,
   notifyAdmins,
 } from "../../../services/adminAlertsService.js";
+
+import { getBookingCreditPreview } from "../../../services/sessionsService.js";
+import { sessionDurationMinutes } from "../../../services/packageCredits.js";
 
 const router = Router();
 
@@ -154,12 +156,12 @@ async function ensureNoConflicts({ db = prisma, startAt, endAt, learnerIds, teac
   }
 }
 
-async function ensureCredits({ db = prisma, learnerIds, sessionType, allowNoCredit }) {
+async function ensureCredits({ db = prisma, learnerIds, sessionType, durationMin, allowNoCredit }) {
   if (allowNoCredit) return;
 
   for (const learnerId of learnerIds) {
-    const remaining = await getRemainingCredits(learnerId, db, sessionType);
-    if (remaining <= 0) {
+    const credit = await getBookingCreditPreview(learnerId, db, sessionType, durationMin);
+    if (!credit.hasCredit) {
       throw httpError(422, {
         error: "no_credits",
         message: "Learner has no remaining credits",
@@ -186,6 +188,7 @@ async function consumeCreditsInTransaction({ tx, learnerIds, allowNoCredit, sess
       learnerId,
       consumed: true,
       packId: result.packId,
+      credits: result.credits,
       remaining: result.remaining,
     });
   }
@@ -375,6 +378,7 @@ router.post("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
         db: tx,
         learnerIds: finalLearnerIds,
         sessionType: finalType,
+        durationMin: sessionDurationMinutes(start, finalEndAt),
         allowNoCredit: isTraining || allowCreditOverride,
       });
 

@@ -1,3 +1,4 @@
+import { serializePackageCredits } from "../../services/packageCredits.js";
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma.js";
@@ -34,20 +35,17 @@ router.get(
       });
 
       const now = new Date();
-      const enhanced = packages.map((p) => ({
-        ...p,
-        remaining: Math.max(
-          0,
-          Number(p.sessionsTotal || 0) - Number(p.sessionsUsed || 0)
-        ),
-        expired: Boolean(p.expiresAt && new Date(p.expiresAt) <= now),
-        creditEligible:
-          p.status === "active" &&
-          (!p.expiresAt || new Date(p.expiresAt) > now) &&
-          Number(p.sessionsTotal || 0) > Number(p.sessionsUsed || 0),
-        packageTitle: p.package?.title || "Custom/Unknown Package",
-        packagePriceUSD: p.package?.priceUSD || null,
-      }));
+      const enhanced = packages.map((p) => {
+        const balance = serializePackageCredits(p);
+        const expired = Boolean(p.expiresAt && new Date(p.expiresAt) <= now);
+        return {
+          ...balance,
+          expired,
+          creditEligible: p.status === "active" && !expired && balance.remaining > 0,
+          packageTitle: p.package?.title || "Custom/Unknown Package",
+          packagePriceUSD: p.package?.priceUSD || null,
+        };
+      });
 
       res.json(enhanced);
     } catch (err) {

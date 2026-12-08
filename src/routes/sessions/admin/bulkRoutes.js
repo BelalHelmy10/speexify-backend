@@ -1,3 +1,4 @@
+import { formatCreditAmount } from "../../../services/packageCredits.js";
 import { cancelBooking } from "../../../services/cancelBooking.js";
 // src/routes/sessions/admin/bulkRoutes.js
 
@@ -92,7 +93,7 @@ router.post("/admin/sessions/bulk", requireAuth, requireAdmin, async (req, res) 
         } else if (action === "cancel") {
           if (session.status !== "canceled") {
             const cancellation = await cancelBooking(session.id);
-            refundedCredits += cancellation.refundResults.filter(r => r.refunded).length;
+            refundedCredits += cancellation.refundResults.reduce((sum, result) => sum + (result.credits || 0), 0);
 
             const refundFailures = cancellation.refundResults.filter((result) => !result.refunded);
             if (refundFailures.length) {
@@ -188,7 +189,7 @@ router.post("/admin/sessions/bulk", requireAuth, requireAdmin, async (req, res) 
       affected,
       total: sessions.length,
       action,
-      ...(action === "cancel" ? { refundedCredits } : {}),
+      ...(action === "cancel" ? { refundedCredits: formatCreditAmount(refundedCredits) } : {}),
       ...(action === "assign-teacher" ? { teacherId: Number(teacherId) } : {}),
       ...(errors.length > 0 ? { errors } : {}),
     });

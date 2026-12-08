@@ -1,3 +1,4 @@
+import { formatCreditAmount, serializePackageCredits } from "../../services/packageCredits.js";
 // src/routes/sessions/learner.js
 // Learner session endpoints: /me/sessions, /me/sessions-between, /me/progress
 
@@ -675,6 +676,7 @@ router.get("/me/progress", requireAuth, async (req, res) => {
                         minutesPerSession: true,
                         sessionsTotal: true,
                         sessionsUsed: true,
+                        partialMinutesUsed: true,
                         expiresAt: true,
                         status: true,
                         createdAt: true,
@@ -701,20 +703,19 @@ router.get("/me/progress", requireAuth, async (req, res) => {
         const activePackages = activePackagesRaw.filter((pack) => {
             if (!pack.expiresAt) return true;
             return new Date(pack.expiresAt).getTime() >= now.getTime();
-        });
+        }).map(serializePackageCredits);
 
         const packageSessionsTotal = activePackages.reduce(
             (sum, pack) => sum + Number(pack.sessionsTotal || 0),
             0
         );
-        const packageSessionsUsed = activePackages.reduce(
-            (sum, pack) => sum + Number(pack.sessionsUsed || 0),
+        const packageSessionsUsed = formatCreditAmount(activePackages.reduce(
+            (sum, pack) => sum + pack.sessionsUsed,
             0
-        );
-        const packageSessionsRemaining = Math.max(
-            0,
-            packageSessionsTotal - packageSessionsUsed
-        );
+        ));
+        const packageSessionsRemaining = formatCreditAmount(activePackages.reduce(
+            (sum, pack) => sum + pack.remaining, 0
+        ));
         const packageCompletionPercent =
             packageSessionsTotal > 0
                 ? Math.min(

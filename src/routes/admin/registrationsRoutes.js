@@ -1,3 +1,4 @@
+import { serializePackageCredits } from "../../services/packageCredits.js";
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma.js";
@@ -73,6 +74,7 @@ router.get(
               minutesPerSession: true,
               sessionsTotal: true,
               sessionsUsed: true,
+              partialMinutesUsed: true,
               expiresAt: true,
               status: true,
               createdAt: true,
@@ -121,7 +123,7 @@ router.get(
       });
 
       if (!user) return res.status(404).json({ error: "User not found" });
-      return res.json({ user });
+      return res.json({ user: { ...user, userPackages: user.userPackages.map(serializePackageCredits) } });
     } catch (err) {
       return next(err);
     }

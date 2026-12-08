@@ -29,6 +29,10 @@ import {
   notifyAdmins,
 } from "../../services/adminAlertsService.js";
 
+import { getBookingCreditPreview } from "../../services/sessionsService.js";
+import { formatCreditAmount } from "../../services/packageCredits.js";
+import { bookingTransaction } from "../../services/bookingTransaction.js";
+
 const bulkCreateRouter = Router();
 const SESSION_TYPES = new Set(["ONE_ON_ONE", "GROUP"]);
 
@@ -228,6 +232,33 @@ async function ensureNoConflicts({ db, startAt, endAt, learnerIds, teacherId }) 
   });
 }
 
+bulkCreateRouter.get(
+  "/admin/sessions/bulk-credit-preview",
+  requireAuth,
+  requireAdmin,
+  async (req, res) => {
+    try {
+      const type = normalizeType(req.query.type);
+      const durationMin = parseInteger(req.query.durationMin, { field: "durationMin", min: 15, max: 240 });
+      const count = parseInteger(req.query.count, { field: "count", min: 1, max: 52 });
+      const learnerIds = uniqueIds(String(req.query.learnerIds || "").split(","));
+      if (!learnerIds.length || learnerIds.length > 100) {
+        throw httpError(400, { error: "invalid_learners", message: "Choose between 1 and 100 learners" });
+      }
+      const learners = await ensureLearners(learnerIds);
+      const rows = await Promise.all(learners.map(async (learner) => ({
+        learnerId: learner.id,
+        ...await getBookingCreditPreview(learner.id, prisma, type, durationMin, count),
+      })));
+      return res.json(rows);
+    } catch (error) {
+      if (error.statusCode) return res.status(error.statusCode).json(error.responseBody);
+      logger.error({ err: error }, "Bulk credit preview failed");
+      return res.status(500).json({ error: "Unable to load credits" });
+    }
+  }
+);
+
 /**
  * POST /api/admin/sessions/bulk-create
  *
@@ -374,11 +405,27 @@ bulkCreateRouter.post(
         return res.status(idempotency.statusCode).json(idempotency.responseBody);
       }
 
-      const { createdSessions, creditResults } = await prisma.$transaction(async (tx) => {
+      const { createdSessions, creditResults } = await bookingTransaction(async (tx) => {
         await lockSchedulingResources(tx, {
           learnerIds: finalLearnerIds,
           teacherId: finalTeacherId,
         });
+
+        if (!creditOverride) {
+          for (const learnerId of finalLearnerIds) {
+            const credit = await getBookingCreditPreview(learnerId, tx, finalType, finalDurationMin, finalNumberOfSessions);
+            if (!credit.hasCredit) {
+              throw httpError(422, {
+                error: "insufficient_credits",
+                message: "One or more learners do not have enough matching credits",
+                learnerId,
+                creditsAvailable: credit.remaining,
+                sessionsAvailable: credit.bookableSessions,
+                sessionsRequested: finalNumberOfSessions,
+              });
+            }
+          }
+        }
 
         const results = [];
         const consumedCredits = [];
@@ -440,6 +487,7 @@ bulkCreateRouter.post(
                 learnerId: userId,
                 sessionId: session.id,
                 packId: debit.packId,
+                credits: debit.credits,
               });
             }
           }
@@ -519,9 +567,7 @@ bulkCreateRouter.post(
           dedupeWindowMs: null,
         });
       }
-      const creditsConsumed = creditOverride
-        ? 0
-        : finalLearnerIds.length * createdSessions.length;
+      const creditsConsumed = formatCreditAmount(creditResults.reduce((sum, debit) => sum + debit.credits, 0));
       const responseBody = {
         success: true,
         type: finalType,

@@ -1,3 +1,4 @@
+import { serializePackageCredits } from "./packageCredits.js";
 import crypto from "node:crypto";
 import os from "node:os";
 import { prisma } from "../lib/prisma.js";
@@ -186,6 +187,8 @@ async function alertPackageAttention({ db, now, deliver }) {
       title: true,
       sessionsTotal: true,
       sessionsUsed: true,
+      minutesPerSession: true,
+      partialMinutesUsed: true,
       expiresAt: true,
       user: { select: { name: true, email: true } },
   };
@@ -221,7 +224,7 @@ async function alertPackageAttention({ db, now, deliver }) {
       title: depleted ? "Learner has no credits remaining" : "Learner package expires soon",
       body: depleted
         ? `${item.user?.name || item.user?.email || `Learner #${item.userId}`} has used every credit in ${item.title}.`
-        : `${item.user?.name || item.user?.email || `Learner #${item.userId}`} still has ${Math.max(0, item.sessionsTotal - item.sessionsUsed)} credit(s) in ${item.title}, which expires within 7 days.`,
+        : `${item.user?.name || item.user?.email || `Learner #${item.userId}`} still has ${serializePackageCredits(item).remaining} credit(s) in ${item.title}, which expires within 7 days.`,
       severity: "warning",
       adminPath: `/admin/registrations/${item.userId}`,
       data: { userPackageId: item.id, userId: item.userId, expiresAt: item.expiresAt, depleted },

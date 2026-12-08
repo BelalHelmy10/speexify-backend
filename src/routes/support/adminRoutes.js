@@ -1,3 +1,4 @@
+import { serializePackageCredits } from "../../services/packageCredits.js";
 // src/routes/support/adminRoutes.js
 import { Router } from "express";
 import { z } from "zod";
@@ -243,6 +244,8 @@ router.get(
                   status: true,
                   sessionsTotal: true,
                   sessionsUsed: true,
+                  minutesPerSession: true,
+                  partialMinutesUsed: true,
                   expiresAt: true,
                 },
               },
@@ -302,6 +305,9 @@ router.get(
         return res.status(404).json({ error: "Ticket not found" });
       }
 
+      if (ticket.user) {
+        ticket.user.userPackages = ticket.user.userPackages.map(serializePackageCredits);
+      }
       return res.json({ ok: true, ticket });
     } catch (e) {
       logger.error({ err: e, ticketId }, "Admin failed to read ticket");

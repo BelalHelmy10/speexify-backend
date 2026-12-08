@@ -1,6 +1,7 @@
+import { sessionDurationMinutes } from "../../../services/packageCredits.js";
 import { cancelBooking } from "../../../services/cancelBooking.js";
 import { bookingTransaction, lockSession } from "../../../services/bookingTransaction.js";
-import { consumeOneCreditWithClient } from "../../../services/sessionsService.js";
+import { consumeOneCreditWithClient, getBookingCreditPreview } from "../../../services/sessionsService.js";
 // src/routes/sessions/admin/participantRoutes.js
 
 import {
@@ -11,7 +12,6 @@ import {
   findSessionConflicts,
   findSessionConflictsWithClient,
   lockSchedulingResources,
-  getRemainingCredits,
   consumeOneCredit,
   refundOneCredit,
   sendBookingNotifications,
@@ -152,8 +152,10 @@ router.post(
             .json({ error: "Time conflict", userId: uid, conflicts });
         }
 
-        const remaining = session.type === "TRAINING" ? null : await getRemainingCredits(uid);
-        if (session.type !== "TRAINING" && !allowNoCredit && remaining <= 0) {
+        const credit = session.type === "TRAINING" || allowNoCredit
+          ? null
+          : await getBookingCreditPreview(uid, prisma, session.type, sessionDurationMinutes(session.startAt, session.endAt));
+        if (credit && !credit.hasCredit) {
           return res.status(422).json({
             error: "no_credits",
             userId: uid,
@@ -220,7 +222,7 @@ router.post(
           if (current.type !== "TRAINING" && !allowNoCredit) {
             const debit = await consumeOneCreditWithClient(tx, uid, sessionId);
             if (!debit.ok) throw Object.assign(new Error("Learner has no credits"), { statusCode: 422 });
-            results.push({ learnerId: uid, consumed: true, packId: debit.packId, remaining: debit.remaining });
+            results.push({ learnerId: uid, consumed: true, packId: debit.packId, credits: debit.credits, remaining: debit.remaining });
           }
           await tx.sessionParticipant.upsert({
             where: { sessionId_userId: { sessionId, userId: uid } },

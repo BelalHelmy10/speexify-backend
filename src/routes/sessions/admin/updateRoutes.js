@@ -7,7 +7,6 @@ import {
   requireAuth,
   requireAdmin,
   findSessionConflicts,
-  refundOneCredit,
   logger,
   audit,
 } from "./shared.js";
@@ -17,6 +16,10 @@ import {
   sendCancellationNotifications,
   sendTeacherAssignmentNotifications,
 } from "../../../services/notificationsService.js";
+
+import { bookingTransaction, lockSession } from "../../../services/bookingTransaction.js";
+import { adjustBookingCreditDuration } from "../../../services/sessionsService.js";
+import { sessionDurationMinutes } from "../../../services/packageCredits.js";
 
 const router = Router();
 
@@ -145,6 +148,15 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
     if (patch.endAt !== undefined) patch.endAt = patch.endAt ? new Date(patch.endAt) : null;
 
     const prevStatus = existing.status;
+    if (changesSchedule) {
+      const newStart = patch.startAt ?? existing.startAt;
+      const newEnd = patch.endAt === undefined ? existing.endAt : patch.endAt;
+      if (!Number.isFinite(newStart.getTime()) || (newEnd && (
+        !Number.isFinite(newEnd.getTime()) || newEnd <= newStart
+      ))) {
+        return res.status(400).json({ error: "Enter a valid start and end time." });
+      }
+    }
     const nextStatus = patch.status ?? existing.status;
 
     let shouldRefund = false;
@@ -154,7 +166,7 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
     }
 
     const cancellation = shouldRefund ? await cancelBooking(id) : null;
-    const updated = await prisma.session.update({
+    const update = (db) => db.session.update({
       where: { id },
       data: patch,
       include: {
@@ -169,6 +181,28 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
         },
       },
     });
+
+    const duration = sessionDurationMinutes(patch.startAt ?? existing.startAt,
+      patch.endAt === undefined ? existing.endAt : patch.endAt);
+    const editsBookedTime = existing.type === "ONE_ON_ONE" && changesSchedule && !shouldRefund;
+    const updated = editsBookedTime
+      ? await bookingTransaction(async (tx) => {
+          await lockSession(tx, id);
+          const current = await tx.session.findUnique({
+            where: { id }, select: { status: true, startAt: true, endAt: true },
+          });
+          if (current?.status !== existing.status ||
+              current.startAt.getTime() !== existing.startAt.getTime() ||
+              current.endAt?.getTime() !== existing.endAt?.getTime()) {
+            throw Object.assign(new Error("The session changed. Refresh it and try again."), { statusCode: 409 });
+          }
+          if (duration !== sessionDurationMinutes(existing.startAt, existing.endAt) &&
+              !await adjustBookingCreditDuration(tx, id, duration)) {
+            throw Object.assign(new Error("The original package cannot cover the new session duration."), { statusCode: 422 });
+          }
+          return update(tx);
+        })
+      : await update(prisma);
 
     const creditResults = cancellation?.refundResults || [];
 
@@ -225,6 +259,7 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
       creditResults,
     });
   } catch (err) {
+    if (err.statusCode) return res.status(err.statusCode).json({ error: err.message });
     logger.error({ err }, "admin.sessions.patch error");
     return res.status(500).json({ error: "Failed to update session" });
   }

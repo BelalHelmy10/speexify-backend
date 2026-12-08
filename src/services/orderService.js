@@ -1,3 +1,4 @@
+import { serializePackageCredits } from "./packageCredits.js";
 import { fulfillmentTerms } from "./packageEntitlements.js";
 // src/services/orderService.js
 import { prisma } from "../lib/prisma.js";
@@ -464,13 +465,15 @@ export async function getOrderById(orderId) {
                         title: true,
                         sessionsTotal: true,
                         sessionsUsed: true,
+                        minutesPerSession: true,
+                        partialMinutesUsed: true,
                         status: true,
                     },
                 },
             },
         });
 
-        return order;
+        return order?.userPackage ? { ...order, userPackage: serializePackageCredits(order.userPackage) } : order;
     } catch (error) {
         logger.error({ error, orderId }, "Failed to get order");
         throw error;

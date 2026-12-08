@@ -1062,7 +1062,8 @@ model UserPackage {
   title             String
   minutesPerSession Int?
   sessionsTotal     Int
-  sessionsUsed      Int       @default(0)
+  sessionsUsed      Int       @default(0) // Whole credits used
+  partialMinutesUsed Int      @default(0) // Minutes used toward the next credit
   expiresAt         DateTime?
   status            String    @default("active")
   createdAt         DateTime  @default(now())
@@ -1167,6 +1168,7 @@ model CreditDebit {
   userPackageId Int
   userPackage   UserPackage @relation(fields: [userPackageId], references: [id])
   createdAt     DateTime    @default(now())
+  minutes       Int?        // Null marks a legacy whole-credit debit
   reversedAt    DateTime?
 
   // A partial unique index in SQL enforces one active debit per session/user

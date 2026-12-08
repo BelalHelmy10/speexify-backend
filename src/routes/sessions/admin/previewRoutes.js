@@ -6,9 +6,11 @@ import {
   requireAuth,
   requireAdmin,
   findSessionConflicts,
-  getRemainingCredits,
   logger,
 } from "./shared.js";
+
+import { getBookingCreditPreview } from "../../../services/sessionsService.js";
+import { formatCreditAmount, sessionDurationMinutes } from "../../../services/packageCredits.js";
 
 const router = Router();
 
@@ -307,24 +309,24 @@ async function getConflictPreview({ teacherId, learners, start, end }) {
   };
 }
 
-async function getCreditPreview(learners, sessionType) {
+async function getCreditPreview(learners, schedule) {
+  const duration = sessionDurationMinutes(schedule.start, schedule.end);
   const rows = await Promise.all(
     learners.map(async (learner) => {
-      const remaining = await getRemainingCredits(learner.id, prisma, sessionType);
+      const credit = await getBookingCreditPreview(learner.id, prisma, schedule.type, duration);
       return {
         userId: learner.id,
         name: learner.name,
         email: learner.email,
-        remaining,
-        afterBooking: remaining > 0 ? remaining - 1 : remaining,
-        hasCredit: remaining > 0,
+        ...credit,
+        afterBooking: schedule.allowNoCredit ? credit.remaining : credit.afterBooking,
       };
     })
   );
-
+  const requiresOverride = rows.some((row) => !row.hasCredit);
   return {
-    requiredCredits: learners.length,
-    requiresOverride: rows.some((row) => !row.hasCredit),
+    requiredCredits: requiresOverride ? null : formatCreditAmount(rows.reduce((sum, row) => sum + row.requiredCredits, 0)),
+    requiresOverride,
     learners: rows,
   };
 }
@@ -483,7 +485,7 @@ router.post(
         }),
         schedule.type === "TRAINING"
           ? Promise.resolve({ requiredCredits: 0, requiresOverride: false, learners: [] })
-          : getCreditPreview(learners, schedule.type),
+          : getCreditPreview(learners, schedule),
       ]);
 
       if (conflicts.total > 0) {

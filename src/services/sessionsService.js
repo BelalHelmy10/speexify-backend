@@ -7,6 +7,16 @@ import {
 import { logger } from "../lib/logger.js";
 import { sendCompletionNotifications } from "./notificationsService.js";
 
+import {
+  bookingCreditMinutes,
+  formatCreditAmount,
+  minutesPerCredit,
+  previewPackageCredits,
+  remainingCreditMinutes,
+  sessionDurationMinutes,
+  usedCreditMinutes,
+} from "./packageCredits.js";
+
 async function completeSessionAndQueueTeacherPayroll(sessionId) {
   const completion = await completeSessionWithTeacherEarningOutbox(sessionId);
   if (completion.job) {
@@ -159,122 +169,139 @@ export async function lockSchedulingResources(
   }
 }
 
-/**
- * How many total remaining credits does a user have right now?
- */
-export async function getRemainingCredits(userId, db = prisma, sessionType = null) {
-  const packs = await db.userPackage.findMany({
+const creditBalanceFields = {
+  id: true,
+  minutesPerSession: true,
+  partialMinutesUsed: true,
+  sessionsTotal: true,
+  sessionsUsed: true,
+};
+
+function eligibleCreditPackages(userId, db, sessionType, durationMin = 0) {
+  return db.userPackage.findMany({
     where: {
       userId: Number(userId),
       status: "active",
       ...(sessionType ? { lessonType: sessionType } : {}),
+      ...(durationMin ? { minutesPerSession: { gte: durationMin } } : {}),
       OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
     },
-    select: { sessionsTotal: true, sessionsUsed: true },
+    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
+    select: creditBalanceFields,
   });
-  return packs.reduce(
-    (sum, p) =>
-      sum + Math.max(0, Number(p.sessionsTotal) - Number(p.sessionsUsed || 0)),
-    0
-  );
 }
 
-/**
- * Take 1 credit from the newest active pack that still has remaining credits.
- * Accepts either the root Prisma client or an active transaction client.
- */
-export async function consumeOneCreditWithClient(db, userId, sessionId) {
-  const uid = Number(userId);
-  const now = new Date();
-  if (!Number.isSafeInteger(Number(sessionId)) || Number(sessionId) <= 0) throw new Error("Session ID required for credit debit");
-  const booking = await db.session.findUnique({where: {id: Number(sessionId)}, select: {type: true, startAt: true, endAt: true}});
-  if (!booking) throw new Error("Session not found for credit debit");
-  const requiredMinutes = booking.endAt ? Math.ceil((new Date(booking.endAt) - new Date(booking.startAt)) / 60000) : null;
-  const previous = await db.creditDebit.findFirst({ where: {sessionId: Number(sessionId), userId: uid, reversedAt: null} });
-  if (previous) return {ok: true, packId: previous.userPackageId, alreadyConsumed: true};
+export async function getRemainingCredits(userId, db = prisma, sessionType = null) {
+  const packs = await eligibleCreditPackages(userId, db, sessionType);
+  return formatCreditAmount(packs.reduce(
+    (sum, pack) => sum + remainingCreditMinutes(pack) / minutesPerCredit(pack), 0
+  ));
+}
 
-  const candidatePacks = await db.userPackage.findMany({
-    where: {
-      userId: uid,
-      status: "active",
-      lessonType: booking.type,
-      ...(requiredMinutes ? {minutesPerSession: {gte: requiredMinutes}} : {}),
-      OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-    },
-    orderBy: [{ createdAt: "desc" }, { id: "desc" }],
-    select: {
-      id: true,
-      userId: true,
-      sessionsTotal: true,
-    },
+export async function getBookingCreditPreview(userId, db, sessionType, durationMin, count = 1) {
+  const packs = await eligibleCreditPackages(userId, db, sessionType, durationMin);
+  return previewPackageCredits(packs, sessionType, durationMin, count);
+}
+
+async function lockPackageBalance(tx, id) {
+  await tx.$queryRaw`SELECT id FROM "UserPackage" WHERE id = ${id} FOR UPDATE`;
+  return tx.userPackage.findUnique({
+    where: { id },
+    select: { ...creditBalanceFields, status: true, expiresAt: true },
   });
+}
 
-  for (const pack of candidatePacks) {
-    const consumed = await db.userPackage.updateMany({
-      where: {
-        id: pack.id,
-        userId: uid,
-        status: "active",
-        sessionsTotal: pack.sessionsTotal,
-        sessionsUsed: { lt: pack.sessionsTotal },
-        OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
-      },
-      data: { sessionsUsed: { increment: 1 } },
-    });
+async function applyCreditMinutes(tx, pack, minutes) {
+  const unit = minutesPerCredit(pack);
+  const updatedMinutes = usedCreditMinutes(pack) + minutes;
+  return tx.userPackage.update({
+    where: { id: pack.id },
+    data: { sessionsUsed: Math.floor(updatedMinutes / unit), partialMinutesUsed: updatedMinutes % unit },
+    select: creditBalanceFields,
+  });
+}
 
-    if (consumed.count !== 1) {
-      continue;
-    }
-
-    const updated = await db.userPackage.findUnique({
-      where: { id: pack.id },
-      select: { sessionsTotal: true, sessionsUsed: true },
-    });
-
-    if (!updated) {
-      logger.error(
-        { packId: pack.id, userId: uid },
-        "[credits] Pack missing after consume"
-      );
-      return { ok: false, reason: "no_credits" };
-    }
-
-    await db.creditDebit.create({data: {sessionId: Number(sessionId), userId: uid, userPackageId: pack.id}});
+/** Debit the newest eligible package that can cover the booking. */
+export async function consumeOneCreditWithClient(tx, userId, sessionId) {
+  const uid = Number(userId);
+  sessionId = Number(sessionId);
+  if (!Number.isSafeInteger(sessionId) || sessionId <= 0) throw new Error("Session ID required for credit debit");
+  const booking = await tx.session.findUnique({
+    where: { id: sessionId }, select: { type: true, startAt: true, endAt: true },
+  });
+  if (!booking) throw new Error("Session not found for credit debit");
+  const previous = await tx.creditDebit.findFirst({ where: { sessionId, userId: uid, reversedAt: null } });
+  if (previous) {
+    const pack = await tx.userPackage.findUnique({ where: { id: previous.userPackageId }, select: creditBalanceFields });
     return {
-      ok: true,
-      packId: pack.id,
-      remaining: updated.sessionsTotal - updated.sessionsUsed,
+      ok: true, packId: pack.id, alreadyConsumed: true,
+      credits: (previous.minutes ?? minutesPerCredit(pack)) / minutesPerCredit(pack),
+      remaining: formatCreditAmount(remainingCreditMinutes(pack) / minutesPerCredit(pack)),
     };
   }
 
+  const durationMin = sessionDurationMinutes(booking.startAt, booking.endAt);
+  const candidates = await eligibleCreditPackages(uid, tx, booking.type, durationMin);
+  for (const candidate of candidates) {
+    const pack = await lockPackageBalance(tx, candidate.id);
+    if (!pack || pack.status !== "active" || (pack.expiresAt && pack.expiresAt <= new Date()) ||
+        (durationMin && !(pack.minutesPerSession >= durationMin))) continue;
+    const minutes = bookingCreditMinutes(pack, booking.type, durationMin);
+    if (remainingCreditMinutes(pack) < minutes) continue;
+    const updated = await applyCreditMinutes(tx, pack, minutes);
+    await tx.creditDebit.create({ data: { sessionId, userId: uid, userPackageId: pack.id, minutes } });
+    return {
+      ok: true, packId: pack.id, credits: minutes / minutesPerCredit(pack),
+      remaining: formatCreditAmount(remainingCreditMinutes(updated) / minutesPerCredit(pack)),
+    };
+  }
   return { ok: false, reason: "no_credits" };
 }
 
-/**
- * Take 1 credit from the newest active pack that still has remaining credits.
- */
 export async function consumeOneCredit(userId, sessionId) {
-  return prisma.$transaction((tx) => {
-    return consumeOneCreditWithClient(tx, userId, sessionId);
-  });
+  return prisma.$transaction(tx => consumeOneCreditWithClient(tx, userId, sessionId));
 }
 
-/**
- * Give back 1 credit to the newest pack that has at least 1 used.
- */
 export async function refundOneCreditWithClient(tx, userId, sessionId) {
   if (!Number.isSafeInteger(Number(sessionId)) || Number(sessionId) <= 0) throw new Error("Session ID required for refund");
-  const debit = await tx.creditDebit.findFirst({where: {userId: Number(userId), sessionId: Number(sessionId), reversedAt: null}});
-  // Never guess a package for historical bookings without a recorded debit.
-  if (!debit) return {ok: false, reason: "no_recorded_debit"};
-  const claimed = await tx.creditDebit.updateMany({where: {id: debit.id, reversedAt: null}, data: {reversedAt: new Date()}});
-  if (!claimed.count) return {ok: false, reason: "already_refunded"};
-  const restored = await tx.userPackage.updateMany({where: {id: debit.userPackageId, sessionsUsed: {gt: 0}}, data: {sessionsUsed: {decrement: 1}}});
-  if (restored.count !== 1) throw new Error("Credit ledger and package balance disagree");
-  return {ok: true, packId: debit.userPackageId};
+  const debit = await tx.creditDebit.findFirst({
+    where: { userId: Number(userId), sessionId: Number(sessionId), reversedAt: null },
+  });
+  if (!debit) return { ok: false, reason: "no_recorded_debit" };
+  const pack = await lockPackageBalance(tx, debit.userPackageId);
+  const claimed = await tx.creditDebit.updateMany({
+    where: { id: debit.id, reversedAt: null }, data: { reversedAt: new Date() },
+  });
+  if (!claimed.count) return { ok: false, reason: "already_refunded" };
+  const minutes = debit.minutes ?? minutesPerCredit(pack);
+  if (usedCreditMinutes(pack) < minutes) throw new Error("Credit ledger and package balance disagree");
+  await applyCreditMinutes(tx, pack, -minutes);
+  return { ok: true, packId: pack.id, credits: formatCreditAmount(minutes / minutesPerCredit(pack)) };
 }
+
 export async function refundOneCredit(userId, sessionId) {
   return prisma.$transaction(tx => refundOneCreditWithClient(tx, userId, sessionId));
+}
+
+/** Reprice an existing paid booking when its duration changes. */
+export async function adjustBookingCreditDuration(tx, sessionId, durationMin) {
+  const debits = await tx.creditDebit.findMany({
+    where: { sessionId, reversedAt: null }, orderBy: { userPackageId: "asc" },
+  });
+  for (const debit of debits) {
+    const pack = await lockPackageBalance(tx, debit.userPackageId);
+    const previous = debit.minutes ?? minutesPerCredit(pack);
+    const minutes = bookingCreditMinutes(pack, "ONE_ON_ONE", durationMin);
+    const change = minutes - previous;
+    if (!change) continue;
+    const canIncrease = pack.status === "active" && (!pack.expiresAt || pack.expiresAt > new Date()) &&
+      remainingCreditMinutes(pack) >= change;
+    if (minutes > minutesPerCredit(pack) || (change > 0 && !canIncrease)) return false;
+    if (usedCreditMinutes(pack) + change < 0) throw new Error("Credit ledger and package balance disagree");
+    await applyCreditMinutes(tx, pack, change);
+    await tx.creditDebit.update({ where: { id: debit.id }, data: { minutes } });
+  }
+  return true;
 }
 
 /**

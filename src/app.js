@@ -1,3 +1,4 @@
+import { serializePackageCredits } from "./services/packageCredits.js";
 // src/app.js
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1186,6 +1187,7 @@ app.get("/api/me/packages", requireAuth, async (req, res) => {
         minutesPerSession: true,
         sessionsTotal: true,
         sessionsUsed: true,
+        partialMinutesUsed: true,
         expiresAt: true,
         status: true,
         createdAt: true,
@@ -1195,16 +1197,11 @@ app.get("/api/me/packages", requireAuth, async (req, res) => {
 
     const now = Date.now();
     const items = rows.map((r) => {
-      const remaining = Math.max(
-        0,
-        Number(r.sessionsTotal) - Number(r.sessionsUsed || 0)
-      );
       const expired = r.expiresAt
         ? new Date(r.expiresAt).getTime() < now
         : false;
       return {
-        ...r,
-        remaining,
+        ...serializePackageCredits(r),
         expired,
       };
     });

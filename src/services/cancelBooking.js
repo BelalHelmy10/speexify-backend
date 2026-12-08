@@ -30,7 +30,7 @@ export function cancelBooking(sessionId, { userId = null, refund = true } = {}) 
     if (refund && session.type !== 'TRAINING' && session.status !== 'completed') {
       for (const learnerId of ids) {
         const result = await refundOneCreditWithClient(tx, learnerId, sessionId);
-        refundResults.push({learnerId, refunded: result.ok, reason: result.reason});
+        refundResults.push({learnerId, refunded: result.ok, credits: result.credits, reason: result.reason});
       }
     }
     return {session: {...session, status: userId ? session.status : 'canceled'}, refundResults, alreadyCanceled:false};
