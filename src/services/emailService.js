@@ -8,6 +8,7 @@ import { recordBusinessMetric } from "../observability/metrics.js";
 import { notifyOperationalAlert } from "../observability/alerts.js";
 import { checkReminderDelivery } from "./sessionReminderService.js";
 import { sendDeviceNotification } from "./pushNotificationService.js";
+import { sendWhatsAppTemplate } from "./whatsappService.js";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
 const EMAIL_FROM =
@@ -347,6 +348,13 @@ export async function processNotificationDeliveryBatch({
         await sendDeviceNotification(subscription, {
           ...candidate.payload, tag: `speexify-session-${candidate.sessionId}`,
         }, { ttl, topic });
+      } else if (candidate.channel === "WHATSAPP") {
+        const message = candidate.payload?.whatsapp;
+        if (!message) { await finish("CANCELED", { lastError: "WhatsApp reminder has no message" }); return; }
+        const provider = await sendWhatsAppTemplate({
+          to: candidate.recipient, body: message.body, button: message.button, externalId: `delivery-${candidate.id}`,
+        });
+        providerMessageId = provider.providerMessageId;
       } else if (!candidate.channel || candidate.channel === "EMAIL") {
         if (!RESEND_API_KEY) throw new Error("RESEND_API_KEY is not configured");
         const filtered = await filterSuppressedRecipients(normalizeRecipients(candidate.recipient));

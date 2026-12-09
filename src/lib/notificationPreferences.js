@@ -7,6 +7,7 @@ export const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
   emailSessionChanges: true,
   inAppSessionReminders: true,
   pushSessionReminders: true,
+  whatsappSessionReminders: true,
   weeklyProgressDigest: true,
   productUpdates: false,
   adminInAppOperationalAlerts: true,

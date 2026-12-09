@@ -10,7 +10,16 @@ export function reminderTimes(preferences = {}) {
   return preferences.reminderLeadTime === "none" ? [] : [...DEFAULT_REMINDER_TIMES];
 }
 
+// WhatsApp sends one reminder per session, at this time, whatever times the
+// learner picked for email and push: several messages would feel like spam.
+export const WHATSAPP_REMINDER_KIND = "1h";
+
 export function allowsReminder(preferences, kind, channel) {
+  if (channel === "WHATSAPP") {
+    // Clearing every reminder time is an opt-out of all reminders.
+    return preferences?.whatsappSessionReminders !== false && kind === WHATSAPP_REMINDER_KIND
+      && reminderTimes(preferences).length > 0;
+  }
   const setting = { EMAIL: "emailSessionReminders", IN_APP: "inAppSessionReminders", PUSH: "pushSessionReminders" }[channel];
   return Boolean(setting) && preferences?.[setting] !== false && reminderTimes(preferences).includes(kind);
 }

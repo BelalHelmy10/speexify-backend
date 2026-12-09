@@ -1,7 +1,8 @@
 import { prisma } from "../lib/prisma.js";
-import { allowsReminder, reminderTimes, reminderWindow, sessionRecipientIds, sessionReminderPath, reminderMatchesSession } from "../lib/sessionReminderPolicy.js";
+import { allowsReminder, reminderTimes, reminderWindow, sessionRecipientIds, sessionReminderPath, reminderMatchesSession, WHATSAPP_REMINDER_KIND } from "../lib/sessionReminderPolicy.js";
 import { bilingualLearnerEmail, emailCopy, formatEmailDate, normalizeEmailLocale, reminderEmail } from "./emailTemplates.js";
 import { pushConfiguration } from "./pushNotificationService.js";
+import { buildWhatsAppReminder, toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
 
 export function buildSessionReminder(session, person, kind) {
   const isLearner = person.role === "learner";
@@ -35,7 +36,7 @@ export function buildSessionReminder(session, person, kind) {
  * Scanning the source of truth recovers work after restarts without browser
  * timers. Unique keys include the scheduled start, so moved sessions get new jobs.
  */
-export async function scheduleSessionReminders({ db = prisma, now = new Date(), kinds = null, pushEnabled = pushConfiguration().enabled } = {}) {
+export async function scheduleSessionReminders({ db = prisma, now = new Date(), kinds = null, pushEnabled = pushConfiguration().enabled, whatsappEnabled = whatsappConfiguration().enabled } = {}) {
   let cursor = 0;
   let queued = 0;
   for (;;) {
@@ -49,11 +50,15 @@ export async function scheduleSessionReminders({ db = prisma, now = new Date(), 
     for (const session of sessions) {
       const people = await db.user.findMany({
         where: { id: { in: sessionRecipientIds(session) }, isDisabled: false },
-        select: { id: true, role: true, name: true, email: true, language: true, timezone: true, notificationPreferences: true, pushSubscriptions: pushEnabled },
+        select: { id: true, role: true, name: true, email: true, phone: true, language: true, timezone: true, notificationPreferences: true, pushSubscriptions: pushEnabled },
       });
       const rows = [];
       for (const person of people) {
-        for (const kind of reminderTimes(person.notificationPreferences || {})) {
+        // WhatsApp reminders are for learners only, from the company number.
+        const whatsappTo = whatsappEnabled && person.role === "learner" ? toWhatsAppNumber(person.phone) : null;
+        const personKinds = reminderTimes(person.notificationPreferences || {});
+        if (whatsappTo && !personKinds.includes(WHATSAPP_REMINDER_KIND)) personKinds.push(WHATSAPP_REMINDER_KIND);
+        for (const kind of personKinds) {
           if (kinds && !kinds.includes(kind)) continue;
           const { dueAt, expiresAt } = reminderWindow(session.startAt, kind);
           if (expiresAt <= now || (session.createdAt && dueAt < new Date(session.createdAt))) continue;
@@ -64,14 +69,16 @@ export async function scheduleSessionReminders({ db = prisma, now = new Date(), 
             nextAttemptAt: dueAt, expiresAt,
             payload: { title: content.title, body: content.body, data: content.data, locale: content.locale, url: content.path, expiresAt: expiresAt.toISOString(), userId: person.id },
           };
-          for (const channel of ["IN_APP", "EMAIL", "PUSH"]) {
+          for (const channel of ["IN_APP", "EMAIL", "PUSH", "WHATSAPP"]) {
             if (channel === "PUSH" && !pushEnabled) continue;
+            if (channel === "WHATSAPP" && !whatsappTo) continue;
             if (!allowsReminder(person.notificationPreferences || {}, kind, channel)) continue;
             if (channel === "EMAIL" && !person.email) continue;
             const targets = channel === "PUSH" ? person.pushSubscriptions || [] : [null];
             for (const subscription of targets) {
               rows.push({ ...base, channel,
-                recipient: channel === "EMAIL" ? person.email : String(person.id),
+                ...(channel === "WHATSAPP" ? { payload: { ...base.payload, whatsapp: buildWhatsAppReminder(session, person) } } : {}),
+                recipient: channel === "EMAIL" ? person.email : channel === "WHATSAPP" ? whatsappTo : String(person.id),
                 pushSubscriptionId: subscription?.id || null,
                 deliveryKey: `session:${session.id}:${new Date(session.startAt).toISOString()}:${person.id}:${kind}:${channel}:${subscription?.id || 0}`,
               });
@@ -97,11 +104,12 @@ export async function checkReminderDelivery(delivery, { db = prisma, now = new D
   if (dueAt > now) return { allowed: false, status: "PENDING", nextAttemptAt: dueAt };
   const [session, person] = await Promise.all([
     db.session.findUnique({ where: { id: delivery.sessionId }, include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true } }, trainingAdmin: { select: { name: true } } } }),
-    db.user.findUnique({ where: { id: delivery.userId }, select: { id: true, role: true, name: true, language: true, timezone: true, isDisabled: true, email: true, notificationPreferences: true } }),
+    db.user.findUnique({ where: { id: delivery.userId }, select: { id: true, role: true, name: true, language: true, timezone: true, isDisabled: true, email: true, phone: true, notificationPreferences: true } }),
   ]);
   if (!person || person.isDisabled || !reminderMatchesSession(delivery, session, now)
     || !allowsReminder(person.notificationPreferences || {}, kind, delivery.channel)
-    || (delivery.channel === "EMAIL" && person.email?.toLowerCase() !== delivery.recipient.toLowerCase())) {
+    || (delivery.channel === "EMAIL" && person.email?.toLowerCase() !== delivery.recipient.toLowerCase())
+    || (delivery.channel === "WHATSAPP" && (!whatsappConfiguration().enabled || toWhatsAppNumber(person.phone) !== delivery.recipient))) {
     return { allowed: false, status: "CANCELED" };
   }
   // Upgrade reminders queued before bilingual delivery was deployed. Freeze
