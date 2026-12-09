@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PAY_HOLD_FROM, heldEarnings, heldTotals, holdMissing, markLevelReports } from "../../src/services/payHold.js";
+import { PAY_HOLD_FROM, heldEarnings, heldTotals, holdMissing, markLevelReports, trialNoShow, trialNoShowAmount } from "../../src/services/payHold.js";
 
 const after = new Date(PAY_HOLD_FROM.getTime() + 60 * 60 * 1000);
 const before = new Date(PAY_HOLD_FROM.getTime() - 60 * 60 * 1000);
@@ -131,4 +131,17 @@ test("heldEarnings holds a trial until its report is published", async () => {
   const held = await heldEarnings(db, { teacherId: 20 });
   assert.deepEqual([...held.keys()], [1]);
   assert.deepEqual(held.get(1).missing, ["report"]);
+});
+
+test("a trial the learner didn't come to is a no-show, paid half", () => {
+  const absent = [{ userId: 1, status: "no_show" }];
+  assert.equal(trialNoShow(session({ isTrial: true, participants: absent })), true);
+  assert.equal(trialNoShow(session({ isTrial: true, participants: [{ userId: 1, status: "excused" }] })), true);
+  assert.equal(trialNoShow(session({ isTrial: true, participants: [{ userId: 1, status: "attended" }] })), false);
+  assert.equal(trialNoShow(session({ isTrial: false, participants: absent })), false, "only trials are halved");
+  assert.equal(trialNoShow(session({ isTrial: true, userId: null, participants: [] })), false, "no learner booked");
+  assert.equal(trialNoShowAmount(12000), 6000);
+  assert.equal(trialNoShowAmount(9001), 4501);
+  // Nothing is held for a no-show trial: no feedback, homework or report is due.
+  assert.deepEqual(holdMissing(session({ isTrial: true, participants: absent })), []);
 });

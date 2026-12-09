@@ -6,14 +6,16 @@
 //
 // An absent learner needs no homework. When every learner was absent the
 // session needs no feedback either: it leaves the trainer's after-class cards
-// and the trainer is paid for it (see services/payHold.js). Each absence goes to
-// the admin's /admin/absences list to review.
+// and the trainer is paid for it (see services/payHold.js); for a trial the
+// learner didn't come to, the trainer is paid half. Each absence goes to the
+// admin's /admin/absences list to review.
 
 import { z } from "zod";
 import { Router, prisma, requireAuth, logger, audit } from "./_shared.js";
 import { validateRequest } from "../../middleware/validateRequest.js";
 import { ADMIN_ALERT_TYPES, notifyAdmins } from "../../services/adminAlertsService.js";
 import { everyoneAbsent } from "../../services/payHold.js";
+import { syncTrialNoShowPay } from "../../services/teacherEarningsService.js";
 
 const router = Router();
 
@@ -27,6 +29,16 @@ const MarkBody = z
   .strict();
 
 const ABSENT = new Set(["no_show", "excused"]);
+
+/** A trial's pay follows attendance: half when the learner didn't come. */
+async function syncTrialPay(sessionId) {
+  try {
+    return await syncTrialNoShowPay(sessionId, prisma);
+  } catch (e) {
+    logger.error({ err: e, sessionId }, "trial no-show pay update failed");
+    return null;
+  }
+}
 
 async function loadSession(id) {
   return prisma.session.findUnique({
@@ -115,6 +127,11 @@ router.post(
 
       const after = await loadSession(session.id);
       const allAbsent = everyoneAbsent(after);
+      const trialPay = await syncTrialPay(session.id);
+      // Already paid in full: the half can't be taken off by itself.
+      const paidNote = trialPay?.noShow && trialPay.paid
+        ? " · Trial no-show, but the trainer was already paid in full: adjust their pay by hand"
+        : "";
 
       await audit(req.user.id, "session_learner_marked_absent", "Session", session.id, {
         learnerIds,
@@ -130,7 +147,7 @@ router.post(
         await notifyAdmins({
           type: ADMIN_ALERT_TYPES.SESSION_ATTENTION,
           title: `${learnerIds.length === 1 ? "Learner" : `${learnerIds.length} learners`} marked absent`,
-          body: `${learners.map((l) => l.name || l.email).join(", ")} · “${session.title}”${note ? ` · ${note}` : ""}`,
+          body: `${learners.map((l) => l.name || l.email).join(", ")} · “${session.title}”${note ? ` · ${note}` : ""}${paidNote}`,
           severity: "warning",
           adminPath: "/admin/absences",
           data: { sessionId: session.id, learnerIds },
@@ -175,6 +192,7 @@ router.delete(
           absenceReviewedById: null,
         },
       });
+      await syncTrialPay(session.id);
       await audit(req.user.id, "session_learner_absence_undone", "Session", session.id, {
         learnerId,
         previousStatus: row.status,

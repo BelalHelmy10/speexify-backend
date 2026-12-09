@@ -10,7 +10,8 @@
 //   release it by hand (for example, the learner stopped coming).
 // • When every learner was absent (marked from the after-class card or the
 //   session page), there is nothing to give feedback or homework on: the
-//   trainer is paid for the session and nothing is held.
+//   trainer is paid for the session and nothing is held. A trial the learner
+//   didn't come to is paid at half the trainer's rate (see trialNoShow).
 // • A trial session (Session.isTrial, set up by an admin) also needs a level
 //   report: the trainer publishes a placement report for the learner on or
 //   after the session's start. Call markLevelReports() before holdMissing()
@@ -60,6 +61,20 @@ export function homeworkDone(session) {
 /** Every learner missed the session, so no feedback or homework is due. */
 export function everyoneAbsent(session) {
   return taughtLearnerIds(session).length === 0;
+}
+
+/**
+ * A trial session the learner didn't come to (every booked learner marked
+ * absent). The trainer is paid half for it, and nothing is held.
+ */
+export function trialNoShow(session) {
+  const booked = Boolean(session?.userId) || (session?.participants || []).length > 0;
+  return Boolean(session?.isTrial) && booked && everyoneAbsent(session);
+}
+
+/** Half of a full session pay, in piastres. */
+export function trialNoShowAmount(fullMinor) {
+  return Math.round(Number(fullMinor || 0) / 2);
 }
 
 /**

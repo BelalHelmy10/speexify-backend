@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import { getTeacherRateAt } from "./teacherRateService.js";
 import { notifyOperationalAlert } from "../observability/alerts.js";
 
-import { heldEarnings, heldTotals } from "./payHold.js";
+import { heldEarnings, heldTotals, trialNoShow, trialNoShowAmount } from "./payHold.js";
 
 export const TEACHER_EARNINGS_CURRENCY = "EGP";
 export const TEACHER_EARNING_SNAPSHOT_JOB_STATUS = Object.freeze({
@@ -407,6 +407,58 @@ export async function getTeacherEarningsReconciliation(db = prisma) {
   }
 }
 
+/** The full pay for an earning row, worked out again from its own rate snapshot. */
+export function fullEarningAmount(earning) {
+  if (earning?.rateType === "hourly") {
+    return calculateTeacherEarning({ rateHourlyEgpPiastres: earning.rateMinor, minutes: earning.durationMinutes }).amountMinor;
+  }
+  if (earning?.rateType === "per_session") {
+    return calculateTeacherEarning({ ratePerSessionEgpPiastres: earning.rateMinor, minutes: earning.durationMinutes }).amountMinor;
+  }
+  return 0;
+}
+
+/**
+ * A trial the learner didn't come to is paid at half the trainer's rate.
+ * Call after attendance changes on a session: it halves the session's unpaid
+ * earning when every learner is absent, and puts it back to full when a
+ * learner is marked present again. Paid earnings are never changed; the
+ * result says `paid: true` so an admin can adjust by hand.
+ * Returns null when there is nothing to do (not a trial, or no earning yet:
+ * the earning is created at half when the session is completed).
+ */
+export async function syncTrialNoShowPay(sessionId, db = prisma) {
+  const session = await db.session.findUnique({
+    where: { id: Number(sessionId) },
+    select: {
+      id: true,
+      isTrial: true,
+      userId: true,
+      participants: { select: { userId: true, status: true } },
+      teacherEarning: {
+        select: { id: true, status: true, amountMinor: true, rateType: true, rateMinor: true, durationMinutes: true },
+      },
+    },
+  });
+  const earning = session?.teacherEarning;
+  if (!session?.isTrial || !earning) return null;
+
+  const noShow = trialNoShow(session);
+  const full = fullEarningAmount(earning);
+  const amountMinor = noShow ? trialNoShowAmount(full) : full;
+  if (earning.status !== "PENDING") {
+    return { earningId: earning.id, noShow, paid: true, amountMinor: earning.amountMinor, changed: false };
+  }
+  if (earning.amountMinor === amountMinor) {
+    return { earningId: earning.id, noShow, paid: false, amountMinor, changed: false };
+  }
+  const updated = await db.teacherEarning.updateMany({
+    where: { id: earning.id, status: "PENDING" },
+    data: { amountMinor },
+  });
+  return { earningId: earning.id, noShow, paid: updated.count !== 1, amountMinor, changed: updated.count === 1 };
+}
+
 export async function ensureTeacherEarningForSession(
   sessionId,
   db = prisma,
@@ -427,6 +479,9 @@ export async function ensureTeacherEarningForSession(
       endAt: true,
       completedAt: true,
       updatedAt: true,
+      isTrial: true,
+      userId: true,
+      participants: { select: { userId: true, status: true } },
       teacher: { select: { rateHourlyEgpPiastres: true, ratePerSessionEgpPiastres: true } },
     },
   });
@@ -480,7 +535,10 @@ export async function ensureTeacherEarningForSession(
       data: {
         teacherId,
         sessionId: session.id,
-        amountMinor: calculation.amountMinor,
+        // A trial the learner didn't come to is paid half (see syncTrialNoShowPay).
+        amountMinor: trialNoShow(session)
+          ? trialNoShowAmount(calculation.amountMinor)
+          : calculation.amountMinor,
         currencyCode: TEACHER_EARNINGS_CURRENCY,
         rateType: calculation.rateType,
         rateMinor: calculation.rateMinor,

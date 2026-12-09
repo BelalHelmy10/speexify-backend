@@ -10,8 +10,9 @@ import {
   assertPayableSessionDurations,
   validatePayoutEntries,
   TEACHER_EARNINGS_CURRENCY,
+  fullEarningAmount,
 } from "../services/teacherEarningsService.js";
-import { heldEarnings, heldTotals } from "../services/payHold.js";
+import { heldEarnings, heldTotals, trialNoShow } from "../services/payHold.js";
 
 const router = Router();
 
@@ -106,6 +107,8 @@ function shapeEntry(entry, held = null) {
     payoutId: entry.payoutId,
     // Waiting for the trainer's feedback and/or homework before it can be paid.
     hold: hold ? { missing: hold.missing } : null,
+    // A trial the learner didn't come to, paid at half the trainer's rate.
+    trialNoShowHalfPay: Boolean(entry.session && trialNoShow(entry.session)) && entry.amountMinor < fullEarningAmount(entry),
     holdReleasedAt: entry.holdReleasedAt || null,
     holdReleaseNote: entry.holdReleaseNote || null,
   };
@@ -198,7 +201,7 @@ router.get(
           take: pageLimit,
           skip: pageOffset,
           include: {
-            session: { select: { title: true, startAt: true, endAt: true } },
+            session: { select: { title: true, startAt: true, endAt: true, isTrial: true, userId: true, participants: { select: { userId: true, status: true } } } },
           },
         }),
         prisma.teacherEarning.count({ where }),
@@ -263,7 +266,7 @@ router.get(
           take: pageLimit,
           skip: pageOffset,
           include: {
-            session: { select: { title: true, startAt: true, endAt: true } },
+            session: { select: { title: true, startAt: true, endAt: true, isTrial: true, userId: true, participants: { select: { userId: true, status: true } } } },
             teacher: { select: { id: true, name: true, email: true } },
           },
         }),

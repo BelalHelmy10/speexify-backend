@@ -6,6 +6,7 @@ import {
     ADMIN_ALERT_TYPES,
     notifyAdmins,
 } from "../../services/adminAlertsService.js";
+import { syncTrialNoShowPay } from "../../services/teacherEarningsService.js";
 
 const router = Router();
 
@@ -95,6 +96,14 @@ router.post("/sessions/:id/attendance", requireAuth, async (req, res) => {
                 });
             }
         });
+
+        // A trial the learner didn't come to is paid half; marking them
+        // present again puts the pay back to full.
+        try {
+            await syncTrialNoShowPay(sessionId, prisma);
+        } catch (e) {
+            logger.error({ err: e, sessionId }, "trial no-show pay update failed");
+        }
 
         const noShowIds = participants
             .filter((participant) => participant?.status === "no_show")

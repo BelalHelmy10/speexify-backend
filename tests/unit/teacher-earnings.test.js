@@ -15,6 +15,8 @@ import {
   validatePayoutEntries,
   getTeacherEarningsSummary,
   getLocalMonthKey,
+  syncTrialNoShowPay,
+  fullEarningAmount,
 } from "../../src/services/teacherEarningsService.js";
 
 test("completed training is unpaid through completion and historical sync", async () => {
@@ -456,4 +458,77 @@ test("payroll reconciliation reports completed sessions, earning rows, and job b
       failedSnapshotJobs: 1,
     }
   );
+});
+
+function trialEarningDb({ participants, earning: initial = null }) {
+  const completedAt = new Date("2026-12-10T12:00:00.000Z");
+  const state = { participants, earning: initial };
+  const db = {
+    state,
+    session: {
+      findUnique: async ({ select }) => ({
+        id: 70,
+        teacherId: 3,
+        status: "completed",
+        type: "ONE_ON_ONE",
+        isTrial: true,
+        userId: 1,
+        participants: state.participants,
+        startAt: new Date("2026-12-10T11:00:00.000Z"),
+        endAt: completedAt,
+        completedAt,
+        updatedAt: completedAt,
+        teacher: { rateHourlyEgpPiastres: 12000, ratePerSessionEgpPiastres: null },
+        ...(select?.teacherEarning ? { teacherEarning: state.earning } : {}),
+      }),
+    },
+    teacherRateHistory: { findFirst: async () => null },
+    teacherEarning: {
+      findUnique: async () => state.earning,
+      create: async ({ data }) => (state.earning = { id: 5, ...data }),
+      updateMany: async ({ where, data }) => {
+        if (state.earning?.id !== where.id || state.earning.status !== where.status) return { count: 0 };
+        Object.assign(state.earning, data);
+        return { count: 1 };
+      },
+    },
+  };
+  return db;
+}
+
+test("a trial completed after the learner was marked absent is paid half", async () => {
+  const db = trialEarningDb({ participants: [{ userId: 1, status: "no_show" }] });
+  const created = await ensureTeacherEarningForSession(70, db);
+  assert.equal(created.amountMinor, 6000);
+  assert.equal(fullEarningAmount(created), 12000);
+});
+
+test("marking a trial absent after completion halves its unpaid pay; undoing puts it back", async () => {
+  const db = trialEarningDb({ participants: [{ userId: 1, status: "attended" }] });
+  await ensureTeacherEarningForSession(70, db);
+  assert.equal(db.state.earning.amountMinor, 12000);
+
+  db.state.participants = [{ userId: 1, status: "no_show" }];
+  const halved = await syncTrialNoShowPay(70, db);
+  assert.deepEqual(
+    { noShow: halved.noShow, changed: halved.changed, amountMinor: db.state.earning.amountMinor },
+    { noShow: true, changed: true, amountMinor: 6000 }
+  );
+  // Marking it again changes nothing.
+  assert.equal((await syncTrialNoShowPay(70, db)).changed, false);
+
+  db.state.participants = [{ userId: 1, status: "attended" }];
+  await syncTrialNoShowPay(70, db);
+  assert.equal(db.state.earning.amountMinor, 12000);
+});
+
+test("a paid trial earning is never changed by a late absence", async () => {
+  const db = trialEarningDb({
+    participants: [{ userId: 1, status: "no_show" }],
+    earning: { id: 5, status: "PAID", amountMinor: 12000, rateType: "hourly", rateMinor: 12000, durationMinutes: 60 },
+  });
+  const result = await syncTrialNoShowPay(70, db);
+  assert.equal(result.paid, true);
+  assert.equal(result.changed, false);
+  assert.equal(db.state.earning.amountMinor, 12000);
 });
