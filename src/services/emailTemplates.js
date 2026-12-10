@@ -687,3 +687,26 @@ export function adminTrialBookingEmail({ booking, action = "reserved", trainerNa
     </div>`;
   return { subject: `${copy.subject}: ${name} · ${shortDate}, ${clock(start)} (Cairo)`, html: withEmailDirection(html, "en") };
 }
+
+// ── Plan B: the lesson moved to Google Meet ────────────────────────────────
+// One email, Arabic then English, sent the moment the teacher switches.
+export function backupMeetingEmail({ name, teacherName, url }) {
+  const first = String(name || "").trim().split(/\s+/)[0] || "";
+  const teacher = String(teacherName || "").trim();
+  return bilingualLearnerEmail((l) => {
+    const ar = l === "ar";
+    const title = ar ? "درسك انتقل إلى Google Meet" : "Your lesson moved to Google Meet";
+    const intro = ar
+      ? `${teacher ? `<bdi>${escapeHtml(teacher)}</bdi>` : "مدرّبك"} نقل درس اليوم إلى Google Meet لأن الفصل على Speexify واجه مشكلة. ${teacher ? "في انتظارك" : "مدرّبك في انتظارك"} الآن.`
+      : `${teacher ? escapeHtml(teacher) : "Your teacher"} moved today's lesson to Google Meet because the Speexify classroom had a problem. They're waiting for you now.`;
+    return {
+      subject: ar ? `Speexify — ${title}` : `Speexify — ${title}`,
+      html: layout(l, title, `
+        <p>${emailCopy(l, "hi")}${first ? ` <bdi>${escapeHtml(first)}</bdi>` : ""}${ar ? "،" : ","}</p>
+        <p>${intro}</p>
+        ${emailButton(url, ar ? "ادخل إلى Google Meet" : "Join on Google Meet")}
+        <p style="color:#666;font-size:13px;direction:ltr;word-break:break-all;">${safeHref(url)}</p>
+      `),
+    };
+  });
+}

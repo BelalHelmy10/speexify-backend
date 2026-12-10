@@ -56,7 +56,9 @@ export function buildWhatsAppReminder(session, person) {
   };
 }
 
-export async function sendWhatsAppTemplate({ to, body = [], button = null, externalId = null }) {
+/** Sends an approved template. `template` and `language` default to the
+ * session reminder; other messages (such as Plan B) pass their own. */
+export async function sendWhatsAppTemplate({ to, body = [], button = null, externalId = null, template = null, language = null }) {
   const config = whatsappConfiguration();
   if (!config.enabled) throw new Error("WhatsApp reminders are not configured");
   const recipient = toWhatsAppNumber(to);
@@ -72,7 +74,7 @@ export async function sendWhatsAppTemplate({ to, body = [], button = null, exter
       from: config.from,
       to: recipient,
       type: "template",
-      template: { name: config.template, language: { code: config.language }, components },
+      template: { name: template || config.template, language: { code: language || config.language }, components },
       ...(externalId ? { externalId: String(externalId) } : {}),
     }, {
       headers: { "X-API-Key": config.apiKey, "Content-Type": "application/json" },

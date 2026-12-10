@@ -31,6 +31,7 @@ import authRoutes from "./routes/auth.js";
 import paymentsRoutes from "./routes/payments.js";
 import pricingRoutes from "./routes/pricing.js";
 import sessionsRoutes from "./routes/sessions/index.js";
+import backupMeetingRoutes from "./routes/backupMeeting.js";
 import packagesRoutes from "./routes/packages.js";
 import adminRoutes from "./routes/admin.js";
 import onboardingAssessmentRoutes from "./routes/onboarding-assessment.js";
@@ -289,6 +290,7 @@ app.use("/api/pricing", pricingRoutes);
 app.use("/api", homeworkRoutes); // before sessions: owns /sessions/:id/homework
 app.use("/api", lessonProgressRoutes); // before sessions: owns /sessions/:id/lesson-progress
 app.use("/api", placementReportRoutes);
+app.use("/api", backupMeetingRoutes); // before sessions: owns /sessions/:id/backup-meeting
 app.use("/api", sessionsRoutes);
 app.use("/api", packagesRoutes); // FIX: packages route handles /api/packages
 app.use("/api", adminRoutes);
@@ -1154,6 +1156,7 @@ app.get("/api/me/summary", requireAuth, async (req, res) => {
         startAt: true,
         endAt: true,
         joinUrl: true,
+        backupMeetingUrl: true,
         status: true,
         type: true,
         teacher: { select: { id: true, name: true } },

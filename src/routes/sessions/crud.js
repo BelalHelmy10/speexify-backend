@@ -192,6 +192,10 @@ router.get("/sessions/:id", requireAuth, async (req, res) => {
         delete shaped.teacherFeedbackFutureSteps;
         if (isLearner && !isTeacher && !isAdmin) {
             delete shaped.teacherNotes;
+            // Plan B: learners get the Meet link, not why or by whom.
+            delete shaped.backupMeetingNote;
+            delete shaped.backupMeetingReason;
+            delete shaped.backupMeetingById;
         }
 
         return res.json({ session: shaped });

@@ -37,6 +37,9 @@ export const TEACHER_ONLY_CLASSROOM_EVENTS = new Set([
   "SCREEN_RTC_STOP_REQUEST",
   // "End session for all": every learner hangs up and goes to the recap.
   "SESSION_ENDED",
+  // Plan B: the lesson moved to Google Meet (or back). Learners re-read the
+  // link from the API; the event itself carries nothing they act on.
+  "BACKUP_MEETING",
 ]);
 
 const MODERATION_MEDIA = new Set(["audio", "video"]);

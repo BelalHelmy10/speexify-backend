@@ -72,6 +72,11 @@ model User {
   // Canonical teacher compensation fields. Values are EGP piastres.
   rateHourlyEgpPiastres     Int?
   ratePerSessionEgpPiastres Int?
+  // Plan B: the teacher's permanent Google Meet link, used only when the
+  // Speexify classroom fails. An admin opens it once and marks it checked.
+  backupMeetingUrl          String?
+  backupMeetingCheckedAt    DateTime?
+  backupMeetingCheckedById  Int?
   assessmentSubmissions     AssessmentSubmission[]
   reviewedAssessments       AssessmentSubmission[] @relation("AssessmentReviewReviewer")
   audits                    Audit[]                @relation("Audit_actor")
@@ -533,6 +538,13 @@ model Session {
   homeworkSkipReason              String?
   classroomState                  Json?
   classroomStateVersion           Int           @default(0)
+  // Plan B: the lesson moved to the teacher's Google Meet link. Who moved it,
+  // when and why; joinUrl (an admin-set meeting link) is left untouched.
+  backupMeetingUrl                String?
+  backupMeetingAt                 DateTime?
+  backupMeetingById               Int?
+  backupMeetingReason             String?
+  backupMeetingNote               String?
 
   feedback SessionFeedback?
 

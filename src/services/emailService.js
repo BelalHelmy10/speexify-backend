@@ -353,6 +353,7 @@ export async function processNotificationDeliveryBatch({
         if (!message) { await finish("CANCELED", { lastError: "WhatsApp reminder has no message" }); return; }
         const provider = await sendWhatsAppTemplate({
           to: candidate.recipient, body: message.body, button: message.button, externalId: `delivery-${candidate.id}`,
+          template: message.template, language: message.language,
         });
         providerMessageId = provider.providerMessageId;
       } else if (!candidate.channel || candidate.channel === "EMAIL") {
