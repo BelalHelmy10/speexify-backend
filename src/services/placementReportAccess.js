@@ -17,9 +17,16 @@ const ABSENT = new Set(ABSENT_STATUSES);
 
 export const isStaff = (user) => user?.role === "admin" || user?.role === "teacher";
 
-/** Learners who were in this session (its owner and participants, minus anyone absent). */
+/**
+ * Learners who were in this session (its owner and participants, minus anyone absent).
+ * A one-on-one has one learner, its owner: a participant row for anyone else
+ * is left over from changing the learner, and doesn't count. (Pass `type` in
+ * the session to apply this.)
+ */
 export function taughtLearnerIds(session) {
-  const participants = session.participants || [];
+  const all = session.participants || [];
+  const participants =
+    session.type === "ONE_ON_ONE" && session.userId ? all.filter((p) => p.userId === session.userId) : all;
   const absent = new Set(participants.filter((p) => ABSENT.has(p.status)).map((p) => p.userId));
   const ids = participants.map((p) => p.userId);
   if (session.userId) ids.push(session.userId);
@@ -60,7 +67,7 @@ export async function coachRelationships(db, coachId, { learnerId, now = new Dat
         startAt: { lte: now },
         ...(learnerId ? { OR: [{ userId: learnerId }, { participants: { some: { userId: learnerId } } }] } : {}),
       },
-      select: { startAt: true, userId: true, participants: { select: { userId: true, status: true } } },
+      select: { startAt: true, type: true, userId: true, participants: { select: { userId: true, status: true } } },
     }),
     db.trialBooking.findMany({
       where: { trainerId: coachId, learnerId: learnerId || { not: null }, ...trialGiven(now) },

@@ -9,7 +9,17 @@
 //   • homework a learner handed in that is waiting for review
 
 import { ABSENT_STATUSES, taughtLearnerIds, trialGiven } from "./placementReportAccess.js";
-import { PAY_HOLD_FROM, everyoneAbsent, hasTeacherFeedback, holdMissing, homeworkDone, markLevelReports } from "./payHold.js";
+import {
+  PAY_HOLD_FROM,
+  everyoneAbsent,
+  hasTeacherFeedback,
+  holdMissing,
+  homeworkDone,
+  levelReportSelect,
+  levelReportWhere,
+  markLevelReports,
+  reportCoversSession,
+} from "./payHold.js";
 
 export { hasTeacherFeedback, homeworkDone };
 
@@ -106,10 +116,7 @@ async function afterClassCards(db, teacherId, now) {
   const linked = [...new Set(trials.map((t) => t.learnerId).filter(Boolean))];
   const reports = linked.length
     ? await db.placementReport
-        .findMany({
-          where: { learnerId: { in: linked }, authorId: teacherId, publishedAt: { not: null } },
-          select: { learnerId: true, publishedAt: true },
-        })
+        .findMany({ where: levelReportWhere(linked, [teacherId]), select: levelReportSelect })
         .catch(() => [])
     : [];
 
@@ -130,14 +137,17 @@ async function afterClassCards(db, teacherId, now) {
       learners: learnersOf(s),
       absent: absentOf(s),
       steps,
+      // The learner the "level report" step should open: the first still without one.
+      ...(s.isTrial ? { reportLearnerId: s.reportMissingFor?.[0] ?? learnersOf(s)[0]?.id ?? null } : {}),
       homeworkSkipped: Boolean(s.homeworkSkippedAt),
       // Pay for this session is on hold until every step is done.
       payHeld: holdMissing(s, s.teacherEarning).length > 0,
     });
   }
   for (const t of trials) {
-    const start = new Date(t.slot.startAt);
-    const report = reports.some((r) => r.learnerId === t.learnerId && new Date(r.publishedAt) >= start);
+    const report = reports.some((r) =>
+      reportCoversSession(r, { learnerId: t.learnerId, teacherId, startAt: t.slot.startAt })
+    );
     if (report) continue;
     cards.push({
       kind: "trial",

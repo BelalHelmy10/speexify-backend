@@ -93,8 +93,9 @@ test("a trial session's pay also waits for the level report", () => {
   assert.deepEqual(holdMissing(session(done)), []);
 });
 
-test("only this trainer's report, published on or after the trial, counts", async () => {
+test("a level report counts when the trainer or an admin wrote it, published or edited on or after the trial", async () => {
   const start = new Date(after.getTime() - 30 * 60 * 1000);
+  const older = new Date(start.getTime() - 24 * 60 * 60 * 1000);
   let where;
   const db = (reports) => ({
     placementReport: { findMany: async (args) => ((where = args.where), reports) },
@@ -105,17 +106,43 @@ test("only this trainer's report, published on or after the trial, counts", asyn
     return s.levelReportDone;
   };
   assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: after }]), true);
-  assert.deepEqual(where, { learnerId: { in: [1] }, authorId: { in: [20] }, publishedAt: { not: null } });
+  assert.deepEqual(where, {
+    learnerId: { in: [1] },
+    status: "published",
+    OR: [{ authorId: { in: [20] } }, { author: { role: "admin" } }],
+  });
   assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: start }]), true);
-  // An older report, or one by someone else, doesn't count.
-  assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: new Date(start.getTime() - 1) }]), false);
-  assert.equal(await check([{ learnerId: 1, authorId: 99, publishedAt: after }]), false);
+  // Written by an admin on the trainer's behalf.
+  assert.equal(await check([{ learnerId: 1, authorId: 1000, author: { role: "admin" }, publishedAt: after }]), true);
+  // An older report the trainer edited after the trial (its publish date stays the first one).
+  assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: older, updatedAt: after }]), true);
+  // An older report left as it was, another coach's report, or a hidden one doesn't count.
+  assert.equal(await check([{ learnerId: 1, authorId: 20, publishedAt: older, updatedAt: older }]), false);
+  assert.equal(await check([{ learnerId: 1, authorId: 99, author: { role: "teacher" }, publishedAt: after }]), false);
+  assert.equal(await check([{ learnerId: 1, authorId: 20, status: "draft", publishedAt: after }]), false);
   assert.equal(await check([]), false);
 
   // No trial sessions: no query at all.
   let asked = false;
   await markLevelReports({ placementReport: { findMany: async () => ((asked = true), []) } }, [session()]);
   assert.equal(asked, false);
+});
+
+test("a one-on-one trial counts only its learner, not one left over from changing the learner", async () => {
+  const s = trial({
+    ...done,
+    type: "ONE_ON_ONE",
+    userId: 1,
+    participants: [{ userId: 1, status: "booked" }, { userId: 7, status: "booked" }],
+  });
+  const db = { placementReport: { findMany: async () => [{ learnerId: 1, authorId: 20, publishedAt: after }] } };
+  await markLevelReports(db, [s]);
+  assert.equal(s.levelReportDone, true);
+  assert.deepEqual(s.reportMissingFor, []);
+  // A group keeps every participant.
+  const group = trial({ ...done, type: "GROUP", userId: null, participants: [{ userId: 1, status: "booked" }, { userId: 7, status: "booked" }] });
+  await markLevelReports(db, [group]);
+  assert.deepEqual(group.reportMissingFor, [7]);
 });
 
 test("heldEarnings holds a trial until its report is published", async () => {

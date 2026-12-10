@@ -132,9 +132,9 @@ test("a trial needs this trainer's report published after the trial; only linked
       { id: "t-old", name: "Mona", learnerId: 6, learner: { id: 6, name: "Mona" }, slot: { startAt: trialAt } },
     ],
     reports: [
-      { learnerId: 5, publishedAt: new Date(NOW - DAY) },
-      // Published before the trial: an older report doesn't count.
-      { learnerId: 6, publishedAt: new Date(NOW - 10 * DAY) },
+      { learnerId: 5, authorId: 20, publishedAt: new Date(NOW - DAY) },
+      // Published before the trial and not edited since: an older report doesn't count.
+      { learnerId: 6, authorId: 20, publishedAt: new Date(NOW - 10 * DAY), updatedAt: new Date(NOW - 10 * DAY) },
     ],
   });
   const { afterClass } = await teacherActionItems(db, 20, NOW);
@@ -142,8 +142,11 @@ test("a trial needs this trainer's report published after the trial; only linked
   const trialWhere = db.calls.find(([name]) => name === "trial.findMany")[1].where;
   assert.deepEqual(trialWhere.learnerId, { not: null });
   const reportWhere = db.calls.find(([name]) => name === "report.findMany")[1].where;
-  assert.equal(reportWhere.authorId, 20);
-  assert.deepEqual(reportWhere.learnerId, { in: [5, 6] });
+  assert.deepEqual(reportWhere, {
+    learnerId: { in: [5, 6] },
+    status: "published",
+    OR: [{ authorId: { in: [20] } }, { author: { role: "admin" } }],
+  });
 
   assert.deepEqual(
     afterClass.items.map((c) => [c.id, c.title, c.steps.report]),

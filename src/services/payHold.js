@@ -13,9 +13,11 @@
 //   trainer is paid for the session and nothing is held. A trial the learner
 //   didn't come to is paid at half the trainer's rate (see trialNoShow).
 // • A trial session (Session.isTrial, set up by an admin) also needs a level
-//   report: the trainer publishes a placement report for the learner on or
-//   after the session's start. Call markLevelReports() before holdMissing()
-//   for trial sessions; without it a trial counts as still missing the report.
+//   report: a published placement report for the learner, written by the
+//   session's trainer or by an admin, published or last edited on or after
+//   the session's start (see reportCoversSession). Call markLevelReports()
+//   before holdMissing() for trial sessions; without it a trial counts as
+//   still missing the report.
 
 import { taughtLearnerIds } from "./placementReportAccess.js";
 
@@ -26,6 +28,7 @@ export const PAY_HOLD_FROM = new Date("2026-12-09T00:00:00+02:00");
 export const holdSessionSelect = {
   completedAt: true,
   startAt: true,
+  type: true,
   teacherId: true,
   isTrial: true,
   userId: true,
@@ -77,10 +80,43 @@ export function trialNoShowAmount(fullMinor) {
   return Math.round(Number(fullMinor || 0) / 2);
 }
 
+/** Prisma filter: published level reports that can count for these trainers' sessions. */
+export function levelReportWhere(learnerIds, teacherIds) {
+  return {
+    learnerId: { in: learnerIds },
+    status: "published",
+    OR: [{ authorId: { in: teacherIds } }, { author: { role: "admin" } }],
+  };
+}
+
+/** Fields reportCoversSession needs. */
+export const levelReportSelect = {
+  learnerId: true,
+  authorId: true,
+  publishedAt: true,
+  updatedAt: true,
+  author: { select: { role: true } },
+};
+
 /**
- * For trial sessions: sets `levelReportDone` when the session's trainer has
- * published a level report for every learner who came, on or after the
- * session's start. Other sessions are left as they are. Returns the sessions.
+ * Does this report count as the level report for a session or trial the
+ * trainer gave on `startAt`? It must be published, written by that trainer or
+ * by an admin, and published or last edited on or after the start (editing an
+ * older report counts: its publish date stays the first one).
+ */
+export function reportCoversSession(report, { learnerId, teacherId, startAt }) {
+  if (!report || report.learnerId !== learnerId) return false;
+  if (report.status && report.status !== "published") return false;
+  if (report.authorId !== teacherId && report.author?.role !== "admin") return false;
+  const start = new Date(startAt).getTime();
+  return [report.publishedAt, report.updatedAt].some((at) => at && new Date(at).getTime() >= start);
+}
+
+/**
+ * For trial sessions: sets `levelReportDone` when every learner who came has
+ * a level report that counts (see reportCoversSession), and `reportMissingFor`
+ * to the learners still without one. Other sessions are left as they are.
+ * Returns the sessions.
  */
 export async function markLevelReports(db, sessions) {
   const trials = (sessions || []).filter((s) => s?.isTrial);
@@ -89,16 +125,15 @@ export async function markLevelReports(db, sessions) {
   const teacherIds = [...new Set(trials.map((s) => s.teacherId).filter(Boolean))];
   const reports =
     learnerIds.length && teacherIds.length
-      ? await db.placementReport.findMany({
-          where: { learnerId: { in: learnerIds }, authorId: { in: teacherIds }, publishedAt: { not: null } },
-          select: { learnerId: true, authorId: true, publishedAt: true },
-        })
+      ? await db.placementReport.findMany({ where: levelReportWhere(learnerIds, teacherIds), select: levelReportSelect })
       : [];
   for (const s of trials) {
-    const start = new Date(s.startAt).getTime();
-    s.levelReportDone = Boolean(s.teacherId) && taughtLearnerIds(s).every((id) =>
-      reports.some((r) => r.learnerId === id && r.authorId === s.teacherId && new Date(r.publishedAt).getTime() >= start)
-    );
+    s.reportMissingFor = s.teacherId
+      ? taughtLearnerIds(s).filter((id) =>
+          !reports.some((r) => reportCoversSession(r, { learnerId: id, teacherId: s.teacherId, startAt: s.startAt }))
+        )
+      : taughtLearnerIds(s);
+    s.levelReportDone = Boolean(s.teacherId) && s.reportMissingFor.length === 0;
   }
   return sessions;
 }

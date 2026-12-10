@@ -166,7 +166,24 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
     }
 
     const cancellation = shouldRefund ? await cancelBooking(id) : null;
-    const update = (db) => db.session.update({
+    // A one-on-one has one learner. Changing it moves the learner's
+    // participant row too, so the old learner doesn't stay on the session
+    // (they'd still be counted for homework, absences and level reports).
+    const swapsLearner =
+      existing.type === "ONE_ON_ONE" && patch.userId !== undefined && patch.userId !== existing.userId;
+    const swapLearner = async (db) => {
+      if (existing.userId) {
+        await db.sessionParticipant.deleteMany({ where: { sessionId: id, userId: existing.userId } });
+      }
+      if (patch.userId) {
+        await db.sessionParticipant.upsert({
+          where: { sessionId_userId: { sessionId: id, userId: patch.userId } },
+          create: { sessionId: id, userId: patch.userId },
+          update: {},
+        });
+      }
+    };
+    const updateSession = (db) => db.session.update({
       where: { id },
       data: patch,
       include: {
@@ -181,6 +198,11 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
         },
       },
     });
+    const update = (db) => {
+      if (!swapsLearner) return updateSession(db);
+      if (db === prisma) return prisma.$transaction(async (tx) => { await swapLearner(tx); return updateSession(tx); });
+      return swapLearner(db).then(() => updateSession(db));
+    };
 
     const duration = sessionDurationMinutes(patch.startAt ?? existing.startAt,
       patch.endAt === undefined ? existing.endAt : patch.endAt);
