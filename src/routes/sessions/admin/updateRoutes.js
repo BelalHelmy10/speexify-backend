@@ -81,7 +81,9 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
     );
     const changesStatus =
       patch.status !== undefined && patch.status !== existing.status;
-    if (isTerminalSessionStatus(existing.status) && (changesSchedule || changesStatus)) {
+    // Admins can still cancel a completed session; nothing else changes once it's over.
+    const cancelsCompleted = existing.status === "completed" && patch.status === "canceled";
+    if (isTerminalSessionStatus(existing.status) && (changesSchedule || (changesStatus && !cancelsCompleted))) {
       return res.status(409).json({
         code: "SESSION_TERMINAL",
         error: "Terminal sessions cannot be rescheduled or change status",
@@ -165,7 +167,7 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
       shouldRefund = true;
     }
 
-    const cancellation = shouldRefund ? await cancelBooking(id) : null;
+    const cancellation = shouldRefund ? await cancelBooking(id, { force: true }) : null;
     // A one-on-one has one learner. Changing it moves the learner's
     // participant row too, so the old learner doesn't stay on the session
     // (they'd still be counted for homework, absences and level reports).
@@ -238,7 +240,8 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
         ? updated.participants.filter((p) => p.status !== "canceled").map((p) => p.userId)
         : updated.userId ? [updated.userId] : [];
       if (nextStatus === "canceled" && prevStatus !== "canceled") {
-        await sendCancellationNotifications({
+        // Not for a session that already took place.
+        if (prevStatus !== "completed") await sendCancellationNotifications({
           session: updated,
           learnerIds,
           teacherId: existing.teacherId,

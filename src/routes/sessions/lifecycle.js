@@ -190,7 +190,8 @@ router.post(
                 refundResults: [],
             });
         }
-        if (sessionRow.status === "completed") {
+        // Admins can cancel any session, finished ones included.
+        if (sessionRow.status === "completed" && !isAdmin) {
             return res.status(409).json({
                 code: SESSION_TERMINAL_ERROR_CODE,
                 error: "Completed sessions cannot be canceled",
@@ -273,7 +274,7 @@ router.post(
         // Otherwise: cancel the whole session
         // ─────────────────────────────────────────────
         const refundableWholeSession = startsAt.getTime() - Date.now() >= twelveHoursMs && sessionRow.status !== "completed";
-        const cancellation = await cancelBooking(sessionRow.id, {refund: refundableWholeSession});
+        const cancellation = await cancelBooking(sessionRow.id, {refund: refundableWholeSession, force: isAdmin});
         const updated = cancellation.session;
         const refundResults = cancellation.refundResults;
 
@@ -293,9 +294,10 @@ router.post(
             if (learnerId) learnerIds.push(learnerId);
         }
 
-        // ✅ Send cancellation notifications (in-app + email)
+        // ✅ Send cancellation notifications (in-app + email); not for a
+        // session that already took place.
         try {
-            await sendCancellationNotifications({
+            if (sessionRow.status !== "completed") await sendCancellationNotifications({
                 session: sessionRow,
                 learnerIds,
                 teacherId: sessionRow.teacherId,

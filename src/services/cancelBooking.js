@@ -1,15 +1,20 @@
 import { bookingTransaction, lockSession } from './bookingTransaction.js';
 import { refundOneCreditWithClient } from './sessionsService.js';
 import { assertSessionCanBeCanceled } from './sessionLifecycleService.js';
+import { clearUnpaidPay } from './adminSessionRemoval.js';
 
-/** Cancel a seat or session and reverse its recorded debits atomically. */
-export function cancelBooking(sessionId, { userId = null, refund = true } = {}) {
+/**
+ * Cancel a seat or session and reverse its recorded debits atomically.
+ * `force` (admins only) also cancels a completed session, taking away the
+ * trainer's unpaid pay for it (see services/adminSessionRemoval.js).
+ */
+export function cancelBooking(sessionId, { userId = null, refund = true, force = false } = {}) {
   return bookingTransaction(async tx => {
     await lockSession(tx, sessionId);
     const session = await tx.session.findUnique({where: {id: sessionId}, include: {participants: true}});
     if (!session) throw new Error('Session not found');
     if (session.status === 'canceled') return {session, refundResults: [], alreadyCanceled: true};
-    assertSessionCanBeCanceled(session);
+    if (!force) assertSessionCanBeCanceled(session);
     const ids = userId ? [userId] : [...new Set([
       ...(session.userId ? [session.userId] : []),
       ...session.participants.filter(p => p.status !== 'canceled').map(p => p.userId),
@@ -25,6 +30,7 @@ export function cancelBooking(sessionId, { userId = null, refund = true } = {}) 
       }
     } else {
       await tx.session.update({where: {id: sessionId}, data: {status:'canceled'}});
+      if (session.status === 'completed') await clearUnpaidPay(tx, sessionId);
     }
     const refundResults = [];
     if (refund && session.type !== 'TRAINING' && session.status !== 'completed') {

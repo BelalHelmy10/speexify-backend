@@ -1,5 +1,6 @@
 import { formatCreditAmount } from "../../../services/packageCredits.js";
 import { cancelBooking } from "../../../services/cancelBooking.js";
+import { deleteSessionForAdmin } from "../../../services/adminSessionRemoval.js";
 // src/routes/sessions/admin/bulkRoutes.js
 
 import {
@@ -70,13 +71,21 @@ router.post("/admin/sessions/bulk", requireAuth, requireAdmin, async (req, res) 
     let affected = 0;
     let refundedCredits = 0;
     const errors = [];
+    const canceledInstead = [];
 
     for (const session of sessions) {
       try {
         if (action === "delete") {
-          await prisma.session.delete({ where: { id: session.id } });
-          await audit(req.user.id, "session_delete", "Session", session.id, { bulk: true });
+          // Any session, running or finished; one already paid out is cancelled instead.
+          const result = await deleteSessionForAdmin(session.id);
+          await audit(req.user.id, result.deleted ? "session_delete" : "session_cancel", "Session", session.id, {
+            bulk: true,
+            ...(result.deleted ? {} : { canceledInsteadOfDeleted: true }),
+          });
+          if (result.canceledInstead) canceledInstead.push(session.id);
           try {
+            // Learners aren't told about a session that already took place.
+            if (session.status === "completed" || session.status === "canceled") { affected++; continue; }
             const learnerIds = session.participants.filter((p) => p.status !== "canceled").map((p) => p.userId);
             if (!learnerIds.length && session.userId) learnerIds.push(session.userId);
             await sendCancellationNotifications({
@@ -92,7 +101,7 @@ router.post("/admin/sessions/bulk", requireAuth, requireAdmin, async (req, res) 
           affected++;
         } else if (action === "cancel") {
           if (session.status !== "canceled") {
-            const cancellation = await cancelBooking(session.id);
+            const cancellation = await cancelBooking(session.id, { force: true });
             refundedCredits += cancellation.refundResults.reduce((sum, result) => sum + (result.credits || 0), 0);
 
             const refundFailures = cancellation.refundResults.filter((result) => !result.refunded);
@@ -113,6 +122,7 @@ router.post("/admin/sessions/bulk", requireAuth, requireAdmin, async (req, res) 
 
             await audit(req.user.id, "session_cancel", "Session", session.id, { bulk: true });
             try {
+              if (session.status === "completed") { affected++; continue; }
               const learnerIds = session.participants.filter((p) => p.status !== "canceled").map((p) => p.userId);
               if (!learnerIds.length && session.userId) learnerIds.push(session.userId);
               await sendCancellationNotifications({
@@ -174,12 +184,7 @@ router.post("/admin/sessions/bulk", requireAuth, requireAdmin, async (req, res) 
         logger.error({ err: e, sessionId: session.id }, `Bulk ${action} failed for session`);
         errors.push({
           sessionId: session.id,
-          error:
-            action === "delete" &&
-            e?.code === "P2003" &&
-            String(e?.meta?.field_name || "").includes("TeacherEarning")
-              ? "Session has teacher earnings and cannot be deleted; cancel it instead."
-              : e.message,
+          error: e.message,
         });
       }
     }
@@ -192,6 +197,7 @@ router.post("/admin/sessions/bulk", requireAuth, requireAdmin, async (req, res) 
       ...(action === "cancel" ? { refundedCredits: formatCreditAmount(refundedCredits) } : {}),
       ...(action === "assign-teacher" ? { teacherId: Number(teacherId) } : {}),
       ...(errors.length > 0 ? { errors } : {}),
+      ...(canceledInstead.length ? { canceledInstead } : {}),
     });
   } catch (err) {
     logger.error({ err }, "admin.sessions.bulk error");
