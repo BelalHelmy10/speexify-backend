@@ -8,6 +8,7 @@ import { recordBusinessMetric } from "../observability/metrics.js";
 import { notifyOperationalAlert } from "../observability/alerts.js";
 import { checkReminderDelivery } from "./sessionReminderService.js";
 import { sendDeviceNotification } from "./pushNotificationService.js";
+import { sendAppPush } from "./appPushService.js";
 import { sendWhatsAppTemplate } from "./whatsappService.js";
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY || "";
@@ -348,6 +349,21 @@ export async function processNotificationDeliveryBatch({
         await sendDeviceNotification(subscription, {
           ...candidate.payload, tag: `speexify-session-${candidate.sessionId}`,
         }, { ttl, topic });
+      } else if (candidate.channel === "APP_PUSH") {
+        const device = candidate.payload?.appPushTokenId && await prisma.appPushToken.findFirst({
+          where: { id: candidate.payload.appPushTokenId, userId: candidate.userId },
+        });
+        if (!device) {
+          await finish("CANCELED");
+          return;
+        }
+        const ttl = Math.floor((new Date(candidate.expiresAt).getTime() - Date.now()) / 1000);
+        if (ttl <= 0) { await finish("EXPIRED"); return; }
+        const sent = await sendAppPush(device.token, {
+          title: candidate.payload.title, body: candidate.payload.body, data: candidate.payload.data,
+          ttlSeconds: ttl, collapseId: `speexify-session-${candidate.sessionId}`,
+        });
+        providerMessageId = sent.ticketId;
       } else if (candidate.channel === "WHATSAPP") {
         const message = candidate.payload?.whatsapp;
         if (!message) { await finish("CANCELED", { lastError: "WhatsApp reminder has no message" }); return; }
@@ -374,6 +390,11 @@ export async function processNotificationDeliveryBatch({
       await finish("SENT", { providerMessageId, notificationId, sentAt: new Date(), lastError: null });
       succeeded += 1;
     } catch (error) {
+      if (candidate.channel === "APP_PUSH" && error.deviceGone) {
+        await prisma.appPushToken.deleteMany({ where: { id: candidate.payload?.appPushTokenId, userId: candidate.userId } });
+        await finish("CANCELED", { lastError: "App token no longer valid" });
+        return;
+      }
       if (candidate.channel === "PUSH" && [404, 410].includes(error.statusCode)) {
         await prisma.pushSubscription.deleteMany({ where: { id: candidate.pushSubscriptionId, userId: candidate.userId } });
         await finish("CANCELED", { lastError: "Device subscription expired" });

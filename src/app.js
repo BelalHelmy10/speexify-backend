@@ -50,6 +50,7 @@ import { contactEmailLimiter, contactIpLimiter } from "./middleware/rateLimit.js
 import { logger } from "./lib/logger.js";
 import notificationsRoutes from "./routes/notifications.js";
 import pushNotificationRoutes from "./routes/pushNotifications.js";
+import appPushRoutes from "./routes/appPush.js";
 import { DEFAULT_NOTIFICATION_PREFERENCES } from "./lib/notificationPreferences.js";
 import { reminderTimes } from "./lib/sessionReminderPolicy.js";
 import devEmailTestRoutes from "./routes/devEmailTest.js";
@@ -297,6 +298,7 @@ app.use("/api", adminRoutes);
 app.use("/api", onboardingAssessmentRoutes);
 app.use("/api", notificationsRoutes);
 app.use("/api", pushNotificationRoutes);
+app.use("/api", appPushRoutes);
 app.use("/api", devEmailTestRoutes);
 app.use("/api/support", supportRoutes);
 app.use("/api", availabilityRoutes);

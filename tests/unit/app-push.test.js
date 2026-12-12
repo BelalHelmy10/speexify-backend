@@ -1,0 +1,128 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { prisma } from "../../src/lib/prisma.js";
+import { appPushTransport, isExpoPushToken, sendAppPush } from "../../src/services/appPushService.js";
+import { allowsReminder } from "../../src/lib/sessionReminderPolicy.js";
+import { buildAppReminder } from "../../src/services/sessionReminderService.js";
+
+process.env.RESEND_API_KEY = "test-reminder-key";
+const { processNotificationDeliveryBatch } = await import("../../src/services/emailService.js");
+
+const TOKEN = "ExponentPushToken[abc123_DEF-456]";
+
+test("only Expo push tokens are accepted", () => {
+  assert.equal(isExpoPushToken(TOKEN), true);
+  assert.equal(isExpoPushToken("ExpoPushToken[xyz]"), true);
+  for (const bad of ["", "abc", "ExponentPushToken[]", "ExponentPushToken[a b]", `ExponentPushToken[${"a".repeat(300)}]`, null]) {
+    assert.equal(isExpoPushToken(bad), false, String(bad));
+  }
+});
+
+test("app reminders follow the device notification switch and reminder times", () => {
+  assert.equal(allowsReminder({}, "1h", "APP_PUSH"), true);
+  assert.equal(allowsReminder({ pushSessionReminders: false }, "1h", "APP_PUSH"), false);
+  assert.equal(allowsReminder({ reminderTimes: ["15m"] }, "1h", "APP_PUSH"), false);
+});
+
+test("app reminders are written in the app's language and open the session", () => {
+  const session = { id: 42, title: "When things go wrong abroad", startAt: new Date("2026-12-12T17:30:00Z") };
+  const en = buildAppReminder(session, { timezone: "Africa/Cairo" }, "1h", "en");
+  const ar = buildAppReminder(session, { timezone: "Africa/Cairo" }, "1h", "ar");
+  assert.equal(en.title, "Session starting in one hour");
+  assert.equal(ar.title, "جلستك تبدأ بعد ساعة");
+  assert.ok(en.body.startsWith("When things go wrong abroad · "));
+  assert.deepEqual(en.data, { sessionId: 42, path: "/session/42" });
+});
+
+test("sendAppPush posts one message to Expo and reports a removed app", async () => {
+  const original = appPushTransport.post;
+  const calls = [];
+  try {
+    appPushTransport.post = async (url, body) => { calls.push({ url, body }); return { data: { data: { status: "ok", id: "ticket-1" } } }; };
+    const sent = await sendAppPush(TOKEN, { title: "T", body: "B", data: { path: "/" }, ttlSeconds: 90 });
+    assert.equal(sent.ticketId, "ticket-1");
+    assert.equal(calls[0].url, "https://exp.host/--/api/v2/push/send");
+    assert.equal(calls[0].body.to, TOKEN);
+    assert.equal(calls[0].body.ttl, 90);
+    assert.equal(calls[0].body.channelId, "reminders");
+
+    appPushTransport.post = async () => ({ data: { data: { status: "error", message: "gone", details: { error: "DeviceNotRegistered" } } } });
+    await assert.rejects(sendAppPush(TOKEN, { title: "T", body: "B" }), (error) => error.deviceGone === true);
+  } finally {
+    appPushTransport.post = original;
+  }
+});
+
+function appRow(overrides = {}) {
+  const startAt = new Date(Date.now() + 60 * 60_000);
+  return {
+    id: 77, userId: 1, sessionId: 10, sessionStartAt: startAt, channel: "APP_PUSH", eventType: "reminder_1h",
+    deliveryKey: "session:10:app", status: "PENDING", recipient: "5", subject: "s", bodyHtml: "<p></p>", attempts: 0,
+    nextAttemptAt: new Date(Date.now() - 1000), expiresAt: new Date(Date.now() + 110_000),
+    payload: { title: "Session starting in one hour", body: "Title · time", data: { sessionId: 10, path: "/session/10" }, appPushTokenId: 5, userId: 1 },
+    ...overrides,
+  };
+}
+
+async function withAppDelivery(row, work) {
+  const originals = [];
+  const replace = (object, key, value) => { originals.push([object, key, object[key]]); object[key] = value; };
+  const sent = [];
+  const deleted = [];
+  replace(prisma.notificationDelivery, "findMany", async () => [structuredClone(row)]);
+  replace(prisma.notificationDelivery, "updateMany", async ({ where, data }) => {
+    if (row.status !== where.status) return { count: 0 };
+    row.status = data.status; row.attempts++;
+    return { count: 1 };
+  });
+  replace(prisma.notificationDelivery, "update", async ({ data }) => { Object.assign(row, data); return row; });
+  replace(prisma.session, "findUnique", async () => ({ id: 10, status: "scheduled", startAt: row.sessionStartAt, userId: 1, participants: [] }));
+  replace(prisma.user, "findUnique", async () => ({ id: 1, role: "learner", notificationPreferences: {} }));
+  replace(prisma.appPushToken, "findFirst", async () => ({ id: 5, userId: 1, token: TOKEN, platform: "ios", locale: "en" }));
+  replace(prisma.appPushToken, "deleteMany", async (args) => { deleted.push(args); return { count: 1 }; });
+  replace(appPushTransport, "post", async (url, body) => { sent.push(body); return { data: { data: { status: "ok", id: "ticket-9" } } }; });
+  try {
+    await work({ row, sent, deleted, replace });
+  } finally { for (const [object, key, value] of originals.reverse()) object[key] = value; }
+}
+
+test("a due app reminder is sent once, in its own language, without the bilingual rewrite", async () => {
+  await withAppDelivery(appRow(), async ({ row, sent }) => {
+    await processNotificationDeliveryBatch();
+    assert.equal(row.status, "SENT");
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].title, "Session starting in one hour");
+    assert.equal(sent[0].data.path, "/session/10");
+    assert.equal(row.providerMessageId, "ticket-9");
+  });
+});
+
+test("an app that was removed from the phone loses its token", async () => {
+  await withAppDelivery(appRow(), async ({ row, deleted, replace }) => {
+    replace(appPushTransport, "post", async () => ({ data: { data: { status: "error", details: { error: "DeviceNotRegistered" } } } }));
+    await processNotificationDeliveryBatch();
+    assert.equal(row.status, "CANCELED");
+    assert.equal(deleted.length, 1);
+  });
+});
+
+test("booking reminders queue one app reminder per phone, in that phone's language", async () => {
+  const { scheduleSessionReminders } = await import("../../src/services/sessionReminderService.js");
+  const now = new Date();
+  const startAt = new Date(now.getTime() + 61 * 60_000);
+  const session = { id: 10, title: "Small talk", status: "scheduled", startAt, endAt: null, createdAt: new Date(now.getTime() - 86_400_000), userId: 1, teacherId: 2, participants: [], teacher: { name: "Sara" } };
+  const rows = [];
+  let served = false;
+  const db = {
+    session: { findMany: async () => (served ? [] : ((served = true), [session])) },
+    user: { findMany: async () => [{ id: 1, role: "learner", name: "Mariam", email: null, phone: null, language: "en", timezone: "Africa/Cairo", notificationPreferences: { reminderTimes: ["1h"] }, appPushTokens: [{ id: 5, locale: "ar" }, { id: 6, locale: "en" }] }] },
+    notificationDelivery: { createMany: async ({ data }) => { rows.push(...data); return { count: data.length }; } },
+  };
+  await scheduleSessionReminders({ db, now, pushEnabled: false, whatsappEnabled: false });
+  const app = rows.filter((row) => row.channel === "APP_PUSH");
+  assert.equal(app.length, 2);
+  assert.deepEqual(app.map((row) => row.payload.appPushTokenId).sort(), [5, 6]);
+  assert.equal(app.find((row) => row.payload.appPushTokenId === 5).payload.title, "جلستك تبدأ بعد ساعة");
+  assert.equal(app.find((row) => row.payload.appPushTokenId === 6).payload.title, "Session starting in one hour");
+  assert.equal(new Set(app.map((row) => row.deliveryKey)).size, 2);
+});

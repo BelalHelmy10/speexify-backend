@@ -99,6 +99,7 @@ model User {
   notifications          Notification[]
   notificationDeliveries NotificationDelivery[]
   pushSubscriptions      PushSubscription[]
+  appPushTokens          AppPushToken[]
   calendarFeedTokens    CalendarFeedToken[]
   calendarSubscription  CalendarSubscription?
 
@@ -287,6 +288,22 @@ model PushSubscription {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   deliveries NotificationDelivery[]
+
+  @@index([userId])
+}
+
+// A phone running the Speexify learner app. The token is an Expo push token;
+// Expo's push service delivers it through Apple (APNs) or Google (FCM).
+model AppPushToken {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  token     String   @unique
+  platform  String
+  locale    String   @default("en")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
 }

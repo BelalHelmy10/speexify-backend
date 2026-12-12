@@ -20,7 +20,8 @@ export function allowsReminder(preferences, kind, channel) {
     return preferences?.whatsappSessionReminders !== false && kind === WHATSAPP_REMINDER_KIND
       && reminderTimes(preferences).length > 0;
   }
-  const setting = { EMAIL: "emailSessionReminders", IN_APP: "inAppSessionReminders", PUSH: "pushSessionReminders" }[channel];
+  // The learner app follows the same switch as browser notifications.
+  const setting = { EMAIL: "emailSessionReminders", IN_APP: "inAppSessionReminders", PUSH: "pushSessionReminders", APP_PUSH: "pushSessionReminders" }[channel];
   return Boolean(setting) && preferences?.[setting] !== false && reminderTimes(preferences).includes(kind);
 }
 
