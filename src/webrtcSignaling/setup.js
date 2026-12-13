@@ -77,6 +77,19 @@ function setupWebRtcSignaling(httpServer) {
   });
   void startRealtimeBus().catch((err) => logger.error({ err }, "[WebRTC] Realtime bus failed to start"));
 
+  // The first heartbeat refreshes the lease, then at most once per interval.
+  const shouldRefreshDistributedLease = (meta) => {
+    const now = Date.now();
+    if (
+      meta.distributedLeaseRefreshedAt &&
+      now - meta.distributedLeaseRefreshedAt < CONFIG.DISTRIBUTED_STATE_TOUCH_INTERVAL_MS
+    ) {
+      return false;
+    }
+    meta.distributedLeaseRefreshedAt = now;
+    return true;
+  };
+
   let heartbeatIntervalPrep = null;
   let heartbeatIntervalClassroom = null;
 
@@ -93,8 +106,10 @@ function setupWebRtcSignaling(httpServer) {
           return ws.terminate();
         }
         meta.isAlive = false;
-        void videoRoomManager.touch(ws);
-        void touchConnection({ connectionId: meta.connectionId, ip: meta.ip, leaseMs: CONFIG.DISTRIBUTED_STATE_LEASE_MS });
+        if (shouldRefreshDistributedLease(meta)) {
+          void videoRoomManager.touch(ws);
+          void touchConnection({ connectionId: meta.connectionId, ip: meta.ip, leaseMs: CONFIG.DISTRIBUTED_STATE_LEASE_MS });
+        }
         ws.ping();
       });
     }, CONFIG.HEARTBEAT_INTERVAL_MS);
@@ -111,8 +126,10 @@ function setupWebRtcSignaling(httpServer) {
           return ws.terminate();
         }
         meta.isAlive = false;
-        void classroomRoomManager.touch(ws);
-        void touchConnection({ connectionId: meta.connectionId, ip: meta.ip, leaseMs: CONFIG.DISTRIBUTED_STATE_LEASE_MS });
+        if (shouldRefreshDistributedLease(meta)) {
+          void classroomRoomManager.touch(ws);
+          void touchConnection({ connectionId: meta.connectionId, ip: meta.ip, leaseMs: CONFIG.DISTRIBUTED_STATE_LEASE_MS });
+        }
         ws.ping();
       });
     }, CONFIG.HEARTBEAT_INTERVAL_MS);

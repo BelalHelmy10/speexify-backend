@@ -14,6 +14,7 @@ import {
   sessionCookieOptions,
 } from "../config/session.js";
 import { logger } from "../lib/logger.js";
+import { withThrottledTouch } from "../lib/throttledSessionTouch.js";
 
 const MemoryStore = session.MemoryStore;
 
@@ -118,10 +119,12 @@ async function initializeSessionStore() {
   try {
     await redisClient.connect();
     redisReconnectEnabled = true;
-    store = new RedisStore({
-      client: redisClient,
-      prefix: "speexify:sess:",
-    });
+    store = withThrottledTouch(
+      new RedisStore({
+        client: redisClient,
+        prefix: "speexify:sess:",
+      })
+    );
     sessionStoreInfo = { mode: "redis", reason: "connected" };
     logger.info("[session] Using Redis session store");
   } catch (err) {

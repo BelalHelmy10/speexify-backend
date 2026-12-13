@@ -57,6 +57,10 @@ const CONFIG = {
   MAX_CONNECTIONS_TOTAL: 10000,
   MAX_CONNECTIONS_PER_IP: 50,
   DISTRIBUTED_STATE_LEASE_MS: 90000,
+  // Refresh the shared Redis lease every third heartbeat, not every one: each
+  // refresh runs two scripts (~10 Redis commands) per socket. 40s lands on
+  // every third 15s tick and still leaves one missed refresh inside the lease.
+  DISTRIBUTED_STATE_TOUCH_INTERVAL_MS: 40000,
 
   MAX_TOTAL_ROOMS: 5000,
   MAX_VIDEO_PEERS: 2,
