@@ -6,6 +6,7 @@
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { sendAppPush } from "./appPushService.js";
+import { getNotificationPreferences } from "../lib/notificationPreferences.js";
 
 /** Which app screen each notice opens. Notices not listed here stay in-app only. */
 function appPathFor(type, data = {}) {
@@ -30,6 +31,13 @@ function appPathFor(type, data = {}) {
   }
 }
 
+/** The app's switch for this notice, if the learner can turn it off there. */
+export function appSwitchFor(type) {
+  if (type === "homework_assigned" || type === "homework_reviewed") return "appHomeworkNotices";
+  if (type === "feedback_received" || type === "session_completed") return "appFeedbackNotices";
+  return null;
+}
+
 /** Picks one language from the bilingual in-app copy. */
 export function pickLanguage({ title, body }, locale) {
   const titles = String(title || "").split(" | ");
@@ -42,6 +50,11 @@ export function pickLanguage({ title, body }, locale) {
 export async function pushNoticeToApp(notification) {
   const path = appPathFor(notification.type, notification.data || {});
   if (!path) return;
+  const setting = appSwitchFor(notification.type);
+  if (setting) {
+    const preferences = await getNotificationPreferences(notification.userId);
+    if (preferences[setting] === false) return;
+  }
   const devices = await prisma.appPushToken.findMany({
     where: { userId: notification.userId },
     select: { id: true, token: true, locale: true },

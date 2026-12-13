@@ -7,6 +7,10 @@ export const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
   emailSessionChanges: true,
   inAppSessionReminders: true,
   pushSessionReminders: true,
+  // Phone notifications in the Speexify app for new or reviewed homework, and
+  // for session notes and completed sessions. The in-app notices still come.
+  appHomeworkNotices: true,
+  appFeedbackNotices: true,
   whatsappSessionReminders: true,
   weeklyProgressDigest: true,
   productUpdates: false,

@@ -140,8 +140,10 @@ test("learner notices reach the app in the phone's language and open the right s
 
   const sent = [];
   const originalFind = prisma.appPushToken.findMany;
+  const originalUser = prisma.user.findUnique;
   const originalPost = appPushTransport.post;
   prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, locale: "ar" }];
+  prisma.user.findUnique = async () => ({ notificationPreferences: {} });
   appPushTransport.post = async (_url, body) => {
     sent.push(body);
     return { data: { data: { status: "ok", id: "t1" } } };
@@ -152,6 +154,7 @@ test("learner notices reach the app in the phone's language and open the right s
     await pushNoticeToApp({ id: 9, userId: 5, type: "payment_received", title: "Paid", body: "", data: {} });
   } finally {
     prisma.appPushToken.findMany = originalFind;
+    prisma.user.findUnique = originalUser;
     appPushTransport.post = originalPost;
   }
   assert.equal(sent.length, 2, "notices without an app screen stay in-app only");
@@ -159,4 +162,29 @@ test("learner notices reach the app in the phone's language and open the right s
   assert.equal(sent[0].data.path, "/homework/hw_1");
   assert.equal(sent[1].data.path, "/recap/3");
   assert.equal(sent[1].title, "x");
+});
+
+test("the app's homework and feedback switches stop those phone notices only", async () => {
+  const { pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
+  const sent = [];
+  const originalFind = prisma.appPushToken.findMany;
+  const originalUser = prisma.user.findUnique;
+  const originalPost = appPushTransport.post;
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, locale: "en" }];
+  prisma.user.findUnique = async () => ({ notificationPreferences: { appHomeworkNotices: false, appFeedbackNotices: false } });
+  appPushTransport.post = async (_url, body) => {
+    sent.push(body);
+    return { data: { data: { status: "ok", id: "t1" } } };
+  };
+  try {
+    await pushNoticeToApp({ id: 1, userId: 5, type: "homework_assigned", title: "a | b", body: "a\nb", data: { homeworkId: "hw_1" } });
+    await pushNoticeToApp({ id: 2, userId: 5, type: "feedback_received", title: "a | b", body: "a\nb", data: { sessionId: 3 } });
+    await pushNoticeToApp({ id: 3, userId: 5, type: "session_canceled", title: "a | b", body: "a\nb", data: { sessionId: 3 } });
+  } finally {
+    prisma.appPushToken.findMany = originalFind;
+    prisma.user.findUnique = originalUser;
+    appPushTransport.post = originalPost;
+  }
+  assert.equal(sent.length, 1, "booking changes always reach the phone");
+  assert.equal(sent[0].data.path, "/sessions");
 });

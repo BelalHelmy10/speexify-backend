@@ -455,6 +455,8 @@ const NotificationPreferencesBodySchema = z
     emailSessionChanges: z.boolean().optional(),
     inAppSessionReminders: z.boolean().optional(),
     pushSessionReminders: z.boolean().optional(),
+    appHomeworkNotices: z.boolean().optional(),
+    appFeedbackNotices: z.boolean().optional(),
     whatsappSessionReminders: z.boolean().optional(),
     reminderTimes: z.array(z.enum(["24h", "6h", "1h", "30m", "15m", "start"])).max(6).optional(),
     weeklyProgressDigest: z.boolean().optional(),
