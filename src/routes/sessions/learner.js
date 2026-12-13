@@ -105,6 +105,28 @@ function calculateWeeklyStreaks(sessions) {
     return { currentStreak, longestStreak };
 }
 
+/**
+ * Sessions the learner took part in, for each of the last `count` weeks
+ * (Monday to Sunday), oldest first. The app draws its weekly rhythm from it.
+ */
+export function weeklyCounts(sessions, now = new Date(), count = 12) {
+    const oneWeekMs = 7 * 24 * 60 * 60 * 1000;
+    const thisWeek = getWeekStartTime(now);
+    const weeks = Array.from({ length: count }, (_, i) => ({
+        weekStart: new Date(thisWeek - (count - 1 - i) * oneWeekMs).toISOString(),
+        count: 0,
+    }));
+    for (const session of sessions || []) {
+        const status = session.participants?.[0]?.status;
+        if (status === "no_show" || status === "canceled") continue;
+        const start = getWeekStartTime(session.startAt);
+        if (!Number.isFinite(start)) continue;
+        const index = count - 1 - Math.round((thisWeek - start) / oneWeekMs);
+        if (index >= 0 && index < count) weeks[index].count += 1;
+    }
+    return weeks;
+}
+
 function parseResourcesUsed(value) {
     if (!value) return [];
     if (Array.isArray(value)) return value;
@@ -946,6 +968,7 @@ router.get("/me/progress", requireAuth, async (req, res) => {
             achievements,
             learningPath,
             timeline,
+            weeks: weeklyCounts(completedSessions, now),
         });
     } catch (err) {
         logger.error({ err }, "GET /me/progress failed");
