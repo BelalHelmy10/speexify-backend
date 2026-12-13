@@ -1,4 +1,5 @@
 // src/services/notificationsService.js
+import { pushNoticeToApp } from "./appPushNotices.js";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { enqueueEmail } from "./emailService.js";
@@ -191,6 +192,11 @@ export async function createNotification({
     notification: notif,
     unreadDelta: 1,
   });
+
+  // Also to the learner app, without holding up the caller.
+  pushNoticeToApp(notif).catch((err) =>
+    logger.warn({ err, userId, type: notif.type }, "[app push] notice skipped")
+  );
 
   return notif;
 }

@@ -126,3 +126,37 @@ test("booking reminders queue one app reminder per phone, in that phone's langua
   assert.equal(app.find((row) => row.payload.appPushTokenId === 6).payload.title, "Session starting in one hour");
   assert.equal(new Set(app.map((row) => row.deliveryKey)).size, 2);
 });
+
+test("learner notices reach the app in the phone's language and open the right screen", async () => {
+  const { pickLanguage, pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
+  const { learnerNotificationCopy } = await import("../../src/services/learnerNotificationCopy.js");
+  const copy = learnerNotificationCopy("homework_assigned", { teacherName: "Sara", title: "My Story So Far" });
+  const ar = pickLanguage(copy, "ar");
+  const en = pickLanguage(copy, "en");
+  assert.equal(en.title, "New homework");
+  assert.match(en.body, /Sara assigned you "My Story So Far"/);
+  assert.equal(ar.title, "لديك واجب جديد");
+  assert.doesNotMatch(ar.body, /Open the homework/);
+
+  const sent = [];
+  const originalFind = prisma.appPushToken.findMany;
+  const originalPost = appPushTransport.post;
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, locale: "ar" }];
+  appPushTransport.post = async (_url, body) => {
+    sent.push(body);
+    return { data: { data: { status: "ok", id: "t1" } } };
+  };
+  try {
+    await pushNoticeToApp({ id: 7, userId: 5, type: "homework_assigned", ...copy, data: { homeworkId: "hw_1", sessionId: 3 } });
+    await pushNoticeToApp({ id: 8, userId: 5, type: "feedback_received", title: "x | y", body: "a\nb", data: { sessionId: 3 } });
+    await pushNoticeToApp({ id: 9, userId: 5, type: "payment_received", title: "Paid", body: "", data: {} });
+  } finally {
+    prisma.appPushToken.findMany = originalFind;
+    appPushTransport.post = originalPost;
+  }
+  assert.equal(sent.length, 2, "notices without an app screen stay in-app only");
+  assert.equal(sent[0].title, "لديك واجب جديد");
+  assert.equal(sent[0].data.path, "/homework/hw_1");
+  assert.equal(sent[1].data.path, "/recap/3");
+  assert.equal(sent[1].title, "x");
+});
