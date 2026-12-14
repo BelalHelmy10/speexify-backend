@@ -12,6 +12,8 @@ import {
   ADMIN_ALERT_TYPES,
   notifyAdmins,
 } from "./adminAlertsService.js";
+import { createNotification } from "./notificationsService.js";
+import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -179,7 +181,8 @@ async function alertPaymentAttention({ db, now, deliver }) {
   return orders.length;
 }
 
-async function alertPackageAttention({ db, now, deliver }) {
+/** Active plans that end within a week, or whose sessions are all used. */
+async function plansNeedingAttention({ db, now }) {
   const expiresBefore = new Date(now.getTime() + 7 * DAY_MS);
   const select = {
       id: true,
@@ -190,6 +193,7 @@ async function alertPackageAttention({ db, now, deliver }) {
       minutesPerSession: true,
       partialMinutesUsed: true,
       expiresAt: true,
+      updatedAt: true,
       user: { select: { name: true, email: true } },
   };
   const [expiring, depletedCandidates] = await Promise.all([
@@ -215,8 +219,11 @@ async function alertPackageAttention({ db, now, deliver }) {
       attentionById.set(item.id, item);
     }
   }
-  const attention = [...attentionById.values()];
+  return [...attentionById.values()];
+}
 
+async function alertPackageAttention({ db, now, deliver }) {
+  const attention = await plansNeedingAttention({ db, now });
   for (const item of attention) {
     const depleted = Number(item.sessionsUsed) >= Number(item.sessionsTotal);
     await deliver({
@@ -235,6 +242,34 @@ async function alertPackageAttention({ db, now, deliver }) {
     });
   }
   return attention.length;
+}
+
+/**
+ * Tells the learner too, once per plan: in the app, by phone notification
+ * and on the website's bell. A plan ending this week only counts while it
+ * still has sessions left.
+ */
+async function remindLearnersOfPlans({ db, now, notify }) {
+  const attention = await plansNeedingAttention({ db, now });
+  let sent = 0;
+  for (const item of attention) {
+    const depleted = Number(item.sessionsUsed) >= Number(item.sessionsTotal);
+    if (!depleted && serializePackageCredits(item).remaining <= 0) continue;
+    // Only plans used up this week: never a wave of notices about old plans.
+    if (depleted && !(item.updatedAt && now - new Date(item.updatedAt) <= 7 * DAY_MS)) continue;
+    const type = depleted ? "plan_used_up" : "plan_ending";
+    await notify({
+      userId: item.userId,
+      type,
+      ...learnerNotificationCopy(type, { title: item.title }),
+      data: { userPackageId: item.id },
+      deliveryKey: depleted
+        ? `plan-used-up:${item.id}`
+        : `plan-ending:${item.id}:${item.expiresAt?.toISOString?.() || "unknown"}`,
+    });
+    sent += 1;
+  }
+  return sent;
 }
 
 async function alertPayrollFailures({ db, deliver }) {
@@ -319,6 +354,8 @@ export async function runAdminAlertSweep({
   now = new Date(),
   db = prisma,
   deliver = notifyAdmins,
+  // Learners are told only by the real sweep, not by tests with a fake db.
+  notifyLearner = db === prisma ? createNotification : null,
 } = {}) {
   const counts = {};
   const checks = [
@@ -326,6 +363,7 @@ export async function runAdminAlertSweep({
     ["sessions", () => alertSessionAttention({ db, now, deliver })],
     ["payments", () => alertPaymentAttention({ db, now, deliver })],
     ["packages", () => alertPackageAttention({ db, now, deliver })],
+    ...(notifyLearner ? [["learnerPlans", () => remindLearnersOfPlans({ db, now, notify: notifyLearner })]] : []),
     ["payroll", () => alertPayrollFailures({ db, deliver })],
     ["digest", () => sendDailyDigest({ db, now, deliver })],
   ];

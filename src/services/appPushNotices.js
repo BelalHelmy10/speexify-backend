@@ -26,6 +26,9 @@ function appPathFor(type, data = {}) {
       return hasSession ? `/session-info/${sessionId}` : "/sessions";
     case "session_canceled":
       return "/sessions";
+    case "plan_ending":
+    case "plan_used_up":
+      return "/me";
     default:
       return null;
   }

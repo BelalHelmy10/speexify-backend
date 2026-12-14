@@ -9,6 +9,9 @@ export function learnerNotificationCopy(type, { sessionTitle, teacherName, title
     feedback_received: ["وصلتك ملاحظات المدرّب", "New feedback from your teacher", `أرسل لك ${teacherName} ملاحظات عن جلسة «${sessionTitle}». اضغط لقراءة الملاحظات في ملخص الجلسة.`, `${teacherName} left feedback for "${sessionTitle}". Open your lesson recap to read it.`],
     homework_assigned: ["لديك واجب جديد", "New homework", `أرسل لك ${teacherName} واجب «${title}». اضغط لفتح الواجب والبدء في الحل.`, `${teacherName} assigned you "${title}". Open the homework to get started.`],
     homework_reviewed: ["تمت مراجعة واجبك", "Homework reviewed", `راجع ${teacherName} واجب «${title}». اضغط لفتح الواجب وقراءة التعليقات.`, `${teacherName} reviewed "${title}". Open the homework to read the comments.`],
+    // The Arabic leaves the plan's (often English) name out, so no line mixes scripts.
+    plan_ending: ["باقتك تنتهي قريبًا", "Your plan ends soon", "تنتهي باقتك خلال أيام وما زالت فيها جلسات. احجزها قبل أن تنتهي.", `Your plan "${title}" ends within a week and still has sessions in it. Book them before it ends.`],
+    plan_used_up: ["استخدمت كل جلسات باقتك", "You've used all your sessions", "استخدمت كل الجلسات في باقتك. أضف جلسات لتواصل التدريب مع مدرّبك.", `You've used every session in "${title}". Add sessions to keep going with your coach.`],
     training_booked: ["تم حجز جلستك التدريبية", "Training scheduled", `تم حجز جلستك التدريبية «${sessionTitle}». افتح تفاصيل الجلسة لمعرفة الموعد والدخول.`, `Your training session "${sessionTitle}" is scheduled. Open the session details to see the time and join.`],
   }[type];
   if (!copy) throw new Error(`Unsupported learner notification: ${type}`);

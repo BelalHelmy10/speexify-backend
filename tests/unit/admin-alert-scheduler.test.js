@@ -171,3 +171,38 @@ test("missing-feedback alerts check the trainer's written feedback, last 7 days 
   assert.equal(NOW - missing.where.completedAt.gte, 7 * 24 * 60 * 60 * 1000);
   assert.equal(NOW - missing.where.completedAt.lte, 12 * 60 * 60 * 1000);
 });
+
+test("learners hear once when their plan ends this week or is used up", async () => {
+  const told = [];
+  let query = 0;
+  const db = emptyDb({
+    userPackage: {
+      findMany: async () => {
+        query += 1;
+        // Each check asks for expiring plans, then for used-up ones.
+        return query % 2 === 1
+          ? [
+              { id: 1, userId: 20, title: "General 12", sessionsTotal: 12, sessionsUsed: 9, partialMinutesUsed: 0, minutesPerSession: 50, expiresAt: new Date("2026-10-15T00:00:00.000Z") },
+              { id: 2, userId: 21, title: "General 8", sessionsTotal: 8, sessionsUsed: 8, partialMinutesUsed: 0, minutesPerSession: 50, expiresAt: new Date("2026-10-16T00:00:00.000Z"), updatedAt: new Date("2026-10-11T00:00:00.000Z") },
+            ]
+          : [
+              { id: 3, userId: 22, title: "General 4", sessionsTotal: 4, sessionsUsed: 4, partialMinutesUsed: 0, minutesPerSession: 50, expiresAt: null, updatedAt: new Date("2026-10-10T00:00:00.000Z") },
+              // Used up months ago: no notice.
+              { id: 4, userId: 23, title: "Old", sessionsTotal: 4, sessionsUsed: 4, partialMinutesUsed: 0, minutesPerSession: 50, expiresAt: null, updatedAt: new Date("2026-06-01T00:00:00.000Z") },
+            ];
+      },
+      count: async () => 0,
+    },
+  });
+
+  const counts = await runAdminAlertSweep({ db, now: NOW, deliver: async () => {}, notifyLearner: async (n) => told.push(n) });
+
+  assert.equal(counts.learnerPlans, 3);
+  const byUser = Object.fromEntries(told.map((n) => [n.userId, n]));
+  assert.equal(byUser[20].type, "plan_ending");
+  assert.equal(byUser[20].deliveryKey, "plan-ending:1:2026-10-15T00:00:00.000Z");
+  assert.match(byUser[20].title, /^باقتك تنتهي قريبًا \| Your plan ends soon$/);
+  assert.equal(byUser[21].type, "plan_used_up");
+  assert.equal(byUser[22].deliveryKey, "plan-used-up:3");
+  assert.doesNotMatch(byUser[22].body.split("\n")[0], /[A-Za-z]/);
+});
