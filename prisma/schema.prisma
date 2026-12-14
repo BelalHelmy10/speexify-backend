@@ -102,6 +102,7 @@ model User {
   notificationDeliveries NotificationDelivery[]
   pushSubscriptions      PushSubscription[]
   appPushTokens          AppPushToken[]
+  appSignInKeys          AppSignInKey[]
   calendarFeedTokens    CalendarFeedToken[]
   calendarSubscription  CalendarSubscription?
 
@@ -304,6 +305,21 @@ model AppPushToken {
   locale    String   @default("en")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+// Face ID / fingerprint sign-in for the learner app: a secret kept in one
+// phone's secure storage, behind its Face ID or fingerprint. Only a hash is
+// stored. Each use swaps it for a new one; changing the password ends them.
+model AppSignInKey {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  keyHash    String   @unique
+  createdAt  DateTime @default(now())
+  lastUsedAt DateTime?
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

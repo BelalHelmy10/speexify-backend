@@ -12,6 +12,7 @@ import {
 } from "../config/session.js";
 import { GOOGLE_CLIENT_ID, GOOGLE_IOS_CLIENT_ID } from "../config/env.js";
 import { AppleTokenError, verifyAppleIdentityToken } from "../services/appleSignIn.js";
+import { createSignInKey, removeSignInKey, useSignInKey } from "../services/appSignInKeys.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { passwordResetEmail } from "../services/emailTemplates.js";
 import { hashConfirmToken, newConfirmToken, queueConfirmEmail } from "../services/emailConfirmation.js";
@@ -578,6 +579,57 @@ router.post("/apple", authLimiter, validateRequest({ body: AppleLoginBodySchema 
   } catch (err) {
     logger.error({ err }, "[apple] login error");
     return fail(500, "server_error", "We could not complete Apple sign-in. Please try again.");
+  }
+});
+
+/* ========================================================================== */
+/*                FACE ID / FINGERPRINT SIGN-IN (learner app)                 */
+/* ========================================================================== */
+
+const AppKeyBodySchema = z.object({ key: z.string().trim().min(20).max(200) });
+
+// A key for this phone, made while signed in (not while viewing as someone).
+router.post("/app-key", authLimiter, requireAuth, async (req, res) => {
+  try {
+    if (req.session.asUserId) return res.status(403).json({ error: "Not while viewing as another user" });
+    const key = await createSignInKey(prisma, req.session.user.id);
+    res.set("Cache-Control", "no-store");
+    return res.json({ key });
+  } catch (err) {
+    logger.error({ err }, "[app-key] create failed");
+    return res.status(500).json({ error: "Could not turn on Face ID sign-in" });
+  }
+});
+
+router.post("/app-key/sign-in", authLimiter, validateRequest({ body: AppKeyBodySchema }), async (req, res) => {
+  try {
+    const result = await useSignInKey(prisma, req.body.key, googleUserSelect);
+    if (result.error === "disabled") return res.status(403).json({ error: "Account disabled", code: "account_disabled" });
+    if (result.error) return res.status(401).json({ error: "Please sign in again", code: "key_invalid" });
+
+    establishLoginSession(req, result.user);
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        logger.error({ err: saveErr }, "[app-key] session.save error");
+        return res.status(500).json({ error: "Could not sign in. Please try again." });
+      }
+      res.set({ "Cache-Control": "no-store", Vary: "Cookie" });
+      return res.json({ ok: true, user: req.session.user, key: result.key });
+    });
+  } catch (err) {
+    logger.error({ err }, "[app-key] sign-in failed");
+    return res.status(500).json({ error: "Could not sign in. Please try again." });
+  }
+});
+
+// Turning Face ID sign-in off, or "use another account", forgets the key.
+router.post("/app-key/remove", authLimiter, validateRequest({ body: AppKeyBodySchema }), async (req, res) => {
+  try {
+    await removeSignInKey(prisma, req.body.key);
+    return res.json({ ok: true });
+  } catch (err) {
+    logger.error({ err }, "[app-key] remove failed");
+    return res.status(500).json({ error: "Could not remove the key" });
   }
 });
 
