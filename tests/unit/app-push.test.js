@@ -188,3 +188,10 @@ test("the app's homework and feedback switches stop those phone notices only", a
   assert.equal(sent.length, 1, "booking changes always reach the phone");
   assert.equal(sent[0].data.path, "/sessions");
 });
+
+test("the app config names the oldest builds allowed and the store page", async () => {
+  const { APP_MIN_BUILDS, APP_STORE_URLS } = await import("../../src/config/appVersions.js");
+  assert.equal(typeof APP_MIN_BUILDS.android, "number");
+  assert.equal(APP_MIN_BUILDS.android >= 0, true);
+  assert.match(APP_STORE_URLS.android, /id=com\.speexify\.app$/);
+});

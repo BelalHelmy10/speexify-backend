@@ -5,6 +5,7 @@ import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { requireAuth } from "../middleware/auth-helpers.js";
 import { isExpoPushToken, sendAppPush } from "../services/appPushService.js";
+import { APP_MIN_BUILDS, APP_STORE_URLS } from "../config/appVersions.js";
 
 // Phones running the Speexify learner app register here for notifications.
 const tokenSchema = z.string().max(200).refine(isExpoPushToken);
@@ -16,6 +17,15 @@ const registerBody = z.object({
 const tokenBody = z.object({ token: tokenSchema }).strict();
 
 const router = Router();
+
+// Checked by the learner app when it opens, before sign-in.
+router.get("/app/config", (_req, res) => {
+  res.setHeader("Cache-Control", "public, max-age=300");
+  res.json({
+    android: { minBuild: APP_MIN_BUILDS.android, storeUrl: APP_STORE_URLS.android },
+    ios: { minBuild: APP_MIN_BUILDS.ios, storeUrl: APP_STORE_URLS.ios },
+  });
+});
 router.use("/notifications/app", requireAuth, (req, res, next) => {
   if (req.session.asUserId) return res.status(403).json({ error: "Switch back to your own account to manage this device" });
   res.setHeader("Cache-Control", "no-store");
