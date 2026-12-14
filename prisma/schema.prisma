@@ -62,6 +62,8 @@ model User {
   // signs in with Google). Sign-up no longer waits for it; the dashboard
   // shows a reminder until it is set.
   emailVerifiedAt           DateTime?
+  // Sign in with Apple's stable id for this person (the iPhone app).
+  appleSub                  String?                @unique
   emailConfirmTokenHash     String?                @unique
   emailConfirmSentAt        DateTime?
   isDisabled                Boolean                @default(false)

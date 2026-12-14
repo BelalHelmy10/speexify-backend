@@ -10,7 +10,8 @@ import {
   sessionCookieOptions,
   applyClientSessionLength,
 } from "../config/session.js";
-import { GOOGLE_CLIENT_ID } from "../config/env.js";
+import { GOOGLE_CLIENT_ID, GOOGLE_IOS_CLIENT_ID } from "../config/env.js";
+import { AppleTokenError, verifyAppleIdentityToken } from "../services/appleSignIn.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { passwordResetEmail } from "../services/emailTemplates.js";
 import { hashConfirmToken, newConfirmToken, queueConfirmEmail } from "../services/emailConfirmation.js";
@@ -38,6 +39,11 @@ const LoginBodySchema = z.object({
 });
 const GoogleLoginBodySchema = z.object({
   credential: z.string().trim().min(1).max(10_000),
+});
+const AppleLoginBodySchema = z.object({
+  identityToken: z.string().trim().min(1).max(10_000),
+  // Apple gives the name to the app only the first time, never in the token.
+  name: z.string().trim().max(120).optional(),
 });
 const EmailOnlyBodySchema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -283,6 +289,49 @@ async function findOrCreateGoogleUser({ email, name }) {
   }
 }
 
+/**
+ * The account for a Sign in with Apple. Found by Apple's id first; otherwise
+ * by the email Apple confirmed (linking an existing account, like Google
+ * does); otherwise a new learner. Apple's "hide my email" relay addresses are
+ * real, working addresses, so they become a new account's email.
+ */
+export async function findOrCreateAppleUser({ sub, email, emailVerified, name }, db = prisma) {
+  const bySub = await db.user.findUnique({ where: { appleSub: sub }, select: googleUserSelect });
+  if (bySub) return { user: bySub, isNew: false };
+
+  if (!email || !emailVerified) return { user: null, isNew: false };
+
+  const byEmail = await db.user.findUnique({ where: { email }, select: { ...googleUserSelect, appleSub: true } });
+  if (byEmail) {
+    // Only link an account that isn't already tied to another Apple id.
+    if (byEmail.appleSub && byEmail.appleSub !== sub) return { user: null, isNew: false, conflict: true };
+    const { appleSub: _ignored, ...user } = byEmail;
+    await db.user.update({
+      where: { id: user.id },
+      data: {
+        appleSub: sub,
+        ...(user.emailVerifiedAt ? {} : { emailVerifiedAt: new Date(), emailConfirmTokenHash: null }),
+      },
+    });
+    return { user, isNew: false };
+  }
+
+  const hashedPassword = await randomHashedPassword();
+  try {
+    const user = await db.user.create({
+      data: { email, name: name || null, appleSub: sub, hashedPassword, role: "learner", emailVerifiedAt: new Date() },
+      select: googleUserSelect,
+    });
+    return { user, isNew: true };
+  } catch (err) {
+    if (isUniqueConstraintError(err)) {
+      const user = await db.user.findUnique({ where: { appleSub: sub }, select: googleUserSelect });
+      return { user, isNew: false };
+    }
+    throw err;
+  }
+}
+
 /* ========================================================================== */
 /*                                   LOGIN                                   */
 /* ========================================================================== */
@@ -364,7 +413,9 @@ router.post("/google", authLimiter, validateRequest({ body: GoogleLoginBodySchem
     try {
       ticket = await googleClient.verifyIdToken({
         idToken: credential,
-        audience: GOOGLE_CLIENT_ID,
+        // The website and Android use the web client; iPhones may sign
+        // tokens for the iPhone app's own client.
+        audience: [GOOGLE_CLIENT_ID, GOOGLE_IOS_CLIENT_ID].filter(Boolean),
       });
     } catch (err) {
       const msg = getErrorMessage(err);
@@ -481,6 +532,52 @@ router.post("/google", authLimiter, validateRequest({ body: GoogleLoginBodySchem
           msg
         )
       );
+  }
+});
+
+/* ========================================================================== */
+/*                     SIGN IN WITH APPLE (iPhone app)                        */
+/* ========================================================================== */
+
+router.post("/apple", authLimiter, validateRequest({ body: AppleLoginBodySchema }), async (req, res) => {
+  const fail = (status, code, message) => res.status(status).json({ error: message, code });
+  try {
+    let identity;
+    try {
+      identity = await verifyAppleIdentityToken(req.body.identityToken);
+    } catch (err) {
+      if (err instanceof AppleTokenError && err.code === "apple_unavailable") {
+        logger.warn({ err: err.message }, "[apple] keys unavailable");
+        return fail(503, "apple_unavailable", "Apple sign-in could not be checked right now. Please try again in a moment.");
+      }
+      logger.warn({ err: getErrorMessage(err) }, "[apple] token rejected");
+      return fail(401, "invalid_apple_token", "Apple sign-in did not work. Please try again.");
+    }
+
+    const { user, isNew, conflict } = await findOrCreateAppleUser({ ...identity, name: req.body.name });
+    if (!user) {
+      return conflict
+        ? fail(409, "apple_account_conflict", "This email is already linked to a different Apple account. Please sign in another way.")
+        : fail(400, "apple_email_missing", "Apple didn't share an email for this account. Please sign in another way.");
+    }
+    if (user.isDisabled) {
+      return fail(403, "account_disabled", "This account is disabled. Please contact support.");
+    }
+
+    establishLoginSession(req, user);
+    if (isNew) await notifyNewRegistration({ user, source: "apple" });
+
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        logger.error({ err: saveErr }, "[apple] session.save error");
+        return fail(500, "session_error", "Apple sign-in worked, but the login session could not be saved. Please try again.");
+      }
+      res.set({ "Cache-Control": "no-store", Vary: "Cookie" });
+      return res.json({ ok: true, user: req.session.user, needsContactDetails: !user.phone });
+    });
+  } catch (err) {
+    logger.error({ err }, "[apple] login error");
+    return fail(500, "server_error", "We could not complete Apple sign-in. Please try again.");
   }
 });
 

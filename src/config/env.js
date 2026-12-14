@@ -146,6 +146,8 @@ export const GOOGLE_CLIENT_ID = readSecretEnv("GOOGLE_CLIENT_ID");
 if (isProd && !GOOGLE_CLIENT_ID) {
   throw new Error("GOOGLE_CLIENT_ID must be set in production");
 }
+// Optional: the iPhone app's own Google client, once it exists.
+export const GOOGLE_IOS_CLIENT_ID = readSecretEnv("GOOGLE_IOS_CLIENT_ID");
 
 // Uploads are opt-in in production. Render's free runtime has ephemeral
 // storage, so keep uploads disabled until a durable external storage adapter
