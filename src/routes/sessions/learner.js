@@ -9,6 +9,7 @@ import {
     finalizeExpiredSessionsForUser,
     logger,
 } from "./_shared.js";
+import { createNotification } from "../../services/notificationsService.js";
 
 const router = Router();
 const SESSION_LIST_DEFAULT_LIMIT = 10;
@@ -975,6 +976,68 @@ router.get("/me/progress", requireAuth, async (req, res) => {
         return res
             .status(500)
             .json({ error: err?.message || "Failed to load progress" });
+    }
+});
+
+// --------------------------------------------------------------------------
+// POST /api/sessions/:id/running-late - A learner tells the coach they'll be late
+// --------------------------------------------------------------------------
+export const RUNNING_LATE_MINUTES = [5, 10, 15];
+
+router.post("/sessions/:id/running-late", requireAuth, async (req, res) => {
+    try {
+        const sessionId = Number(req.params.id);
+        const minutes = Number(req.body?.minutes);
+        if (!Number.isSafeInteger(sessionId) || sessionId <= 0) {
+            return res.status(400).json({ error: "Invalid session id" });
+        }
+        if (!RUNNING_LATE_MINUTES.includes(minutes)) {
+            return res.status(400).json({ error: "minutes must be 5, 10 or 15" });
+        }
+        const session = await prisma.session.findUnique({
+            where: { id: sessionId },
+            select: {
+                id: true,
+                title: true,
+                status: true,
+                startAt: true,
+                userId: true,
+                teacherId: true,
+                participants: { select: { userId: true, status: true } },
+            },
+        });
+        if (!session) return res.status(404).json({ error: "Session not found" });
+
+        const viewerId = req.viewUserId;
+        const isLearner =
+            session.userId === viewerId ||
+            session.participants.some((p) => p.userId === viewerId && p.status !== "canceled");
+        if (!isLearner) return res.status(403).json({ error: "Only this session's learners can do that" });
+
+        // From an hour before the start until half an hour after it.
+        const startMs = new Date(session.startAt).getTime();
+        const now = Date.now();
+        if (session.status !== "scheduled" || now < startMs - 60 * 60_000 || now > startMs + 30 * 60_000) {
+            return res.status(409).json({ error: "This session isn't about to start" });
+        }
+        if (!session.teacherId) return res.status(409).json({ error: "This session has no coach yet" });
+
+        const learner = await prisma.user.findUnique({ where: { id: viewerId }, select: { name: true, email: true } });
+        const name = learner?.name || learner?.email || "Your learner";
+        await createNotification({
+            userId: session.teacherId,
+            type: "learner_running_late",
+            title: `${name} is running late`,
+            body: `${name} will be about ${minutes} minutes late for "${session.title || "your session"}".`,
+            data: { sessionId: session.id, learnerId: viewerId, minutes },
+            skipPreferenceCheck: true,
+            // One heads-up per learner per session.
+            deliveryKey: `running-late:${session.id}:${viewerId}`,
+        });
+        return res.json({ ok: true });
+    } catch (err) {
+        logger.error({ err }, "POST /sessions/:id/running-late failed");
+        return res.status(500).json({ error: "Failed to tell your coach" });
     }
 });
 
