@@ -1,4 +1,5 @@
 import { cancelBooking } from "../../../services/cancelBooking.js";
+import { followTrialSessionQuietly } from "../../../services/trialBookings.js";
 // src/routes/sessions/admin/updateRoutes.js
 
 import {
@@ -229,6 +230,8 @@ router.patch("/admin/sessions/:id", requireAuth, requireAdmin, async (req, res) 
       : await update(prisma);
 
     const creditResults = cancellation?.refundResults || [];
+    // A trial's booking follows its session's trainer and learner.
+    if (patch.teacherId !== undefined || patch.userId !== undefined) await followTrialSessionQuietly({ sessionId: id });
 
     await audit(req.user.id, "session_update", "Session", id, {
       ...patch,

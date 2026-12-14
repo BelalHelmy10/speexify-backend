@@ -106,7 +106,8 @@ async function afterClassCards(db, teacherId, now) {
     }),
     db.trialBooking
       .findMany({
-        where: { trainerId: teacherId, learnerId: { not: null }, ...trialGiven(now), slot: { startAt: { gte: since, lte: now } } },
+        // A trial with its own classroom session gets that session's card instead.
+        where: { trainerId: teacherId, learnerId: { not: null }, sessionId: null, ...trialGiven(now), slot: { startAt: { gte: since, lte: now } } },
         select: { id: true, name: true, learnerId: true, learner: person, slot: { select: { startAt: true } } },
       })
       .catch(() => []),

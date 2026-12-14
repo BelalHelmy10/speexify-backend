@@ -7,6 +7,7 @@ function fakeDb({ earning = null } = {}) {
   const db = {
     calls,
     $transaction: async (work) => work(db),
+    trialBooking: { findUnique: async () => null },
     teacherEarning: {
       findFirst: async ({ where }) => (earning && earning.status !== "PENDING" && where.status ? { id: 1 } : null),
       deleteMany: async ({ where }) => (calls.push(["earning.deleteMany", where]), { count: earning ? 1 : 0 }),

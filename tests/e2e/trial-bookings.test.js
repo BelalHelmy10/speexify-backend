@@ -41,7 +41,9 @@ test("trial bookings: real PostgreSQL concurrency, rollback, private management 
   assert.equal((await db.trialBooking.findUnique({ where: { id: booked.id } })).activePhone, null);
   const fresh = { ...winner, token: randomBytes(32).toString("hex"), slotId: other.id }; const freshBooking = (await reserveTrial(fresh, db)).booking;
   await assert.rejects(updateAdminBooking(freshBooking.id, { status: "CONFIRMED" }, db), { code: "TRAINER_REQUIRED" });
-  await updateAdminBooking(freshBooking.id, { trainerId: trainer.id, status: "CONFIRMED" }, db);
+  // Confirming makes the classroom session, which needs the learner's account.
+  await assert.rejects(updateAdminBooking(freshBooking.id, { trainerId: trainer.id, status: "CONFIRMED" }, db), { code: "LEARNER_REQUIRED" });
+  await updateAdminBooking(freshBooking.id, { trainerId: trainer.id }, db);
   const overlapSlot = await newSlot(2.25); const overlap = (await reserveTrial(input(overlapSlot, 30), db)).booking;
   await assert.rejects(updateAdminBooking(overlap.id, { trainerId: trainer.id }, db), { code: "TRAINER_CONFLICT" });
   await assert.rejects(updateAdminBooking(freshBooking.id, { status: "COMPLETED" }, db), { code: "SESSION_NOT_FINISHED" });
@@ -63,6 +65,17 @@ test("trial bookings: real PostgreSQL concurrency, rollback, private management 
   assert.equal(+new Date(movedLookup.slot.startAt), +edited.startAt);
   const spare = await newSlot(10);
   await assert.rejects(editTrialSlot(spare.id, editInput, db), { code: "SLOT_TIME_EXISTS" });
+  // Booked with an account on a trainer's time: the trial session is made at once.
+  const trainerStart = new Date(epoch + 12 * 3600000);
+  const trainerSlot = await db.trialSlot.create({ data: { startAt: trainerStart, endAt: new Date(+trainerStart + 1800000), trainerId: trainer.id } }); createdSlots.push(trainerSlot.id);
+  const direct = await reserveTrial({ ...input(trainerSlot, 70), learnerId: learner.id }, db);
+  assert.equal(direct.booking.status, "CONFIRMED"); assert.ok(direct.effects.booked);
+  const directRow = await db.trialBooking.findUnique({ where: { id: direct.booking.id }, include: { session: { include: { participants: true } } } });
+  assert.equal(directRow.session.isTrial, true); assert.equal(directRow.session.teacherId, trainer.id); assert.deepEqual(directRow.session.participants.map((p) => p.userId), [learner.id]);
+  // That session now hides the trainer's overlapping times from the public page.
+  const { withoutBusyTrainers } = await import("../../src/services/trialBookings.js");
+  const overlapping = await db.trialSlot.create({ data: { startAt: new Date(+trainerStart + 900000), endAt: new Date(+trainerStart + 2700000), trainerId: trainer.id } }).catch(() => null);
+  if (overlapping) { createdSlots.push(overlapping.id); assert.equal((await withoutBusyTrainers(db, [overlapping])).length, 0); }
   const app = express(); app.use(express.json()); app.use((req, _res, next) => { req.session = { user: req.get("test-user") ? { id: Number(req.get("test-user")) } : null }; next(); });
   app.use("/api", routes); app.use((err, _req, res, _next) => res.status(500).json({ error: err.message }));
   const server = app.listen(0, "127.0.0.1"); await once(server, "listening"); t.after(() => new Promise((resolve) => server.close(resolve))); const api = request(server);

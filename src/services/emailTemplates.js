@@ -606,31 +606,51 @@ export function formatTrialPhone(phone) {
   return egypt ? `+20 ${egypt[1]} ${egypt[2]} ${egypt[3]}` : digits;
 }
 const TRIAL_ALERT = {
-  reserved: {
-    subject: "New trial request",
-    title: "A new learner is ready to start speaking",
-    intro: "Someone just chose a time for their free trial. A quick, warm message now is the best first impression we can give, so confirm it while their motivation is fresh.",
-    steps: ["Message the learner to confirm the time.", "Check the trainer, then mark the booking Confirmed.", "Share the joining details before the session."],
+  booked: {
+    subject: "Trial booked",
+    title: "A new learner booked their trial",
+    intro: "It’s already on the trainer’s timetable as a classroom session. The learner and the trainer have their confirmation emails, and the usual reminders go out before it starts. A warm hello on WhatsApp now is still a lovely first impression.",
+    steps: ["Send a short welcome on WhatsApp (optional).", "Want another trainer? Open the booking and choose one. The learner and both trainers are told."],
+    whatsapp: { en: "Hi {name}, welcome to Speexify! Your free trial is booked for {date} at {time} (Cairo time). You’ll find it in your account, and we’ll remind you before it starts.", ar: "أهلاً {name}، أهلاً بيك في Speexify! جلستك التجريبية المجانية اتحجزت يوم {date} الساعة {time} بتوقيت القاهرة. هتلاقيها في حسابك، وهنفكّرك قبلها." },
+  },
+  waiting: {
+    subject: "Trial needs you",
+    title: "A new trial is waiting for you",
+    intro: "Someone chose a time for their free trial, but it couldn’t go on a timetable by itself, so nobody has been emailed yet.",
+    steps: ["Open the booking, choose a trainer and link the learner’s account.", "Set it to Confirmed. That makes the classroom session and emails the learner and the trainer."],
     whatsapp: { en: "Hi {name}, thank you for booking your free Speexify trial on {date} at {time} (Cairo time). We’d love to confirm it with you.", ar: "أهلاً {name}، شكرًا إنك حجزت جلستك التجريبية المجانية يوم {date} الساعة {time} بتوقيت القاهرة. حابين نأكد معاك الميعاد." },
   },
   rescheduled: {
     subject: "Trial moved",
     title: "A trial moved to a new time",
     intro: "The learner picked a new time, which means they still want to come. Confirm the change with them and make sure the trainer is free.",
+    scheduledIntro: "The learner picked a new time, which means they still want to come. The classroom session moved with it, and the learner and trainer have been told.",
     steps: ["Message the learner to confirm the new time.", "Check the trainer, then mark the booking Confirmed."],
+    scheduledSteps: ["Nothing else to do. A quick WhatsApp message is a nice touch."],
     whatsapp: { en: "Hi {name}, we saw your new time for the free Speexify trial: {date} at {time} (Cairo time). We’d love to confirm it with you.", ar: "أهلاً {name}، وصلنا الميعاد الجديد لجلستك التجريبية: يوم {date} الساعة {time} بتوقيت القاهرة. حابين نأكد معاك." },
   },
   cancelled: {
     subject: "Trial cancelled",
     title: "A trial was cancelled",
     intro: "The learner cancelled, so this place is open again. A short, friendly message often brings people back, so it is worth offering another time.",
+    scheduledIntro: "The learner cancelled, so the classroom session is cancelled too and the trainer has been told. A short, friendly message often brings people back, so it is worth offering another time.",
     steps: ["Send a short message offering another time."],
     whatsapp: { en: "Hi {name}, we saw you cancelled your free Speexify trial. Would another time suit you better? We’d be happy to find one.", ar: "أهلاً {name}، شفنا إنك لغيت الجلسة التجريبية. يناسبك ميعاد تاني؟ يسعدنا نلاقيلك وقت مناسب." },
   },
 };
+// Why a trial couldn't be scheduled by itself.
+const TRIAL_WAITING_REASON = {
+  NO_TRAINER: "This time has no trainer on it.",
+  NO_ACCOUNT: "The booking isn’t linked to a learner account.",
+  SCHEDULE_CLASH: "The trainer or the learner already has a session at this time.",
+};
+// Older callers say "reserved" for a booking that waits for the team.
+TRIAL_ALERT.reserved = TRIAL_ALERT.waiting;
 
-export function adminTrialBookingEmail({ booking, action = "reserved", trainerName, adminUrl }) {
-  const copy = TRIAL_ALERT[action] || TRIAL_ALERT.reserved;
+export function adminTrialBookingEmail({ booking, action = "waiting", trainerName, adminUrl, scheduled = false, reason = null }) {
+  const base = TRIAL_ALERT[action] || TRIAL_ALERT.waiting;
+  const why = base === TRIAL_ALERT.waiting && TRIAL_WAITING_REASON[reason] ? ` ${TRIAL_WAITING_REASON[reason]}` : "";
+  const copy = { ...base, intro: (scheduled && base.scheduledIntro ? base.scheduledIntro : base.intro) + why, steps: scheduled && base.scheduledSteps ? base.scheduledSteps : base.steps };
   const cairo = { timeZone: "Africa/Cairo" };
   const start = new Date(booking.slot.startAt); const end = new Date(booking.slot.endAt);
   const date = new Intl.DateTimeFormat("en-GB", { ...cairo, weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(start);

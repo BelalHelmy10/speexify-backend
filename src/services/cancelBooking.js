@@ -2,13 +2,20 @@ import { bookingTransaction, lockSession } from './bookingTransaction.js';
 import { refundOneCreditWithClient } from './sessionsService.js';
 import { assertSessionCanBeCanceled } from './sessionLifecycleService.js';
 import { clearUnpaidPay } from './adminSessionRemoval.js';
+import { followTrialSessionQuietly } from './trialBookings.js';
 
 /**
  * Cancel a seat or session and reverse its recorded debits atomically.
  * `force` (admins only) also cancels a completed session, taking away the
  * trainer's unpaid pay for it (see services/adminSessionRemoval.js).
  */
-export function cancelBooking(sessionId, { userId = null, refund = true, force = false } = {}) {
+export async function cancelBooking(sessionId, options = {}) {
+  const result = await cancelInTransaction(sessionId, options);
+  // A cancelled trial session cancels its trial booking too, freeing the time.
+  if (!result.alreadyCanceled) await followTrialSessionQuietly({ sessionId });
+  return result;
+}
+function cancelInTransaction(sessionId, { userId = null, refund = true, force = false } = {}) {
   return bookingTransaction(async tx => {
     await lockSession(tx, sessionId);
     const session = await tx.session.findUnique({where: {id: sessionId}, include: {participants: true}});

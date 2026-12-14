@@ -16,6 +16,7 @@ function fakeDb() {
     trialBookingSettings: { findUnique: async () => ({ leadHours: 0, horizonDays: 14, durationMin: 30, bufferMin: 0 }) },
     trialSlot: {
       findUnique: async ({ where }) => slots.get(where.id) || null,
+      findMany: async () => [],
       update: async ({ where, data }) => {
         const slot = slots.get(where.id);
         if (data.reservedCount?.increment) slot.reservedCount += data.reservedCount.increment;

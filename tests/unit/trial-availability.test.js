@@ -21,6 +21,7 @@ function fakeDb() {
     $transaction: (work) => work(db), $executeRaw: async () => 0,
     trialBookingSettings: { findUnique: async () => ({ leadHours: 0, horizonDays: 30, durationMin: 30, bufferMin: 0 }) },
     user: { findMany: async ({ where }) => [...users.values()].filter((u) => matches(u, where)) },
+    session: { findMany: async () => [] },
     trialSlot: {
       findUnique: async ({ where }) => slots.get(where.id) || null,
       findMany: async ({ where, orderBy }) => {

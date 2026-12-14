@@ -585,6 +585,8 @@ model Session {
   backupMeetingNote               String?
 
   feedback SessionFeedback?
+  // The free-trial booking this session was made from, if any.
+  trialBooking TrialBooking? @relation("TrialSession")
 
   // ─── Classroom Experience Fields ───
   teacherNotes              String?
@@ -1276,6 +1278,10 @@ model TrialBooking {
   learnerId   Int?
   learner     User? @relation("TrialLearner", fields: [learnerId], references: [id], onDelete: SetNull)
   notes       String @default("")
+  // The classroom session made for this trial (on booking, or when an admin
+  // confirms it). Once set, the session is the source of truth for the time.
+  sessionId   Int? @unique
+  session     Session? @relation("TrialSession", fields: [sessionId], references: [id], onDelete: SetNull)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   invite      TrialInvite?

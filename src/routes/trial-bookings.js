@@ -8,7 +8,8 @@ import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
 import { trialsToLink } from "../services/placementReportAccess.js";
 import { adminTrialBookingEmail, formatTrialPhone } from "../services/emailTemplates.js";
-import { settings, mutateTrial, reserveTrial, changeTrial, changeOwnTrial, learnerTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, learnerMatches, editTrialSlot, UNCHANGED, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots } from "../services/trialBookings.js";
+import { sendBookingNotifications, sendCancellationNotifications, sendSessionUpdatedNotifications, sendTeacherAssignmentNotifications } from "../services/notificationsService.js";
+import { settings, mutateTrial, reserveTrial, changeTrial, changeOwnTrial, learnerTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, learnerMatches, editTrialSlot, UNCHANGED, EFFECTS, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots, withoutBusyTrainers, trainerSessions, trainerBusy } from "../services/trialBookings.js";
 
 const router = Router();
 const token = z.string().regex(/^[a-f0-9]{64}$/);
@@ -23,18 +24,52 @@ const parse = (schema, value) => { const result = schema.safeParse(value); if (!
 const noStore = (_req, res, next) => { res.set("Cache-Control", "private, no-store"); next(); };
 router.use(["/trial-bookings", "/admin/trial-bookings"], noStore);
 
-async function notify(booking, action) {
+// Tells the team. `effects` says what happened to the trial's classroom session.
+async function notify(booking, action, effects = null) {
   const trainer = await prisma.trialBooking.findUnique({ where: { id: booking.id }, select: { trainer: { select: { name: true } } } }).then((row) => row?.trainer?.name).catch(() => null);
-  const email = adminTrialBookingEmail({ booking, action, trainerName: trainer });
+  const scheduled = Boolean(effects?.booked || effects?.moved || effects?.cancelled);
+  const kind = action === "reserved" ? (effects?.booked ? "booked" : "waiting") : action;
+  const email = adminTrialBookingEmail({ booking, action: kind, trainerName: trainer, scheduled, reason: effects?.waiting });
   const when = new Date(booking.slot.startAt).toLocaleString("en-GB", { timeZone: "Africa/Cairo", weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", hourCycle: "h12" });
   // Time and number first, name last: a right-to-left name cannot reorder the rest.
   const body = `${when} (Cairo) · ${formatTrialPhone(booking.phone)} · ${booking.name}`;
-  const title = { reserved: "New trial request", rescheduled: "Trial moved", cancelled: "Trial cancelled" }[action] || "Trial update";
+  const title = { booked: "New trial booked", waiting: "New trial needs a trainer or account", rescheduled: "Trial moved", cancelled: "Trial cancelled" }[kind] || "Trial update";
   const results = await Promise.allSettled([
     notifyAdmins({ type: ADMIN_ALERT_TYPES.LEAD, title, body, adminPath: "/admin/free-sessions?tab=bookings", data: { trialBookingId: booking.id }, email: "none" }),
     enqueueEmail(process.env.ADMIN_NOTIFICATION_EMAIL || "support@speexify.com", email.subject, email.html, { eventType: `trial_${action}`, locale: "en" }),
   ]);
   for (const result of results) if (result.status === "rejected") logger.error({ err: result.reason, bookingId: booking.id }, "Trial notification failed; booking remains saved");
+}
+
+// Tells the learner and the trainer what happened to the trial's classroom
+// session: the same emails and notices as any session booked, moved,
+// reassigned or cancelled. Reminders then follow from the session itself.
+async function announce(effects, actorId = null) {
+  if (!effects) return;
+  try {
+    if (effects.cancelled) {
+      const { session, learnerId, trainerId, by } = effects.cancelled;
+      await sendCancellationNotifications({ session, learnerIds: learnerId ? [learnerId] : [], teacherId: trainerId, canceledBy: by ?? actorId ?? learnerId, refunded: false });
+    }
+    if (effects.booked) {
+      const { session, learnerId, trainerId, by } = effects.booked;
+      await sendBookingNotifications({ session, learnerIds: [learnerId], teacherId: trainerId, bookedBy: by ?? actorId ?? learnerId });
+    }
+    if (effects.moved) {
+      const { session, learnerId, previousStartAt, previousTrainerId } = effects.moved;
+      const newTrainer = previousTrainerId !== session.teacherId;
+      // A new trainer gets the "assigned to you" email (with the new time); the
+      // learner and an unchanged trainer get the "time changed" one.
+      if (newTrainer) await sendTeacherAssignmentNotifications({ session, learnerIds: [learnerId], previousTeacherId: previousTrainerId, teacherId: session.teacherId, changedBy: actorId ?? learnerId });
+      await sendSessionUpdatedNotifications({ session, previousStartAt, learnerIds: [learnerId], teacherId: newTrainer ? null : session.teacherId });
+    }
+    if (effects.reassigned) {
+      const { session, learnerId, previousTrainerId, trainerId, by } = effects.reassigned;
+      await sendTeacherAssignmentNotifications({ session, learnerIds: learnerId ? [learnerId] : [], previousTeacherId: previousTrainerId, teacherId: trainerId, changedBy: by ?? actorId });
+    }
+  } catch (err) {
+    logger.error({ err }, "Trial session notifications failed; the change is saved");
+  }
 }
 
 // The learner account signed in on this browser, if any. A booking made while
@@ -55,13 +90,14 @@ router.get("/trial-bookings/availability", readLimiter, async (_req, res) => {
   const config = await settings();
   const now = Date.now();
   const slots = await prisma.trialSlot.findMany({ where: { enabled: true, startAt: { gte: new Date(now + config.leadHours * 3600000), lte: new Date(now + config.horizonDays * 86400000) } }, orderBy: { startAt: "asc" }, take: 10000 });
-  res.json({ settings: config, slots: publicTimes(slots) });
+  // A trainer's time is hidden while they have another session then (a course lesson, say).
+  res.json({ settings: config, slots: publicTimes(await withoutBusyTrainers(prisma, slots)) });
 });
 router.post("/trial-bookings", writeLimiter, async (req, res) => {
   const input = parse(bookingSchema, req.body);
   const learner = await signedInLearner(req);
   const result = await reserveTrial({ ...input, learnerId: learner?.id });
-  if (result.created) { await keepPhone(learner, input.phone); await notify(result.booking, "reserved"); }
+  if (result.created) { await keepPhone(learner, input.phone); await announce(result.effects); await notify(result.booking, "reserved", result.effects); }
   res.status(result.created ? 201 : 200).json(result.booking);
 });
 router.post("/trial-bookings/lookup", readLimiter, async (req, res) => {
@@ -76,13 +112,13 @@ router.post("/trial-bookings/invite/reserve", writeLimiter, async (req, res) => 
   const input = parse(z.object({ token, slotId: id, timezone }).strict(), req.body);
   const learner = await signedInLearner(req);
   const result = await reserveInvite({ ...input, learnerId: learner?.id });
-  if (result.created) { await keepPhone(learner, result.booking.phone); await notify(result.booking, "reserved"); }
+  if (result.created) { await keepPhone(learner, result.booking.phone); await announce(result.effects); await notify(result.booking, "reserved", result.effects); }
   res.status(result.created ? 201 : 200).json(result.booking);
 });
 router.post("/trial-bookings/change", writeLimiter, async (req, res) => {
   const input = parse(z.discriminatedUnion("action", [z.object({ token, action: z.literal("cancel") }).strict(), z.object({ token, action: z.literal("reschedule"), slotId: id }).strict()]), req.body);
   const booking = await changeTrial(input);
-  if (!booking[UNCHANGED]) await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled");
+  if (!booking[UNCHANGED]) { await announce(booking[EFFECTS]); await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled", booking[EFFECTS]); }
   res.json(booking);
 });
 // The signed-in learner's own free session (dashboard and booking page).
@@ -92,7 +128,7 @@ router.get("/trial-bookings/mine", requireAuth, async (req, res) => {
 router.post("/trial-bookings/mine/change", requireAuth, writeLimiter, async (req, res) => {
   const input = parse(z.discriminatedUnion("action", [z.object({ bookingId: z.string().uuid(), action: z.literal("cancel") }).strict(), z.object({ bookingId: z.string().uuid(), action: z.literal("reschedule"), slotId: id }).strict()]), req.body);
   const booking = await changeOwnTrial({ ...input, learnerId: req.user.id });
-  if (!booking[UNCHANGED]) await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled");
+  if (!booking[UNCHANGED]) { await announce(booking[EFFECTS], req.user.id); await notify(booking, input.action === "cancel" ? "cancelled" : "rescheduled", booking[EFFECTS]); }
   res.json(booking);
 });
 router.use("/admin/trial-bookings", requireAuth, requireAdmin);
@@ -102,7 +138,7 @@ router.get("/admin/trial-bookings", async (req, res) => {
   // "To link": trials that took place but aren't on a learner account yet (the date range doesn't apply).
   const where = query.needsLink ? { AND: [{ ...filters, slot: undefined }, trialsToLink(new Date())] } : filters;
   const [items, total] = await Promise.all([
-    prisma.trialBooking.findMany({ where, orderBy: [{ slot: { startAt: "asc" } }, { createdAt: "asc" }], skip: query.export ? 0 : query.page * 30, take: query.export ? 10000 : 30, omit: { tokenHash: true }, include: { slot: true, trainer: { select: { id: true, name: true } }, learner: { select: { id: true, name: true, email: true } } } }),
+    prisma.trialBooking.findMany({ where, orderBy: [{ slot: { startAt: "asc" } }, { createdAt: "asc" }], skip: query.export ? 0 : query.page * 30, take: query.export ? 10000 : 30, omit: { tokenHash: true }, include: { slot: true, session: { select: { id: true, startAt: true, endAt: true, status: true } }, trainer: { select: { id: true, name: true } }, learner: { select: { id: true, name: true, email: true } } } }),
     prisma.trialBooking.count({ where }),
   ]);
   if (query.export) {
@@ -132,7 +168,9 @@ router.patch("/admin/trial-bookings/invites/:id", async (req, res) => {
 });
 router.get("/admin/trial-bookings/setup", async (_req, res) => {
   const [config, slots, trainers] = await Promise.all([settings(), prisma.trialSlot.findMany({ where: { startAt: { gte: new Date(Date.now() - 86400000), lte: new Date(Date.now() + 90 * 86400000) } }, orderBy: [{ startAt: "asc" }, { trainerId: "asc" }], take: 10000, include: { trainer: { select: { id: true, name: true } }, bookings: { where: { status: { not: "CANCELLED" } }, select: { id: true, name: true, status: true } }, _count: { select: { bookings: true } } } }), prisma.user.findMany({ where: { role: "teacher", isDisabled: false }, select: { id: true, name: true }, orderBy: { name: "asc" } })]);
-  res.json({ settings: config, slots, trainers });
+  // Marks trainer times that are closed because the trainer has a session then.
+  const sessions = await trainerSessions(prisma, slots);
+  res.json({ settings: config, slots: slots.map((slot) => ({ ...slot, busy: trainerBusy(slot, sessions) })), trainers });
 });
 router.put("/admin/trial-bookings/settings", async (req, res) => {
   const data = parse(configSchema, req.body);
@@ -175,6 +213,7 @@ router.patch("/admin/trial-bookings/:id", async (req, res) => {
   const bookingId = parse(z.string().uuid(), req.params.id);
   const data = parse(z.object({ status: z.enum(["RESERVED", "CONFIRMED", "COMPLETED", "CANCELLED", "NO_SHOW"]).optional(), trainerId: id.nullable().optional(), learnerId: id.nullable().optional(), notes: z.string().max(2000).optional() }).strict(), req.body);
   const row = await updateAdminBooking(bookingId, data, undefined, { actorId: req.user.id });
+  await announce(row[EFFECTS], req.user.id);
   const { tokenHash: _hash, ...safe } = row;
   res.json(safe);
 });
