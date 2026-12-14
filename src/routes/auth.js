@@ -67,6 +67,8 @@ const RegisterCompleteBodySchema = z.object({
     message: "Enter a valid phone number with 8 to 15 digits",
   }),
   marketingPhoneConsent: z.boolean().optional().default(false),
+  // A parent or guardian making the account for their child confirms consent.
+  guardianConsent: z.boolean().optional().default(false),
 });
 
 // Signing up from a personal trial booking link: the team already has the
@@ -880,6 +882,7 @@ async function completeRegistration(req, res) {
       name = name || invite.name;
     }
     const marketingPhoneConsent = Boolean(req.body?.marketingPhoneConsent);
+    const guardianConsent = req.body?.guardianConsent === true;
     const { trial } = req.body;
 
     if (!/^\S+@\S+\.\S+$/.test(email)) {
@@ -909,6 +912,7 @@ async function completeRegistration(req, res) {
           emailConfirmTokenHash: confirm.hash,
           emailConfirmSentAt: new Date(),
           ...(trial ? { language: trial.locale } : req.body?.locale ? { language: req.body.locale } : {}),
+          ...(guardianConsent ? { guardianConsentAt: new Date() } : {}),
           ...(marketingPhoneConsent
             ? {
                 marketingPhoneConsentAt: new Date(),

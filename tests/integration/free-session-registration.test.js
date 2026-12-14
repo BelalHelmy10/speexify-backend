@@ -181,3 +181,24 @@ test("the emailed link confirms the address once", async (t) => {
   assert.equal(account.emailConfirmTokenHash, null);
   await client.post("/api/auth/email/confirm").send({ token: raw }).expect(400, /CONFIRM_LINK_INVALID/);
 });
+
+test("a parent making their child's account records their consent; a learner's own sign-up doesn't", async (t) => {
+  const app = express();
+  app.use(express.json());
+  app.use((req, _res, next) => {
+    req.session = {};
+    next();
+  });
+  app.use("/api/auth", authRoutes);
+  const server = app.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const client = request(server);
+  const base = { phone: "+20 10 1234 5678", password: "ChildExample123", locale: "en" };
+
+  await client.post("/api/auth/register/complete").send({ ...base, email: "parent@example.test", name: "Little Learner", guardianConsent: true }).expect(200);
+  assert.ok(accounts.get("parent@example.test").guardianConsentAt instanceof Date);
+
+  await client.post("/api/auth/register/complete").send({ ...base, email: "adult@example.test", name: "Grown Learner" }).expect(200);
+  assert.equal(accounts.get("adult@example.test").guardianConsentAt, undefined);
+});
