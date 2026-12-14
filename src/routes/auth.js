@@ -8,6 +8,7 @@ import crypto from "node:crypto";
 import {
   SESSION_COOKIE_NAME,
   sessionCookieOptions,
+  applyClientSessionLength,
 } from "../config/session.js";
 import { GOOGLE_CLIENT_ID } from "../config/env.js";
 import { enqueueEmail } from "../services/emailService.js";
@@ -222,6 +223,7 @@ function googleErrorBody(error, message, details) {
 }
 
 function establishLoginSession(req, user, { loginAtMs = Date.now() } = {}) {
+  applyClientSessionLength(req);
   req.session.asUserId = null;
   req.session.loginAt = loginAtMs;
   req.session.user = {

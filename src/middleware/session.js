@@ -159,6 +159,9 @@ export const sessionMiddleware = session({
   secret: SESSION_SECRET,
   resave: false,
   saveUninitialized: false,
+  // Every response renews the cookie, so someone who keeps using Speexify
+  // stays signed in. The stored session's expiry follows via touch().
+  rolling: true,
   proxy: true,
   cookie: {
     ...sessionCookieOptions,

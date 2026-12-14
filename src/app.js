@@ -27,6 +27,7 @@ import {
   OBS_METRICS_TOKEN,
 } from "./config/env.js";
 import { sessionMiddleware } from "./middleware/session.js";
+import { applyClientSessionLength } from "./config/session.js";
 import authRoutes from "./routes/auth.js";
 import paymentsRoutes from "./routes/payments.js";
 import pricingRoutes from "./routes/pricing.js";
@@ -274,6 +275,11 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use(sessionMiddleware);
+// The learner app's sign-in lasts a year (see applyClientSessionLength).
+app.use((req, _res, next) => {
+  if (req.session?.user) applyClientSessionLength(req);
+  next();
+});
 
 // CSRF protection (middleware decides which paths to skip)
 app.use(csrfMiddleware);
