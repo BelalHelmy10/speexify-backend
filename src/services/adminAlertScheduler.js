@@ -14,6 +14,7 @@ import {
 } from "./adminAlertsService.js";
 import { createNotification } from "./notificationsService.js";
 import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
+import { runLearnerNudges } from "./learnerNudges.js";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -364,6 +365,7 @@ export async function runAdminAlertSweep({
     ["payments", () => alertPaymentAttention({ db, now, deliver })],
     ["packages", () => alertPackageAttention({ db, now, deliver })],
     ...(notifyLearner ? [["learnerPlans", () => remindLearnersOfPlans({ db, now, notify: notifyLearner })]] : []),
+    ...(notifyLearner ? [["learnerNudges", () => runLearnerNudges({ db, now, notify: notifyLearner })]] : []),
     ["payroll", () => alertPayrollFailures({ db, deliver })],
     ["digest", () => sendDailyDigest({ db, now, deliver })],
   ];

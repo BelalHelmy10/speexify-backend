@@ -15,6 +15,7 @@ function appPathFor(type, data = {}) {
   switch (type) {
     case "homework_assigned":
     case "homework_reviewed":
+    case "homework_due":
       return data?.homeworkId ? `/homework/${encodeURIComponent(String(data.homeworkId))}` : "/homework";
     case "feedback_received":
     case "session_completed":
@@ -25,9 +26,15 @@ function appPathFor(type, data = {}) {
     case "teacher_updated":
       return hasSession ? `/session-info/${sessionId}` : "/sessions";
     case "session_canceled":
+    case "session_missed":
+    case "book_next":
       return "/sessions";
+    // The team books the free one again: Me has "Talk to us".
+    case "trial_missed":
+      return "/me";
     case "plan_ending":
     case "plan_used_up":
+    case "plan_one_left":
     case "payment_receipt":
       return "/me";
     case "placement_report_published":
@@ -46,8 +53,8 @@ function appPathFor(type, data = {}) {
  * (channels >= 2) get the last two; older apps know only "reminders". */
 export function channelFor(type, deviceChannels = 1) {
   if (Number(deviceChannels) < 2) return "reminders";
-  if (["homework_assigned", "homework_reviewed", "feedback_received", "session_completed", "placement_report_published"].includes(type)) return "learning";
-  if (["plan_ending", "plan_used_up", "payment_receipt"].includes(type)) return "account";
+  if (["homework_assigned", "homework_reviewed", "homework_due", "feedback_received", "session_completed", "placement_report_published"].includes(type)) return "learning";
+  if (["plan_ending", "plan_used_up", "plan_one_left", "payment_receipt"].includes(type)) return "account";
   return "reminders";
 }
 
@@ -55,7 +62,7 @@ const MEET_URL = /^https:\/\/meet\.google\.com\/[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}$/
 
 /** The app's switch for this notice, if the learner can turn it off there. */
 export function appSwitchFor(type) {
-  if (type === "homework_assigned" || type === "homework_reviewed") return "appHomeworkNotices";
+  if (type === "homework_assigned" || type === "homework_reviewed" || type === "homework_due") return "appHomeworkNotices";
   if (type === "feedback_received" || type === "session_completed") return "appFeedbackNotices";
   return null;
 }

@@ -61,7 +61,7 @@ export function arSessions(n) {
 
 const enSessions = (n) => (n === 1 ? "1 session" : `${n} sessions`);
 
-function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueAt, scored, remaining, sessions, band } = {}) {
+function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueAt, scored, remaining, sessions, band, free = true } = {}) {
   const when = noticeTime(startAt, timeZone);
   const due = dueAt ? noticeTime(dueAt, timeZone) : null;
   const arOn = when ? ` ${when.ar.day}` : "";
@@ -73,6 +73,44 @@ function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueA
       return {
         ar: ["جلستك اتحجزت", when ? `${arAt} مع مدرّبك. هنفكّرك قبلها.` : "هنفكّرك قبل ميعادها."],
         en: ["Session booked", when ? `${enAt} with your coach. We'll remind you before it starts.` : "We'll remind you before it starts."],
+      };
+    case "trial_booked":
+      return {
+        ar: ["جلستك المجانية اتحجزت", `${when ? `${arAt}. ` : ""}فكّر في موقف عايز تتمرّن عليه بالإنجليزي، وهنبدأ منه.`],
+        en: ["Your free session is booked", `${when ? `${enAt}. ` : ""}Think of one situation you want to practise in English, and we'll start there.`],
+      };
+    case "session_missed":
+      return {
+        ar: ["فاتتك جلستك", "ولا يهمك. احجز ميعاد جديد يناسبك."],
+        en: ["You missed your session", "No problem. Book a new time that suits you."],
+      };
+    // A missed free session can be booked again for free, once: the team books it.
+    case "trial_missed":
+      return free
+        ? {
+          ar: ["فاتتك جلستك المجانية", "ولا يهمك. كلّمنا ونحجزلك ميعاد تاني مجانًا."],
+          en: ["You missed your free session", "No problem. Message us and we'll book you another free time."],
+        }
+        : {
+          ar: ["فاتتك جلستك المجانية", "لو عايز ميعاد تاني، كلّمنا."],
+          en: ["You missed your free session", "If you'd like another time, message us."],
+        };
+    case "book_next": {
+      const n = sessionCount(remaining);
+      return {
+        ar: ["احجز جلستك الجاية", n ? `فاضل في باقتك ${arSessions(n)}. خلّي التمرين مستمر واختار ميعادك الجاي.` : "خلّي التمرين مستمر واختار ميعادك الجاي."],
+        en: ["Book your next session", n ? `You have ${enSessions(n)} left. Keep the practice going and pick your next time.` : "Keep the practice going and pick your next time."],
+      };
+    }
+    case "homework_due":
+      return {
+        ar: ["واجبك مطلوب بكرة", "خلّصه وابعته لمدرّبك قبل الميعاد."],
+        en: ["Homework due tomorrow", "Finish it and send it to your coach before it's due."],
+      };
+    case "plan_one_left":
+      return {
+        ar: ["فاضل جلسة واحدة في باقتك", "جدّد باقتك عشان تكمّل مع مدرّبك من غير ما تقف."],
+        en: ["One session left in your plan", "Renew to keep going with your coach without a break."],
       };
     case "training_booked":
       return {
@@ -165,14 +203,19 @@ export function learnerNotificationCopy(type, params = {}) {
 }
 
 /** A learner's session reminder in one language. `kind` is 24h, 6h, 1h, 30m, 15m or start. */
-export function learnerReminderText(kind, { startAt, timeZone } = {}, language = "ar") {
+export function learnerReminderText(kind, { startAt, timeZone, trial = false } = {}, language = "ar") {
   const when = noticeTime(startAt, timeZone);
   const ar = language === "ar";
   const time = when ? (ar ? when.ar.time : when.en.time) : "";
   const at = ar ? (time ? `الساعة ${time}` : "") : (time ? `At ${time}` : "");
   const check = ar ? "اتأكد إن الاتصال والسماعة جاهزين." : "Check your connection and headphones.";
   const copy = {
-    "24h": ar
+    // A free session: a first-timer needs the check more than a practice idea.
+    "24h": trial
+      ? (ar
+        ? ["جلستك المجانية بكرة", `${time ? `بكرة الساعة ${time}. ` : ""}${check}`]
+        : ["Your free session is tomorrow", `${time ? `Tomorrow at ${time}. ` : ""}${check}`])
+      : ar
       ? ["جلستك بكرة", `${time ? `بكرة الساعة ${time} مع مدرّبك.` : "بكرة مع مدرّبك."} جهّز موقف واحد عايز تتمرّن عليه.`]
       : ["Your session is tomorrow", `${time ? `Tomorrow at ${time} with your coach.` : "Tomorrow with your coach."} Bring one situation you want to practise.`],
     "6h": ar

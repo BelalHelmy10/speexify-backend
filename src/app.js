@@ -922,7 +922,7 @@ app.get("/api/me/notification-preferences", requireAuth, async (req, res) => {
   try {
     const user = await prisma.user.findUnique({
       where: { id: req.viewUserId },
-      select: { notificationPreferences: true },
+      select: { notificationPreferences: true, role: true },
     });
 
     if (!user) return res.status(404).json({ error: "User not found" });
@@ -930,7 +930,7 @@ app.get("/api/me/notification-preferences", requireAuth, async (req, res) => {
     res.json({
       ...DEFAULT_NOTIFICATION_PREFERENCES,
       ...(user.notificationPreferences || {}),
-      reminderTimes: reminderTimes(user.notificationPreferences || {}),
+      reminderTimes: reminderTimes(user.notificationPreferences || {}, user.role),
     });
   } catch (err) {
     logger.error({ err, userId: req.viewUserId }, "GET /api/me/notification-preferences failed");

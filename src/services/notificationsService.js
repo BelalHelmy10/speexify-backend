@@ -288,7 +288,7 @@ export async function sendBookingNotifications({
       createNotification({
         userId: uid,
         type: "booking_confirmed",
-        ...learnerNotificationCopy("booking_confirmed", { startAt: session.startAt, timeZone: learners.find((l) => l.id === uid)?.timezone }),
+        ...learnerNotificationCopy(session.isTrial ? "trial_booked" : "booking_confirmed", { startAt: session.startAt, timeZone: learners.find((l) => l.id === uid)?.timezone }),
         data: {
           sessionId: session.id,
           startAt: session.startAt,
@@ -1007,6 +1007,41 @@ async function deliverNotice({ recipient, type, title, body, data, emails, event
       await enqueueEmail(recipient.email, email.subject, email.html, { userId: recipient.id, eventType, locale });
     } catch (e) {
       logger.error({ err: e, userId: recipient.id, type, locale }, "[notifications] email failed");
+    }
+  }
+}
+
+/**
+ * A coach marked learners absent. Each hears once per session. A missed free
+ * session can be booked again for free once, so the first one says so (the
+ * team books it); after that, the notice only invites them to get in touch.
+ */
+export async function sendMissedSessionNotifications({ session, learnerIds, db = prisma }) {
+  const learners = await db.user.findMany({
+    where: { id: { in: learnerIds }, role: "learner", isDisabled: false },
+    select: { id: true },
+  });
+  for (const learner of learners) {
+    try {
+      let copy;
+      if (session.isTrial) {
+        const missedBefore = await db.sessionParticipant.count({
+          where: { userId: learner.id, status: "no_show", sessionId: { not: session.id }, session: { isTrial: true } },
+        });
+        copy = learnerNotificationCopy("trial_missed", { free: missedBefore === 0 });
+      } else {
+        copy = learnerNotificationCopy("session_missed");
+      }
+      await createNotification({
+        userId: learner.id,
+        type: session.isTrial ? "trial_missed" : "session_missed",
+        ...copy,
+        data: { sessionId: session.id },
+        skipPreferenceCheck: true,
+        deliveryKey: `missed:${session.id}:${learner.id}`,
+      });
+    } catch (e) {
+      logger.error({ err: e, sessionId: session.id, learnerId: learner.id }, "[notifications] missed-session notice failed");
     }
   }
 }

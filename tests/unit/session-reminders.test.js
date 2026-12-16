@@ -44,12 +44,13 @@ test("reconciliation is restart-safe, supports devices, and gives reschedules ne
     notificationDelivery: { createMany: async ({ data }) => { let count = 0; for (const row of data) if (!rows.has(row.deliveryKey)) { rows.set(row.deliveryKey, row); count++; } return { count }; } },
   };
   const options = { db, now: new Date("2026-12-05T16:00:00Z"), pushEnabled: true };
-  assert.equal((await scheduleSessionReminders(options)).queued, 18);
+  // Learner: 1 h and start (24 h has passed; no 15 min by default); coach: 1 h, 15 min, start.
+  assert.equal((await scheduleSessionReminders(options)).queued, 15);
   assert.equal((await scheduleSessionReminders(options)).queued, 0);
   assert.equal([...rows.values()].filter((r) => r.userId === 2 && r.channel === "EMAIL").length, 0);
-  assert.equal([...rows.values()].filter((r) => r.channel === "PUSH").length, 9);
+  assert.equal([...rows.values()].filter((r) => r.channel === "PUSH").length, 8);
   current = session({ startAt: new Date(start.getTime() + 30 * 60_000) });
-  assert.equal((await scheduleSessionReminders(options)).queued, 18);
+  assert.equal((await scheduleSessionReminders(options)).queued, 15);
   const old = [...rows.values()][0];
   const eligibilityDb = {
     session: { findUnique: async () => current },
@@ -181,4 +182,31 @@ test("a queued browser reminder follows a language change made after it was queu
   // Nothing to change once it already matches; and never after a first attempt.
   assert.deepEqual(await checkReminderDelivery({ ...delivery, payload: { ...delivery.payload, ...result.refresh.payload } }, { db, now: new Date("2026-12-05T17:00:01Z") }), { allowed: true });
   assert.deepEqual(await checkReminderDelivery({ ...delivery, attempts: 1 }, { db, now: new Date("2026-12-05T17:00:01Z") }), { allowed: true });
+});
+
+test("learners get the day before, an hour before and the start; free sessions always the day before", async () => {
+  const { LEARNER_DEFAULT_REMINDER_TIMES, sessionReminderTimes } = await import("../../src/lib/sessionReminderPolicy.js");
+  assert.deepEqual(reminderTimes({}, "learner"), ["24h", "1h", "start"]);
+  assert.deepEqual([...LEARNER_DEFAULT_REMINDER_TIMES], ["24h", "1h", "start"]);
+  assert.deepEqual(reminderTimes({}, "teacher"), ["1h", "15m", "start"], "coaches keep theirs");
+  assert.deepEqual(reminderTimes({ reminderTimes: ["15m"] }, "learner"), ["15m"], "a learner's own choice stays");
+  assert.deepEqual(sessionReminderTimes({ reminderTimes: ["15m"] }, "learner", { isTrial: true }), ["15m", "24h"]);
+  assert.deepEqual(sessionReminderTimes({ reminderTimes: [] }, "learner", { isTrial: true }), [], "reminders off stays off");
+  assert.deepEqual(sessionReminderTimes({ reminderTimes: ["15m"] }, "teacher", { isTrial: true }), ["15m"]);
+
+  // A free session a day away: the learner's day-before reminder is the free-session one.
+  const rows = [];
+  const trial = session({ isTrial: true, participants: [{ userId: 1, status: "booked", user: { name: "Learner" } }] });
+  const db = {
+    session: { findMany: async ({ where }) => where.id.gt < 10 ? [trial] : [] },
+    user: { findMany: async () => [person(1, { notificationPreferences: { reminderTimes: ["1h"] } })] },
+    notificationDelivery: { createMany: async ({ data }) => { rows.push(...data); return { count: data.length }; } },
+  };
+  await scheduleSessionReminders({ db, now: new Date("2026-12-04T17:55:00Z"), pushEnabled: false, whatsappEnabled: false });
+  const dayBefore = rows.find((r) => r.eventType === "reminder_24h" && r.channel === "IN_APP");
+  assert.equal(dayBefore.payload.title, "جلستك المجانية بكرة | Your free session is tomorrow");
+  assert.equal(dayBefore.payload.body, "بكرة الساعة ٨:٠٠ م. اتأكد إن الاتصال والسماعة جاهزين.\nTomorrow at 8:00 PM. Check your connection and headphones.");
+  // And sending checks it again with the same rule.
+  const check = await checkReminderDelivery({ ...dayBefore, attempts: 0 }, { db: { session: { findUnique: async () => trial }, user: { findUnique: async () => person(1, { notificationPreferences: { reminderTimes: ["1h"] } }) } }, now: new Date("2026-12-04T18:00:30Z") });
+  assert.equal(check.allowed, true);
 });

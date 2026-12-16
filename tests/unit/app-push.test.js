@@ -298,3 +298,25 @@ test("the payment email is Arabic then English, with no plan name in the Arabic"
   assert.match(english, /\/dashboard"/);
   assert.match(email.subject, /الدفع اتأكد \| Payment confirmed/);
 });
+
+test("step 4 notices open the right app screen on the right channel", async () => {
+  const { appSwitchFor, channelFor } = await import("../../src/services/appPushNotices.js");
+  const { pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
+  const sent = [];
+  const originals = [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post];
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, channels: 2 }];
+  prisma.user.findUnique = async () => ({ notificationPreferences: {} });
+  appPushTransport.post = async (_url, body) => { sent.push(body); return { data: { data: { status: "ok", id: "t" } } }; };
+  try {
+    for (const [type, data] of [["homework_due", { homeworkId: "hw9" }], ["book_next", { sessionId: 5 }], ["session_missed", { sessionId: 5 }], ["trial_missed", { sessionId: 5 }], ["plan_one_left", {}]]) {
+      await pushNoticeToApp({ id: sent.length + 1, userId: 5, type, title: "ع | E", body: "ع\nE", data });
+    }
+  } finally {
+    [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post] = originals;
+  }
+  assert.deepEqual(sent.map((m) => [m.data.path, m.channelId]), [
+    ["/homework/hw9", "learning"], ["/sessions", "reminders"], ["/sessions", "reminders"], ["/me", "reminders"], ["/me", "account"],
+  ]);
+  assert.equal(appSwitchFor("homework_due"), "appHomeworkNotices");
+  assert.equal(channelFor("plan_one_left", 1), "reminders");
+});

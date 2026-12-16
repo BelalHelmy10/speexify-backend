@@ -150,8 +150,11 @@ test("every learner notice and reminder follows the Arabic house rules", async (
     ...[1, 2, 3, 11, 1.5].map((remaining) => ["plan_ending", { remaining }]), ["plan_used_up"],
     ["payment_receipt", { sessions: 8 }], ["payment_receipt"],
     ["placement_report_published", { band: "B1" }], ["backup_meeting"],
+    ["trial_booked", at], ["session_missed"], ["trial_missed"], ["trial_missed", { free: false }],
+    ["book_next", { remaining: 3 }], ["book_next"], ["homework_due"], ["plan_one_left"],
   ].map(([type, params]) => [type, learnerNotificationCopy(type, params)]);
   const reminders = ["24h", "6h", "1h", "30m", "15m", "start"].map((kind) => [kind, learnerReminderCopy(kind, at)]);
+  reminders.push(["24h free session", learnerReminderCopy("24h", { ...at, trial: true })]);
   for (const [name, { title, body }] of [...notices, ...reminders]) {
     const [arTitle, enTitle, ...moreTitles] = title.split(" | ");
     const [arBody, enBody, ...moreBodies] = body.split("\n");
@@ -165,4 +168,31 @@ test("every learner notice and reminder follows the Arabic house rules", async (
   }
   // Session titles, coach names and plan names never appear: the senders don't pass them in.
   assert.match(learnerNotificationCopy("placement_report_published", { band: "B1" }).body, /\nYour level is B1\./);
+});
+
+test("a free session gets its own booking notice", async (t) => {
+  const { notifications } = capture(t, "en");
+  await sendBookingNotifications({ ...sessionArgs, session: { ...session, isTrial: true } });
+  const notice = notifications.find((n) => n.userId === 10);
+  assert.equal(notice.title, "جلستك المجانية اتحجزت | Your free session is booked");
+  assert.match(notice.body, /^يوم الثلاثاء ٠?٨ ديسمبر الساعة ٦:٠٠ م\. فكّر في موقف/);
+});
+
+test("a missed session tells the learner once; a missed free session offers a free one only the first time", async (t) => {
+  const { sendMissedSessionNotifications } = await import("../../src/services/notificationsService.js");
+  const { notifications } = capture(t, "en");
+  let missedBefore = 0;
+  const db = {
+    user: { findMany: async ({ where }) => where.id.in.map((id) => ({ id })) },
+    sessionParticipant: { count: async () => missedBefore },
+  };
+  await sendMissedSessionNotifications({ session: { id: 42 }, learnerIds: [10], db });
+  await sendMissedSessionNotifications({ session: { id: 43, isTrial: true }, learnerIds: [10], db });
+  missedBefore = 1;
+  await sendMissedSessionNotifications({ session: { id: 44, isTrial: true }, learnerIds: [10], db });
+  assert.deepEqual(notifications.map((n) => [n.type, n.deliveryKey]), [
+    ["session_missed", "missed:42:10"], ["trial_missed", "missed:43:10"], ["trial_missed", "missed:44:10"],
+  ]);
+  assert.match(notifications[1].body, /مجانًا/);
+  assert.doesNotMatch(notifications[2].body, /مجانًا|free time/);
 });

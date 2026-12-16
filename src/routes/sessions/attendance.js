@@ -7,6 +7,7 @@ import {
     notifyAdmins,
 } from "../../services/adminAlertsService.js";
 import { syncTrialNoShowPay } from "../../services/teacherEarningsService.js";
+import { sendMissedSessionNotifications } from "../../services/notificationsService.js";
 
 const router = Router();
 
@@ -33,6 +34,7 @@ router.post("/sessions/:id/attendance", requireAuth, async (req, res) => {
                 teacherId: true,
                 status: true,
                 type: true,
+                isTrial: true,
                 participants: { select: { userId: true, status: true } },
             },
         });
@@ -109,6 +111,15 @@ router.post("/sessions/:id/attendance", requireAuth, async (req, res) => {
             .filter((participant) => participant?.status === "no_show")
             .map((participant) => Number(participant.userId))
             .filter(Number.isFinite);
+        // Learners newly marked absent hear about it, with a way back.
+        const newlyMissed = noShowIds.filter((uid) => {
+            const before = session.participants.find((row) => row.userId === uid)?.status;
+            return before && before !== "no_show" && before !== "canceled";
+        });
+        if (newlyMissed.length) {
+            await sendMissedSessionNotifications({ session, learnerIds: newlyMissed })
+                .catch((e) => logger.error({ err: e, sessionId }, "missed-session notices failed"));
+        }
         if (noShowIds.length) {
             const learners = await prisma.user.findMany({
                 where: { id: { in: noShowIds } },
