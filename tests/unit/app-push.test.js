@@ -320,3 +320,26 @@ test("step 4 notices open the right app screen on the right channel", async () =
   assert.equal(appSwitchFor("homework_due"), "appHomeworkNotices");
   assert.equal(channelFor("plan_one_left", 1), "reminders");
 });
+
+test("coach waiting opens the lesson, follows the session-reminder switch and expires in 15 minutes", async () => {
+  const { appSwitchFor, pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
+  const sent = [];
+  const originals = [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post];
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, channels: 2 }];
+  let preferences = {};
+  prisma.user.findUnique = async () => ({ notificationPreferences: preferences });
+  appPushTransport.post = async (_url, body) => { sent.push(body); return { data: { data: { status: "ok", id: "t" } } }; };
+  try {
+    await pushNoticeToApp({ id: 1, userId: 5, type: "coach_waiting", title: "مدرّبك مستنيك | Your coach is waiting", body: "ع\nE", data: { sessionId: 7 } });
+    preferences = { pushSessionReminders: false };
+    await pushNoticeToApp({ id: 2, userId: 5, type: "coach_waiting", title: "a | b", body: "a\nb", data: { sessionId: 7 } });
+  } finally {
+    [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post] = originals;
+  }
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].title, "مدرّبك مستنيك");
+  assert.equal(sent[0].data.path, "/session/7");
+  assert.equal(sent[0].ttl, 900);
+  assert.equal(sent[0].channelId, "reminders");
+  assert.equal(appSwitchFor("coach_waiting"), "pushSessionReminders");
+});

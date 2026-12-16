@@ -29,6 +29,9 @@ function appPathFor(type, data = {}) {
     case "session_missed":
     case "book_next":
       return "/sessions";
+    // Straight into the lesson: the coach is already there.
+    case "coach_waiting":
+      return hasSession ? `/session/${sessionId}` : "/sessions";
     // The team books the free one again: Me has "Talk to us".
     case "trial_missed":
       return "/me";
@@ -64,6 +67,7 @@ const MEET_URL = /^https:\/\/meet\.google\.com\/[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}$/
 export function appSwitchFor(type) {
   if (type === "homework_assigned" || type === "homework_reviewed" || type === "homework_due") return "appHomeworkNotices";
   if (type === "feedback_received" || type === "session_completed") return "appFeedbackNotices";
+  if (type === "coach_waiting") return "pushSessionReminders";
   return null;
 }
 
@@ -90,14 +94,15 @@ export async function pushNoticeToApp(notification) {
   const copy = pickLanguage(notification, notificationLanguage(preferences));
   const joinUrl = String(notification.data?.joinUrl || "");
   const backup = notification.type === "class_backup_meeting";
+  // Plan B and "coach waiting" are worth nothing once the moment has passed.
+  const ttlSeconds = backup ? 3600 : notification.type === "coach_waiting" ? 15 * 60 : 3 * 24 * 3600;
   for (const device of devices) {
     try {
       await sendAppPush(device.token, {
         title: copy.title,
         body: copy.body,
         data: { path, notificationId: notification.id, type: notification.type, ...(backup && MEET_URL.test(joinUrl) ? { meetUrl: joinUrl } : {}) },
-        // Plan B is only worth anything while the coach is waiting.
-        ttlSeconds: backup ? 3600 : 3 * 24 * 3600,
+        ttlSeconds,
         collapseId: `notice-${notification.id}`,
         channelId: channelFor(notification.type, device.channels),
       });

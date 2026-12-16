@@ -79,6 +79,11 @@ function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueA
         ar: ["جلستك المجانية اتحجزت", `${when ? `${arAt}. ` : ""}فكّر في موقف عايز تتمرّن عليه بالإنجليزي، وهنبدأ منه.`],
         en: ["Your free session is booked", `${when ? `${enAt}. ` : ""}Think of one situation you want to practise in English, and we'll start there.`],
       };
+    case "coach_waiting":
+      return {
+        ar: ["مدرّبك مستنيك", "مدرّبك دخل الجلسة. اضغط وادخل، ولو هتتأخر عرّفه."],
+        en: ["Your coach is waiting", "Your coach is in the session. Tap to join, or let them know you're running late."],
+      };
     case "session_missed":
       return {
         ar: ["فاتتك جلستك", "ولا يهمك. احجز ميعاد جديد يناسبك."],

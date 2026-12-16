@@ -152,6 +152,7 @@ test("every learner notice and reminder follows the Arabic house rules", async (
     ["placement_report_published", { band: "B1" }], ["backup_meeting"],
     ["trial_booked", at], ["session_missed"], ["trial_missed"], ["trial_missed", { free: false }],
     ["book_next", { remaining: 3 }], ["book_next"], ["homework_due"], ["plan_one_left"],
+    ["coach_waiting"],
   ].map(([type, params]) => [type, learnerNotificationCopy(type, params)]);
   const reminders = ["24h", "6h", "1h", "30m", "15m", "start"].map((kind) => [kind, learnerReminderCopy(kind, at)]);
   reminders.push(["24h free session", learnerReminderCopy("24h", { ...at, trial: true })]);
