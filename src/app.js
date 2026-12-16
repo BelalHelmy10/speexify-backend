@@ -465,6 +465,12 @@ const NotificationPreferencesBodySchema = z
     appFeedbackNotices: z.boolean().optional(),
     whatsappSessionReminders: z.boolean().optional(),
     notificationLanguage: z.enum(["ar", "en"]).optional(),
+    tipsAndOffers: z.boolean().optional(),
+    tipsAndOffersAsked: z.boolean().optional(),
+    // Set by the server when the learner answers; accepted so a full
+    // settings save goes through, never taken from the request.
+    tipsAndOffersAt: z.string().max(40).nullable().optional(),
+    tipsAndOffersOffAt: z.string().max(40).nullable().optional(),
     reminderTimes: z.array(z.enum(["24h", "6h", "1h", "30m", "15m", "start"])).max(6).optional(),
     weeklyProgressDigest: z.boolean().optional(),
     productUpdates: z.boolean().optional(),
@@ -951,11 +957,19 @@ app.patch(
 
       if (!current) return res.status(404).json({ error: "User not found" });
 
+      const before = current.notificationPreferences || {};
+      const { tipsAndOffersAt: _at, tipsAndOffersOffAt: _offAt, ...changes } = req.body;
       const notificationPreferences = {
         ...DEFAULT_NOTIFICATION_PREFERENCES,
-        ...(current.notificationPreferences || {}),
-        ...req.body,
+        ...before,
+        ...changes,
       };
+      // Keep a record of the learner's consent to tips and offers.
+      if (typeof changes.tipsAndOffers === "boolean") {
+        notificationPreferences.tipsAndOffersAsked = true;
+        if (changes.tipsAndOffers && before.tipsAndOffers !== true) notificationPreferences.tipsAndOffersAt = new Date().toISOString();
+        if (!changes.tipsAndOffers && before.tipsAndOffers === true) notificationPreferences.tipsAndOffersOffAt = new Date().toISOString();
+      }
       if (Object.hasOwn(req.body, "reminderLeadTime") && !Object.hasOwn(req.body, "reminderTimes")) {
         notificationPreferences.reminderTimes = req.body.reminderLeadTime === "none" ? [] : [req.body.reminderLeadTime];
       }

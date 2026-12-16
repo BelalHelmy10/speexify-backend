@@ -343,3 +343,28 @@ test("coach waiting opens the lesson, follows the session-reminder switch and ex
   assert.equal(sent[0].channelId, "reminders");
   assert.equal(appSwitchFor("coach_waiting"), "pushSessionReminders");
 });
+
+test("tips and offers reach the phone only when the learner said yes, on the tips channel", async () => {
+  const { channelFor, pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
+  const { shouldDeliverInAppNotification } = await import("../../src/lib/notificationPreferences.js");
+  assert.equal(channelFor("ready_again", 3), "tips");
+  assert.equal(channelFor("ready_again", 2), "reminders");
+  const sent = [];
+  const originals = [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post];
+  let preferences = {};
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, channels: 3 }];
+  prisma.user.findUnique = async () => ({ notificationPreferences: preferences });
+  appPushTransport.post = async (_url, body) => { sent.push(body); return { data: { data: { status: "ok", id: "t" } } }; };
+  try {
+    assert.equal(await shouldDeliverInAppNotification(5, "ready_again"), false);
+    await pushNoticeToApp({ id: 1, userId: 5, type: "ready_again", title: "a | b", body: "a\nb", data: {} });
+    preferences = { tipsAndOffers: true };
+    assert.equal(await shouldDeliverInAppNotification(5, "ready_again"), true);
+    await pushNoticeToApp({ id: 2, userId: 5, type: "ready_again", title: "a | b", body: "a\nb", data: {} });
+  } finally {
+    [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post] = originals;
+  }
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].channelId, "tips");
+  assert.equal(sent[0].data.path, "/me");
+});

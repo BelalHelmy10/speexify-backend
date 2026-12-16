@@ -117,6 +117,24 @@ function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueA
         ar: ["فاضل جلسة واحدة في باقتك", "جدّد باقتك عشان تكمّل مع مدرّبك من غير ما تقف."],
         en: ["One session left in your plan", "Renew to keep going with your coach without a break."],
       };
+    // Tips and offers (only for learners who said yes).
+    case "trial_followup":
+      return {
+        ar: ["كمّل اللي بدأته في جلستك المجانية", "مدرّبك عرف مستواك. اختار باقة تناسب وقتك، من شهر واحد."],
+        en: ["Keep going from your free session", "Your coach knows your level now. Choose a plan that fits your time, from one month."],
+      };
+    case "sessions_waiting": {
+      const n = sessionCount(remaining);
+      return {
+        ar: [n ? `لسه في باقتك ${arSessions(n)}` : "لسه في باقتك جلسات", "احجز جلسة الأسبوع ده وكمّل من مكانك."],
+        en: [n ? `You still have ${enSessions(n)}` : "You still have sessions in your plan", "Book one this week and pick up where you left off."],
+      };
+    }
+    case "ready_again":
+      return {
+        ar: ["جاهز ترجع تتمرّن؟", "عندك موقف مهم جاي؟ اتمرّن عليه بالإنجليزي قبل ما يحصل."],
+        en: ["Ready to practise again?", "Got something important coming up? Rehearse it in English before it happens."],
+      };
     case "training_booked":
       return {
         ar: ["جلستك التدريبية اتحجزت", when ? `${arAt}. هنفكّرك قبلها.` : "هنفكّرك قبل ميعادها."],

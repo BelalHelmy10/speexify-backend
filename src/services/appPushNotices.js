@@ -34,6 +34,10 @@ function appPathFor(type, data = {}) {
       return hasSession ? `/session/${sessionId}` : "/sessions";
     // The team books the free one again: Me has "Talk to us".
     case "trial_missed":
+    // Tips and offers: Me has the plan, "Book" and "See plans".
+    case "trial_followup":
+    case "sessions_waiting":
+    case "ready_again":
       return "/me";
     case "plan_ending":
     case "plan_used_up":
@@ -52,10 +56,12 @@ function appPathFor(type, data = {}) {
 }
 
 /** Android channel: sessions ("reminders"), homework and notes ("learning"),
- * plan and payments ("account"). Only phones whose app made all three
- * (channels >= 2) get the last two; older apps know only "reminders". */
+ * plan and payments ("account"), tips and offers ("tips"). A phone gets a
+ * channel only once its app has made it: 1 = "reminders" only, 2 = also
+ * "learning" and "account", 3 = also "tips". */
 export function channelFor(type, deviceChannels = 1) {
   if (Number(deviceChannels) < 2) return "reminders";
+  if (["trial_followup", "sessions_waiting", "ready_again"].includes(type)) return Number(deviceChannels) >= 3 ? "tips" : "reminders";
   if (["homework_assigned", "homework_reviewed", "homework_due", "feedback_received", "session_completed", "placement_report_published"].includes(type)) return "learning";
   if (["plan_ending", "plan_used_up", "plan_one_left", "payment_receipt"].includes(type)) return "account";
   return "reminders";
@@ -68,6 +74,7 @@ export function appSwitchFor(type) {
   if (type === "homework_assigned" || type === "homework_reviewed" || type === "homework_due") return "appHomeworkNotices";
   if (type === "feedback_received" || type === "session_completed") return "appFeedbackNotices";
   if (type === "coach_waiting") return "pushSessionReminders";
+  if (["trial_followup", "sessions_waiting", "ready_again"].includes(type)) return "tipsAndOffers";
   return null;
 }
 

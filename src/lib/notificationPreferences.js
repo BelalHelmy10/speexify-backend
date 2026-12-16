@@ -16,6 +16,11 @@ export const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
   // unless the learner picks English (in the app, or in the website's
   // settings), whatever language their phone or the website is in.
   notificationLanguage: "ar",
+  // "Tips and offers": notices that bring a learner back (after the free
+  // session, sessions waiting, ready to practise again). Off until the
+  // learner says yes; Apple and Google require that consent. Asked once.
+  tipsAndOffers: false,
+  tipsAndOffersAsked: false,
   weeklyProgressDigest: true,
   productUpdates: false,
   adminInAppOperationalAlerts: true,
@@ -30,6 +35,7 @@ const SESSION_CHANGE_TYPES = new Set([
   "session_canceled",
 ]);
 const PROGRESS_TYPES = new Set(["session_completed", "feedback_received"]);
+export const COMEBACK_TYPES = new Set(["trial_followup", "sessions_waiting", "ready_again"]);
 
 /** "en" only when the learner picked English; Arabic otherwise. */
 export function notificationLanguage(preferences) {
@@ -66,6 +72,8 @@ export async function shouldDeliverInAppNotification(userId, type) {
   if (PROGRESS_TYPES.has(normalized)) {
     return prefs.weeklyProgressDigest !== false;
   }
+
+  if (COMEBACK_TYPES.has(normalized)) return prefs.tipsAndOffers === true;
 
   if (normalized === "payment_receipt") return true;
   if (normalized === "test") return true;

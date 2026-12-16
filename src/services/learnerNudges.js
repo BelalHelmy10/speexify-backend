@@ -1,7 +1,7 @@
 // Timely notices for learners, checked by the periodic sweep (every few
 // minutes): book the next session after one ends, homework due tomorrow,
-// and one session left in the plan. Each goes once (its deliveryKey), and
-// only between 9 am and 10 pm in the learner's time zone.
+// one session left in the plan, and the tips-and-offers notices for those
+// who said yes. Each goes once (its deliveryKey), never at night.
 
 import { logger } from "../lib/logger.js";
 import { serializePackageCredits } from "./packageCredits.js";
@@ -19,10 +19,10 @@ export function localHour(now, timeZone) {
   }
 }
 
-/** Not at night: 9:00 to 21:59 where the learner is. */
-export function awakeHours(now, timeZone) {
+/** Not at night: 9:00 to 21:59 where the learner is (by default). */
+export function awakeHours(now, timeZone, from = 9, to = 22) {
   const hour = localHour(now, timeZone);
-  return hour >= 9 && hour < 22;
+  return hour >= from && hour < to;
 }
 
 const PACKAGE_SELECT = {
@@ -168,9 +168,81 @@ export async function nudgeOneSessionLeft({ db, now, notify }) {
   return sendNew(db, notify, notices);
 }
 
+const COMEBACK = ["trial_followup", "sessions_waiting", "ready_again"];
+const ABSENT = ["canceled", "no_show", "excused"];
+
+/**
+ * Tips and offers, only for learners who said yes, 12:00 to 20:59 where they
+ * are, at most one every 3 days, and never when a session is booked or was
+ * in the last day:
+ * - after the free session: 2 to 3 days after attending it, no plan ever bought;
+ * - sessions waiting: 10+ days since their last session, sessions left, plan
+ *   not ending this week (that notice covers it); once per quiet stretch;
+ * - ready again: 30, 60 and 90 days after their last session, no sessions left.
+ */
+export async function nudgeComeBack({ db, now, notify }) {
+  const learners = await db.user.findMany({
+    where: { ...learnerWhere, notificationPreferences: { path: ["tipsAndOffers"], equals: true } },
+    select: { id: true, timezone: true },
+    take: 2000,
+  });
+  const awake = learners.filter((l) => awakeHours(now, l.timezone, 12, 21));
+  if (!awake.length) return 0;
+  const ids = awake.map((l) => l.id);
+  const mine = { OR: [{ userId: { in: ids } }, { participants: { some: { userId: { in: ids }, status: { not: "canceled" } } } }] };
+  const [sessions, plansEver, recent, { left, packs }] = await Promise.all([
+    db.session.findMany({
+      where: { status: { not: "canceled" }, startAt: { gte: new Date(now.getTime() - 120 * DAY_MS) }, ...mine },
+      select: { id: true, userId: true, isTrial: true, startAt: true, endAt: true, status: true, participants: { select: { userId: true, status: true } } },
+      orderBy: { startAt: "desc" },
+      take: 5000,
+    }),
+    db.userPackage.findMany({ where: { userId: { in: ids } }, select: { userId: true, createdAt: true } }),
+    db.notification.findMany({ where: { userId: { in: ids }, type: { in: COMEBACK }, createdAt: { gte: new Date(now.getTime() - 3 * DAY_MS) } }, select: { userId: true } }),
+    sessionsLeft(db, ids, now),
+  ]);
+  const toldLately = new Set(recent.map((n) => n.userId));
+  const notices = [];
+  for (const learner of awake) {
+    if (toldLately.has(learner.id)) continue;
+    const theirs = sessions.filter((s) => s.userId === learner.id || s.participants?.some((p) => p.userId === learner.id && p.status !== "canceled"));
+    // Booked, or had one in the last day: nothing to bring them back to.
+    if (theirs.some((s) => new Date(s.startAt) > new Date(now.getTime() - DAY_MS))) continue;
+    const attended = theirs.filter((s) => {
+      const seat = s.participants?.find((p) => p.userId === learner.id);
+      return seat ? !ABSENT.includes(seat.status) : s.userId === learner.id;
+    });
+    const last = attended[0] || null;
+    const lastEnd = last ? new Date(last.endAt || last.startAt) : null;
+    const sinceLast = lastEnd ? now - lastEnd : Infinity;
+    const remaining = left.get(learner.id) || 0;
+    const boughtEver = plansEver.some((p) => p.userId === learner.id);
+
+    if (last?.isTrial && !boughtEver && sinceLast >= 2 * DAY_MS && sinceLast < 3 * DAY_MS) {
+      notices.push({ userId: learner.id, type: "trial_followup", ...learnerNotificationCopy("trial_followup"),
+        data: { sessionId: last.id }, deliveryKey: `comeback-trial:${last.id}:${learner.id}` });
+      continue;
+    }
+    const endingSoon = packs.some((p) => p.userId === learner.id && p.expiresAt && new Date(p.expiresAt) <= new Date(now.getTime() + 7 * DAY_MS));
+    const planStart = plansEver.filter((p) => p.userId === learner.id).map((p) => new Date(p.createdAt)).sort((a, b) => b - a)[0];
+    const quietSince = lastEnd || planStart;
+    if (remaining >= 1 && !endingSoon && quietSince && now - quietSince >= 10 * DAY_MS) {
+      notices.push({ userId: learner.id, type: "sessions_waiting", ...learnerNotificationCopy("sessions_waiting", { remaining: Math.floor(remaining) }),
+        data: {}, deliveryKey: `comeback-credits:${learner.id}:${last ? last.id : `plan-${quietSince.toISOString()}`}` });
+      continue;
+    }
+    const months = Math.floor(sinceLast / (30 * DAY_MS));
+    if (remaining < 1 && last && months >= 1 && months <= 3) {
+      notices.push({ userId: learner.id, type: "ready_again", ...learnerNotificationCopy("ready_again"),
+        data: {}, deliveryKey: `comeback-lapsed:${learner.id}:${last.id}:${months}` });
+    }
+  }
+  return sendNew(db, notify, notices);
+}
+
 export async function runLearnerNudges({ db, now, notify }) {
   let sent = 0;
-  for (const [name, run] of [["bookNext", nudgeBookNext], ["homeworkDue", nudgeHomeworkDue], ["oneSessionLeft", nudgeOneSessionLeft]]) {
+  for (const [name, run] of [["bookNext", nudgeBookNext], ["homeworkDue", nudgeHomeworkDue], ["oneSessionLeft", nudgeOneSessionLeft], ["comeBack", nudgeComeBack]]) {
     try {
       sent += await run({ db, now, notify });
     } catch (error) {
