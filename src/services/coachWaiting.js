@@ -1,8 +1,10 @@
 // "Your coach is waiting": 3 to 15 minutes after a session starts, when the
-// coach is in the classroom and a learner isn't. Joined, joining or in the
-// waiting room counts as in (the website's and the app's classrooms both
-// report it). A learner who said they're running late isn't told. Once per
-// learner per session; checked every 30 seconds with the reminders.
+// coach is in the classroom and a learner hasn't shown up. Showing up is any
+// of: joined or joining now (the classrooms report it), waiting in the
+// waiting room, or let into the classroom earlier (every app version and the
+// website record that when they join), so nobody already in gets it.
+// A learner who said they're running late isn't told. Once per learner per
+// session; checked every 30 seconds with the reminders.
 
 import { prisma } from "../lib/prisma.js";
 import { TTL_MS } from "./classroomMonitorService.js";
@@ -27,7 +29,7 @@ export async function notifyCoachWaiting({ db = prisma, now = new Date(), notify
       where: { sessionId: { in: ids }, updatedAt: { gte: new Date(now.getTime() - TTL_MS) } },
       select: { sessionId: true, userId: true, state: true },
     }),
-    db.classroomLobbyEntry.findMany({ where: { sessionId: { in: ids }, status: "WAITING" }, select: { sessionId: true, userId: true } }),
+    db.classroomLobbyEntry.findMany({ where: { sessionId: { in: ids }, status: { in: ["WAITING", "ADMITTED"] } }, select: { sessionId: true, userId: true } }),
   ]);
   const has = (sessionId, userId, states) => signals.some((s) => s.sessionId === sessionId && s.userId === userId && states.includes(s.state));
 

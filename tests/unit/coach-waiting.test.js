@@ -43,7 +43,17 @@ test("nobody is told when the coach isn't in, or the learner is in, joining or w
   }
 });
 
-test("a learner who left the lesson early is told again only if they weren't told yet", async () => {
-  const { count } = await run({ signals: [{ sessionId: 7, userId: 20, state: "joined" }, { sessionId: 7, userId: 10, state: "left" }] });
-  assert.equal(count, 1);
+test("a learner let into the classroom earlier isn't told, even with no presence report (older app versions)", async () => {
+  // The admission is recorded for every join; the fake db returns what the query asks for.
+  let asked;
+  const notices = [];
+  const db = {
+    session: { findMany: async () => [session()] },
+    classroomMonitorSignal: { findMany: async () => [{ sessionId: 7, userId: 20, state: "joined", updatedAt: fresh }] },
+    classroomLobbyEntry: { findMany: async ({ where }) => { asked = where.status; return [{ sessionId: 7, userId: 10 }]; } },
+    user: { findMany: async () => [{ id: 10 }] },
+    notification: { findMany: async () => [] },
+  };
+  assert.equal(await notifyCoachWaiting({ db, now, notify: async (n) => notices.push(n) }), 0);
+  assert.deepEqual(asked, { in: ["WAITING", "ADMITTED"] });
 });
