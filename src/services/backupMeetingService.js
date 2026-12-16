@@ -75,12 +75,13 @@ function firstName(name) {
 
 /**
  * The text a teacher can paste into any chat. One language per line, Arabic
- * first, like every learner message.
+ * first, like every learner message. The Arabic line holds no Latin text, so
+ * no teacher name or "Google Meet" in it.
  */
 export function backupMeetingMessage({ url, teacherName }) {
   const teacher = String(teacherName || "").trim();
   return [
-    teacher ? `درسك مع ${teacher} انتقل إلى Google Meet. ادخل من هنا:` : "درسك انتقل إلى Google Meet. ادخل من هنا:",
+    "جلستك اتنقلت لرابط بديل. ادخل من هنا:",
     url,
     teacher ? `Your lesson with ${teacher} has moved to Google Meet. Join here:` : "Your lesson has moved to Google Meet. Join here:",
     url,

@@ -127,6 +127,7 @@ test("switching moves the lesson and tells every learner once", async () => {
   assert.equal(res.body.active, true);
   assert.equal(res.body.url, "https://meet.google.com/abc-defg-hij");
   assert.match(res.body.message, /Google Meet/);
+  assert.equal(res.body.message.split("\n")[0], "جلستك اتنقلت لرابط بديل. ادخل من هنا:", "the Arabic line has no Latin text");
   assert.equal(res.body.notified.learners, 2);
   assert.equal(res.body.notified.whatsapp, 1, "only the learner with a phone gets WhatsApp");
   assert.equal(lesson.backupMeetingReason, "microphone");

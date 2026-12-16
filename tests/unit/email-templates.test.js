@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  backupMeetingEmail,
   bookingLearnerEmail,
   formatEmailDate,
   normalizeEmailLocale,
@@ -84,4 +85,25 @@ test("password reset and reminder templates support both delivery languages", ()
   assert.match(reset.html, /رمز إعادة تعيين/);
   assert.match(reminder.html, /جلستك تبدأ بعد ساعة/);
   assert.match(reminder.html, /dir="rtl"/);
+});
+
+test("the Plan B email's Arabic half says «جلسة» and «رابط بديل», with no English inside", () => {
+  const url = "https://meet.google.com/abc-defg-hij";
+  const email = backupMeetingEmail({ name: "Sara Ali", teacherName: "Mona Adel", url });
+  const [arabic, english] = email.html.split("<hr");
+  const text = (html) => html.replace(/<style[\s\S]*?<\/style>/g, "").replace(/<bdi>[^<]*<\/bdi>/g, "")
+    .replace(/<[^>]+>/g, "\n").split("\n").map((line) => line.trim()).filter(Boolean);
+  const arabicLines = text(arabic).filter((line) => line !== url && !/^— فريق Speexify$/.test(line));
+
+  assert.equal(email.subject, "Speexify — جلستك اتنقلت لرابط بديل | Your lesson moved to Google Meet");
+  assert.ok(arabicLines.includes("جلستك اتنقلت لرابط بديل"));
+  assert.ok(arabicLines.includes("ادخل على الرابط البديل"));
+  for (const line of arabicLines) {
+    assert.doesNotMatch(line, /[A-Za-z]/, `no Latin letters in "${line}"`);
+    assert.doesNotMatch(line, /حصة|درس|فصل/, `«جلسة», never "${line}"`);
+  }
+  // The English half and the Meet link stay.
+  assert.match(english, /Mona Adel moved today's lesson to Google Meet/);
+  assert.match(english, /Join on Google Meet/);
+  assert.equal(email.html.split(`href="${url}"`).length - 1, 2, "both buttons open the Meet link");
 });
