@@ -6,16 +6,11 @@ import { logger } from "../lib/logger.js";
 import { createNotification } from "./notificationsService.js";
 import { enqueueEmail } from "./emailService.js";
 import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
+import { bilingualLearnerEmail, paymentReceiptEmail } from "./emailTemplates.js";
 import {
     ADMIN_ALERT_TYPES,
     notifyAdmins,
 } from "./adminAlertsService.js";
-
-function escapeHtml(value) {
-    return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-    })[char]);
-}
 
 function formatMoney(amountCents, currency) {
     const amount = Number(amountCents || 0) / 100;
@@ -27,10 +22,6 @@ function formatMoney(amountCents, currency) {
     } catch {
         return `${amount.toFixed(2)} ${String(currency || "EGP").toUpperCase()}`;
     }
-}
-
-function frontendBaseUrl() {
-    return String(process.env.FRONTEND_URL || "https://speexify.com").replace(/\/$/, "");
 }
 
 /**
@@ -140,17 +131,21 @@ async function sendPaidOrderNotifications(result) {
                 });
             }
             if (!existingDelivery && user.email) {
-                await enqueueEmail(
-                    user.email,
-                    `Payment received · ${packageTitle}`,
-                    `<div style="font-family:Arial,sans-serif;max-width:620px;line-height:1.6;color:#172033"><h2>Payment received</h2><p>Hello ${escapeHtml(user.name || "there")},</p><p>Your payment of <strong>${escapeHtml(amount)}</strong> was confirmed.</p><p><strong>${escapeHtml(packageTitle)}</strong> is now active with ${Number(result.userPackage?.sessionsTotal || 0)} session credit(s).</p><p><a href="${escapeHtml(`${frontendBaseUrl()}/dashboard`)}">View your package</a></p></div>`,
-                    {
-                        userId: user.id,
-                        notificationId: notification?.id || null,
-                        eventType: `payment_receipt:${order.id}`,
-                        locale: user.language || "en",
-                    }
-                );
+                // Arabic first, then English, like every learner email.
+                const receipt = bilingualLearnerEmail((locale) => paymentReceiptEmail({
+                    name: user.name,
+                    packageTitle,
+                    amountCents: order.amountCents,
+                    currency: order.currency,
+                    sessions: result.userPackage?.sessionsTotal,
+                    locale,
+                }));
+                await enqueueEmail(user.email, receipt.subject, receipt.html, {
+                    userId: user.id,
+                    notificationId: notification?.id || null,
+                    eventType: `payment_receipt:${order.id}`,
+                    locale: "ar",
+                });
             }
         } catch (error) {
             logger.error({ err: error, orderId: order.id }, "learner payment receipt delivery failed");

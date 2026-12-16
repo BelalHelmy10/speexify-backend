@@ -235,3 +235,66 @@ test("the app config names the oldest builds allowed and the store page", async 
   assert.equal(APP_MIN_BUILDS.android >= 0, true);
   assert.match(APP_STORE_URLS.android, /id=com\.speexify\.app$/);
 });
+
+test("payment, level report and Plan B reach the phone, each on its Android channel", async () => {
+  const { channelFor, pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
+  const { learnerNotificationCopy } = await import("../../src/services/learnerNotificationCopy.js");
+  // Phones on older app versions only made "reminders".
+  for (const type of ["homework_assigned", "payment_receipt", "booking_confirmed"]) assert.equal(channelFor(type, 1), "reminders");
+  assert.equal(channelFor("homework_reviewed", 2), "learning");
+  assert.equal(channelFor("placement_report_published", 2), "learning");
+  assert.equal(channelFor("plan_ending", 2), "account");
+  assert.equal(channelFor("payment_receipt", 2), "account");
+  assert.equal(channelFor("session_canceled", 2), "reminders");
+  assert.equal(channelFor("class_backup_meeting", 2), "reminders");
+
+  const sent = [];
+  const originalFind = prisma.appPushToken.findMany;
+  const originalUser = prisma.user.findUnique;
+  const originalPost = appPushTransport.post;
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, channels: 2 }, { id: 2, token: "ExponentPushToken[old]", channels: 1 }];
+  prisma.user.findUnique = async () => ({ notificationPreferences: {} });
+  appPushTransport.post = async (_url, body) => {
+    sent.push(body);
+    return { data: { data: { status: "ok", id: "t1" } } };
+  };
+  try {
+    await pushNoticeToApp({ id: 1, userId: 5, type: "payment_receipt", ...learnerNotificationCopy("payment_receipt", { sessions: 8 }), data: { orderId: "o1" } });
+    await pushNoticeToApp({ id: 2, userId: 5, type: "placement_report_published", ...learnerNotificationCopy("placement_report_published", { band: "B1" }), data: { placementReportId: 3 } });
+    await pushNoticeToApp({ id: 3, userId: 5, type: "class_backup_meeting", ...learnerNotificationCopy("backup_meeting"), data: { sessionId: 42, joinUrl: "https://meet.google.com/abc-defg-hij" } });
+    await pushNoticeToApp({ id: 4, userId: 5, type: "class_backup_meeting", ...learnerNotificationCopy("backup_meeting"), data: { sessionId: 42, joinUrl: "https://evil.example/abc-defg-hij" } });
+  } finally {
+    prisma.appPushToken.findMany = originalFind;
+    prisma.user.findUnique = originalUser;
+    appPushTransport.post = originalPost;
+  }
+  assert.equal(sent.length, 8, "two phones, four notices");
+  const [payNew, payOld, reportNew, , meetNew, , badMeet] = sent;
+  assert.equal(payNew.title, "الدفع اتأكد");
+  assert.equal(payNew.body, "باقتك اتفعّلت وفيها ٨ جلسات. احجز أول جلسة.");
+  assert.equal(payNew.data.path, "/me");
+  assert.equal(payNew.channelId, "account");
+  assert.equal(payOld.channelId, "reminders");
+  assert.equal(reportNew.data.path, "/level-report");
+  assert.equal(reportNew.channelId, "learning");
+  assert.equal(meetNew.title, "جلستك اتنقلت لرابط بديل");
+  assert.equal(meetNew.data.path, "/session-info/42");
+  assert.equal(meetNew.data.meetUrl, "https://meet.google.com/abc-defg-hij");
+  assert.equal(meetNew.ttl, 3600, "Plan B is dropped once the coach stops waiting");
+  assert.equal(badMeet.data.meetUrl, undefined, "only Google Meet links open from a notification");
+});
+
+test("the payment email is Arabic then English, with no plan name in the Arabic", async () => {
+  const { bilingualLearnerEmail, paymentReceiptEmail } = await import("../../src/services/emailTemplates.js");
+  const email = bilingualLearnerEmail((locale) => paymentReceiptEmail({ name: "Mariam Adel", packageTitle: "General 8", amountCents: 120000, currency: "EGP", sessions: 8, locale }));
+  const [arabic, english] = email.html.split("<hr");
+  assert.match(arabic, /lang="ar" dir="rtl"/);
+  assert.match(arabic, /الدفع اتأكد/);
+  assert.match(arabic, /وفيها ٨ جلسات/);
+  assert.match(arabic, /١٬٢٠٠/);
+  assert.doesNotMatch(arabic, /General 8/);
+  assert.match(english, /lang="en" dir="ltr"/);
+  assert.match(english, /<strong>General 8<\/strong> is now active with 8 sessions/);
+  assert.match(english, /\/dashboard"/);
+  assert.match(email.subject, /الدفع اتأكد \| Payment confirmed/);
+});

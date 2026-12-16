@@ -28,11 +28,30 @@ function appPathFor(type, data = {}) {
       return "/sessions";
     case "plan_ending":
     case "plan_used_up":
+    case "payment_receipt":
       return "/me";
+    case "placement_report_published":
+      return "/level-report";
+    // Plan B: tapping opens the Google Meet link (meetUrl); older app
+    // versions open the session instead.
+    case "class_backup_meeting":
+      return hasSession ? `/session-info/${sessionId}` : "/sessions";
     default:
       return null;
   }
 }
+
+/** Android channel: sessions ("reminders"), homework and notes ("learning"),
+ * plan and payments ("account"). Only phones whose app made all three
+ * (channels >= 2) get the last two; older apps know only "reminders". */
+export function channelFor(type, deviceChannels = 1) {
+  if (Number(deviceChannels) < 2) return "reminders";
+  if (["homework_assigned", "homework_reviewed", "feedback_received", "session_completed", "placement_report_published"].includes(type)) return "learning";
+  if (["plan_ending", "plan_used_up", "payment_receipt"].includes(type)) return "account";
+  return "reminders";
+}
+
+const MEET_URL = /^https:\/\/meet\.google\.com\/[a-z]{3,4}-[a-z]{4}-[a-z]{3,4}$/;
 
 /** The app's switch for this notice, if the learner can turn it off there. */
 export function appSwitchFor(type) {
@@ -55,21 +74,25 @@ export async function pushNoticeToApp(notification) {
   if (!path) return;
   const devices = await prisma.appPushToken.findMany({
     where: { userId: notification.userId },
-    select: { id: true, token: true },
+    select: { id: true, token: true, channels: true },
   });
   if (!devices.length) return;
   const preferences = await getNotificationPreferences(notification.userId);
   const setting = appSwitchFor(notification.type);
   if (setting && preferences[setting] === false) return;
   const copy = pickLanguage(notification, notificationLanguage(preferences));
+  const joinUrl = String(notification.data?.joinUrl || "");
+  const backup = notification.type === "class_backup_meeting";
   for (const device of devices) {
     try {
       await sendAppPush(device.token, {
         title: copy.title,
         body: copy.body,
-        data: { path, notificationId: notification.id, type: notification.type },
-        ttlSeconds: 3 * 24 * 3600,
+        data: { path, notificationId: notification.id, type: notification.type, ...(backup && MEET_URL.test(joinUrl) ? { meetUrl: joinUrl } : {}) },
+        // Plan B is only worth anything while the coach is waiting.
+        ttlSeconds: backup ? 3600 : 3 * 24 * 3600,
         collapseId: `notice-${notification.id}`,
+        channelId: channelFor(notification.type, device.channels),
       });
     } catch (error) {
       if (error?.deviceGone) {

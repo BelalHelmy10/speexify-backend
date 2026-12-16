@@ -14,6 +14,8 @@ const registerBody = z.object({
   token: tokenSchema,
   platform: z.enum(["ios", "android"]),
   locale: z.enum(["en", "ar"]).default("en"),
+  // Android channels the app has made: 2 = sessions, learning and account.
+  channels: z.number().int().min(1).max(9).default(1),
 }).strict();
 const tokenBody = z.object({ token: tokenSchema }).strict();
 
@@ -37,12 +39,12 @@ router.post("/notifications/app/tokens", async (req, res) => {
   const parsed = registerBody.safeParse(req.body);
   if (!parsed.success) return res.status(400).json({ error: "Invalid app token" });
   try {
-    const { token, platform, locale } = parsed.data;
+    const { token, platform, locale, channels } = parsed.data;
     // A phone belongs to whoever signed in on it last.
     await prisma.appPushToken.upsert({
       where: { token },
-      create: { userId: req.user.id, token, platform, locale },
-      update: { userId: req.user.id, platform, locale },
+      create: { userId: req.user.id, token, platform, locale, channels },
+      update: { userId: req.user.id, platform, locale, channels },
     });
     return res.json({ registered: true });
   } catch (error) {

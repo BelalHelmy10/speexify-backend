@@ -306,6 +306,9 @@ model AppPushToken {
   token     String   @unique
   platform  String
   locale    String   @default("en")
+  // Which Android notification channels the app on this phone has made:
+  // 1 = only "reminders" (older app versions); 2 = also "learning" and "account".
+  channels  Int      @default(1)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

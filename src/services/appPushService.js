@@ -27,8 +27,9 @@ export class AppPushError extends Error {
 /**
  * Send one notification to one app token.
  * `data.path` is the app screen to open when the notification is tapped.
+ * `channelId` is the Android channel; send one the phone has made (see channelFor).
  */
-export async function sendAppPush(token, { title, body, data = {}, ttlSeconds = 3600, collapseId } = {}) {
+export async function sendAppPush(token, { title, body, data = {}, ttlSeconds = 3600, collapseId, channelId = "reminders" } = {}) {
   if (!isExpoPushToken(token)) throw new AppPushError("Invalid app push token", { statusCode: 400, deviceGone: true });
   const headers = { Accept: "application/json", "Content-Type": "application/json" };
   if (process.env.EXPO_ACCESS_TOKEN) headers.Authorization = `Bearer ${process.env.EXPO_ACCESS_TOKEN}`;
@@ -39,7 +40,7 @@ export async function sendAppPush(token, { title, body, data = {}, ttlSeconds = 
     data,
     sound: "default",
     priority: "high",
-    channelId: "reminders",
+    channelId,
     ttl: Math.max(0, Math.min(Math.floor(ttlSeconds), 2_419_200)),
     ...(collapseId ? { collapseId } : {}),
   };

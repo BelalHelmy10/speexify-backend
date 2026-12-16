@@ -1,3 +1,5 @@
+import { arSessions } from "./learnerNotificationCopy.js";
+
 const COPY = {
   en: {
     team: "The Speexify Team",
@@ -551,6 +553,38 @@ export function homeworkReviewedEmail({ name, teacherName, title, overall, assig
       <p>${escapeHtml(emailCopy(l, "homeworkReviewedIntro", teacherName, title))}</p>
       ${overall ? `<div style="background:#e7f3f1;border-left:4px solid #0f766e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#0f766e;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p dir="auto" style="font-style:italic;">“${escapeHtml(overall)}”</p></div>` : ""}
       ${emailButton(`${homeworkUrl(l)}/${encodeURIComponent(assignmentId)}`, emailCopy(l, "homeworkSeeComments"))}
+    `),
+  };
+}
+
+function formatAmount(amountCents, currency, locale) {
+  const amount = Number(amountCents || 0) / 100;
+  const code = String(currency || "EGP").toUpperCase();
+  try {
+    return new Intl.NumberFormat(locale === "ar" ? "ar-EG" : "en", { style: "currency", currency: code }).format(amount);
+  } catch {
+    return `${amount.toFixed(2)} ${code}`;
+  }
+}
+
+/** Payment confirmed, for the learner. The Arabic leaves the plan's
+ * (usually English) name out, so no Arabic line mixes scripts. */
+export function paymentReceiptEmail({ name, packageTitle, amountCents, currency, sessions, locale }) {
+  const l = normalizeEmailLocale(locale);
+  const ar = l === "ar";
+  const first = String(name || "").trim().split(/\s+/)[0] || "";
+  const amount = escapeHtml(formatAmount(amountCents, currency, l));
+  const n = Number.isInteger(Number(sessions)) && Number(sessions) > 0 ? Number(sessions) : null;
+  const title = ar ? "الدفع اتأكد" : "Payment confirmed";
+  const intro = ar
+    ? `وصلنا دفعك بقيمة <bdi>${amount}</bdi>، وباقتك اتفعّلت${n ? ` وفيها ${arSessions(n)}` : ""}.`
+    : `Your payment of <strong>${amount}</strong> was confirmed. <strong>${escapeHtml(packageTitle || "Your plan")}</strong> is now active${n ? ` with ${n === 1 ? "1 session" : `${n} sessions`}` : ""}.`;
+  return {
+    subject: `Speexify — ${title}`,
+    html: layout(l, title, `
+      <p>${ar ? "أهلًا" : "Hi"}${first ? ` <bdi>${escapeHtml(first)}</bdi>` : ""}${ar ? "،" : ","}</p>
+      <p>${intro}</p>
+      ${emailButton(`${siteUrl()}${ar ? "/ar" : ""}/dashboard`, ar ? "احجز أول جلسة" : "Book your first session")}
     `),
   };
 }
