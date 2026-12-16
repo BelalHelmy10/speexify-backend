@@ -6,7 +6,7 @@
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { sendAppPush } from "./appPushService.js";
-import { getNotificationPreferences, notificationLanguage } from "../lib/notificationPreferences.js";
+import { COMEBACK_TYPES, getNotificationPreferences, notificationLanguage } from "../lib/notificationPreferences.js";
 
 /** Which app screen each notice opens. Notices not listed here stay in-app only. */
 function appPathFor(type, data = {}) {
@@ -32,6 +32,9 @@ function appPathFor(type, data = {}) {
     // Straight into the lesson: the coach is already there.
     case "coach_waiting":
       return hasSession ? `/session/${sessionId}` : "/sessions";
+    // Signed up, free session not booked: the app's booking screen.
+    case "free_session_waiting":
+      return "/free-session-book";
     // The team books the free one again: Me has "Talk to us".
     case "trial_missed":
     // Tips and offers: Me has the plan, "Book" and "See plans".
@@ -61,7 +64,7 @@ function appPathFor(type, data = {}) {
  * "learning" and "account", 3 = also "tips". */
 export function channelFor(type, deviceChannels = 1) {
   if (Number(deviceChannels) < 2) return "reminders";
-  if (["trial_followup", "sessions_waiting", "ready_again"].includes(type)) return Number(deviceChannels) >= 3 ? "tips" : "reminders";
+  if (COMEBACK_TYPES.has(type)) return Number(deviceChannels) >= 3 ? "tips" : "reminders";
   if (["homework_assigned", "homework_reviewed", "homework_due", "feedback_received", "session_completed", "placement_report_published"].includes(type)) return "learning";
   if (["plan_ending", "plan_used_up", "plan_one_left", "payment_receipt"].includes(type)) return "account";
   return "reminders";
@@ -74,7 +77,7 @@ export function appSwitchFor(type) {
   if (type === "homework_assigned" || type === "homework_reviewed" || type === "homework_due") return "appHomeworkNotices";
   if (type === "feedback_received" || type === "session_completed") return "appFeedbackNotices";
   if (type === "coach_waiting") return "pushSessionReminders";
-  if (["trial_followup", "sessions_waiting", "ready_again"].includes(type)) return "tipsAndOffers";
+  if (COMEBACK_TYPES.has(type)) return "tipsAndOffers";
   return null;
 }
 

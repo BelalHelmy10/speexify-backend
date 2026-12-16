@@ -1,11 +1,12 @@
 // Timely notices for learners, checked by the periodic sweep (every few
 // minutes): book the next session after one ends, homework due tomorrow,
 // one session left in the plan, and the tips-and-offers notices for those
-// who said yes. Each goes once (its deliveryKey), never at night.
+// who said yes (free session not booked yet, and coming back). Each goes once (its deliveryKey), never at night.
 
 import { logger } from "../lib/logger.js";
 import { serializePackageCredits } from "./packageCredits.js";
 import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
+import { freeSessionOpen } from "./freeSessionOpen.js";
 
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
@@ -168,7 +169,7 @@ export async function nudgeOneSessionLeft({ db, now, notify }) {
   return sendNew(db, notify, notices);
 }
 
-const COMEBACK = ["trial_followup", "sessions_waiting", "ready_again"];
+const COMEBACK = ["free_session_waiting", "trial_followup", "sessions_waiting", "ready_again"];
 const ABSENT = ["canceled", "no_show", "excused"];
 
 /**
@@ -240,9 +241,48 @@ export async function nudgeComeBack({ db, now, notify }) {
   return sendNew(db, notify, notices);
 }
 
+/**
+ * Free session waiting (tips and offers, so only learners who said yes): they
+ * signed up but haven't booked their free session, and have no session or
+ * plan. First from an hour after sign-up, then once more 3 to 7 days after
+ * it; 12:00 to 20:59 where they are, and never within 3 days of another
+ * tips notice. Booking anything stops it.
+ */
+export async function nudgeFreeSessionWaiting({ db, now, notify }) {
+  const learners = await db.user.findMany({
+    where: {
+      ...learnerWhere,
+      createdAt: { gte: new Date(now.getTime() - 7 * DAY_MS), lte: new Date(now.getTime() - HOUR_MS) },
+      notificationPreferences: { path: ["tipsAndOffers"], equals: true },
+    },
+    select: { id: true, timezone: true, phone: true, createdAt: true },
+    take: 2000,
+  });
+  const awake = learners.filter((l) => awakeHours(now, l.timezone, 12, 21));
+  if (!awake.length) return 0;
+  const [open, recent, setup] = await Promise.all([
+    freeSessionOpen(db, awake),
+    db.notification.findMany({ where: { userId: { in: awake.map((l) => l.id) }, type: { in: COMEBACK }, createdAt: { gte: new Date(now.getTime() - 3 * DAY_MS) } }, select: { userId: true } }),
+    db.trialBookingSettings.findUnique({ where: { id: 1 }, select: { durationMin: true } }).catch(() => null),
+  ]);
+  const toldLately = new Set(recent.map((n) => n.userId));
+  const minutes = setup?.durationMin || 30;
+  const notices = [];
+  for (const learner of awake) {
+    if (!open.has(learner.id) || toldLately.has(learner.id)) continue;
+    const again = now - new Date(learner.createdAt) >= 3 * DAY_MS;
+    notices.push({
+      userId: learner.id, type: "free_session_waiting",
+      ...learnerNotificationCopy("free_session_waiting", { minutes, again }),
+      data: {}, deliveryKey: `free-session-waiting:${learner.id}:${again ? 2 : 1}`,
+    });
+  }
+  return sendNew(db, notify, notices);
+}
+
 export async function runLearnerNudges({ db, now, notify }) {
   let sent = 0;
-  for (const [name, run] of [["bookNext", nudgeBookNext], ["homeworkDue", nudgeHomeworkDue], ["oneSessionLeft", nudgeOneSessionLeft], ["comeBack", nudgeComeBack]]) {
+  for (const [name, run] of [["bookNext", nudgeBookNext], ["homeworkDue", nudgeHomeworkDue], ["oneSessionLeft", nudgeOneSessionLeft], ["freeSessionWaiting", nudgeFreeSessionWaiting], ["comeBack", nudgeComeBack]]) {
     try {
       sent += await run({ db, now, notify });
     } catch (error) {

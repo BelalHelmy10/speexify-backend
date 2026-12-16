@@ -7,6 +7,7 @@ import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
 import { trialsToLink } from "../services/placementReportAccess.js";
+import { freeSessionOpen } from "../services/freeSessionOpen.js";
 import { adminTrialBookingEmail, formatTrialPhone } from "../services/emailTemplates.js";
 import { sendBookingNotifications, sendCancellationNotifications, sendSessionUpdatedNotifications, sendTeacherAssignmentNotifications } from "../services/notificationsService.js";
 import { settings, mutateTrial, reserveTrial, changeTrial, changeOwnTrial, learnerTrial, findManaged, publicBooking, generateSlots, fail, updateAdminBooking, learnerMatches, editTrialSlot, UNCHANGED, EFFECTS, lookupInvite, reserveInvite, createInvite, setInviteActive, adminInvite, publicTimes, addSlots, copyDays, bulkSlots, withoutBusyTrainers, trainerSessions, trainerBusy } from "../services/trialBookings.js";
@@ -122,8 +123,16 @@ router.post("/trial-bookings/change", writeLimiter, async (req, res) => {
   res.json(booking);
 });
 // The signed-in learner's own free session (dashboard and booking page).
+// `canBook`: none booked yet, no session and no plan, so the app offers it;
+// `phone`: the account's number, to fill in when they book.
 router.get("/trial-bookings/mine", requireAuth, async (req, res) => {
-  res.json({ booking: req.user.role === "learner" ? await learnerTrial(req.user.id) : null });
+  if (req.user.role !== "learner") return res.json({ booking: null, canBook: false, phone: null });
+  const [booking, me] = await Promise.all([
+    learnerTrial(req.user.id),
+    prisma.user.findUnique({ where: { id: req.user.id }, select: { id: true, phone: true } }),
+  ]);
+  const canBook = !booking && Boolean(me) && (await freeSessionOpen(prisma, [me])).has(me.id);
+  res.json({ booking, canBook, phone: me?.phone || null });
 });
 router.post("/trial-bookings/mine/change", requireAuth, writeLimiter, async (req, res) => {
   const input = parse(z.discriminatedUnion("action", [z.object({ bookingId: z.string().uuid(), action: z.literal("cancel") }).strict(), z.object({ bookingId: z.string().uuid(), action: z.literal("reschedule"), slotId: id }).strict()]), req.body);

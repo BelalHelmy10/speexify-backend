@@ -131,3 +131,67 @@ test("tips and offers wait for midday to evening", async () => {
   const evening = new Date("2026-12-16T19:30:00Z"); // 21:30 in Cairo
   assert.equal(await nudgeComeBack({ db: comeBackDb({ sessions: [past(33, 61)] }), now: evening, notify }), 0);
 });
+
+// ---- Free session waiting (tips and offers) ----
+import { nudgeFreeSessionWaiting } from "../../src/services/learnerNudges.js";
+import { freeSessionOpen } from "../../src/services/freeSessionOpen.js";
+
+function freeDb({ learners = [{ id: 10, timezone: "Africa/Cairo", phone: "+201001234567", createdAt: new Date(now.getTime() - 2 * 3600_000) }], trials = [], sessions = [], plans = [], recent = [], sent = [], minutes = 30 } = {}) {
+  const calls = {};
+  return {
+    calls,
+    user: { findMany: async (args) => { calls.user = args; return learners; } },
+    trialBooking: { findMany: async (args) => { calls.trials = args; return trials; } },
+    session: { findMany: async () => sessions },
+    userPackage: { findMany: async () => plans },
+    notification: { findMany: async ({ where }) => (where.type ? recent : sent.map((deliveryKey) => ({ deliveryKey }))) },
+    trialBookingSettings: { findUnique: async () => ({ durationMin: minutes }) },
+  };
+}
+
+test("free session waiting: only learners who said yes, an hour to a week after sign-up", async () => {
+  const { notices, notify } = recorder();
+  const db = freeDb();
+  assert.equal(await nudgeFreeSessionWaiting({ db, now, notify }), 1);
+  assert.deepEqual(db.calls.user.where.notificationPreferences, { path: ["tipsAndOffers"], equals: true });
+  assert.equal(+db.calls.user.where.createdAt.lte, now.getTime() - 3600_000);
+  assert.equal(+db.calls.user.where.createdAt.gte, now.getTime() - 7 * DAY);
+  assert.equal(notices[0].type, "free_session_waiting");
+  assert.equal(notices[0].deliveryKey, "free-session-waiting:10:1");
+  assert.equal(notices[0].title, "جلستك المجانية مستنياك | Your free session is waiting");
+  assert.match(notices[0].body, /^٣٠ دقيقة مع مدرّب/);
+  assert.match(notices[0].body, /\n30 minutes with a coach/);
+});
+
+test("free session waiting: once more 3 days after sign-up, with the real session length", async () => {
+  const { notices, notify } = recorder();
+  const learners = [{ id: 10, timezone: "Africa/Cairo", phone: null, createdAt: new Date(now.getTime() - 4 * DAY) }];
+  assert.equal(await nudgeFreeSessionWaiting({ db: freeDb({ learners, minutes: 45 }), now, notify }), 1);
+  assert.equal(notices[0].deliveryKey, "free-session-waiting:10:2");
+  assert.equal(notices[0].title, "جلستك المجانية لسه مستنياك | Your free session is still waiting");
+  assert.match(notices[0].body, /٤٥ دقيقة/);
+  assert.match(notices[0].body, /In 45 minutes/);
+});
+
+test("free session waiting stops once they book anything, and keeps tips 3 days apart", async () => {
+  const { notify } = recorder();
+  for (const db of [
+    freeDb({ trials: [{ learnerId: 10, phone: "+201000000000" }] }),
+    freeDb({ trials: [{ learnerId: null, phone: "+201001234567" }] }),
+    freeDb({ sessions: [{ userId: null, participants: [{ userId: 10 }] }] }),
+    freeDb({ sessions: [{ userId: 10, participants: [] }] }),
+    freeDb({ plans: [{ userId: 10 }] }),
+    freeDb({ recent: [{ userId: 10 }] }),
+    freeDb({ sent: ["free-session-waiting:10:1"] }),
+  ]) assert.equal(await nudgeFreeSessionWaiting({ db, now, notify }), 0);
+  // 21:30 in Cairo: waits for the next afternoon.
+  assert.equal(await nudgeFreeSessionWaiting({ db: freeDb(), now: new Date("2026-12-16T19:30:00Z"), notify }), 0);
+});
+
+test("free session open: matched by account or by the phone number they gave", async () => {
+  const db = freeDb({ trials: [{ learnerId: null, phone: "+201002223333" }] });
+  const open = await freeSessionOpen(db, [{ id: 1, phone: "+201002223333" }, { id: 2, phone: null }, { id: 3, phone: "+201009998888" }]);
+  assert.deepEqual([...open].sort(), [2, 3]);
+  assert.deepEqual(db.calls.trials.where.OR[1], { phone: { in: ["+201002223333", "+201009998888"] } });
+  assert.equal((await freeSessionOpen(db, [])).size, 0);
+});

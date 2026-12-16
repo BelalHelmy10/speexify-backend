@@ -61,7 +61,7 @@ export function arSessions(n) {
 
 const enSessions = (n) => (n === 1 ? "1 session" : `${n} sessions`);
 
-function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueAt, scored, remaining, sessions, band, free = true } = {}) {
+function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueAt, scored, remaining, sessions, band, free = true, minutes = 30, again = false } = {}) {
   const when = noticeTime(startAt, timeZone);
   const due = dueAt ? noticeTime(dueAt, timeZone) : null;
   const arOn = when ? ` ${when.ar.day}` : "";
@@ -118,6 +118,19 @@ function texts(type, { startAt, timeZone, refunded, scope, assigned = true, dueA
         en: ["One session left in your plan", "Renew to keep going with your coach without a break."],
       };
     // Tips and offers (only for learners who said yes).
+    // Signed up, free session not booked yet: soon after, then once more.
+    case "free_session_waiting": {
+      const mins = Number(minutes) > 0 ? Math.round(Number(minutes)) : 30;
+      return again
+        ? {
+          ar: ["جلستك المجانية لسه مستنياك", `اختار ميعاد يناسبك، وفي ${arDigits(mins)} دقيقة نعرف مستواك ونرسم خطتك.`],
+          en: ["Your free session is still waiting", `Pick a time that suits you. In ${mins} minutes we'll find your level and plan your next step.`],
+        }
+        : {
+          ar: ["جلستك المجانية مستنياك", `${arDigits(mins)} دقيقة مع مدرّب، نعرف مستواك ونرسم خطتك. اختار الميعاد اللي يناسبك.`],
+          en: ["Your free session is waiting", `${mins} minutes with a coach to find your level and plan your next step. Pick a time that suits you.`],
+        };
+    }
     case "trial_followup":
       return {
         ar: ["كمّل اللي بدأته في جلستك المجانية", "مدرّبك عرف مستواك. اختار باقة تناسب وقتك، من شهر واحد."],

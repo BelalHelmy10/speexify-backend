@@ -321,6 +321,31 @@ test("step 4 notices open the right app screen on the right channel", async () =
   assert.equal(channelFor("plan_one_left", 1), "reminders");
 });
 
+test("free session waiting opens the app's booking screen on the tips channel", async () => {
+  const { appSwitchFor, channelFor, pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
+  const sent = [];
+  const originals = [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post];
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, channels: 3 }];
+  prisma.user.findUnique = async () => ({ notificationPreferences: { tipsAndOffers: true } });
+  appPushTransport.post = async (_url, body) => { sent.push(body); return { data: { data: { status: "ok", id: "t" } } }; };
+  try {
+    await pushNoticeToApp({ id: 1, userId: 5, type: "free_session_waiting", title: "جلستك المجانية مستنياك | Your free session is waiting", body: "ع\nE", data: {} });
+  } finally {
+    [prisma.appPushToken.findMany, prisma.user.findUnique, appPushTransport.post] = originals;
+  }
+  assert.deepEqual([sent[0].data.path, sent[0].channelId, sent[0].title], ["/free-session-book", "tips", "جلستك المجانية مستنياك"]);
+  assert.equal(appSwitchFor("free_session_waiting"), "tipsAndOffers");
+  assert.equal(channelFor("free_session_waiting", 2), "reminders");
+  const { shouldDeliverInAppNotification } = await import("../../src/lib/notificationPreferences.js");
+  const original = prisma.user.findUnique;
+  prisma.user.findUnique = async () => ({ notificationPreferences: {} });
+  try {
+    assert.equal(await shouldDeliverInAppNotification(5, "free_session_waiting"), false, "off until the learner says yes");
+  } finally {
+    prisma.user.findUnique = original;
+  }
+});
+
 test("coach waiting opens the lesson, follows the session-reminder switch and expires in 15 minutes", async () => {
   const { appSwitchFor, pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
   const sent = [];
