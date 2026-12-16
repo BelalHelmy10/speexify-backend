@@ -11,6 +11,7 @@ import { enqueueEmail } from "./emailService.js";
 import { backupMeetingEmail } from "./emailTemplates.js";
 import { pushConfiguration } from "./pushNotificationService.js";
 import { pickLanguage } from "./appPushNotices.js";
+import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
 import { notificationLanguage } from "../lib/notificationPreferences.js";
 import { toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
 
@@ -87,14 +88,9 @@ export function backupMeetingMessage({ url, teacherName }) {
 }
 
 /** In-app and device notice: Arabic first, then English, as for reminders. */
-export function backupMeetingNotice({ url, teacherName, sessionId }) {
-  const teacher = String(teacherName || "").trim();
+export function backupMeetingNotice({ url, sessionId }) {
   return {
-    title: "درسك انتقل إلى Google Meet | Your lesson moved to Google Meet",
-    body: [
-      teacher ? `${teacher} في انتظارك على Google Meet الآن. اضغط للدخول.` : "مدرّبك في انتظارك على Google Meet الآن. اضغط للدخول.",
-      teacher ? `${teacher} is waiting for you on Google Meet now. Tap to join.` : "Your teacher is waiting for you on Google Meet now. Tap to join.",
-    ].join("\n"),
+    ...learnerNotificationCopy("backup_meeting"),
     data: { sessionId, joinUrl: url, backupMeeting: true, learnerBilingual: true },
   };
 }

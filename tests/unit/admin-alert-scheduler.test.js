@@ -201,7 +201,8 @@ test("learners hear once when their plan ends this week or is used up", async ()
   const byUser = Object.fromEntries(told.map((n) => [n.userId, n]));
   assert.equal(byUser[20].type, "plan_ending");
   assert.equal(byUser[20].deliveryKey, "plan-ending:1:2026-10-15T00:00:00.000Z");
-  assert.match(byUser[20].title, /^باقتك تنتهي قريبًا \| Your plan ends soon$/);
+  assert.equal(byUser[20].title, "باقتك بتخلص خلال أسبوع | Your plan ends within a week");
+  assert.equal(byUser[20].body, "لسه فيها ٣ جلسات. احجزهم قبل ما الباقة تخلص.\nYou still have 3 sessions. Book them before it ends.");
   assert.equal(byUser[21].type, "plan_used_up");
   assert.equal(byUser[22].deliveryKey, "plan-used-up:3");
   assert.doesNotMatch(byUser[22].body.split("\n")[0], /[A-Za-z]/);

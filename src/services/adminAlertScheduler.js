@@ -261,7 +261,7 @@ async function remindLearnersOfPlans({ db, now, notify }) {
     await notify({
       userId: item.userId,
       type,
-      ...learnerNotificationCopy(type, { title: item.title }),
+      ...learnerNotificationCopy(type, { remaining: serializePackageCredits(item).remaining }),
       data: { userPackageId: item.id },
       deliveryKey: depleted
         ? `plan-used-up:${item.id}`

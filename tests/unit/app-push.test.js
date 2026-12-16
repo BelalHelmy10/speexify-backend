@@ -26,12 +26,15 @@ test("app reminders follow the device notification switch and reminder times", (
 
 test("app reminders are written in the app's language and open the session", () => {
   const session = { id: 42, title: "When things go wrong abroad", startAt: new Date("2026-12-12T17:30:00Z") };
-  const en = buildAppReminder(session, { timezone: "Africa/Cairo" }, "1h", "en");
-  const ar = buildAppReminder(session, { timezone: "Africa/Cairo" }, "1h", "ar");
-  assert.equal(en.title, "Session starting in one hour");
-  assert.equal(ar.title, "جلستك تبدأ بعد ساعة");
-  assert.ok(en.body.startsWith("When things go wrong abroad · "));
-  assert.deepEqual(en.data, { sessionId: 42, path: "/session/42" });
+  const learner = { role: "learner", timezone: "Africa/Cairo" };
+  const en = buildAppReminder(session, learner, "1h", "en");
+  const ar = buildAppReminder(session, learner, "1h", "ar");
+  assert.deepEqual(en, { title: "Your session is in 1 hour", body: "At 7:30 PM. Check your connection and headphones.", data: { sessionId: 42, path: "/session/42" } });
+  assert.deepEqual(ar, { title: "جلستك كمان ساعة", body: "الساعة ٧:٣٠ م. اتأكد إن الاتصال والسماعة جاهزين.", data: { sessionId: 42, path: "/session/42" } });
+  // Coaches keep the session title and time.
+  const coach = buildAppReminder(session, { role: "teacher", timezone: "Africa/Cairo" }, "1h", "en");
+  assert.equal(coach.title, "Session starting in one hour");
+  assert.ok(coach.body.startsWith("When things go wrong abroad · "));
 });
 
 test("sendAppPush posts one message to Expo and reports a removed app", async () => {
@@ -88,11 +91,12 @@ async function withAppDelivery(row, work) {
 
 test("a due app reminder is sent once, in its own language, without the bilingual rewrite", async () => {
   await withAppDelivery(appRow(), async ({ row, sent, replace }) => {
-    replace(prisma.user, "findUnique", async () => ({ id: 1, role: "learner", notificationPreferences: { notificationLanguage: "en" } }));
+    replace(prisma.user, "findUnique", async () => ({ id: 1, role: "learner", timezone: "Africa/Cairo", notificationPreferences: { notificationLanguage: "en" } }));
     await processNotificationDeliveryBatch();
     assert.equal(row.status, "SENT");
     assert.equal(sent.length, 1);
-    assert.equal(sent[0].title, "Session starting in one hour");
+    assert.equal(sent[0].title, "Your session is in 1 hour");
+    assert.match(sent[0].body, /^At \d{1,2}:\d{2} [AP]M\. Check your connection and headphones\.$/);
     assert.equal(sent[0].data.path, "/session/10");
     assert.equal(row.providerMessageId, "ticket-9");
   });
@@ -104,7 +108,8 @@ test("a queued app reminder goes out in the learner's notification language as i
     await processNotificationDeliveryBatch();
     assert.equal(row.status, "SENT");
     assert.equal(sent.length, 1);
-    assert.equal(sent[0].title, "جلستك تبدأ بعد ساعة");
+    assert.equal(sent[0].title, "جلستك كمان ساعة");
+    assert.doesNotMatch(sent[0].body, /[A-Za-z]/, "nothing in Latin letters inside the Arabic");
     assert.equal(sent[0].data.path, "/session/10");
     assert.equal(row.payload.appPushTokenId, 5, "the phone it goes to is kept");
   });
@@ -136,7 +141,7 @@ test("booking reminders queue one app reminder per phone, in the learner's notif
   assert.equal(app.length, 2);
   assert.deepEqual(app.map((row) => row.payload.appPushTokenId).sort(), [5, 6]);
   // Arabic on both phones, even the one set to English: the learner never picked English.
-  assert.deepEqual(app.map((row) => row.payload.title), ["جلستك تبدأ بعد ساعة", "جلستك تبدأ بعد ساعة"]);
+  assert.deepEqual(app.map((row) => row.payload.title), ["جلستك كمان ساعة", "جلستك كمان ساعة"]);
   assert.equal(new Set(app.map((row) => row.deliveryKey)).size, 2);
 
   // Once they pick English, every phone gets English.
@@ -145,7 +150,7 @@ test("booking reminders queue one app reminder per phone, in the learner's notif
   const learner = (await db.user.findMany())[0];
   db.user.findMany = async () => [{ ...learner, notificationPreferences: { reminderTimes: ["1h"], notificationLanguage: "en" } }];
   await scheduleSessionReminders({ db, now, pushEnabled: false, whatsappEnabled: false });
-  assert.deepEqual(rows.filter((row) => row.channel === "APP_PUSH").map((row) => row.payload.title), ["Session starting in one hour", "Session starting in one hour"]);
+  assert.deepEqual(rows.filter((row) => row.channel === "APP_PUSH").map((row) => row.payload.title), ["Your session is in 1 hour", "Your session is in 1 hour"]);
 });
 
 test("learner notices reach the app in the learner's notification language and open the right screen", async () => {
@@ -155,9 +160,9 @@ test("learner notices reach the app in the learner's notification language and o
   const ar = pickLanguage(copy, "ar");
   const en = pickLanguage(copy, "en");
   assert.equal(en.title, "New homework");
-  assert.match(en.body, /Sara assigned you "My Story So Far"/);
-  assert.equal(ar.title, "لديك واجب جديد");
-  assert.doesNotMatch(ar.body, /Open the homework/);
+  assert.equal(en.body, "Your coach sent you homework. Finish it before your next session.");
+  assert.equal(ar.title, "عندك واجب جديد");
+  assert.equal(ar.body, "مدرّبك بعتلك واجب. خلّصه قبل جلستك الجاية.");
 
   const sent = [];
   const originalFind = prisma.appPushToken.findMany;
@@ -183,7 +188,7 @@ test("learner notices reach the app in the learner's notification language and o
     appPushTransport.post = originalPost;
   }
   assert.equal(sent.length, 3, "notices without an app screen stay in-app only");
-  assert.equal(sent[0].title, "لديك واجب جديد");
+  assert.equal(sent[0].title, "عندك واجب جديد");
   assert.equal(sent[0].data.path, "/homework/hw_1");
   assert.equal(sent[1].data.path, "/recap/3");
   assert.equal(sent[1].title, "x");

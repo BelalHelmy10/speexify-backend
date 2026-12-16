@@ -136,3 +136,33 @@ test("Arabic-speaking teachers still receive only their selected language", asyn
     assert.doesNotMatch(email.bodyHtml, /lang="en"/);
   }
 });
+
+test("every learner notice and reminder follows the Arabic house rules", async () => {
+  const { learnerNotificationCopy, learnerReminderCopy } = await import("../../src/services/learnerNotificationCopy.js");
+  const at = { startAt: new Date("2026-12-22T17:00:00Z"), timeZone: "Africa/Cairo" };
+  const notices = [
+    ["booking_confirmed", at], ["training_booked", at], ["session_updated", at],
+    ["teacher_updated", at], ["teacher_updated", { ...at, assigned: false }],
+    ["session_canceled", { ...at, refunded: true }], ["session_canceled", { ...at, scope: "participant" }],
+    ["session_completed"], ["feedback_received"],
+    ["homework_assigned", { dueAt: at.startAt, timeZone: at.timeZone }], ["homework_assigned"],
+    ["homework_reviewed", { scored: true }], ["homework_reviewed"],
+    ...[1, 2, 3, 11, 1.5].map((remaining) => ["plan_ending", { remaining }]), ["plan_used_up"],
+    ["payment_receipt", { sessions: 8 }], ["payment_receipt"],
+    ["placement_report_published", { band: "B1" }], ["backup_meeting"],
+  ].map(([type, params]) => [type, learnerNotificationCopy(type, params)]);
+  const reminders = ["24h", "6h", "1h", "30m", "15m", "start"].map((kind) => [kind, learnerReminderCopy(kind, at)]);
+  for (const [name, { title, body }] of [...notices, ...reminders]) {
+    const [arTitle, enTitle, ...moreTitles] = title.split(" | ");
+    const [arBody, enBody, ...moreBodies] = body.split("\n");
+    assert.deepEqual([moreTitles, moreBodies], [[], []], `${name}: one Arabic and one English half`);
+    for (const line of [arTitle, arBody]) {
+      assert.doesNotMatch(line, /[A-Za-z]/, `${name}: no Latin letters in "${line}"`);
+      assert.doesNotMatch(line, /حصة|حصص|درس|فصل|سيشن/, `${name}: «جلسة», never «${line}»`);
+      assert.doesNotMatch(line, /[0-9]/, `${name}: Arabic digits in "${line}"`);
+    }
+    for (const line of [enTitle, enBody]) assert.doesNotMatch(line, /[؀-ۿ]/, `${name}: no Arabic in "${line}"`);
+  }
+  // Session titles, coach names and plan names never appear: the senders don't pass them in.
+  assert.match(learnerNotificationCopy("placement_report_published", { band: "B1" }).body, /\nYour level is B1\./);
+});

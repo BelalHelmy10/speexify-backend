@@ -243,7 +243,7 @@ export async function sendBookingNotifications({
     for (const person of people) {
       if (person.id === organizer?.id) continue;
       const sessionKind = person.role === "learner" ? "training session" : "unpaid training session";
-      await createNotification({ userId: person.id, type: "new_booking", title: "Training scheduled", body: `Your ${sessionKind} "${sessionTitle}" with ${organizerName} has been scheduled.`, ...(person.role === "learner" ? learnerNotificationCopy("training_booked", { sessionTitle }) : {}), data: { sessionId: session.id, startAt: session.startAt, endAt: session.endAt, joinUrl: session.joinUrl, sessionType: session.type } });
+      await createNotification({ userId: person.id, type: "new_booking", title: "Training scheduled", body: `Your ${sessionKind} "${sessionTitle}" with ${organizerName} has been scheduled.`, ...(person.role === "learner" ? learnerNotificationCopy("training_booked", { startAt: session.startAt, timeZone: person.timezone }) : {}), data: { sessionId: session.id, startAt: session.startAt, endAt: session.endAt, joinUrl: session.joinUrl, sessionType: session.type } });
       await sendTrainingEmail(person, session, "Training scheduled", `Your ${sessionKind} with ${organizerName} is scheduled:`);
     }
     if (organizer) {
@@ -288,7 +288,7 @@ export async function sendBookingNotifications({
       createNotification({
         userId: uid,
         type: "booking_confirmed",
-        ...learnerNotificationCopy("booking_confirmed", { sessionTitle }),
+        ...learnerNotificationCopy("booking_confirmed", { startAt: session.startAt, timeZone: learners.find((l) => l.id === uid)?.timezone }),
         data: {
           sessionId: session.id,
           startAt: session.startAt,
@@ -428,7 +428,7 @@ export async function sendSessionUpdatedNotifications({
     for (const person of people) {
       if (person.id === session.trainingAdminId) continue;
       const sessionKind = person.role === "learner" ? "training session" : "unpaid training session";
-      await createNotification({ userId: person.id, type: "session_updated", title: "Training time updated", body: `Your ${sessionKind} "${sessionTitle}" has a new time.`, ...(person.role === "learner" ? learnerNotificationCopy("session_updated", { sessionTitle }) : {}), data: { sessionId: session.id, previousStartAt, startAt: session.startAt, endAt: session.endAt, sessionType: session.type } });
+      await createNotification({ userId: person.id, type: "session_updated", title: "Training time updated", body: `Your ${sessionKind} "${sessionTitle}" has a new time.`, ...(person.role === "learner" ? learnerNotificationCopy("session_updated", { startAt: session.startAt, timeZone: person.timezone }) : {}), data: { sessionId: session.id, previousStartAt, startAt: session.startAt, endAt: session.endAt, sessionType: session.type } });
       await sendTrainingEmail(person, session, "Training time updated", `Your ${sessionKind} has a new time:`, "session_updated", previousStartAt);
     }
     if (session.trainingAdminId) {
@@ -456,7 +456,7 @@ export async function sendSessionUpdatedNotifications({
     type: "session_updated",
     title: "Session time updated",
     body: `The session "${sessionTitle}" is now scheduled for a new time.`,
-    ...(learnerIds.includes(userId) && userId !== teacherId ? learnerNotificationCopy("session_updated", { sessionTitle }) : {}),
+    ...(learnerIds.includes(userId) && userId !== teacherId ? learnerNotificationCopy("session_updated", { startAt: session.startAt, timeZone: learners.find((l) => l.id === userId)?.timezone }) : {}),
     data: {
       sessionId: session.id,
       previousStartAt,
@@ -601,7 +601,7 @@ export async function sendTeacherAssignmentNotifications({
       type: "session_updated",
       ...(learner.role && learner.role !== "learner"
         ? { title: "Session teacher updated", body: `“${sessionTitle}” is now assigned to ${assignmentLabel}.` }
-        : learnerNotificationCopy("teacher_updated", { sessionTitle })),
+        : learnerNotificationCopy("teacher_updated", { startAt: session.startAt, timeZone: learner.timezone, assigned: Boolean(teacherId) })),
       data: {
         sessionId: session.id,
         startAt: session.startAt,
@@ -696,7 +696,7 @@ export async function sendCancellationNotifications({
     for (const person of people) {
       if (person.id === session.trainingAdminId) continue;
       const sessionKind = person.role === "learner" ? "training session" : "unpaid training session";
-      await createNotification({ userId: person.id, type: "session_canceled", title: "Training canceled", body: `Your ${sessionKind} "${sessionTitle}" was canceled.`, ...(person.role === "learner" ? learnerNotificationCopy("session_canceled", { sessionTitle }) : {}), data: { sessionId: session.id, startAt: session.startAt, sessionType: session.type } });
+      await createNotification({ userId: person.id, type: "session_canceled", title: "Training canceled", body: `Your ${sessionKind} "${sessionTitle}" was canceled.`, ...(person.role === "learner" ? learnerNotificationCopy("session_canceled", { startAt: session.startAt, timeZone: person.timezone }) : {}), data: { sessionId: session.id, startAt: session.startAt, sessionType: session.type } });
       if (canceledBy !== person.id) await sendTrainingEmail(person, session, "Training canceled", `Your ${sessionKind} was canceled:`, "session_canceled");
     }
     if (session.trainingAdminId) {
@@ -741,7 +741,7 @@ export async function sendCancellationNotifications({
     type: "session_canceled",
     title: notifTitle,
     body: notifBody,
-    ...(learnerIds.includes(userId) && userId !== teacherId ? learnerNotificationCopy("session_canceled", { sessionTitle, refunded, scope }) : {}),
+    ...(learnerIds.includes(userId) && userId !== teacherId ? learnerNotificationCopy("session_canceled", { startAt: session.startAt, timeZone: learners.find((l) => l.id === userId)?.timezone, refunded, scope }) : {}),
     data: {
       scope,
       sessionId: session.id,
@@ -862,7 +862,7 @@ export async function sendCompletionNotifications({
         type: "session_completed",
         ...(session.type === "TRAINING" && trainingPeople.find((person) => person.id === uid)?.role !== "learner"
           ? { title: "Session completed", body: `Your session "${sessionTitle}" has been completed. Check for teacher feedback!` }
-          : learnerNotificationCopy("session_completed", { sessionTitle })),
+          : learnerNotificationCopy("session_completed")),
         data: {
           sessionId: session.id,
           startAt: session.startAt,
@@ -922,7 +922,7 @@ export async function sendFeedbackNotifications({
         type: "feedback_received",
         ...(session.type === "TRAINING" && learners.find((person) => person.id === learnerId)?.role !== "learner"
           ? { title: "New feedback from your teacher", body: `${teacherName} left feedback for "${sessionTitle}".` }
-          : learnerNotificationCopy("feedback_received", { sessionTitle, teacherName })),
+          : learnerNotificationCopy("feedback_received")),
         data: {
           sessionId: session.id,
           teacherId,
@@ -1021,8 +1021,7 @@ export async function sendPlacementReportNotification({ report, learner }) {
   await deliverNotice({
     recipient: learner,
     type: "placement_report_published",
-    title: "Your placement report is ready",
-    body: `Your Speexify level is ${report.band}. Open your report to see your skills and learning path.`,
+    ...learnerNotificationCopy("placement_report_published", { band: report.band }),
     data: { placementReportId: report.id },
     eventType: "placement_report_published",
     emails: ["en", "ar"].map((locale) => ({
@@ -1050,7 +1049,7 @@ export async function sendHomeworkAssignedNotifications({ assignments, teacherId
       await deliverHomeworkNotice({
         recipient: learner,
         type: "homework_assigned",
-        ...learnerNotificationCopy("homework_assigned", { teacherName, title: assignment.title }),
+        ...learnerNotificationCopy("homework_assigned", { dueAt: assignment.dueAt, timeZone: learner.timezone }),
         data: { homeworkId: assignment.id, sessionId: assignment.sessionId },
         eventType: "homework_assigned",
         email: { ...bilingualLearnerEmail((locale) => homeworkAssignedEmail({
@@ -1113,7 +1112,7 @@ export async function sendHomeworkReviewedNotification({ assignment, overall }) 
   await deliverHomeworkNotice({
     recipient: learner,
     type: "homework_reviewed",
-    ...learnerNotificationCopy("homework_reviewed", { teacherName, title: assignment.title }),
+    ...learnerNotificationCopy("homework_reviewed", { scored: overall !== null && overall !== undefined && overall !== "" }),
     data: { homeworkId: assignment.id, sessionId: assignment.sessionId },
     eventType: "homework_reviewed",
     email: { ...bilingualLearnerEmail((locale) => homeworkReviewedEmail({

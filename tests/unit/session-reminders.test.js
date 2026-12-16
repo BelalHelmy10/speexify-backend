@@ -115,7 +115,13 @@ test("every learner reminder is Arabic first and English second across all chann
       assert.equal(content.locale, "ar");
       assert.equal(content.path, "/ar/dashboard/sessions/10");
       assert.equal(content.data.learnerBilingual, true);
-      assert.match(content.body, /Africa\/Cairo, UTC\+02:00/);
+      // Arabic on the first line, English on the second; no time zone or session title.
+      const [arLine, enLine, extra] = content.body.split("\n");
+      assert.equal(extra, undefined);
+      assert.doesNotMatch(arLine, /[A-Za-z]/);
+      assert.doesNotMatch(enLine, /[\u0600-\u06ff]/);
+      assert.doesNotMatch(content.body, /Conversation practice|Africa\/Cairo/);
+      assert.equal(content.data.copy, 2);
     }
   }
 });
@@ -144,7 +150,7 @@ test("a learner's browser reminders are in one language: Arabic unless they pick
   const now = new Date("2026-12-05T16:00:00Z");
   await scheduleSessionReminders({ db, now, pushEnabled: true, whatsappEnabled: false, kinds: ["1h"] });
   const learnerPush = rows.find((r) => r.userId === 1 && r.channel === "PUSH");
-  assert.equal(learnerPush.payload.title, "جلستك تبدأ بعد ساعة");
+  assert.equal(learnerPush.payload.title, "جلستك كمان ساعة");
   assert.doesNotMatch(learnerPush.payload.title, /\|/);
   assert.equal(learnerPush.payload.locale, "ar");
   assert.equal(learnerPush.payload.url, "/ar/dashboard/sessions/10");
@@ -153,22 +159,23 @@ test("a learner's browser reminders are in one language: Arabic unless they pick
   assert.match(rows.find((r) => r.userId === 1 && r.channel === "IN_APP").payload.title, / \| /);
   // A coach's browser reminder stays in their account language.
   assert.equal(rows.find((r) => r.userId === 2 && r.channel === "PUSH").payload.title, "Session starting in one hour");
+  assert.equal(learnerPush.payload.body, "الساعة ٨:٠٠ م. اتأكد إن الاتصال والسماعة جاهزين.");
 
   rows.length = 0;
   learnerPreferences = { notificationLanguage: "en" };
   await scheduleSessionReminders({ db, now, pushEnabled: true, whatsappEnabled: false, kinds: ["1h"] });
   const english = rows.find((r) => r.userId === 1 && r.channel === "PUSH");
-  assert.equal(english.payload.title, "Session starting in one hour");
+  assert.equal(english.payload.title, "Your session is in 1 hour");
   assert.equal(english.payload.url, "/dashboard/sessions/10");
 });
 
 test("a queued browser reminder follows a language change made after it was queued", async () => {
   const delivery = { userId: 1, sessionId: 10, sessionStartAt: start, channel: "PUSH", eventType: "reminder_1h", recipient: "1", attempts: 0, expiresAt: new Date("2026-12-05T17:02:00Z"),
-    payload: { title: "Session starting in one hour", body: "old", locale: "en", url: "/dashboard/sessions/10", userId: 1, expiresAt: "2026-12-05T17:02:00.000Z" } };
+    payload: { title: "Your session is in 1 hour", body: "old", locale: "en", url: "/dashboard/sessions/10", userId: 1, expiresAt: "2026-12-05T17:02:00.000Z" } };
   const db = { session: { findUnique: async () => session() }, user: { findUnique: async () => person(1) } };
   const result = await checkReminderDelivery(delivery, { db, now: new Date("2026-12-05T17:00:01Z") });
   assert.equal(result.allowed, true);
-  assert.equal(result.refresh.payload.title, "جلستك تبدأ بعد ساعة");
+  assert.equal(result.refresh.payload.title, "جلستك كمان ساعة");
   assert.equal(result.refresh.payload.url, "/ar/dashboard/sessions/10");
   assert.equal(result.refresh.payload.userId, 1);
   // Nothing to change once it already matches; and never after a first attempt.

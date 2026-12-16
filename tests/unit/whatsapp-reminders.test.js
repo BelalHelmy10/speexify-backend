@@ -71,7 +71,7 @@ test("only learners with a phone get a WhatsApp reminder, and only when it is co
 });
 
 test("a queued WhatsApp reminder is canceled if the phone changed or WhatsApp was switched off", async () => {
-  const delivery = { channel: "WHATSAPP", eventType: "reminder_1h", userId: 1, sessionId: 10, sessionStartAt: start, expiresAt: new Date("2026-12-05T17:02:00Z"), recipient: "+201012345678", attempts: 0, payload: { data: { learnerBilingual: true } } };
+  const delivery = { channel: "WHATSAPP", eventType: "reminder_1h", userId: 1, sessionId: 10, sessionStartAt: start, expiresAt: new Date("2026-12-05T17:02:00Z"), recipient: "+201012345678", attempts: 0, payload: { data: { learnerBilingual: true, copy: 2 } } };
   const now = new Date("2026-12-05T17:00:30Z");
   const db = (person) => ({ session: { findUnique: async () => session() }, user: { findUnique: async () => person } });
   await withEnv({ YCLOUD_API_KEY: "test-key", WHATSAPP_FROM: "01111153366" }, async () => {

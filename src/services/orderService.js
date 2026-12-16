@@ -5,6 +5,7 @@ import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { createNotification } from "./notificationsService.js";
 import { enqueueEmail } from "./emailService.js";
+import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
 import {
     ADMIN_ALERT_TYPES,
     notifyAdmins,
@@ -126,8 +127,7 @@ async function sendPaidOrderNotifications(result) {
                 notification = await createNotification({
                     userId: user.id,
                     type: "payment_receipt",
-                    title: "Payment received",
-                    body: `${packageTitle} is active with ${result.userPackage?.sessionsTotal || 0} session credit(s).`,
+                    ...learnerNotificationCopy("payment_receipt", { sessions: result.userPackage?.sessionsTotal }),
                     data: {
                         orderId: order.id,
                         packageId: order.packageId,

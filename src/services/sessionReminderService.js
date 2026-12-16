@@ -2,16 +2,26 @@ import { prisma } from "../lib/prisma.js";
 import { allowsReminder, reminderTimes, reminderWindow, sessionRecipientIds, sessionReminderPath, reminderMatchesSession, WHATSAPP_REMINDER_KIND } from "../lib/sessionReminderPolicy.js";
 import { bilingualLearnerEmail, emailCopy, formatEmailDate, normalizeEmailLocale, reminderEmail } from "./emailTemplates.js";
 import { notificationLanguage } from "../lib/notificationPreferences.js";
+import { learnerReminderCopy, learnerReminderText } from "./learnerNotificationCopy.js";
 import { pushConfiguration } from "./pushNotificationService.js";
 import { buildWhatsAppReminder, toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
 
-/** One-language reminder for the learner app, in the language the app runs in. */
+// Bumped when the learner reminder wording changes, so reminders queued
+// with older wording are rewritten before their first send.
+export const LEARNER_REMINDER_COPY = 2;
+
+/** One-language reminder for a phone or browser. Learners get Speexify's
+ * reminder wording (no session title or time zone inside the Arabic). */
 export function buildAppReminder(session, person, kind, locale) {
   const language = locale === "ar" ? "ar" : "en";
+  const data = { sessionId: session.id, path: `/session/${Number(session.id)}` };
+  if (person.role === "learner") {
+    return { ...learnerReminderText(kind, { startAt: session.startAt, timeZone: person.timezone }, language), data };
+  }
   return {
     title: emailCopy(language, "reminderTitle")[kind],
     body: `${session.title} · ${formatEmailDate(session.startAt, person.timezone, language)}`,
-    data: { sessionId: session.id, path: `/session/${Number(session.id)}` },
+    data,
   };
 }
 
@@ -53,10 +63,12 @@ export function buildSessionReminder(session, person, kind) {
     timeUntil: time[language][kind], joinUrl: `${origin}${sessionReminderPath(session.id, language)}`, locale: language,
   });
   const email = isLearner ? bilingualLearnerEmail(render) : render(locale);
+  // The bell's copy: Arabic then English, one line each.
+  const notice = isLearner ? learnerReminderCopy(kind, { startAt: session.startAt, timeZone: person.timezone }) : null;
   return { ...email,
-    title: isLearner ? `${emailCopy("ar", "reminderTitle")[kind]} | ${emailCopy("en", "reminderTitle")[kind]}` : emailCopy(locale, "reminderTitle")[kind],
-    body: isLearner ? `${session.title}\n${when}\n${formatEmailDate(session.startAt, person.timezone, "en")}` : `${session.title} · ${when}`,
-    data: { sessionId: session.id, startAt: session.startAt.toISOString(), endAt: session.endAt?.toISOString() || null, sessionType: session.type, href: path, ...(isLearner ? { learnerBilingual: true } : {}) },
+    title: isLearner ? notice.title : emailCopy(locale, "reminderTitle")[kind],
+    body: isLearner ? notice.body : `${session.title} · ${when}`,
+    data: { sessionId: session.id, startAt: session.startAt.toISOString(), endAt: session.endAt?.toISOString() || null, sessionType: session.type, href: path, ...(isLearner ? { learnerBilingual: true, copy: LEARNER_REMINDER_COPY } : {}) },
     locale, path,
   };
 }
@@ -165,9 +177,10 @@ export async function checkReminderDelivery(delivery, { db = prisma, now = new D
     if (fresh.title === delivery.payload?.title && fresh.body === delivery.payload?.body) return { allowed: true };
     return { allowed: true, refresh: { payload: { ...delivery.payload, ...fresh } } };
   }
-  // Upgrade reminders queued before bilingual delivery was deployed. Freeze
+  // Upgrade reminders queued before bilingual delivery, or with older wording. Freeze
   // content after the first attempt so provider idempotency remains valid.
-  if (person.role === "learner" && delivery.channel !== "APP_PUSH" && Number(delivery.attempts || 0) === 0 && !delivery.payload?.data?.learnerBilingual) {
+  if (person.role === "learner" && delivery.channel !== "APP_PUSH" && Number(delivery.attempts || 0) === 0
+    && (!delivery.payload?.data?.learnerBilingual || delivery.payload?.data?.copy !== LEARNER_REMINDER_COPY)) {
     const content = buildSessionReminder(session, person, kind);
     return { allowed: true, refresh: {
       subject: content.subject, bodyHtml: content.html,

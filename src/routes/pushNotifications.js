@@ -86,7 +86,7 @@ router.post("/notifications/push/test", testLimiter, async (req, res) => {
       ? notificationLanguage(await getNotificationPreferences(req.user.id)) === "ar"
       : req.user.language === "ar";
     await sendDeviceNotification(subscription, {
-      title: "Speexify", body: ar ? "إشعارات الحصص تعمل على هذا الجهاز." : "Session notifications are working on this device.",
+      title: "Speexify", body: ar ? "إشعارات الجلسات شغّالة على الجهاز ده." : "Session notifications are working on this device.",
       url: `${ar ? "/ar" : ""}/settings#notifications`, userId: req.user.id,
       tag: "speexify-device-test", expiresAt: new Date(Date.now() + 60_000).toISOString(),
     }, { ttl: 60 });

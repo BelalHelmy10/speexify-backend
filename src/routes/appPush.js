@@ -75,7 +75,7 @@ router.post("/notifications/app/test", testLimiter, async (req, res) => {
     const ar = notificationLanguage(await getNotificationPreferences(req.user.id)) === "ar";
     await sendAppPush(row.token, {
       title: "Speexify",
-      body: ar ? "إشعارات الجلسات تعمل على هذا الهاتف." : "Session notifications are working on this phone.",
+      body: ar ? "إشعارات الجلسات شغّالة على الهاتف ده." : "Session notifications are working on this phone.",
       data: { path: "/" },
       ttlSeconds: 300,
     });
