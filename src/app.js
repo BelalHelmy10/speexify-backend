@@ -464,6 +464,7 @@ const NotificationPreferencesBodySchema = z
     appHomeworkNotices: z.boolean().optional(),
     appFeedbackNotices: z.boolean().optional(),
     whatsappSessionReminders: z.boolean().optional(),
+    notificationLanguage: z.enum(["ar", "en"]).optional(),
     reminderTimes: z.array(z.enum(["24h", "6h", "1h", "30m", "15m", "start"])).max(6).optional(),
     weeklyProgressDigest: z.boolean().optional(),
     productUpdates: z.boolean().optional(),

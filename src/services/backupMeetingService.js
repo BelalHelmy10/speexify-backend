@@ -10,6 +10,8 @@ import { createNotification } from "./notificationsService.js";
 import { enqueueEmail } from "./emailService.js";
 import { backupMeetingEmail } from "./emailTemplates.js";
 import { pushConfiguration } from "./pushNotificationService.js";
+import { pickLanguage } from "./appPushNotices.js";
+import { notificationLanguage } from "../lib/notificationPreferences.js";
 import { toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
 
 export const BACKUP_MEETING_REASONS = Object.freeze(["microphone", "cant_join", "slow_internet", "other"]);
@@ -137,7 +139,7 @@ export async function notifyLearnersOfBackup({ session, url, teacherName, db = p
   const whatsapp = backupWhatsAppConfiguration();
   const learners = await db.user.findMany({
     where: { id: { in: learnerIds }, isDisabled: false },
-    select: { id: true, name: true, email: true, phone: true, language: true, ...(pushEnabled ? { pushSubscriptions: { select: { id: true } } } : {}) },
+    select: { id: true, name: true, email: true, phone: true, language: true, notificationPreferences: true, ...(pushEnabled ? { pushSubscriptions: { select: { id: true } } } : {}) },
   });
 
   const end = session.endAt ? new Date(session.endAt) : new Date(new Date(session.startAt).getTime() + OPEN_AFTER_START_MS);
@@ -175,8 +177,11 @@ export async function notifyLearnersOfBackup({ session, url, teacherName, db = p
       // the dashboard, where the lesson card shows "Join on Google Meet".
       payload: { title: notice.title, body: notice.body, data: notice.data, url: "/ar/dashboard", expiresAt: expiresAt.toISOString(), userId: learner.id },
     };
+    // Browser notifications in one language: Arabic unless the learner picked English.
+    const language = notificationLanguage(learner.notificationPreferences || {});
+    const browser = { ...pickLanguage(notice, language), locale: language, url: language === "ar" ? "/ar/dashboard" : "/dashboard" };
     for (const subscription of learner.pushSubscriptions || []) {
-      rows.push({ ...base, channel: "PUSH", recipient: String(learner.id), pushSubscriptionId: subscription.id,
+      rows.push({ ...base, payload: { ...base.payload, ...browser }, channel: "PUSH", recipient: String(learner.id), pushSubscriptionId: subscription.id,
         deliveryKey: `backup:${switchKey}:${learner.id}:PUSH:${subscription.id}` });
       pushQueued += 1;
     }

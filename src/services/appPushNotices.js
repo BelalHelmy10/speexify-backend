@@ -1,12 +1,12 @@
 // Learner notices (new homework, coach feedback, booking changes) also go to
-// the Speexify app as phone notifications, in the language each phone uses.
-// The in-app copy holds Arabic and English together ("AR | EN" titles,
-// "AR\nEN" bodies); each phone gets the half in its own language.
+// the Speexify app as phone notifications. The in-app copy holds Arabic and
+// English together ("AR | EN" titles, "AR\nEN" bodies); phones get the half in
+// the learner's notification language: Arabic unless they picked English.
 
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { sendAppPush } from "./appPushService.js";
-import { getNotificationPreferences } from "../lib/notificationPreferences.js";
+import { getNotificationPreferences, notificationLanguage } from "../lib/notificationPreferences.js";
 
 /** Which app screen each notice opens. Notices not listed here stay in-app only. */
 function appPathFor(type, data = {}) {
@@ -53,17 +53,16 @@ export function pickLanguage({ title, body }, locale) {
 export async function pushNoticeToApp(notification) {
   const path = appPathFor(notification.type, notification.data || {});
   if (!path) return;
-  const setting = appSwitchFor(notification.type);
-  if (setting) {
-    const preferences = await getNotificationPreferences(notification.userId);
-    if (preferences[setting] === false) return;
-  }
   const devices = await prisma.appPushToken.findMany({
     where: { userId: notification.userId },
-    select: { id: true, token: true, locale: true },
+    select: { id: true, token: true },
   });
+  if (!devices.length) return;
+  const preferences = await getNotificationPreferences(notification.userId);
+  const setting = appSwitchFor(notification.type);
+  if (setting && preferences[setting] === false) return;
+  const copy = pickLanguage(notification, notificationLanguage(preferences));
   for (const device of devices) {
-    const copy = pickLanguage(notification, device.locale);
     try {
       await sendAppPush(device.token, {
         title: copy.title,

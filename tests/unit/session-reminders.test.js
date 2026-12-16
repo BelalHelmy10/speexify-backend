@@ -132,3 +132,46 @@ test("teacher participants and organizers retain their reminder language", () =>
     }
   }
 });
+
+test("a learner's browser reminders are in one language: Arabic unless they picked English", async () => {
+  const rows = [];
+  let learnerPreferences = {};
+  const db = {
+    session: { findMany: async ({ where }) => where.id.gt < 10 ? [session()] : [] },
+    user: { findMany: async () => [person(1, { notificationPreferences: learnerPreferences }), person(2)] },
+    notificationDelivery: { createMany: async ({ data }) => { rows.push(...data); return { count: data.length }; } },
+  };
+  const now = new Date("2026-12-05T16:00:00Z");
+  await scheduleSessionReminders({ db, now, pushEnabled: true, whatsappEnabled: false, kinds: ["1h"] });
+  const learnerPush = rows.find((r) => r.userId === 1 && r.channel === "PUSH");
+  assert.equal(learnerPush.payload.title, "جلستك تبدأ بعد ساعة");
+  assert.doesNotMatch(learnerPush.payload.title, /\|/);
+  assert.equal(learnerPush.payload.locale, "ar");
+  assert.equal(learnerPush.payload.url, "/ar/dashboard/sessions/10");
+  assert.equal(learnerPush.payload.userId, 1);
+  // The bell keeps both halves: each screen shows the one in its own language.
+  assert.match(rows.find((r) => r.userId === 1 && r.channel === "IN_APP").payload.title, / \| /);
+  // A coach's browser reminder stays in their account language.
+  assert.equal(rows.find((r) => r.userId === 2 && r.channel === "PUSH").payload.title, "Session starting in one hour");
+
+  rows.length = 0;
+  learnerPreferences = { notificationLanguage: "en" };
+  await scheduleSessionReminders({ db, now, pushEnabled: true, whatsappEnabled: false, kinds: ["1h"] });
+  const english = rows.find((r) => r.userId === 1 && r.channel === "PUSH");
+  assert.equal(english.payload.title, "Session starting in one hour");
+  assert.equal(english.payload.url, "/dashboard/sessions/10");
+});
+
+test("a queued browser reminder follows a language change made after it was queued", async () => {
+  const delivery = { userId: 1, sessionId: 10, sessionStartAt: start, channel: "PUSH", eventType: "reminder_1h", recipient: "1", attempts: 0, expiresAt: new Date("2026-12-05T17:02:00Z"),
+    payload: { title: "Session starting in one hour", body: "old", locale: "en", url: "/dashboard/sessions/10", userId: 1, expiresAt: "2026-12-05T17:02:00.000Z" } };
+  const db = { session: { findUnique: async () => session() }, user: { findUnique: async () => person(1) } };
+  const result = await checkReminderDelivery(delivery, { db, now: new Date("2026-12-05T17:00:01Z") });
+  assert.equal(result.allowed, true);
+  assert.equal(result.refresh.payload.title, "جلستك تبدأ بعد ساعة");
+  assert.equal(result.refresh.payload.url, "/ar/dashboard/sessions/10");
+  assert.equal(result.refresh.payload.userId, 1);
+  // Nothing to change once it already matches; and never after a first attempt.
+  assert.deepEqual(await checkReminderDelivery({ ...delivery, payload: { ...delivery.payload, ...result.refresh.payload } }, { db, now: new Date("2026-12-05T17:00:01Z") }), { allowed: true });
+  assert.deepEqual(await checkReminderDelivery({ ...delivery, attempts: 1 }, { db, now: new Date("2026-12-05T17:00:01Z") }), { allowed: true });
+});

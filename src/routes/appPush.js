@@ -6,6 +6,7 @@ import { logger } from "../lib/logger.js";
 import { requireAuth } from "../middleware/auth-helpers.js";
 import { isExpoPushToken, sendAppPush } from "../services/appPushService.js";
 import { APP_MIN_BUILDS, APP_STORE_URLS } from "../config/appVersions.js";
+import { getNotificationPreferences, notificationLanguage } from "../lib/notificationPreferences.js";
 
 // Phones running the Speexify learner app register here for notifications.
 const tokenSchema = z.string().max(200).refine(isExpoPushToken);
@@ -70,7 +71,8 @@ router.post("/notifications/app/test", testLimiter, async (req, res) => {
   try {
     const row = await prisma.appPushToken.findFirst({ where: { token: parsed.data.token, userId: req.user.id } });
     if (!row) return res.status(404).json({ error: "Turn on notifications on this phone first" });
-    const ar = row.locale === "ar";
+    // In the learner's notification language, like every other phone notification.
+    const ar = notificationLanguage(await getNotificationPreferences(req.user.id)) === "ar";
     await sendAppPush(row.token, {
       title: "Speexify",
       body: ar ? "إشعارات الجلسات تعمل على هذا الهاتف." : "Session notifications are working on this phone.",

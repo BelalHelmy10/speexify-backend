@@ -1,6 +1,7 @@
 import { prisma } from "../lib/prisma.js";
 import { allowsReminder, reminderTimes, reminderWindow, sessionRecipientIds, sessionReminderPath, reminderMatchesSession, WHATSAPP_REMINDER_KIND } from "../lib/sessionReminderPolicy.js";
 import { bilingualLearnerEmail, emailCopy, formatEmailDate, normalizeEmailLocale, reminderEmail } from "./emailTemplates.js";
+import { notificationLanguage } from "../lib/notificationPreferences.js";
 import { pushConfiguration } from "./pushNotificationService.js";
 import { buildWhatsAppReminder, toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
 
@@ -11,6 +12,24 @@ export function buildAppReminder(session, person, kind, locale) {
     title: emailCopy(language, "reminderTitle")[kind],
     body: `${session.title} · ${formatEmailDate(session.startAt, person.timezone, language)}`,
     data: { sessionId: session.id, path: `/session/${Number(session.id)}` },
+  };
+}
+
+/** The language of a person's phone and browser reminders: a learner's
+ * notification language (Arabic unless they picked English); for coaches
+ * and admins, the phone's language or their account's. */
+export function deviceReminderLanguage(person, deviceLocale = null) {
+  if (person.role === "learner") return notificationLanguage(person.notificationPreferences || {});
+  return (deviceLocale || normalizeEmailLocale(person.language)) === "ar" ? "ar" : "en";
+}
+
+/** One-language browser reminder for a learner, opening the session page in that language. */
+export function buildBrowserReminder(session, person, kind, language) {
+  const app = buildAppReminder(session, person, kind, language);
+  const url = sessionReminderPath(session.id, language);
+  return {
+    title: app.title, body: app.body, locale: language, url,
+    data: { sessionId: session.id, startAt: new Date(session.startAt).toISOString(), endAt: session.endAt ? new Date(session.endAt).toISOString() : null, sessionType: session.type, href: url },
   };
 }
 
@@ -82,7 +101,7 @@ export async function scheduleSessionReminders({ db = prisma, now = new Date(), 
           // Phones running the learner app get their own reminder in the app's language.
           if (allowsReminder(person.notificationPreferences || {}, kind, "APP_PUSH")) {
             for (const device of person.appPushTokens || []) {
-              const app = buildAppReminder(session, person, kind, device.locale);
+              const app = buildAppReminder(session, person, kind, deviceReminderLanguage(person, device.locale));
               rows.push({ ...base, channel: "APP_PUSH", recipient: String(device.id), pushSubscriptionId: null,
                 payload: { title: app.title, body: app.body, data: app.data, appPushTokenId: device.id, expiresAt: expiresAt.toISOString(), userId: person.id },
                 deliveryKey: `session:${session.id}:${new Date(session.startAt).toISOString()}:${person.id}:${kind}:APP_PUSH:${device.id}`,
@@ -95,9 +114,13 @@ export async function scheduleSessionReminders({ db = prisma, now = new Date(), 
             if (!allowsReminder(person.notificationPreferences || {}, kind, channel)) continue;
             if (channel === "EMAIL" && !person.email) continue;
             const targets = channel === "PUSH" ? person.pushSubscriptions || [] : [null];
+            // A learner's browser notification is in one language, like the app's.
+            const browser = channel === "PUSH" && person.role === "learner"
+              ? buildBrowserReminder(session, person, kind, deviceReminderLanguage(person)) : null;
             for (const subscription of targets) {
               rows.push({ ...base, channel,
                 ...(channel === "WHATSAPP" ? { payload: { ...base.payload, whatsapp: buildWhatsAppReminder(session, person) } } : {}),
+                ...(browser ? { payload: { ...base.payload, ...browser } } : {}),
                 recipient: channel === "EMAIL" ? person.email : channel === "WHATSAPP" ? whatsappTo : String(person.id),
                 pushSubscriptionId: subscription?.id || null,
                 deliveryKey: `session:${session.id}:${new Date(session.startAt).toISOString()}:${person.id}:${kind}:${channel}:${subscription?.id || 0}`,
@@ -131,6 +154,16 @@ export async function checkReminderDelivery(delivery, { db = prisma, now = new D
     || (delivery.channel === "EMAIL" && person.email?.toLowerCase() !== delivery.recipient.toLowerCase())
     || (delivery.channel === "WHATSAPP" && (!whatsappConfiguration().enabled || toWhatsAppNumber(person.phone) !== delivery.recipient))) {
     return { allowed: false, status: "CANCELED" };
+  }
+  // A learner's phone and browser reminders go out in their notification
+  // language as it is now, even if they changed it after the reminder was queued.
+  if (person.role === "learner" && ["APP_PUSH", "PUSH"].includes(delivery.channel) && Number(delivery.attempts || 0) === 0) {
+    const language = deviceReminderLanguage(person);
+    const fresh = delivery.channel === "APP_PUSH"
+      ? buildAppReminder(session, person, kind, language)
+      : buildBrowserReminder(session, person, kind, language);
+    if (fresh.title === delivery.payload?.title && fresh.body === delivery.payload?.body) return { allowed: true };
+    return { allowed: true, refresh: { payload: { ...delivery.payload, ...fresh } } };
   }
   // Upgrade reminders queued before bilingual delivery was deployed. Freeze
   // content after the first attempt so provider idempotency remains valid.

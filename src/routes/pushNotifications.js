@@ -4,6 +4,7 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { requireAuth } from "../middleware/auth-helpers.js";
 import { pushConfiguration, sendDeviceNotification } from "../services/pushNotificationService.js";
+import { getNotificationPreferences, notificationLanguage } from "../lib/notificationPreferences.js";
 
 export function validPushEndpoint(value) {
   try {
@@ -81,7 +82,9 @@ router.post("/notifications/push/test", testLimiter, async (req, res) => {
     const subscription = await prisma.pushSubscription.findFirst({ where: { endpoint: parsed.data.endpoint, userId: req.user.id } });
     if (!subscription) return res.status(404).json({ error: "Enable notifications on this device first" });
     if (!pushConfiguration().enabled) return res.status(503).json({ error: "Device notifications are not configured yet" });
-    const ar = req.user.language === "ar";
+    const ar = req.user.role === "learner"
+      ? notificationLanguage(await getNotificationPreferences(req.user.id)) === "ar"
+      : req.user.language === "ar";
     await sendDeviceNotification(subscription, {
       title: "Speexify", body: ar ? "إشعارات الحصص تعمل على هذا الجهاز." : "Session notifications are working on this device.",
       url: `${ar ? "/ar" : ""}/settings#notifications`, userId: req.user.id,

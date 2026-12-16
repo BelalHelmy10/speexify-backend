@@ -87,13 +87,26 @@ async function withAppDelivery(row, work) {
 }
 
 test("a due app reminder is sent once, in its own language, without the bilingual rewrite", async () => {
-  await withAppDelivery(appRow(), async ({ row, sent }) => {
+  await withAppDelivery(appRow(), async ({ row, sent, replace }) => {
+    replace(prisma.user, "findUnique", async () => ({ id: 1, role: "learner", notificationPreferences: { notificationLanguage: "en" } }));
     await processNotificationDeliveryBatch();
     assert.equal(row.status, "SENT");
     assert.equal(sent.length, 1);
     assert.equal(sent[0].title, "Session starting in one hour");
     assert.equal(sent[0].data.path, "/session/10");
     assert.equal(row.providerMessageId, "ticket-9");
+  });
+});
+
+test("a queued app reminder goes out in the learner's notification language as it is now", async () => {
+  // Queued in English; the learner hasn't picked English, so it leaves in Arabic.
+  await withAppDelivery(appRow(), async ({ row, sent }) => {
+    await processNotificationDeliveryBatch();
+    assert.equal(row.status, "SENT");
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].title, "جلستك تبدأ بعد ساعة");
+    assert.equal(sent[0].data.path, "/session/10");
+    assert.equal(row.payload.appPushTokenId, 5, "the phone it goes to is kept");
   });
 });
 
@@ -106,7 +119,7 @@ test("an app that was removed from the phone loses its token", async () => {
   });
 });
 
-test("booking reminders queue one app reminder per phone, in that phone's language", async () => {
+test("booking reminders queue one app reminder per phone, in the learner's notification language", async () => {
   const { scheduleSessionReminders } = await import("../../src/services/sessionReminderService.js");
   const now = new Date();
   const startAt = new Date(now.getTime() + 61 * 60_000);
@@ -122,12 +135,20 @@ test("booking reminders queue one app reminder per phone, in that phone's langua
   const app = rows.filter((row) => row.channel === "APP_PUSH");
   assert.equal(app.length, 2);
   assert.deepEqual(app.map((row) => row.payload.appPushTokenId).sort(), [5, 6]);
-  assert.equal(app.find((row) => row.payload.appPushTokenId === 5).payload.title, "جلستك تبدأ بعد ساعة");
-  assert.equal(app.find((row) => row.payload.appPushTokenId === 6).payload.title, "Session starting in one hour");
+  // Arabic on both phones, even the one set to English: the learner never picked English.
+  assert.deepEqual(app.map((row) => row.payload.title), ["جلستك تبدأ بعد ساعة", "جلستك تبدأ بعد ساعة"]);
   assert.equal(new Set(app.map((row) => row.deliveryKey)).size, 2);
+
+  // Once they pick English, every phone gets English.
+  rows.length = 0;
+  served = false;
+  const learner = (await db.user.findMany())[0];
+  db.user.findMany = async () => [{ ...learner, notificationPreferences: { reminderTimes: ["1h"], notificationLanguage: "en" } }];
+  await scheduleSessionReminders({ db, now, pushEnabled: false, whatsappEnabled: false });
+  assert.deepEqual(rows.filter((row) => row.channel === "APP_PUSH").map((row) => row.payload.title), ["Session starting in one hour", "Session starting in one hour"]);
 });
 
-test("learner notices reach the app in the phone's language and open the right screen", async () => {
+test("learner notices reach the app in the learner's notification language and open the right screen", async () => {
   const { pickLanguage, pushNoticeToApp } = await import("../../src/services/appPushNotices.js");
   const { learnerNotificationCopy } = await import("../../src/services/learnerNotificationCopy.js");
   const copy = learnerNotificationCopy("homework_assigned", { teacherName: "Sara", title: "My Story So Far" });
@@ -142,8 +163,10 @@ test("learner notices reach the app in the phone's language and open the right s
   const originalFind = prisma.appPushToken.findMany;
   const originalUser = prisma.user.findUnique;
   const originalPost = appPushTransport.post;
-  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, locale: "ar" }];
-  prisma.user.findUnique = async () => ({ notificationPreferences: {} });
+  // The phone is in English, but the learner never picked English: Arabic.
+  prisma.appPushToken.findMany = async () => [{ id: 1, token: TOKEN, locale: "en" }];
+  let preferences = {};
+  prisma.user.findUnique = async () => ({ notificationPreferences: preferences });
   appPushTransport.post = async (_url, body) => {
     sent.push(body);
     return { data: { data: { status: "ok", id: "t1" } } };
@@ -152,16 +175,28 @@ test("learner notices reach the app in the phone's language and open the right s
     await pushNoticeToApp({ id: 7, userId: 5, type: "homework_assigned", ...copy, data: { homeworkId: "hw_1", sessionId: 3 } });
     await pushNoticeToApp({ id: 8, userId: 5, type: "feedback_received", title: "x | y", body: "a\nb", data: { sessionId: 3 } });
     await pushNoticeToApp({ id: 9, userId: 5, type: "payment_received", title: "Paid", body: "", data: {} });
+    preferences = { notificationLanguage: "en" };
+    await pushNoticeToApp({ id: 10, userId: 5, type: "homework_assigned", ...copy, data: { homeworkId: "hw_1" } });
   } finally {
     prisma.appPushToken.findMany = originalFind;
     prisma.user.findUnique = originalUser;
     appPushTransport.post = originalPost;
   }
-  assert.equal(sent.length, 2, "notices without an app screen stay in-app only");
+  assert.equal(sent.length, 3, "notices without an app screen stay in-app only");
   assert.equal(sent[0].title, "لديك واجب جديد");
   assert.equal(sent[0].data.path, "/homework/hw_1");
   assert.equal(sent[1].data.path, "/recap/3");
   assert.equal(sent[1].title, "x");
+  assert.equal(sent[2].title, "New homework", "English once the learner picks it");
+});
+
+test("a learner's notification language is Arabic unless they picked English", async () => {
+  const { notificationLanguage, DEFAULT_NOTIFICATION_PREFERENCES } = await import("../../src/lib/notificationPreferences.js");
+  assert.equal(DEFAULT_NOTIFICATION_PREFERENCES.notificationLanguage, "ar");
+  for (const preferences of [undefined, null, {}, { notificationLanguage: "ar" }, { notificationLanguage: "fr" }]) {
+    assert.equal(notificationLanguage(preferences), "ar");
+  }
+  assert.equal(notificationLanguage({ notificationLanguage: "en" }), "en");
 });
 
 test("the app's homework and feedback switches stop those phone notices only", async () => {

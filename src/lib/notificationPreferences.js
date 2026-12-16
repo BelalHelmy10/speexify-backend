@@ -12,6 +12,10 @@ export const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
   appHomeworkNotices: true,
   appFeedbackNotices: true,
   whatsappSessionReminders: true,
+  // The language of a learner's phone and browser notifications. Arabic
+  // unless the learner picks English (in the app, or in the website's
+  // settings), whatever language their phone or the website is in.
+  notificationLanguage: "ar",
   weeklyProgressDigest: true,
   productUpdates: false,
   adminInAppOperationalAlerts: true,
@@ -26,6 +30,11 @@ const SESSION_CHANGE_TYPES = new Set([
   "session_canceled",
 ]);
 const PROGRESS_TYPES = new Set(["session_completed", "feedback_received"]);
+
+/** "en" only when the learner picked English; Arabic otherwise. */
+export function notificationLanguage(preferences) {
+  return preferences?.notificationLanguage === "en" ? "en" : "ar";
+}
 
 export async function getNotificationPreferences(userId) {
   const user = await prisma.user.findUnique({
