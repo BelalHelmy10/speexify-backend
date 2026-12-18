@@ -1,6 +1,7 @@
 // src/routes/sessions/admin/listRoutes.js
 
 import { feedbackStillDue } from "../../../services/teacherActionItems.js";
+import { trialJoinUrl } from "../../../services/trialJoinLinks.js";
 import {
   Router,
   prisma,
@@ -26,6 +27,15 @@ const SESSION_SORTS = new Map([
   ["created_desc", [{ createdAt: "desc" }, { id: "desc" }]],
   ["created_asc", [{ createdAt: "asc" }, { id: "asc" }]],
 ]);
+
+// A free session's no-sign-in link for its learner, for admins to send on.
+// It works only while the session is scheduled (see trialJoinLinks.js).
+function learnerJoinLink(session, trialBooking) {
+  const learner = session.user;
+  if (!session.isTrial || session.status !== "scheduled" || learner?.role !== "learner") return null;
+  const locale = (trialBooking?.locale || learner.language) === "ar" ? "ar" : "en";
+  return trialJoinUrl(session.id, learner.id, locale);
+}
 
 function parseDateBoundary(value, boundary) {
   if (!value || typeof value !== "string") return null;
@@ -161,9 +171,10 @@ router.get("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       prisma.session.findMany({
         where,
         include: {
-          user: { select: { id: true, name: true, email: true, phone: true } },
+          user: { select: { id: true, name: true, email: true, phone: true, role: true, language: true } },
           teacher: { select: { id: true, name: true, email: true, phone: true } },
           trainingAdmin: { select: { id: true, name: true, email: true } },
+          trialBooking: { select: { locale: true } },
           participants: {
             select: {
               userId: true,
@@ -179,13 +190,14 @@ router.get("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       prisma.session.count({ where }),
     ]);
 
-    const shaped = items.map((s) => {
+    const shaped = items.map(({ trialBooking, ...s }) => {
       const activeParticipants = (s.participants || []).filter(
         (p) => p.status !== "canceled"
       );
       return {
         ...s,
         participantCount: activeParticipants.length,
+        learnerJoinLink: learnerJoinLink(s, trialBooking),
         learners:
           s.type === "GROUP" || s.type === "TRAINING"
             ? activeParticipants.map((p) => ({
