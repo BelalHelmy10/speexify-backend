@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { allowsReminder, reminderTimes, reminderWindow, sessionRecipientIds } from "../../src/lib/sessionReminderPolicy.js";
-import { buildSessionReminder, scheduleSessionReminders, checkReminderDelivery } from "../../src/services/sessionReminderService.js";
+import { buildSessionReminder, scheduleSessionReminders, checkReminderDelivery, LEARNER_REMINDER_COPY } from "../../src/services/sessionReminderService.js";
 
 const start = new Date("2026-12-05T18:00:00Z");
 function session(overrides = {}) {
@@ -122,7 +122,7 @@ test("every learner reminder is Arabic first and English second across all chann
       assert.doesNotMatch(arLine, /[A-Za-z]/);
       assert.doesNotMatch(enLine, /[\u0600-\u06ff]/);
       assert.doesNotMatch(content.body, /Conversation practice|Africa\/Cairo/);
-      assert.equal(content.data.copy, 2);
+      assert.equal(content.data.copy, LEARNER_REMINDER_COPY);
     }
   }
 });

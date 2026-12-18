@@ -7,6 +7,7 @@ import { notifyAdmins, ADMIN_ALERT_TYPES } from "../services/adminAlertsService.
 import { enqueueEmail } from "../services/emailService.js";
 import { logger } from "../lib/logger.js";
 import { trialsToLink } from "../services/placementReportAccess.js";
+import { trialJoinUrl } from "../services/trialJoinLinks.js";
 import { freeSessionOpen } from "../services/freeSessionOpen.js";
 import { adminTrialBookingEmail, formatTrialPhone } from "../services/emailTemplates.js";
 import { sendBookingNotifications, sendCancellationNotifications, sendSessionUpdatedNotifications, sendTeacherAssignmentNotifications } from "../services/notificationsService.js";
@@ -157,7 +158,9 @@ router.get("/admin/trial-bookings", async (req, res) => {
     const rows = [["Reference", "Date/time (Cairo)", "Name", "Phone", "Trainer", "Status", "Notes"], ...items.map((b) => [b.id, b.slot.startAt.toLocaleString("en-GB", { timeZone: "Africa/Cairo" }), b.name, b.phone, b.trainer?.name || "", b.status, b.notes])];
     return res.type("text/csv").attachment("trial-bookings.csv").send("\uFEFF" + rows.map((row) => row.map(cell).join(",")).join("\r\n"));
   }
-  res.json({ items, total });
+  // The learner's no-sign-in join link, for the team to send on WhatsApp.
+  const joinUrl = (b) => (b.session?.status === "scheduled" && b.learnerId ? trialJoinUrl(b.session.id, b.learnerId, b.locale === "ar" ? "ar" : "en") : null);
+  res.json({ items: items.map((b) => ({ ...b, joinUrl: joinUrl(b) })), total });
 });
 router.get("/admin/trial-bookings/invites", async (req, res) => {
   const query = parse(z.object({ q: z.string().max(120).default("") }), req.query);

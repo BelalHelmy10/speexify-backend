@@ -5,10 +5,12 @@ import { notificationLanguage } from "../lib/notificationPreferences.js";
 import { learnerReminderCopy, learnerReminderText } from "./learnerNotificationCopy.js";
 import { pushConfiguration } from "./pushNotificationService.js";
 import { buildWhatsAppReminder, toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
+import { trialJoinUrl } from "./trialJoinLinks.js";
 
 // Bumped when the learner reminder wording changes, so reminders queued
 // with older wording are rewritten before their first send.
-export const LEARNER_REMINDER_COPY = 2;
+// 3: a free session's reminder carries its no-sign-in join link.
+export const LEARNER_REMINDER_COPY = 3;
 
 /** One-language reminder for a phone or browser. Learners get Speexify's
  * reminder wording (no session title or time zone inside the Arabic). */
@@ -61,6 +63,8 @@ export function buildSessionReminder(session, person, kind) {
     learnerCount: sessionRecipientIds(session).length - 1,
     when: formatEmailDate(session.startAt, person.timezone, language),
     timeUntil: time[language][kind], joinUrl: `${origin}${sessionReminderPath(session.id, language)}`, locale: language,
+    // A free session's learner joins with one tap, no sign-in.
+    joinLink: isLearner && session.isTrial ? trialJoinUrl(session.id, person.id, language) : null,
   });
   const email = isLearner ? bilingualLearnerEmail(render) : render(locale);
   // The bell's copy: Arabic then English, one line each.

@@ -25,6 +25,16 @@ export const authLimiter = createRedisRateLimiter({
   keyBuilder: (req) => req.ip || "unknown",
 });
 
+// Free-session join links. The links can't be guessed, so this only stops a
+// flood; it's generous because many phones in Egypt share one address.
+export const joinLinkLimiter = createRedisRateLimiter({
+  scope: "auth-join-link-ip",
+  windowMs: 15 * 60 * 1000,
+  limit: 60,
+  message: { error: "Too many requests, please try again later", code: "rate_limited" },
+  keyBuilder: (req) => req.ip || "unknown",
+});
+
 export const emailCodeLimiter = createRedisRateLimiter({
   scope: "auth-email-ip",
   windowMs: 60 * 60 * 1000, // 1 hour

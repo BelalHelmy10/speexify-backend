@@ -21,6 +21,7 @@ import {
   sessionUpdatedTeacherEmail,
 } from "./emailTemplates.js";
 import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
+import { trialJoinUrl } from "./trialJoinLinks.js";
 import { shouldDeliverInAppNotification } from "../lib/notificationPreferences.js";
 import { REMINDER_TYPES } from "../lib/sessionReminderPolicy.js";
 import { publishNotificationEvent } from "./notificationStreamHub.js";
@@ -333,6 +334,8 @@ export async function sendBookingNotifications({
         teacherName: teacher?.name || (locale === "ar" ? "مدرّبك" : teacherName),
         when: formatEmailDate(session.startAt, learner.timezone, locale),
         sessionId: session.id,
+        // A free session's learner gets a link that needs no sign-in.
+        joinLink: session.isTrial ? trialJoinUrl(session.id, learner.id, locale) : null,
         locale,
       }));
 
@@ -478,6 +481,7 @@ export async function sendSessionUpdatedNotifications({
         previousWhen: formatEmailDate(previousStartAt, learner.timezone, locale),
         when: formatEmailDate(session.startAt, learner.timezone, locale),
         sessionId: session.id,
+        joinLink: session.isTrial ? trialJoinUrl(session.id, learner.id, locale) : null,
         locale,
       }));
 

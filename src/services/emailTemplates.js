@@ -17,6 +17,9 @@ const COPY = {
     when: "When",
     scheduledFor: "Was scheduled for",
     joinClassroom: "Join your classroom",
+    joinSession: "Join your session",
+    joinLinkNote: "This button takes you straight into your session, with no password. It's just for you, so please don't share it.",
+    reminderStartJoin: "It's time for your session. Tap the button to join.",
     viewSession: "View Session Details",
     bookingLearnerNote: "You'll receive reminder emails before your session starts.",
     sessionUpdatedSubject: "Speexify — Session Time Updated",
@@ -95,6 +98,9 @@ const COPY = {
     when: "الموعد",
     scheduledFor: "كان موعدها",
     joinClassroom: "ادخل إلى الفصل",
+    joinSession: "ادخل الجلسة",
+    joinLinkNote: "هذا الزر يُدخلك الجلسة مباشرة، بدون كلمة سر. الرابط خاص بك، فلا تشاركه مع أحد.",
+    reminderStartJoin: "حان موعد جلستك. اضغط على الزر للدخول.",
     viewSession: "عرض تفاصيل الجلسة",
     bookingLearnerNote: "ستصلك رسائل تذكير قبل بدء الجلسة.",
     sessionUpdatedSubject: "Speexify — تم تحديث موعد الجلسة",
@@ -350,7 +356,7 @@ export function passwordResetEmail({ code, locale = "en" }) {
   };
 }
 
-export function bookingLearnerEmail({ name, sessionTitle, teacherName, when, joinUrl, sessionId, locale }) {
+export function bookingLearnerEmail({ name, sessionTitle, teacherName, when, joinUrl, joinLink, sessionId, locale }) {
   const l = normalizeEmailLocale(locale);
   return {
     subject: emailCopy(l, "bookingLearnerSubject"),
@@ -362,7 +368,7 @@ export function bookingLearnerEmail({ name, sessionTitle, teacherName, when, joi
         <p><strong>👨‍🏫 ${emailCopy(l, "teacher")}:</strong> ${escapeHtml(teacherName)}</p>
         <p><strong>📅 ${emailCopy(l, "when")}:</strong> ${escapeHtml(when)}</p>
       </div>
-      ${sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : safeHref(joinUrl) ? emailButton(joinUrl, emailCopy(l, "joinClassroom")) : ""}
+      ${joinLink ? joinLinkButton(joinLink, l) : sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : safeHref(joinUrl) ? emailButton(joinUrl, emailCopy(l, "joinClassroom")) : ""}
       <p style="color:#666;font-size:14px;margin-top:30px;">${emailCopy(l, "bookingLearnerNote")}</p>
     `),
   };
@@ -392,6 +398,7 @@ export function sessionUpdatedLearnerEmail({
   previousWhen,
   when,
   joinUrl,
+  joinLink,
   sessionId,
   locale,
 }) {
@@ -407,7 +414,7 @@ export function sessionUpdatedLearnerEmail({
         <p style="color:#64748b;"><strong>${emailCopy(l, "previousTime")}:</strong> ${escapeHtml(previousWhen)}</p>
         <p style="color:#c2410c;font-weight:700;"><strong>📅 ${emailCopy(l, "newTime")}:</strong> ${escapeHtml(when)}</p>
       </div>
-      ${sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : safeHref(joinUrl) ? emailButton(joinUrl, emailCopy(l, "joinClassroom")) : ""}
+      ${joinLink ? joinLinkButton(joinLink, l) : sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : safeHref(joinUrl) ? emailButton(joinUrl, emailCopy(l, "joinClassroom")) : ""}
       <p style="color:#64748b;font-size:14px;margin-top:30px;">${emailCopy(l, "sessionUpdatedNote")}</p>
     `, "#c2410c"),
   };
@@ -517,6 +524,12 @@ function emailButton(href, label) {
   return url ? `<p><a href="${url}" style="display:inline-block;padding:14px 28px;background:#f25c2e;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;">${escapeHtml(label)}</a></p>` : "";
 }
 
+// A free session's one-tap join link (see trialJoinLinks.js): no sign-in.
+function joinLinkButton(href, locale) {
+  const button = emailButton(href, emailCopy(locale, "joinSession"));
+  return button ? `${button}<p style="color:#64748b;font-size:13px;">${escapeHtml(emailCopy(locale, "joinLinkNote"))}</p>` : "";
+}
+
 export function homeworkAssignedEmail({ name, teacherName, title, dueLabel, note, assignmentId, locale }) {
   const l = normalizeEmailLocale(locale);
   return {
@@ -608,11 +621,11 @@ export function placementReportEmail({ name, band, locale }) {
   };
 }
 
-export function reminderEmail({ role, kind, name, sessionTitle, teacherName, learnerNames, learnerCount, when, timeUntil, joinUrl, locale }) {
+export function reminderEmail({ role, kind, name, sessionTitle, teacherName, learnerNames, learnerCount, when, timeUntil, joinUrl, joinLink, locale }) {
   const l = normalizeEmailLocale(locale);
   const title = emailCopy(l, "reminderTitle")[kind] || emailCopy(l, "reminderTitle")["24h"];
   const intro = kind === "start"
-    ? (l === "ar" ? "حان موعد جلستك. افتح تفاصيل الجلسة للدخول." : "It is time for your session. Open the session page to join.")
+    ? joinLink ? emailCopy(l, "reminderStartJoin") : (l === "ar" ? "حان موعد جلستك. افتح تفاصيل الجلسة للدخول." : "It is time for your session. Open the session page to join.")
     : emailCopy(l, "reminderLearnerIntro", timeUntil);
   const buttonLabel = emailCopy(l, "viewSession");
   return {
@@ -625,7 +638,7 @@ export function reminderEmail({ role, kind, name, sessionTitle, teacherName, lea
         <p><strong>${role === "teacher" ? "👨‍🎓" : "👨‍🏫"} ${role === "teacher" ? (learnerCount > 1 ? emailCopy(l, "learners") : emailCopy(l, "learner")) : emailCopy(l, "teacher")}:</strong> ${escapeHtml(role === "teacher" ? learnerNames : teacherName)}</p>
         <p><strong>📅 ${emailCopy(l, "when")}:</strong> ${escapeHtml(when)}</p>
       </div>
-      ${safeHref(joinUrl) ? `<p><a href="${safeHref(joinUrl)}" style="display:inline-block;padding:14px 28px;background:#0066ff;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;">${buttonLabel}</a></p>` : ""}
+      ${joinLink ? joinLinkButton(joinLink, l) : safeHref(joinUrl) ? `<p><a href="${safeHref(joinUrl)}" style="display:inline-block;padding:14px 28px;background:#0066ff;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;">${buttonLabel}</a></p>` : ""}
       <p style="color:#64748b;font-size:13px;">${kind === "1h" ? emailCopy(l, "reminderReady") : emailCopy(l, "reminderPrepare")}</p>
     `),
   };

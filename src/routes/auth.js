@@ -13,10 +13,11 @@ import {
 import { GOOGLE_CLIENT_ID, GOOGLE_IOS_CLIENT_ID } from "../config/env.js";
 import { AppleTokenError, verifyAppleIdentityToken } from "../services/appleSignIn.js";
 import { createSignInKey, removeSignInKey, useSignInKey } from "../services/appSignInKeys.js";
+import { findTrialJoin } from "../services/trialJoinLinks.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { passwordResetEmail } from "../services/emailTemplates.js";
 import { hashConfirmToken, newConfirmToken, queueConfirmEmail } from "../services/emailConfirmation.js";
-import { loginLimiter, authLimiter, emailCodeLimiter } from "../middleware/rateLimit.js";
+import { loginLimiter, authLimiter, emailCodeLimiter, joinLinkLimiter } from "../middleware/rateLimit.js";
 import { logger } from "../lib/logger.js";
 import {
   isSessionInvalidatedByPasswordChange,
@@ -632,6 +633,41 @@ router.post("/app-key/remove", authLimiter, validateRequest({ body: AppKeyBodySc
   } catch (err) {
     logger.error({ err }, "[app-key] remove failed");
     return res.status(500).json({ error: "Could not remove the key" });
+  }
+});
+
+/* ========================================================================== */
+/*                         FREE SESSION JOIN LINK                             */
+/* ========================================================================== */
+
+const JoinLinkBodySchema = z.object({ token: z.string().trim().min(10).max(120) });
+
+// A free-session learner's join link: it signs them in, with no password, and
+// says where to go: the classroom once it's open, otherwise the session page.
+// Someone on the team who opens it stays signed in as themselves.
+router.post("/join-link", joinLinkLimiter, validateRequest({ body: JoinLinkBodySchema }), async (req, res) => {
+  res.set({ "Cache-Control": "no-store", Vary: "Cookie" });
+  try {
+    const join = await findTrialJoin(req.body.token);
+    if (join.error) return res.status(join.error === "invalid" ? 404 : 410).json({ error: "This link can't be used", code: join.error });
+
+    const body = { sessionId: join.session.id, open: join.open };
+    const current = req.session.user;
+    if (current?.id === join.user.id && !req.session.asUserId) return res.json({ ...body, signedIn: "already" });
+    if (current && current.role !== "learner") return res.json({ ...body, signedIn: "staff" });
+
+    establishLoginSession(req, join.user);
+    req.session.save((saveErr) => {
+      if (saveErr) {
+        logger.error({ err: saveErr }, "[join-link] session.save error");
+        return res.status(500).json({ error: "Could not sign in. Please try again." });
+      }
+      logger.info({ userId: join.user.id, sessionId: join.session.id }, "[join-link] learner signed in by join link");
+      return res.json({ ...body, signedIn: "now" });
+    });
+  } catch (err) {
+    logger.error({ err }, "[join-link] failed");
+    return res.status(500).json({ error: "Could not open the session. Please try again." });
   }
 });
 
