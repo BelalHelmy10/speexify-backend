@@ -150,3 +150,22 @@ test("the delivery worker sends a due WhatsApp reminder and records YCloud's mes
   assert.equal(row.status, "SENT");
   assert.equal(row.providerMessageId, "yc_123");
 });
+
+test("a free session's learner gets the trial template, its button opening their join link", async () => {
+  const { readTrialJoinToken } = await import("../../src/services/trialJoinLinks.js");
+  await withEnv({ WHATSAPP_TRIAL_REMINDER_TEMPLATE: "trial_session_reminder", WHATSAPP_TRIAL_REMINDER_LANGUAGE: "" }, () => {
+    const message = buildWhatsAppReminder(session({ isTrial: true }), learner());
+    assert.equal(message.template, "trial_session_reminder");
+    assert.equal(message.language, "ar");
+    assert.deepEqual(readTrialJoinToken(message.button), { sessionId: 10, userId: 1 });
+    assert.equal(message.body.length, 4);
+    // A regular session keeps the usual reminder and its session-id button.
+    assert.deepEqual(buildWhatsAppReminder(session(), learner()), { body: message.body, button: "10" });
+  });
+  // Until the trial template is approved and set, free sessions use the usual one.
+  await withEnv({ WHATSAPP_TRIAL_REMINDER_TEMPLATE: "" }, () => {
+    const message = buildWhatsAppReminder(session({ isTrial: true }), learner());
+    assert.equal(message.template, undefined);
+    assert.equal(message.button, "10");
+  });
+});
