@@ -1,9 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import crypto from "node:crypto";
+import axios from "axios";
 import { prisma } from "../../src/lib/prisma.js";
-import { recordResendWebhookEvent } from "../../src/services/emailService.js";
-import { verifyResendWebhookSignature } from "../../src/routes/resendWebhooks.js";
+
+process.env.RESEND_API_KEY = "unit-test-resend-key";
+const { processNotificationDeliveryBatch, recordResendWebhookEvent } = await import("../../src/services/emailService.js");
+const { verifyResendWebhookSignature } = await import("../../src/routes/resendWebhooks.js");
 
 function buildSignature({ secret, body, id, timestamp }) {
   const key = Buffer.from(secret.replace(/^whsec_/, ""), "base64");
@@ -134,6 +137,81 @@ test("a repeated delivery update is recognised by its svix-id", async () => {
   try {
     assert.equal((await recordResendWebhookEvent(delivered, { eventId: "evt_9" })).status, "SENT");
     assert.equal((await recordResendWebhookEvent(delivered, { eventId: "evt_9" })).duplicate, true);
+  } finally {
+    db.restore();
+  }
+});
+
+test("an accepted email that fails the daily quota waits for reset and is sent with a fresh idempotency key", async (t) => {
+  const db = emailRecords({
+    id: 5,
+    channel: "EMAIL",
+    eventType: "booking_confirmed",
+    recipient: "learner@example.test",
+    subject: "Booking confirmed",
+    bodyHtml: "<p>Your lesson is booked.</p>",
+    providerMessageId: "msg_1",
+    status: "SENT",
+    attempts: 1,
+  });
+  try {
+    const failed = resendEvent("email.failed", "2026-12-15T22:40:00.000Z");
+    failed.data.failed = { reason: "reached_daily_quota" };
+    await recordResendWebhookEvent(failed, { eventId: "evt_quota" });
+    assert.equal(db.delivery.status, "FAILED");
+    assert.equal(db.delivery.lastError, "reached_daily_quota");
+    assert.equal(db.delivery.nextAttemptAt.toISOString(), "2026-12-16T00:00:06.000Z");
+    assert.equal((await recordResendWebhookEvent(failed, { eventId: "evt_quota" })).duplicate, true);
+    await recordResendWebhookEvent(resendEvent("email.sent", "2026-12-15T22:41:00.000Z"));
+    assert.equal(db.delivery.status, "FAILED");
+
+    const sends = [];
+    t.mock.method(axios, "post", async (url, _payload, { headers }) => {
+      sends.push({ url, key: headers["Idempotency-Key"] });
+      return { data: { id: "msg_2" } };
+    });
+    prisma.emailSuppression.findMany = async () => [];
+    prisma.notificationDelivery.findMany = async () => [{ ...db.delivery }];
+    prisma.notificationDelivery.updateMany = async ({ where }) => ({ count: where.id === db.delivery.id ? 1 : 0 });
+    t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-16T00:01:00.000Z") });
+    const result = await processNotificationDeliveryBatch();
+    assert.equal(result.succeeded, 1);
+    assert.deepEqual(sends, [{ url: "https://api.resend.com/emails", key: "delivery/5/retry/msg_1" }]);
+    assert.equal(db.delivery.providerMessageId, "msg_2");
+    assert.equal(db.delivery.providerEventType, null);
+    assert.equal(db.delivery.lastError, null);
+  } finally {
+    db.restore();
+  }
+});
+
+test("a quota rejection before acceptance defers to UTC midnight and retains the original idempotency key", async (t) => {
+  const db = emailRecords({
+    id: 5,
+    channel: "EMAIL",
+    eventType: "booking_confirmed",
+    recipient: "learner@example.test",
+    subject: "Booking confirmed",
+    bodyHtml: "<p>Your lesson is booked.</p>",
+    status: "PENDING",
+    attempts: 0,
+  });
+  try {
+    t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-12-15T22:40:00.000Z") });
+    t.mock.method(axios, "post", async (_url, _payload, { headers }) => {
+      assert.equal(headers["Idempotency-Key"], "delivery/5");
+      throw Object.assign(new Error("Request failed with status code 429"), {
+        response: { status: 429, data: { name: "daily_quota_exceeded" } },
+      });
+    });
+    prisma.emailSuppression.findMany = async () => [];
+    prisma.notificationDelivery.findMany = async () => [{ ...db.delivery }];
+    prisma.notificationDelivery.updateMany = async ({ where }) => ({ count: where.id === db.delivery.id ? 1 : 0 });
+    const result = await processNotificationDeliveryBatch();
+    assert.equal(result.failed, 1);
+    assert.equal(db.delivery.status, "FAILED");
+    assert.match(db.delivery.lastError, /daily_quota_exceeded/);
+    assert.equal(db.delivery.nextAttemptAt.toISOString(), "2026-12-16T00:00:06.000Z");
   } finally {
     db.restore();
   }

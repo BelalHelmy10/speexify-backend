@@ -20,6 +20,8 @@ const DELIVERY_RETRY_DELAYS_MS = [
   60 * 60 * 1000,
   6 * 60 * 60 * 1000,
 ];
+const RESEND_DAILY_QUOTA_ERROR = "daily_quota_exceeded";
+const RESEND_DAILY_QUOTA_EVENT = "reached_daily_quota";
 
 function parseFromHeader(from) {
   let name = "Speexify";
@@ -63,6 +65,21 @@ function retryDelayMs(attempts) {
   ];
 }
 
+function resendDailyQuotaRetryAt(quotaAt, deliveryId) {
+  const reset = new Date(quotaAt);
+  if (!Number.isFinite(reset.getTime())) reset.setTime(Date.now());
+  reset.setUTCHours(24, 0, 0, 0);
+  // Spread retries across the first minute after the UTC quota reset.
+  return new Date(reset.getTime() + 1000 * (1 + deliveryId % 60));
+}
+
+function resendRetryAfter(value, now) {
+  if (!value) return 0;
+  const seconds = Number(value);
+  const milliseconds = Number.isFinite(seconds) ? seconds * 1000 : Date.parse(value) - now;
+  return Math.max(0, milliseconds || 0);
+}
+
 async function sendViaResend(toList, subject, html, idempotencyKey = null) {
   const { name, email } = parseFromHeader(EMAIL_FROM);
   const payload = {
@@ -101,10 +118,18 @@ async function filterSuppressedRecipients(toList) {
 }
 
 async function markDeliveryFailed(deliveryId, error, attempts, expiresAt = null, channel = "EMAIL") {
-  const retryMs = expiresAt ? [10_000, 30_000, 60_000][Math.min(attempts - 1, 2)] : retryDelayMs(attempts);
-  const nextAttemptAt = new Date(Date.now() + retryMs);
+  const now = Date.now();
+  const resendError = channel === "EMAIL" ? error.response?.data?.name : null;
+  const quotaExceeded = resendError === RESEND_DAILY_QUOTA_ERROR;
+  const retryAfter = channel === "EMAIL" && error.response?.status === 429
+    ? resendRetryAfter(error.response.headers?.["retry-after"], now)
+    : 0;
+  const backoff = expiresAt ? [10_000, 30_000, 60_000][Math.min(attempts - 1, 2)] : retryDelayMs(attempts);
+  const scheduledRetry = quotaExceeded ? resendDailyQuotaRetryAt(now, deliveryId).getTime() : now + backoff;
+  const nextAttemptAt = new Date(Math.max(now + retryAfter, scheduledRetry));
   const expired = expiresAt && nextAttemptAt >= new Date(expiresAt);
-  const permanent = expiresAt && (attempts >= 5 || ([400, 401, 403, 404, 410, 413].includes(error.statusCode || error.response?.status)));
+  const permanent = expiresAt && !quotaExceeded && (attempts >= 5 || ([400, 401, 403, 404, 410, 413].includes(error.statusCode || error.response?.status)));
+  const lastError = [resendError, error?.message || error || "Email delivery failed"].filter(Boolean).join(": ").slice(0, 1000);
   await prisma.notificationDelivery.update({
     where: { id: deliveryId },
     data: {
@@ -112,12 +137,22 @@ async function markDeliveryFailed(deliveryId, error, attempts, expiresAt = null,
       attempts,
       nextAttemptAt,
       lastAttemptAt: new Date(),
-      lastError: String(error?.message || error || "Email delivery failed").slice(0, 1000),
+      lastError,
       lockedAt: null,
       lockedBy: null,
     },
   });
   if (channel === "EMAIL") recordBusinessMetric("email", "failed");
+  if (quotaExceeded) alertResendDailyQuota();
+}
+
+function alertResendDailyQuota() {
+  void notifyOperationalAlert({
+    key: "email-resend-daily-quota",
+    severity: "critical",
+    title: "Transactional email daily quota reached",
+    actual: "Resend delays new emails until the quota resets at midnight UTC",
+  });
 }
 
 /**
@@ -327,6 +362,7 @@ export async function processNotificationDeliveryBatch({
       }
       let providerMessageId = null;
       let notificationId = candidate.notificationId;
+      let feedbackReset = {};
       if (candidate.channel === "IN_APP") {
         const { createNotification } = await import("./notificationsService.js");
         const notification = await createNotification({
@@ -380,14 +416,20 @@ export async function processNotificationDeliveryBatch({
           recordBusinessMetric("email", "suppressed");
           return;
         }
-        const provider = await sendViaResend(filtered.allowed, candidate.subject, candidate.bodyHtml, `delivery/${candidate.id}`);
+        const failedMessage = candidate.providerEventType === "email.failed" ? candidate.providerMessageId : null;
+        // Resend replays the previous response for the same idempotency key.
+        const key = failedMessage ? `delivery/${candidate.id}/retry/${failedMessage}` : `delivery/${candidate.id}`;
+        const provider = await sendViaResend(filtered.allowed, candidate.subject, candidate.bodyHtml, key);
         providerMessageId = provider.providerMessageId;
         recordBusinessMetric("email", "sent");
+        if (failedMessage) {
+          feedbackReset = { providerEventId: null, providerEventType: null, providerEventAt: null };
+        }
       } else {
         await finish("CANCELED", { lastError: "Unsupported delivery channel" });
         return;
       }
-      await finish("SENT", { providerMessageId, notificationId, sentAt: new Date(), lastError: null });
+      await finish("SENT", { providerMessageId, notificationId, sentAt: new Date(), lastError: null, ...feedbackReset });
       succeeded += 1;
     } catch (error) {
       if (candidate.channel === "APP_PUSH" && error.deviceGone) {
@@ -402,7 +444,10 @@ export async function processNotificationDeliveryBatch({
       }
       await markDeliveryFailed(candidate.id, error, attempt, candidate.expiresAt, candidate.channel || "EMAIL");
       failed += 1;
-      logger.error({ err: error, deliveryId: candidate.id, channel: candidate.channel, attempts: attempt }, "notification delivery failed");
+      logger.error({
+        message: error.message, code: error.response?.data?.name || error.code,
+        status: error.response?.status, deliveryId: candidate.id, channel: candidate.channel, attempts: attempt,
+      }, "notification delivery failed");
     }
   }
   // Bound provider concurrency while preventing slow email sends from blocking
@@ -476,11 +521,24 @@ export async function recordResendWebhookEvent(event = {}, { eventId: deliveredE
         })
       : null;
 
-  const isDelivered = type.includes("delivered") || type.endsWith(".sent");
-  const isFailed = type.includes("failed");
-  const nextStatus = isBounce ? "BOUNCED" : isComplaint ? "COMPLAINED" : isFailed ? "FAILED" : isDelivered ? "SENT" : null;
+  const isDelivered = type === "email.delivered";
+  const isSent = type === "email.sent";
+  const isFailed = type === "email.failed";
+  const failureReason = data.failed?.reason || data.reason || data.message || type;
+  const quotaFailed = isFailed && failureReason === RESEND_DAILY_QUOTA_EVENT && !!providerMessageId;
+  const retryAt = quotaFailed && delivery
+    ? resendDailyQuotaRetryAt(eventAt || Date.now(), delivery.id)
+    : null;
+  let nextStatus = isDelivered || isSent ? "SENT" : null;
+  if (isBounce) nextStatus = "BOUNCED";
+  if (isComplaint) nextStatus = "COMPLAINED";
+  if (isFailed) {
+    nextStatus = retryAt ? "FAILED" : "EXHAUSTED";
+    if (delivery?.expiresAt && retryAt && retryAt >= delivery.expiresAt) nextStatus = "EXPIRED";
+  }
 
-  if (delivery && nextStatus && !isLateDeliveryEvent(delivery, nextStatus, eventAt)) {
+  const staleSend = isSent && delivery?.providerEventType === "email.failed";
+  if (delivery && nextStatus && !staleSend && !isLateDeliveryEvent(delivery, nextStatus, eventAt)) {
     await prisma.notificationDelivery.update({
       where: { id: delivery.id },
       data: {
@@ -490,13 +548,13 @@ export async function recordResendWebhookEvent(event = {}, { eventId: deliveredE
         providerEventType: type,
         providerEventAt: eventAt ? new Date(eventAt) : new Date(),
         sentAt: nextStatus === "SENT" ? (delivery.sentAt || new Date()) : undefined,
-        lastError: isBounce || isComplaint || isFailed
-          ? String(data.reason || data.message || type).slice(0, 1000)
-          : undefined,
+        lastError: nextStatus === "SENT" ? null : String(failureReason).slice(0, 1000),
+        nextAttemptAt: retryAt || undefined,
         lockedAt: null,
         lockedBy: null,
       },
     });
+    if (quotaFailed) alertResendDailyQuota();
   }
 
   if ((isBounce || isComplaint) && recipient && prisma.emailSuppression) {
