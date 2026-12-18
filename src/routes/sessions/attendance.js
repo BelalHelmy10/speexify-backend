@@ -6,7 +6,7 @@ import {
     ADMIN_ALERT_TYPES,
     notifyAdmins,
 } from "../../services/adminAlertsService.js";
-import { syncTrialNoShowPay } from "../../services/teacherEarningsService.js";
+import { syncNoShowPay } from "../../services/teacherEarningsService.js";
 import { sendMissedSessionNotifications } from "../../services/notificationsService.js";
 
 const router = Router();
@@ -99,12 +99,12 @@ router.post("/sessions/:id/attendance", requireAuth, async (req, res) => {
             }
         });
 
-        // A trial the learner didn't come to is paid half; marking them
+        // A session no learner came to is paid half; marking a learner
         // present again puts the pay back to full.
         try {
-            await syncTrialNoShowPay(sessionId, prisma);
+            await syncNoShowPay(sessionId, prisma);
         } catch (e) {
-            logger.error({ err: e, sessionId }, "trial no-show pay update failed");
+            logger.error({ err: e, sessionId }, "no-show pay update failed");
         }
 
         const noShowIds = participants

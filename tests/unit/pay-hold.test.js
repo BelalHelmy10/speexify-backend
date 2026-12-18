@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { PAY_HOLD_FROM, heldEarnings, heldTotals, holdMissing, markLevelReports, trialNoShow, trialNoShowAmount } from "../../src/services/payHold.js";
+import { PAY_HOLD_FROM, heldEarnings, heldTotals, holdMissing, markLevelReports, learnerNoShow, noShowAmount } from "../../src/services/payHold.js";
 
 const after = new Date(PAY_HOLD_FROM.getTime() + 60 * 60 * 1000);
 const before = new Date(PAY_HOLD_FROM.getTime() - 60 * 60 * 1000);
@@ -160,15 +160,20 @@ test("heldEarnings holds a trial until its report is published", async () => {
   assert.deepEqual(held.get(1).missing, ["report"]);
 });
 
-test("a trial the learner didn't come to is a no-show, paid half", () => {
+test("a session nobody came to is a no-show, paid half, trial or not", () => {
   const absent = [{ userId: 1, status: "no_show" }];
-  assert.equal(trialNoShow(session({ isTrial: true, participants: absent })), true);
-  assert.equal(trialNoShow(session({ isTrial: true, participants: [{ userId: 1, status: "excused" }] })), true);
-  assert.equal(trialNoShow(session({ isTrial: true, participants: [{ userId: 1, status: "attended" }] })), false);
-  assert.equal(trialNoShow(session({ isTrial: false, participants: absent })), false, "only trials are halved");
-  assert.equal(trialNoShow(session({ isTrial: true, userId: null, participants: [] })), false, "no learner booked");
-  assert.equal(trialNoShowAmount(12000), 6000);
-  assert.equal(trialNoShowAmount(9001), 4501);
-  // Nothing is held for a no-show trial: no feedback, homework or report is due.
+  assert.equal(learnerNoShow(session({ isTrial: true, participants: absent })), true);
+  assert.equal(learnerNoShow(session({ isTrial: false, participants: absent })), true, "regular sessions are halved too");
+  assert.equal(learnerNoShow(session({ isTrial: false, participants: [{ userId: 1, status: "excused" }] })), true);
+  assert.equal(learnerNoShow(session({ isTrial: false, participants: [{ userId: 1, status: "attended" }] })), false);
+  assert.equal(learnerNoShow(session({ isTrial: true, userId: null, participants: [] })), false, "no learner booked");
+  // A group is halved only when every learner was absent.
+  const group = (participants) => session({ type: "GROUP", userId: null, participants });
+  assert.equal(learnerNoShow(group([{ userId: 1, status: "no_show" }, { userId: 2, status: "excused" }])), true);
+  assert.equal(learnerNoShow(group([{ userId: 1, status: "no_show" }, { userId: 2, status: "attended" }])), false);
+  assert.equal(noShowAmount(12000), 6000);
+  assert.equal(noShowAmount(9001), 4501);
+  // Nothing is held for a no-show: no feedback, homework or report is due.
   assert.deepEqual(holdMissing(session({ isTrial: true, participants: absent })), []);
+  assert.deepEqual(holdMissing(session({ isTrial: false, participants: absent })), []);
 });

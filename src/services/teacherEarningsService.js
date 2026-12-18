@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 import { getTeacherRateAt } from "./teacherRateService.js";
 import { notifyOperationalAlert } from "../observability/alerts.js";
 
-import { heldEarnings, heldTotals, trialNoShow, trialNoShowAmount } from "./payHold.js";
+import { heldEarnings, heldTotals, learnerNoShow, noShowAmount } from "./payHold.js";
 
 export const TEACHER_EARNINGS_CURRENCY = "EGP";
 export const TEACHER_EARNING_SNAPSHOT_JOB_STATUS = Object.freeze({
@@ -419,20 +419,20 @@ export function fullEarningAmount(earning) {
 }
 
 /**
- * A trial the learner didn't come to is paid at half the trainer's rate.
+ * A session no learner came to (trial or not) is paid at half the trainer's rate.
  * Call after attendance changes on a session: it halves the session's unpaid
  * earning when every learner is absent, and puts it back to full when a
  * learner is marked present again. Paid earnings are never changed; the
  * result says `paid: true` so an admin can adjust by hand.
- * Returns null when there is nothing to do (not a trial, or no earning yet:
- * the earning is created at half when the session is completed).
+ * Returns null when there is nothing to do (no earning yet: the earning is
+ * created at half when the session is completed).
  */
-export async function syncTrialNoShowPay(sessionId, db = prisma) {
+export async function syncNoShowPay(sessionId, db = prisma) {
   const session = await db.session.findUnique({
     where: { id: Number(sessionId) },
     select: {
       id: true,
-      isTrial: true,
+      type: true,
       userId: true,
       participants: { select: { userId: true, status: true } },
       teacherEarning: {
@@ -441,11 +441,11 @@ export async function syncTrialNoShowPay(sessionId, db = prisma) {
     },
   });
   const earning = session?.teacherEarning;
-  if (!session?.isTrial || !earning) return null;
+  if (!earning) return null;
 
-  const noShow = trialNoShow(session);
+  const noShow = learnerNoShow(session);
   const full = fullEarningAmount(earning);
-  const amountMinor = noShow ? trialNoShowAmount(full) : full;
+  const amountMinor = noShow ? noShowAmount(full) : full;
   if (earning.status !== "PENDING") {
     return { earningId: earning.id, noShow, paid: true, amountMinor: earning.amountMinor, changed: false };
   }
@@ -535,9 +535,9 @@ export async function ensureTeacherEarningForSession(
       data: {
         teacherId,
         sessionId: session.id,
-        // A trial the learner didn't come to is paid half (see syncTrialNoShowPay).
-        amountMinor: trialNoShow(session)
-          ? trialNoShowAmount(calculation.amountMinor)
+        // A session no learner came to is paid half (see syncNoShowPay).
+        amountMinor: learnerNoShow(session)
+          ? noShowAmount(calculation.amountMinor)
           : calculation.amountMinor,
         currencyCode: TEACHER_EARNINGS_CURRENCY,
         rateType: calculation.rateType,

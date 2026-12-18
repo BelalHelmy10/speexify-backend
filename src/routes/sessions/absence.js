@@ -6,16 +6,15 @@
 //
 // An absent learner needs no homework. When every learner was absent the
 // session needs no feedback either: it leaves the trainer's after-class cards
-// and the trainer is paid for it (see services/payHold.js); for a trial the
-// learner didn't come to, the trainer is paid half. Each absence goes to the
-// admin's /admin/absences list to review.
+// and the trainer is paid half for it, trial or not (see services/payHold.js).
+// Each absence goes to the admin's /admin/absences list to review.
 
 import { z } from "zod";
 import { Router, prisma, requireAuth, logger, audit } from "./_shared.js";
 import { validateRequest } from "../../middleware/validateRequest.js";
 import { ADMIN_ALERT_TYPES, notifyAdmins } from "../../services/adminAlertsService.js";
 import { everyoneAbsent } from "../../services/payHold.js";
-import { syncTrialNoShowPay } from "../../services/teacherEarningsService.js";
+import { syncNoShowPay } from "../../services/teacherEarningsService.js";
 
 const router = Router();
 
@@ -30,12 +29,12 @@ const MarkBody = z
 
 const ABSENT = new Set(["no_show", "excused"]);
 
-/** A trial's pay follows attendance: half when the learner didn't come. */
-async function syncTrialPay(sessionId) {
+/** A session's pay follows attendance: half when no learner came. */
+async function syncPay(sessionId) {
   try {
-    return await syncTrialNoShowPay(sessionId, prisma);
+    return await syncNoShowPay(sessionId, prisma);
   } catch (e) {
-    logger.error({ err: e, sessionId }, "trial no-show pay update failed");
+    logger.error({ err: e, sessionId }, "no-show pay update failed");
     return null;
   }
 }
@@ -127,10 +126,10 @@ router.post(
 
       const after = await loadSession(session.id);
       const allAbsent = everyoneAbsent(after);
-      const trialPay = await syncTrialPay(session.id);
+      const pay = await syncPay(session.id);
       // Already paid in full: the half can't be taken off by itself.
-      const paidNote = trialPay?.noShow && trialPay.paid
-        ? " · Trial no-show, but the trainer was already paid in full: adjust their pay by hand"
+      const paidNote = pay?.noShow && pay.paid
+        ? " · No-show, but the trainer was already paid in full: adjust their pay by hand"
         : "";
 
       await audit(req.user.id, "session_learner_marked_absent", "Session", session.id, {
@@ -192,7 +191,7 @@ router.delete(
           absenceReviewedById: null,
         },
       });
-      await syncTrialPay(session.id);
+      await syncPay(session.id);
       await audit(req.user.id, "session_learner_absence_undone", "Session", session.id, {
         learnerId,
         previousStatus: row.status,

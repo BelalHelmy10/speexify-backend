@@ -13,7 +13,7 @@ import { logger } from "../lib/logger.js";
 import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import { audit } from "./admin/shared.js";
-import { durationMinutes } from "../services/teacherEarningsService.js";
+import { durationMinutes, fullEarningAmount } from "../services/teacherEarningsService.js";
 
 const router = Router();
 
@@ -129,7 +129,7 @@ router.get(
           teacherFeedbackComments: true,
           homeworkAssignments: { select: { learnerId: true } },
           teacherEarning: {
-            select: { id: true, amountMinor: true, status: true, paidAt: true, durationMinutes: true, rateType: true },
+            select: { id: true, amountMinor: true, status: true, paidAt: true, durationMinutes: true, rateType: true, rateMinor: true },
           },
         },
       });
@@ -222,7 +222,14 @@ router.get(
           feedbackWritten: Boolean(s.feedback || s.teacherFeedbackComments),
           homeworkGiven: s.homeworkAssignments.length > 0,
           pay: earning
-            ? { amountMinor: earning.amountMinor, status: earning.status, paidAt: earning.paidAt, rateType: earning.rateType }
+            ? {
+                amountMinor: earning.amountMinor,
+                status: earning.status,
+                paidAt: earning.paidAt,
+                rateType: earning.rateType,
+                // Nobody came, so the trainer gets half (see services/payHold.js).
+                halfPay: earning.amountMinor < fullEarningAmount(earning),
+              }
             : null,
         };
       });
