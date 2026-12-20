@@ -5,6 +5,7 @@
 import { feedbackStillDue } from "./teacherActionItems.js";
 import { trialsToLink } from "./placementReportAccess.js";
 import { absenceToReview } from "../routes/adminAbsences.js";
+import { programPaymentAttention } from "./programEnrollmentService.js";
 
 const MINUTE_MS = 60 * 1000;
 const DAY_MS = 24 * 60 * MINUTE_MS;
@@ -25,6 +26,7 @@ export async function adminOverview(db, now = new Date()) {
     sessionsToday,
     trialsUnlinked,
     absencesToReview,
+    programPayments,
   ] = await Promise.all([
     // Upcoming sessions nobody is teaching yet (/admin sessions, "needs teacher").
     db.session.count({
@@ -65,6 +67,8 @@ export async function adminOverview(db, now = new Date()) {
     db.trialBooking.count({ where: trialsToLink(now) }),
     // Learners a trainer marked absent that no admin has looked at yet (/admin/absences, "To review").
     db.sessionParticipant.count({ where: absenceToReview }),
+    // Programs with an installment overdue or due within a week (/admin/programs, "Overdue").
+    programPaymentAttention(db, now),
   ]);
 
   return {
@@ -76,5 +80,6 @@ export async function adminOverview(db, now = new Date()) {
     trials: { toLink: trialsUnlinked },
     absences: { toReview: absencesToReview },
     payments: { stuck: paymentsStuck },
+    programs: programPayments,
   };
 }

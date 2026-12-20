@@ -158,6 +158,9 @@ model User {
   createdTeacherPayouts            TeacherPayout[]             @relation("TeacherPayoutCreator")
   teacherPayoutReversals            TeacherPayoutReversal[]     @relation("TeacherPayoutReversalTeacher")
   createdTeacherPayoutReversals     TeacherPayoutReversal[]     @relation("TeacherPayoutReversalCreator")
+
+  // Programs (stages and custom courses) the learner is enrolled in, paid in installments
+  programEnrollments               ProgramEnrollment[]         @relation("ProgramEnrollmentLearner")
   deletedAt                        DateTime?
 
   @@index([role])
@@ -1185,10 +1188,91 @@ model UserPackage {
   updatedAt         DateTime  @default(now()) @updatedAt
   user              User      @relation(fields: [userId], references: [id])
   package           Package   @relation(fields: [packageId], references: [id])
+  // Set when these credits are a program's sessions
+  programEnrollment ProgramEnrollment?
 
   @@index([userId, status])
   @@index([userId, status, expiresAt], map: "UserPackage_userId_status_expiresAt_idx")
   @@index([userId, status, createdAt], map: "UserPackage_userId_status_createdAt_idx")
+}
+
+// A learner's program: a stage (A0 to C1.2) or a custom course, sold at one
+// agreed price split into 1 to 6 installments. Each installment pays for a
+// block of sessions and is due before that block starts. Activating the
+// program gives the learner its sessions as credits (userPackage), so every
+// booking counts toward it. Money is in minor units (piastres for EGP).
+model ProgramEnrollment {
+  id                Int                  @id @default(autoincrement())
+  userId            Int
+  user              User                 @relation("ProgramEnrollmentLearner", fields: [userId], references: [id], onDelete: Restrict)
+  userPackageId     Int?                 @unique
+  userPackage       UserPackage?         @relation(fields: [userPackageId], references: [id], onDelete: SetNull)
+  title             String
+  kind              String               @default("stage") // stage | custom
+  stageId           String? // A0, A1.1 … C1.2 for stages
+  format            String // 1on1 | group
+  lessonType        SessionType
+  minutesPerSession Int
+  sessionsTotal     Int
+  // Sessions the learner had already done before the program was tracked here
+  sessionsBefore    Int                  @default(0)
+  perWeek           Int                  @default(2)
+  listPriceCents    Int
+  priceCents        Int
+  currency          String               @default("EGP")
+  paymentsCount     Int
+  startDate         DateTime
+  status            String               @default("pending") // pending | active | paused | completed | canceled
+  activatedAt       DateTime?
+  endedAt           DateTime?
+  notes             String?
+  createdById       Int?
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+  installments      ProgramInstallment[]
+  payments          ProgramPayment[]
+
+  @@index([status, createdAt])
+  @@index([userId])
+}
+
+// One planned payment. What has been paid toward it is worked out from the
+// program's payments, oldest first, so a payment can cover parts of several.
+model ProgramInstallment {
+  id           Int               @id @default(autoincrement())
+  enrollmentId Int
+  enrollment   ProgramEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  number       Int
+  amountCents  Int
+  fromSession  Int
+  toSession    Int
+  // Planned date; once the block's first session is booked, that date counts
+  dueDate      DateTime
+  waivedAt     DateTime?
+  waivedReason String?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+
+  @@unique([enrollmentId, number])
+}
+
+// Money received for a program. Mistakes are voided, never deleted.
+model ProgramPayment {
+  id           Int               @id @default(autoincrement())
+  enrollmentId Int
+  enrollment   ProgramEnrollment @relation(fields: [enrollmentId], references: [id], onDelete: Cascade)
+  amountCents  Int
+  method       String // cash | instapay | vodafone_cash | bank_transfer | card | other
+  paidAt       DateTime
+  reference    String?
+  note         String?
+  recordedById Int?
+  voidedAt     DateTime?
+  voidReason   String?
+  voidedById   Int?
+  createdAt    DateTime          @default(now())
+
+  @@index([enrollmentId, paidAt])
 }
 
 model OnboardingForm {

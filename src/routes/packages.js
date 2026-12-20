@@ -119,7 +119,8 @@ router.get("/packages", async (req, res) => {
 router.get("/admin/packages", requireAuth, requireAdmin, async (req, res) => {
   try {
     const { audience = "", q = "", active = "" } = req.query;
-    const where = {};
+    // The hidden package program credits belong to is not for sale.
+    const where = { AND: [{ OR: [{ catalogKey: null }, { catalogKey: { not: "program" } }] }] };
 
     if (audience === "INDIVIDUAL" || audience === "CORPORATE") {
       where.audience = audience;
