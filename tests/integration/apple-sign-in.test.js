@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { SignJWT, createLocalJWKSet, exportJWK, generateKeyPair } from "jose";
+import { SignJWT, createLocalJWKSet, decodeProtectedHeader, exportJWK, exportPKCS8, generateKeyPair, jwtVerify } from "jose";
 
 const users = [];
 let nextId = 1;
@@ -24,8 +24,10 @@ const prisma = {
   },
 };
 globalThis.prisma = prisma;
-const { findOrCreateAppleUser } = await import("../../src/routes/auth.js");
-const { verifyAppleIdentityToken, AppleTokenError } = await import("../../src/services/appleSignIn.js");
+const { findOrCreateAppleUser, rememberAppleRefreshToken } = await import("../../src/routes/auth.js");
+const { verifyAppleIdentityToken, AppleTokenError, appleApiConfig, exchangeAppleAuthorizationCode, revokeAppleRefreshToken } =
+  await import("../../src/services/appleSignIn.js");
+const { revokeAppleSignInForDeletion } = await import("../../src/services/privacyService.js");
 
 const { publicKey, privateKey } = await generateKeyPair("RS256");
 const jwk = { ...(await exportJWK(publicKey)), kid: "k1", alg: "RS256" };
@@ -98,4 +100,96 @@ test("no account without a confirmed email, and no take-over of another Apple id
   assert.equal(r.user, null);
   assert.equal(r.conflict, true);
   assert.equal(users[0].appleSub, "s-owner");
+});
+
+/* ------------------- Apple's REST API: keep and revoke tokens ------------------- */
+
+const signingKey = await generateKeyPair("ES256", { extractable: true });
+const pem = await exportPKCS8(signingKey.privateKey);
+const config = appleApiConfig({ APPLE_TEAM_ID: "TEAM123", APPLE_KEY_ID: "KEY123", APPLE_PRIVATE_KEY: pem.replace(/\n/g, "\\n") });
+
+// A stand-in for Apple: records each call and answers with the given reply.
+function fakeApple(reply) {
+  const calls = [];
+  const fetchImpl = async (url, init) => {
+    calls.push({ url, form: Object.fromEntries(new URLSearchParams(init.body)) });
+    const { status = 200, body } = reply;
+    return { ok: status < 300, status, json: async () => (body === undefined ? Promise.reject(new SyntaxError("empty")) : body) };
+  };
+  return { calls, fetchImpl };
+}
+
+test("the Sign in with Apple key is read from the environment, one-line .p8 keys included", () => {
+  assert.equal(config.teamId, "TEAM123");
+  assert.equal(config.clientId, "com.speexify.app");
+  assert.match(config.privateKey, /^-----BEGIN PRIVATE KEY-----\n/);
+  assert.equal(appleApiConfig({ APPLE_TEAM_ID: "T", APPLE_KEY_ID: "K" }), null);
+});
+
+test("an authorization code becomes a refresh token, asked with a client secret signed by our key", async () => {
+  const apple = fakeApple({ body: { refresh_token: "r-123", access_token: "a", id_token: "i" } });
+  assert.equal(await exchangeAppleAuthorizationCode("code-1", { config, fetchImpl: apple.fetchImpl }), "r-123");
+  const [{ url, form }] = apple.calls;
+  assert.equal(url, "https://appleid.apple.com/auth/token");
+  assert.equal(form.grant_type, "authorization_code");
+  assert.equal(form.code, "code-1");
+  assert.equal(form.client_id, "com.speexify.app");
+  assert.equal(decodeProtectedHeader(form.client_secret).kid, "KEY123");
+  const { payload } = await jwtVerify(form.client_secret, signingKey.publicKey, { issuer: "TEAM123", audience: "https://appleid.apple.com" });
+  assert.equal(payload.sub, "com.speexify.app");
+});
+
+test("no key set up: nothing is exchanged; a refused code is an error", async () => {
+  const apple = fakeApple({ body: { refresh_token: "r" } });
+  assert.equal(await exchangeAppleAuthorizationCode("code", { config: null, fetchImpl: apple.fetchImpl }), null);
+  assert.equal(apple.calls.length, 0);
+  await assert.rejects(
+    exchangeAppleAuthorizationCode("used-code", { config, fetchImpl: fakeApple({ status: 400, body: { error: "invalid_grant" } }).fetchImpl }),
+    (err) => err instanceof AppleTokenError && err.code === "apple_code_rejected" && /invalid_grant/.test(err.message)
+  );
+});
+
+test("revoking sends the refresh token to Apple; refusals and a missing key are errors", async () => {
+  const apple = fakeApple({}); // Apple answers a revoke with an empty 200.
+  assert.equal(await revokeAppleRefreshToken("r-123", { config, fetchImpl: apple.fetchImpl }), true);
+  assert.equal(apple.calls[0].url, "https://appleid.apple.com/auth/revoke");
+  assert.equal(apple.calls[0].form.token, "r-123");
+  assert.equal(apple.calls[0].form.token_type_hint, "refresh_token");
+  await assert.rejects(
+    revokeAppleRefreshToken("r", { config, fetchImpl: fakeApple({ status: 400, body: { error: "invalid_client" } }).fetchImpl }),
+    (err) => err.code === "apple_revoke_failed"
+  );
+  await assert.rejects(revokeAppleRefreshToken("r", { config: null }), (err) => err.code === "apple_not_configured");
+});
+
+test("signing in with a code keeps Apple's refresh token on the account", async () => {
+  users.length = 0;
+  users.push({ id: 9, email: "a@example.com", appleSub: "s-9", appleRefreshToken: null });
+  assert.equal(await rememberAppleRefreshToken(9, "code", { db: prisma, exchange: async () => "r-9" }), true);
+  assert.equal(users[0].appleRefreshToken, "r-9");
+  // Older app versions send no code; nothing changes.
+  assert.equal(await rememberAppleRefreshToken(9, undefined, { db: prisma, exchange: async () => "other" }), false);
+  assert.equal(users[0].appleRefreshToken, "r-9");
+});
+
+test("deleting an account revokes its Apple token, and says when it can't", async () => {
+  users.length = 0;
+  users.push(
+    { id: 1, appleSub: null, appleRefreshToken: null },
+    { id: 2, appleSub: "s-2", appleRefreshToken: null },
+    { id: 3, appleSub: "s-3", appleRefreshToken: "r-3" }
+  );
+  const revoked = [];
+  const revoke = async (token) => revoked.push(token);
+  assert.deepEqual(await revokeAppleSignInForDeletion({ userId: 1, db: prisma, revoke }), { status: "not_apple" });
+  assert.deepEqual(await revokeAppleSignInForDeletion({ userId: 2, db: prisma, revoke }), { status: "no_token" });
+  assert.deepEqual(await revokeAppleSignInForDeletion({ userId: 3, db: prisma, revoke }), { status: "revoked" });
+  assert.deepEqual(revoked, ["r-3"]);
+  const failing = async () => {
+    throw new AppleTokenError("apple_revoke_failed", "nope");
+  };
+  assert.deepEqual(await revokeAppleSignInForDeletion({ userId: 3, db: prisma, revoke: failing }), {
+    status: "failed",
+    error: "apple_revoke_failed",
+  });
 });

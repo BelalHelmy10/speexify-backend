@@ -15,6 +15,7 @@ import {
   listPrivacyRequests,
   logPrivacyExportEvent,
   normalizePrivacyRequestStatus,
+  revokeAppleSignInForDeletion,
   updatePrivacyRequestStatus,
 } from "../services/privacyService.js";
 
@@ -194,9 +195,20 @@ router.patch(
         nextStatus === PRIVACY_REQUEST_STATUSES.COMPLETED;
 
       if (shouldExecuteDeletion) {
+        // Apple's tokens first: anonymizing forgets the token needed to revoke them.
+        const apple = await revokeAppleSignInForDeletion({ userId: current.userId });
+        if (apple.status === "failed") {
+          return res.status(502).json({
+            error:
+              "Couldn't revoke this learner's Sign in with Apple, so nothing was deleted. Try again in a few minutes.",
+            code: "apple_revoke_failed",
+            detail: apple.error,
+          });
+        }
         deletionResult = await anonymizeUserForPrivacyDeletion({
           userId: current.userId,
         });
+        deletionResult = { ...deletionResult, appleSignIn: apple.status };
       }
 
       const updated = await updatePrivacyRequestStatus({

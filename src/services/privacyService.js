@@ -1,5 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
+import { revokeAppleRefreshToken } from "./appleSignIn.js";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
 import {
@@ -395,9 +396,14 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       data: {
         email: nextEmail,
         name: null,
+        phone: null,
         timezone: null,
         isDisabled: true,
         hashedPassword: randomPasswordHash,
+        // The link to the person's Apple Account goes too (its tokens were
+        // revoked first, see revokeAppleSignInForDeletion).
+        appleSub: null,
+        appleRefreshToken: null,
       },
     });
 
@@ -491,6 +497,13 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       }),
     ]);
 
+    // The learner's phones and browsers: Face ID sign-in keys and push tokens.
+    const [signInKeysDeleted, appPushTokensDeleted, pushSubscriptionsDeleted] = await Promise.all([
+      tx.appSignInKey.deleteMany({ where: { userId: uid } }),
+      tx.appPushToken.deleteMany({ where: { userId: uid } }),
+      tx.pushSubscription.deleteMany({ where: { userId: uid } }),
+    ]);
+
     return {
       processed: true,
       userId: uid,
@@ -510,9 +523,40 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
         supportInternalNotesSanitized: supportInternalNotesSanitized.count,
         placementReportsDeleted: placementReportsDeleted.count,
         placementReportsUnassigned: placementReportsUnassigned.count,
+        signInKeysDeleted: signInKeysDeleted.count,
+        appPushTokensDeleted: appPushTokensDeleted.count,
+        pushSubscriptionsDeleted: pushSubscriptionsDeleted.count,
       },
     };
   });
+}
+
+/**
+ * Apple requires that deleting an account revokes the person's Sign in with
+ * Apple tokens. Run it before anonymizeUserForPrivacyDeletion, which forgets
+ * the token. Returns { status }:
+ * - "not_apple": the account never used Sign in with Apple;
+ * - "revoked": Apple took the token back;
+ * - "no_token": Apple sign-in, but no token was kept (signed in before tokens
+ *   were kept, or without the Sign in with Apple key set up). Nothing to revoke;
+ *   the person can remove Speexify in their Apple Account settings;
+ * - "failed": Apple couldn't be reached or refused (error says why). Don't
+ *   delete yet, so it can be tried again.
+ */
+export async function revokeAppleSignInForDeletion({ userId, db = prisma, revoke = revokeAppleRefreshToken }) {
+  const user = await db.user.findUnique({
+    where: { id: Number(userId) },
+    select: { appleSub: true, appleRefreshToken: true },
+  });
+  if (!user?.appleSub && !user?.appleRefreshToken) return { status: "not_apple" };
+  if (!user.appleRefreshToken) return { status: "no_token" };
+  try {
+    await revoke(user.appleRefreshToken);
+    return { status: "revoked" };
+  } catch (err) {
+    logger.error({ userId, err: err?.message }, "privacy.delete apple revoke failed");
+    return { status: "failed", error: err?.code || "apple_unreachable" };
+  }
 }
 
 export async function buildUserPrivacyExport(userId) {

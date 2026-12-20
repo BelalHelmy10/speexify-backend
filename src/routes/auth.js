@@ -11,7 +11,7 @@ import {
   applyClientSessionLength,
 } from "../config/session.js";
 import { GOOGLE_CLIENT_ID, GOOGLE_IOS_CLIENT_ID } from "../config/env.js";
-import { AppleTokenError, verifyAppleIdentityToken } from "../services/appleSignIn.js";
+import { AppleTokenError, exchangeAppleAuthorizationCode, verifyAppleIdentityToken } from "../services/appleSignIn.js";
 import { createSignInKey, removeSignInKey, useSignInKey } from "../services/appSignInKeys.js";
 import { findTrialJoin } from "../services/trialJoinLinks.js";
 import { enqueueEmail } from "../services/emailService.js";
@@ -46,6 +46,9 @@ const AppleLoginBodySchema = z.object({
   identityToken: z.string().trim().min(1).max(10_000),
   // Apple gives the name to the app only the first time, never in the token.
   name: z.string().trim().max(120).optional(),
+  // One-time code for Apple's token API, so the account's Apple tokens can be
+  // revoked when it is deleted. Older app versions don't send it.
+  authorizationCode: z.string().trim().min(1).max(2_000).optional(),
 });
 const EmailOnlyBodySchema = z.object({
   email: z.string().trim().toLowerCase().email(),
@@ -291,6 +294,18 @@ async function findOrCreateGoogleUser({ email, name }) {
 
     throw err;
   }
+}
+
+/**
+ * Keeps Apple's refresh token for this account, from the authorization code
+ * of its latest Apple sign-in, so deleting the account can revoke it. Returns
+ * false when there's nothing to keep (no code, or the key isn't set up).
+ */
+export async function rememberAppleRefreshToken(userId, authorizationCode, { db = prisma, exchange = exchangeAppleAuthorizationCode } = {}) {
+  const refreshToken = authorizationCode ? await exchange(authorizationCode) : null;
+  if (!refreshToken) return false;
+  await db.user.update({ where: { id: userId }, data: { appleRefreshToken: refreshToken } });
+  return true;
 }
 
 /**
@@ -570,6 +585,11 @@ router.post("/apple", authLimiter, validateRequest({ body: AppleLoginBodySchema 
 
     establishLoginSession(req, user);
     if (isNew) await notifyNewRegistration({ user, source: "apple" });
+
+    // In the background: sign-in never waits on, or fails because of, Apple's token API.
+    rememberAppleRefreshToken(user.id, req.body.authorizationCode).catch((err) => {
+      logger.warn({ err: getErrorMessage(err), userId: user.id }, "[apple] refresh token not kept");
+    });
 
     req.session.save((saveErr) => {
       if (saveErr) {
