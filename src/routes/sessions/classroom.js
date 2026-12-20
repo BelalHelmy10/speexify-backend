@@ -5,6 +5,7 @@ import { Router, prisma, requireAuth, logger } from "./_shared.js";
 import { consumeRateLimit } from "../../services/rateLimitService.js";
 import { revokeVideoAccess } from "../../services/videoAccessRevocation.js";
 import { recordClassroomSignal } from "../../services/classroomMonitorService.js";
+import { recordAppSessionActivity } from "../../services/appSessionActivity.js";
 import {
     parseSessionResources,
     sanitizeReviewResourceSnapshot,
@@ -739,6 +740,17 @@ router.post("/sessions/:id/classroom-event", requireAuth, async (req, res) => {
             } catch (err) {
                 // Monitoring must never interrupt a lesson.
                 logger.error({ err, sessionId }, "Failed to save classroom monitor signal");
+            }
+            // The app's joins and leaves, beside the website's join clicks.
+            try {
+                await recordAppSessionActivity(prisma, {
+                    sessionId, userId: req.user.id,
+                    clientId: req.body?.clientId,
+                    sequence: req.body?.sequence,
+                    event: report.event,
+                });
+            } catch (err) {
+                logger.error({ err, sessionId }, "Failed to record app session activity");
             }
         }
         const logContext = {
