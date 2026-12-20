@@ -50,6 +50,7 @@ import { validateRequest, formatZodError } from "./middleware/validateRequest.js
 import { contactEmailLimiter, contactIpLimiter } from "./middleware/rateLimit.js";
 import { logger } from "./lib/logger.js";
 import notificationsRoutes from "./routes/notifications.js";
+import chatRoutes from "./routes/chat.js";
 import pushNotificationRoutes from "./routes/pushNotifications.js";
 import appPushRoutes from "./routes/appPush.js";
 import { DEFAULT_NOTIFICATION_PREFERENCES } from "./lib/notificationPreferences.js";
@@ -303,6 +304,7 @@ app.use("/api", packagesRoutes); // FIX: packages route handles /api/packages
 app.use("/api", adminRoutes);
 app.use("/api", onboardingAssessmentRoutes);
 app.use("/api", notificationsRoutes);
+app.use("/api", chatRoutes); // trainer–learner messages (not the classroom chat)
 app.use("/api", pushNotificationRoutes);
 app.use("/api", appPushRoutes);
 app.use("/api", devEmailTestRoutes);
@@ -463,6 +465,8 @@ const NotificationPreferencesBodySchema = z
     pushSessionReminders: z.boolean().optional(),
     appHomeworkNotices: z.boolean().optional(),
     appFeedbackNotices: z.boolean().optional(),
+    appChatNotices: z.boolean().optional(),
+    emailChatMessages: z.boolean().optional(),
     whatsappSessionReminders: z.boolean().optional(),
     notificationLanguage: z.enum(["ar", "en"]).optional(),
     tipsAndOffers: z.boolean().optional(),

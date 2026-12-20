@@ -11,6 +11,10 @@ export const DEFAULT_NOTIFICATION_PREFERENCES = Object.freeze({
   // for session notes and completed sessions. The in-app notices still come.
   appHomeworkNotices: true,
   appFeedbackNotices: true,
+  // Trainer–learner messages: a phone notification in the learner app, and an
+  // email when a message has waited unread for a while.
+  appChatNotices: true,
+  emailChatMessages: true,
   whatsappSessionReminders: true,
   // The language of a learner's phone and browser notifications. Arabic
   // unless the learner picks English (in the app, or in the website's

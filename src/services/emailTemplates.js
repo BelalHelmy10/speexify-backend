@@ -57,6 +57,10 @@ const COPY = {
     homeworkSubmittedTitle: "✅ Homework submitted",
     homeworkSubmittedIntro: (learner, title) => `${learner} submitted “${title}”. It is ready for your review.`,
     homeworkReview: "Review homework",
+    chatMessageSubject: (sender) => `Speexify: new message from ${sender}`,
+    chatMessageTitle: "💬 New message",
+    chatMessageIntro: (sender) => `${sender} sent you a message on Speexify.`,
+    chatMessageReply: "Read and reply",
     homeworkReviewedSubject: (teacher) => `Speexify: ${teacher} reviewed your homework 💬`,
     homeworkReviewedTitle: "💬 Your homework has been reviewed",
     homeworkReviewedIntro: (teacher, title) => `${teacher} reviewed “${title}” and left you comments.`,
@@ -138,6 +142,10 @@ const COPY = {
     homeworkSubmittedTitle: "✅ تم تسليم الواجب",
     homeworkSubmittedIntro: (learner, title) => `سلّم ${learner} واجب “${title}”، وهو جاهز لمراجعتك.`,
     homeworkReview: "راجع الواجب",
+    chatMessageSubject: (sender) => `Speexify: رسالة جديدة من ${sender}`,
+    chatMessageTitle: "💬 رسالة جديدة",
+    chatMessageIntro: (sender) => `أرسل لك ${sender} رسالة على Speexify.`,
+    chatMessageReply: "اقرأ وردّ",
     homeworkReviewedSubject: (teacher) => `Speexify: راجع ${teacher} واجبك 💬`,
     homeworkReviewedTitle: "💬 تمت مراجعة واجبك",
     homeworkReviewedIntro: (teacher, title) => `راجع ${teacher} واجب “${title}” وترك لك تعليقات.`,
@@ -553,6 +561,26 @@ export function homeworkSubmittedEmail({ name, learnerName, title, assignmentId,
       <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
       <p>${escapeHtml(emailCopy(l, "homeworkSubmittedIntro", learnerName, title))}</p>
       ${emailButton(`${homeworkUrl()}/${encodeURIComponent(assignmentId)}`, emailCopy(l, "homeworkReview"))}
+    `),
+  };
+}
+
+// Trainer–learner messages: the page with the conversation open.
+export function chatMessagesUrl(conversationId, locale) {
+  const prefix = normalizeEmailLocale(locale) === "ar" ? "/ar" : "";
+  return `${siteUrl()}${prefix}/dashboard/messages?c=${encodeURIComponent(conversationId)}`;
+}
+
+// A message waited unread for a while: who wrote, the start of it, and a link.
+export function chatMessageEmail({ name, senderName, preview, conversationId, locale }) {
+  const l = normalizeEmailLocale(locale);
+  return {
+    subject: emailCopy(l, "chatMessageSubject", senderName),
+    html: layout(l, emailCopy(l, "chatMessageTitle"), `
+      <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
+      <p>${escapeHtml(emailCopy(l, "chatMessageIntro", senderName))}</p>
+      ${preview ? `<div style="background:#fdf0eb;border-left:4px solid #f25c2e;border-radius:8px;padding:16px;margin:20px 0;"><p dir="auto" style="font-style:italic;white-space:pre-line;">“${escapeHtml(preview)}”</p></div>` : ""}
+      ${emailButton(chatMessagesUrl(conversationId, l), emailCopy(l, "chatMessageReply"))}
     `),
   };
 }

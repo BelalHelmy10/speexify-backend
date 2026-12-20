@@ -7,6 +7,7 @@ import { normalizeEmailLocale, withEmailDirection } from "./emailTemplates.js";
 import { recordBusinessMetric } from "../observability/metrics.js";
 import { notifyOperationalAlert } from "../observability/alerts.js";
 import { checkReminderDelivery } from "./sessionReminderService.js";
+import { CHAT_EMAIL_EVENT, checkChatEmailDelivery } from "./chatEmailDelivery.js";
 import { sendDeviceNotification } from "./pushNotificationService.js";
 import { sendAppPush } from "./appPushService.js";
 import { sendWhatsAppTemplate } from "./whatsappService.js";
@@ -295,11 +296,16 @@ export async function enqueueEmail(to, subject, html, options = {}) {
         bodyHtml: localizedHtml,
         status: "PENDING",
         attempts: 0,
-        nextAttemptAt: new Date(),
+        // A later start lets a waiting email be called off first (see checkChatEmailDelivery).
+        nextAttemptAt: options.notBefore instanceof Date ? options.notBefore : new Date(),
+        ...(options.deliveryKey ? { deliveryKey: String(options.deliveryKey) } : {}),
+        ...(options.payload ? { payload: options.payload } : {}),
       },
       select: { id: true },
     });
   } catch (error) {
+    // The same email (same deliveryKey) is already queued.
+    if (options.deliveryKey && error?.code === "P2002") return { queued: false, duplicate: true, deliveryId: null };
     recordBusinessMetric("email", "queueFailures");
     void notifyOperationalAlert({
       key: "email-queue-write-failed",
@@ -351,7 +357,9 @@ export async function processNotificationDeliveryBatch({
       where: { id: candidate.id }, data: { status, lockedAt: null, lockedBy: null, ...extra },
     });
     try {
-      const eligibility = await checkReminderDelivery(candidate);
+      const eligibility = candidate.eventType === CHAT_EMAIL_EVENT
+        ? await checkChatEmailDelivery(candidate)
+        : await checkReminderDelivery(candidate);
       if (!eligibility.allowed) {
         await finish(eligibility.status, eligibility.nextAttemptAt ? { nextAttemptAt: eligibility.nextAttemptAt } : {});
         return;

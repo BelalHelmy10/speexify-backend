@@ -119,6 +119,11 @@ model User {
   classroomMonitorSignals ClassroomMonitorSignal[]
   sessionActivityEvents SessionActivityEvent[]
 
+  // Trainer–learner messages outside the classroom ("Messages" beside the bell)
+  chatsAsTeacher ChatConversation[] @relation("ChatTeacher")
+  chatsAsLearner ChatConversation[] @relation("ChatLearner")
+  chatMessagesSent ChatMessage[]    @relation("ChatMessageSender")
+
   // ✨ Support ticket assignment (admin can assign tickets to staff)
   assignedSupportTickets SupportTicket[] @relation("AssignedSupportTickets")
 
@@ -895,6 +900,54 @@ model ClassroomMessage {
   @@index([senderId, createdAt])
   @@index([recipientId, createdAt])
   @@index([deletedAt])
+}
+
+// Messages between a trainer and a learner outside the classroom: the
+// "Messages" icon beside the bell, on the website and in the learner app.
+// One conversation per trainer–learner pair, which may start once they have a
+// booking together (a session or a free trial) and never closes. Admins can
+// read every conversation; nobody else but the two people can.
+model ChatConversation {
+  id        Int  @id @default(autoincrement())
+  teacherId Int
+  teacher   User @relation("ChatTeacher", fields: [teacherId], references: [id], onDelete: Cascade)
+  learnerId Int
+  learner   User @relation("ChatLearner", fields: [learnerId], references: [id], onDelete: Cascade)
+
+  lastMessageAt DateTime?
+  // Unread messages for each side, and the last message each side has seen
+  // (the other side's "seen" mark).
+  teacherUnread     Int @default(0)
+  learnerUnread     Int @default(0)
+  teacherLastReadId Int @default(0)
+  learnerLastReadId Int @default(0)
+
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  messages  ChatMessage[]
+
+  @@unique([teacherId, learnerId])
+  @@index([teacherId, lastMessageAt])
+  @@index([learnerId, lastMessageAt])
+}
+
+model ChatMessage {
+  id             Int              @id @default(autoincrement())
+  conversationId Int
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  senderId       Int?
+  sender         User?            @relation("ChatMessageSender", fields: [senderId], references: [id], onDelete: SetNull)
+  body           String
+  // The session the message is about, when sent from a session card.
+  sessionId      Int?
+  // Set by the sender's device so a message re-sent after a dropped
+  // connection is stored once.
+  clientId       String?
+  createdAt      DateTime         @default(now())
+
+  @@unique([conversationId, clientId])
+  @@index([conversationId, id])
+  @@index([senderId, createdAt])
 }
 
 model ClassroomAnnotation {
