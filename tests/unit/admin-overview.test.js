@@ -21,8 +21,8 @@ function fakeDb(counts = {}) {
     order: model("order"),
     trialBooking: model("trialBooking"),
     sessionParticipant: model("sessionParticipant"),
-    // Program payments read whole programs, not counts; none here.
-    programEnrollment: { findMany: async () => [] },
+    // Course payments read whole packages, not counts; none tracked here.
+    packageBilling: { findMany: async () => [] },
   };
 }
 
@@ -44,7 +44,7 @@ test("overview returns each queue's count in its own place", async () => {
   assert.deepEqual(o.payments, { stuck: 2 });
   assert.deepEqual(o.trials, { toLink: 3 });
   assert.deepEqual(o.absences, { toReview: 2 });
-  assert.deepEqual(o.programs, { overdue: 0, dueSoon: 0 });
+  assert.deepEqual(o.coursePayments, { overdue: 0, dueSoon: 0 });
 });
 
 test("overview counts use the same rules as the lists they link to", async () => {

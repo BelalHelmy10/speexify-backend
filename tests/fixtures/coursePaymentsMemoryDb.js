@@ -1,15 +1,16 @@
-// An in-memory stand-in for the Prisma models program payments use, so the
+// An in-memory stand-in for the Prisma models course payments use, so the
 // routes can run end to end in tests without a database. Supports the query
-// shapes the program service sends: equality, { in }, { not }, orderBy, take,
-// select, and $transaction.
+// shapes the billing service sends: equality, { in }, { not }, { gt },
+// orderBy, take, select, deleteMany and $transaction.
 
 const MODELS = [
   "user",
   "package",
   "userPackage",
-  "programEnrollment",
-  "programInstallment",
-  "programPayment",
+  "order",
+  "packageBilling",
+  "packageInstallment",
+  "packagePayment",
   "creditDebit",
   "session",
   "audit",
@@ -24,7 +25,10 @@ function matches(row, where = {}) {
       if ("in" in cond) return cond.in.includes(value);
       if ("not" in cond) return value !== cond.not;
       if ("gt" in cond || "lte" in cond) {
-        return (!("gt" in cond) || value > cond.gt) && (!("lte" in cond) || value <= cond.lte);
+        const v = value instanceof Date ? value.getTime() : value;
+        const gt = cond.gt instanceof Date ? cond.gt.getTime() : cond.gt;
+        const lte = cond.lte instanceof Date ? cond.lte.getTime() : cond.lte;
+        return v !== null && (!("gt" in cond) || v > gt) && (!("lte" in cond) || v <= lte);
       }
     }
     if (cond instanceof Date) return value instanceof Date && value.getTime() === cond.getTime();
@@ -51,17 +55,16 @@ function pick(row, select) {
 }
 
 const DEFAULTS = {
-  package: () => ({ active: true, deletedAt: null }),
-  userPackage: () => ({ sessionsUsed: 0, partialMinutesUsed: 0, status: "active", expiresAt: null }),
-  programEnrollment: () => ({ kind: "stage", sessionsBefore: 0, perWeek: 2, currency: "EGP", status: "pending", activatedAt: null, endedAt: null, notes: null, userPackageId: null }),
-  programInstallment: () => ({ waivedAt: null, waivedReason: null }),
-  programPayment: () => ({ reference: null, note: null, voidedAt: null, voidReason: null, voidedById: null }),
+  userPackage: () => ({ sessionsUsed: 0, partialMinutesUsed: 0, status: "active", expiresAt: null, orderId: null, lessonType: null }),
+  packageBilling: () => ({ priceCents: null, currency: "EGP", notes: null }),
+  packageInstallment: () => ({ dueDate: null, note: null, waivedAt: null, waivedReason: null }),
+  packagePayment: () => ({ reference: null, note: null, voidedAt: null, voidReason: null, voidedById: null }),
   creditDebit: () => ({ reversedAt: null }),
 };
 
 export function createMemoryDb(seed = {}) {
   const tables = Object.fromEntries(MODELS.map((name) => [name, (seed[name] || []).map((row) => ({ ...row }))]));
-  const nextId = Object.fromEntries(MODELS.map((name) => [name, Math.max(0, ...tables[name].map((r) => r.id || 0)) + 1]));
+  const nextId = Object.fromEntries(MODELS.map((name) => [name, Math.max(0, ...tables[name].map((r) => (typeof r.id === "number" ? r.id : 0))) + 1]));
 
   const model = (name) => ({
     async findMany({ where, orderBy, take, select } = {}) {
@@ -96,6 +99,11 @@ export function createMemoryDb(seed = {}) {
       if (!row) throw Object.assign(new Error(`${name} not found`), { code: "P2025" });
       Object.assign(row, data, { updatedAt: new Date() });
       return pick(row, select);
+    },
+    async deleteMany({ where } = {}) {
+      const before = tables[name].length;
+      tables[name] = tables[name].filter((row) => !matches(row, where));
+      return { count: before - tables[name].length };
     },
   });
 
