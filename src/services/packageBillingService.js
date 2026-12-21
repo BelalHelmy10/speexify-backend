@@ -1,9 +1,11 @@
 // src/services/packageBillingService.js
 //
-// Course payments: every package given to a learner (a UserPackage, however
-// it was created) and the money side the team enters for it: the agreed
-// price, planned payments (any amounts, any dates, or none) and the payments
-// received. Sessions and credits are never changed here.
+// Course payments: the packs the team activates for a learner (4, 12, 24
+// sessions…, a UserPackage with no paid online order) and the money side the
+// team enters for each: the agreed price, planned payments (any amounts, any
+// dates, or none) and the payments received. Packs bought online through
+// Paymob are paid already and are left out. Sessions and credits are never
+// changed here.
 //
 // What has been paid toward each planned payment is never stored: payments
 // (including a paid Paymob order) are spread over the plan oldest first, every
@@ -147,7 +149,7 @@ export function summarizeCourse({ pack, learner = null, pkg = null, order = null
 
 /** Totals and counts for the cards and filter chips. */
 export function summarizeBook(courses) {
-  const counts = { all: courses.length, active: 0, not_started: 0, used_up: 0, expired: 0, other: 0, unset: 0, unpaid: 0, partial: 0, paid: 0, overdue: 0, dueSoon: 0, online: 0 };
+  const counts = { all: courses.length, active: 0, not_started: 0, used_up: 0, expired: 0, other: 0, unset: 0, unpaid: 0, partial: 0, paid: 0, overdue: 0, dueSoon: 0 };
   const money = { agreedCents: 0, collectedCents: 0, outstandingCents: 0, overdueCents: 0, dueSoonCents: 0 };
   for (const c of courses) {
     const stateKey = ["active", "not_started", "used_up", "expired"].includes(c.state) ? c.state : "other";
@@ -155,7 +157,6 @@ export function summarizeBook(courses) {
     counts[c.payState] += 1;
     if (c.overdue) counts.overdue += 1;
     if (c.dueSoon) counts.dueSoon += 1;
-    if (c.paidOnline) counts.online += 1;
     money.collectedCents += c.money.paidCents;
     money.agreedCents += c.money.owedCents || 0;
     money.outstandingCents += c.money.outstandingCents || 0;
@@ -237,10 +238,14 @@ export async function hydrateCourses(db, packs, now = new Date()) {
   });
 }
 
+/** A pack bought online is paid through checkout, not tracked here. */
+export const boughtOnline = (row) => Boolean(row.order && row.order.status === "paid");
+
+/** The packs the team activated (online purchases left out), summarized. */
 export async function listCourses(db, { where = {}, now = new Date(), take = 3000 } = {}) {
   const packs = await db.userPackage.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take, select: packSelect });
   const rows = await hydrateCourses(db, packs, now);
-  return rows.map((row) => summarizeCourse(row, now));
+  return rows.filter((row) => !boughtOnline(row)).map((row) => summarizeCourse(row, now));
 }
 
 /** One package with its payments, sessions and history, for the detail panel. */

@@ -1,5 +1,6 @@
-// Course payments: every package given to a learner, and the money side the
-// team enters for it. See src/services/packageBillingService.js.
+// Course payments: the packs the team activates for learners (not ones bought
+// online), and the money side the team enters for each. See
+// src/services/packageBillingService.js.
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma.js";
@@ -27,7 +28,7 @@ const PaymentParams = IdParams.extend({ paymentId: z.coerce.number().int().posit
 
 const ListQuery = z.object({
   state: z.enum(["current", "not_started", "used_up", "expired", "all"]).optional().default("current"),
-  pay: z.enum(["all", "unset", "unpaid", "partial", "paid", "overdue", "dueSoon", "online", "owing"]).optional().default("all"),
+  pay: z.enum(["all", "unset", "unpaid", "partial", "paid", "overdue", "dueSoon", "owing"]).optional().default("all"),
   q: z.string().trim().max(120).optional().default(""),
   userId: z.coerce.number().int().positive().optional(),
   sort: z.enum(["attention", "newest", "oldest", "outstanding", "nextDue", "learner"]).optional().default("attention"),
@@ -89,7 +90,6 @@ const PAY_FILTERS = {
   paid: (c) => c.payState === "paid",
   overdue: (c) => c.overdue,
   dueSoon: (c) => c.dueSoon,
-  online: (c) => c.paidOnline,
   owing: (c) => (c.money.outstandingCents || 0) > 0,
 };
 

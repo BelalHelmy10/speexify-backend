@@ -1,6 +1,7 @@
-// Course payments through the admin routes: every package given to a learner
-// shows up on its own; the team sets the price, plans payments with any
-// amounts and dates, records and voids payments; credits are never touched.
+// Course payments through the admin routes: every pack the team activated
+// for a learner shows up on its own (packs bought online don't); the team
+// sets the price, plans payments with any amounts and dates, records and
+// voids payments; credits are never touched.
 import test from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
@@ -67,24 +68,22 @@ test("only admins see course payments", async () => {
   assert.equal((await as(SARA).get("/admin/course-payments")).status, 403);
 });
 
-test("every package given to a learner shows up, with nothing entered yet", async () => {
+test("every pack the team activated shows up, with nothing entered yet; online purchases don't", async () => {
   const res = await admin.get("/admin/course-payments?state=all");
   assert.equal(res.status, 200);
   const byId = Object.fromEntries(res.body.items.map((c) => [c.id, c]));
-  assert.deepEqual(Object.keys(byId).sort(), ["100", "101", "102"]);
+  // 101 was bought online through Paymob: paid already, not listed.
+  assert.deepEqual(Object.keys(byId).sort(), ["100", "102"]);
   assert.equal(byId[100].payState, "unset");
   assert.equal(byId[100].catalogPriceCents, 420000);
   assert.equal(byId[100].sessions.upcoming, 1);
   assert.equal(byId[100].state, "active");
-  // Bought online: paid in full, nothing to enter.
-  assert.equal(byId[101].payState, "paid");
-  assert.equal(byId[101].paidOnline, true);
-  assert.equal(byId[101].state, "not_started");
   assert.equal(byId[102].state, "used_up");
+  assert.equal(res.body.summary.counts.all, 2);
 
-  // The default view is packages learners can still use.
+  // The default view is packs learners can still use.
   const current = await admin.get("/admin/course-payments");
-  assert.deepEqual(current.body.items.map((c) => c.id).sort(), [100, 101]);
+  assert.deepEqual(current.body.items.map((c) => c.id), [100]);
   assert.equal(current.body.summary.counts.unset, 2);
 });
 
@@ -144,14 +143,12 @@ test("waiving a planned payment, and saving the plan keeps the waiver", async ()
 });
 
 test("filters, search and the learner view", async () => {
-  let res = await admin.get("/admin/course-payments?pay=online");
-  assert.deepEqual(res.body.items.map((c) => c.id), [101]);
-  res = await admin.get("/admin/course-payments?pay=owing");
+  let res = await admin.get("/admin/course-payments?pay=owing");
   assert.deepEqual(res.body.items.map((c) => c.id), [100]);
   res = await admin.get("/admin/course-payments?q=sara");
   assert.deepEqual(res.body.items.map((c) => c.id), [100]);
   res = await admin.get(`/admin/course-payments?userId=${OMAR}&state=all`);
-  assert.deepEqual(res.body.items.map((c) => c.id).sort(), [101, 102]);
+  assert.deepEqual(res.body.items.map((c) => c.id), [102]);
 });
 
 test("credits and sessions are never changed", () => {
