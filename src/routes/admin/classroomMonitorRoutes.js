@@ -32,7 +32,7 @@ router.get("/admin/classroom-monitor", requireAuth, requireAdmin, async (req, re
     });
     const selected = sessions.slice(0, 300);
     const ids = selected.map(session => session.id);
-    const signals = ids.length ? await prisma.$queryRaw`SELECT "sessionId", "userId", "clientId", "state", "issue", "issueAt", "updatedAt" FROM "ClassroomMonitorSignal" WHERE "sessionId" IN (${Prisma.join(ids)})` : [];
+    const signals = ids.length ? await prisma.$queryRaw`SELECT "sessionId", "userId", "clientId", "state", "issue", "issueCause", "issueDevice", "issueAt", "updatedAt" FROM "ClassroomMonitorSignal" WHERE "sessionId" IN (${Prisma.join(ids)})` : [];
     const items = selected.map(session => {
       const people = new Map();
       const add = (person, role) => { if (person && !people.has(person.id)) people.set(person.id, { id: person.id, name: person.name || person.email, email: person.email, phone: person.phone, role }); };

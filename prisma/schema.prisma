@@ -655,6 +655,10 @@ model ClassroomMonitorSignal {
   sequence Int
   state String @db.VarChar(24)
   issue String? @db.VarChar(80)
+  // Camera/microphone problems: the cause (lib/mediaAccess.mjs on the
+  // website) and the browser and device, e.g. "Chrome · Android".
+  issueCause String? @db.VarChar(24)
+  issueDevice String? @db.VarChar(60)
   issueAt DateTime?
   updatedAt DateTime @default(now())
 

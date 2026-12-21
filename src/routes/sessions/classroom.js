@@ -219,6 +219,11 @@ const CLASSROOM_CLIENT_EVENT_NAMES = new Set([
     "media_interrupted",
     "media_restored",
     "call_rejoining",
+    // The website's ready check, before the call: camera, microphone and
+    // connection are tested, and problems are reported with their cause.
+    "ready_check_opened",
+    "ready_check_heartbeat",
+    "ready_check_join",
 ]);
 
 function sanitizeClassroomClientEvent(input) {
@@ -255,6 +260,9 @@ function sanitizeClassroomClientEvent(input) {
             networkReachable: typeof rawDetails.networkReachable === "boolean"
                 ? rawDetails.networkReachable
                 : null,
+            // Browser and device, e.g. "Chrome · Android".
+            device: safeString(rawDetails.device, 60),
+            stage: safeString(rawDetails.stage, 20),
         },
         userAgent: safeString(source.userAgent, 1000),
         viewport: {
@@ -736,6 +744,8 @@ router.post("/sessions/:id/classroom-event", requireAuth, async (req, res) => {
                     sequence: req.body?.sequence,
                     event: report.event,
                     reason: report.details.reason,
+                    cause: report.details.reason,
+                    device: report.details.device,
                 });
             } catch (err) {
                 // Monitoring must never interrupt a lesson.
@@ -760,7 +770,7 @@ router.post("/sessions/:id/classroom-event", requireAuth, async (req, res) => {
             report,
         };
 
-        if (report.event === "presence_heartbeat") {
+        if (report.event === "presence_heartbeat" || report.event === "ready_check_heartbeat") {
             return res.json({ ok: true });
         } else if (["connection_failed", "join_delayed", "prejoin_media_failed", "camera_error", "microphone_error"].includes(report.event)) {
             logger.warn(logContext, "Classroom client connection event");

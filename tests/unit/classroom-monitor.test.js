@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { describeParticipant, recordClassroomSignal } from "../../src/services/classroomMonitorService.js";
+import { describeParticipant, recordClassroomSignal, signalFor } from "../../src/services/classroomMonitorService.js";
 
 const now = Date.parse("2026-11-30T12:00:00Z");
 const signal = (state, ageSeconds, extra = {}) => ({ clientId: "device-one", state, issue: null, updatedAt: new Date(now - ageSeconds * 1000), ...extra });
@@ -42,4 +42,42 @@ test("rejected and unknown telemetry cannot create signals", async () => {
   await recordClassroomSignal(prisma, { sessionId: 1, userId: 2, clientId: "valid-client-id", sequence: 0, event: "conference_joined" });
   await recordClassroomSignal(prisma, { sessionId: 1, userId: 2, clientId: "valid-client-id", sequence: 1, event: "invented" });
   assert.equal(writes, 0);
+});
+
+test("the ready check shows as its own status, before the call", () => {
+  assert.equal(describeParticipant([signal("checking", 10)], null, now).status, "checking");
+  assert.equal(describeParticipant([signal("checking", 90)], null, now).status, "not_current");
+  // Joined the call after the ready check: the call's row wins.
+  const check = signal("checking", 20);
+  const call = signal("joined", 3, { clientId: "device-two" });
+  assert.equal(describeParticipant([check, call], null, now).status, "joined");
+});
+
+test("camera and microphone problems keep their cause and device", () => {
+  assert.deepEqual(signalFor({ event: "camera_error", reason: "blocked", cause: "blocked", device: "Chrome · Android" }), {
+    state: "device", issue: "camera_error", issueCause: "blocked", issueDevice: "Chrome · Android",
+  });
+  assert.deepEqual(signalFor({ event: "ready_check_opened" }), { state: "checking", issue: null, issueCause: null, issueDevice: null });
+  // Unknown causes and odd device text are dropped, not stored.
+  const odd = signalFor({ event: "microphone_error", cause: "<script>", device: "<b>Chrome</b>" });
+  assert.equal(odd.issue, "microphone_error");
+  assert.equal(odd.issueCause, null);
+  assert.equal(odd.issueDevice, null);
+  // Only device problems carry a cause.
+  assert.equal(signalFor({ event: "connection_failed", reason: "network_offline", cause: "blocked", device: "Chrome · Mac" }).issueCause, null);
+
+  const row = signal("checking", 5, { issue: "camera_error", issueCause: "system", issueDevice: "Safari · Mac", issueAt: new Date(now - 5000) });
+  const result = describeParticipant([row], null, now);
+  assert.equal(result.issue, "camera_error");
+  assert.equal(result.issueCause, "system");
+  assert.equal(result.issueDevice, "Safari · Mac");
+});
+
+test("ready check events are stored", async () => {
+  let writes = 0;
+  // Counts inserts only; the hourly cleanup is another query.
+  const prisma = { $executeRaw: async (strings) => { if (strings.join("").includes("INSERT")) writes++; } };
+  await recordClassroomSignal(prisma, { sessionId: 1, userId: 2, clientId: "valid-client-id", sequence: 1, event: "ready_check_opened" });
+  await recordClassroomSignal(prisma, { sessionId: 1, userId: 2, clientId: "valid-client-id", sequence: 2, event: "camera_error", cause: "in_use", device: "Edge · Windows" });
+  assert.equal(writes, 2);
 });
