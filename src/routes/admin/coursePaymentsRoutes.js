@@ -12,6 +12,7 @@ import {
   BillingError,
   PAYMENT_METHODS,
   getCourseDetail,
+  saveListOrder,
   listCourses,
   recordPayment,
   saveSchedule,
@@ -27,19 +28,22 @@ const IdParams = z.object({ id: z.coerce.number().int().positive() });
 const PaymentParams = IdParams.extend({ paymentId: z.coerce.number().int().positive() });
 
 const ListQuery = z.object({
-  state: z.enum(["current", "not_started", "used_up", "expired", "all"]).optional().default("current"),
+  state: z.enum(["current", "not_started", "used_up", "expired", "all", "hidden"]).optional().default("current"),
   pay: z.enum(["all", "unset", "unpaid", "partial", "paid", "overdue", "dueSoon", "owing"]).optional().default("all"),
   q: z.string().trim().max(120).optional().default(""),
   userId: z.coerce.number().int().positive().optional(),
-  sort: z.enum(["attention", "newest", "oldest", "outstanding", "nextDue", "learner"]).optional().default("attention"),
+  sort: z.enum(["manual", "attention", "newest", "oldest", "outstanding", "nextDue", "learner"]).optional().default("manual"),
 });
 
 const BillingBody = z
   .object({
     priceCents: z.coerce.number().int().min(0).max(MAX_CENTS).nullable().optional(),
     notes: z.string().trim().max(2000).nullable().optional(),
+    hidden: z.boolean().optional(),
   })
   .refine((body) => Object.keys(body).length > 0, "Nothing to change");
+
+const OrderBody = z.object({ ids: z.array(z.coerce.number().int().positive()).min(1).max(3000) });
 
 const ScheduleBody = z.object({
   items: z
@@ -96,6 +100,11 @@ const PAY_FILTERS = {
 const t = (value) => (value ? new Date(value).getTime() : Infinity);
 const PAY_ORDER = { unpaid: 0, partial: 1, unset: 2, paid: 3 };
 const SORTS = {
+  // The order the team dragged the list into. Packs never placed come first,
+  // newest on top, so a newly activated pack is seen and can be placed.
+  manual: (a, b) =>
+    (a.position === null ? -1 : 0) - (b.position === null ? -1 : 0) ||
+    (a.position === null ? t(b.assignedAt) - t(a.assignedAt) : a.position - b.position),
   // Overdue first, then due this week, then what's owed, then newest.
   attention: (a, b) =>
     Number(b.overdue) - Number(a.overdue) ||
@@ -123,7 +132,8 @@ router.get("/admin/course-payments", requireAuth, requireAdmin, validateRequest(
     // Express 5 re-reads req.query on every access: parse the validated values again.
     const { state, pay, q, userId, sort } = ListQuery.parse(req.query);
     const all = await listCourses(prisma, { where: userId ? { userId } : {} });
-    const inState = all.filter(STATE_FILTERS[state]);
+    // Hidden packs show only under "Hidden"; everywhere else they're left out.
+    const inState = state === "hidden" ? all.filter((c) => c.hidden) : all.filter((c) => !c.hidden && STATE_FILTERS[state](c));
     const items = inState.filter((c) => PAY_FILTERS[pay](c) && matchesSearch(c, q)).sort(SORTS[sort]);
     return res.json({ items, total: items.length, summary: summarizeBook(all), generatedAt: new Date() });
   } catch (err) {
@@ -155,12 +165,23 @@ router.patch(
       if (req.body.notes !== undefined) {
         await audit(req.user.id, "course_notes_saved", "UserPackage", req.params.id, {});
       }
+      if (req.body.hidden !== undefined) {
+        await audit(req.user.id, req.body.hidden ? "course_hidden" : "course_shown", "UserPackage", req.params.id, {});
+      }
       return res.json({ course: await getCourseDetail(prisma, req.params.id) });
     } catch (err) {
       return sendError(res, err, req.user?.id, "billing");
     }
   }
 );
+
+router.put("/admin/course-payments/order", requireAuth, requireAdmin, validateRequest({ body: OrderBody }), async (req, res) => {
+  try {
+    return res.json(await saveListOrder(prisma, req.body.ids));
+  } catch (err) {
+    return sendError(res, err, req.user?.id, "order");
+  }
+});
 
 router.put(
   "/admin/course-payments/:id/schedule",

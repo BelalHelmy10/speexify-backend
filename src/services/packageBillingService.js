@@ -138,6 +138,9 @@ export function summarizeCourse({ pack, learner = null, pkg = null, order = null
     catalogPriceCents: catalogPriceCents(pkg),
     currency: billing?.currency || order?.currency || "EGP",
     notes: billing?.notes || "",
+    // Off the list (the team's choice); the pack itself is untouched.
+    hidden: Boolean(billing?.hiddenAt),
+    position: billing?.position ?? null,
     money: {
       priceCents,
       owedCents,
@@ -161,9 +164,10 @@ export function summarizeCourse({ pack, learner = null, pkg = null, order = null
   };
 }
 
-/** Totals and counts for the cards and filter chips. */
-export function summarizeBook(courses) {
-  const counts = { all: courses.length, active: 0, not_started: 0, used_up: 0, expired: 0, other: 0, unset: 0, unpaid: 0, partial: 0, paid: 0, overdue: 0, dueSoon: 0 };
+/** Totals and counts for the cards and filter chips. Hidden packs only count as hidden. */
+export function summarizeBook(all) {
+  const courses = all.filter((c) => !c.hidden);
+  const counts = { all: courses.length, hidden: all.length - courses.length, active: 0, not_started: 0, used_up: 0, expired: 0, other: 0, unset: 0, unpaid: 0, partial: 0, paid: 0, overdue: 0, dueSoon: 0 };
   const money = { agreedCents: 0, collectedCents: 0, outstandingCents: 0, overdueCents: 0, dueSoonCents: 0 };
   for (const c of courses) {
     const stateKey = ["active", "not_started", "used_up", "expired"].includes(c.state) ? c.state : "other";
@@ -318,9 +322,10 @@ export async function coursePaymentAttention(db, now = new Date()) {
   const billings = await db.packageBilling.findMany({ select: { userPackageId: true } });
   if (!billings.length) return { overdue: 0, dueSoon: 0 };
   const courses = await listCourses(db, { where: { id: { in: billings.map((b) => b.userPackageId) } }, now });
+  const listed = courses.filter((c) => !c.hidden);
   return {
-    overdue: courses.filter((c) => c.overdue).length,
-    dueSoon: courses.filter((c) => !c.overdue && c.dueSoon).length,
+    overdue: listed.filter((c) => c.overdue).length,
+    dueSoon: listed.filter((c) => !c.overdue && c.dueSoon).length,
   };
 }
 
@@ -337,16 +342,36 @@ async function ensureBilling(tx, userPackageId) {
   return existing || tx.packageBilling.create({ data: { userPackageId } });
 }
 
-/** Set the agreed price (null clears it) and/or the notes. */
-export async function updateBilling(db, id, changes) {
+/** Set the agreed price (null clears it), the notes, and/or take it off the list. */
+export async function updateBilling(db, id, changes, now = new Date()) {
   return db.$transaction(async (tx) => {
     await findPack(tx, id);
     const billing = await ensureBilling(tx, id);
     const data = {};
     if (changes.priceCents !== undefined) data.priceCents = changes.priceCents;
     if (changes.notes !== undefined) data.notes = changes.notes || null;
+    if (changes.hidden !== undefined) data.hiddenAt = changes.hidden ? billing.hiddenAt || now : null;
     const updated = Object.keys(data).length ? await tx.packageBilling.update({ where: { id: billing.id }, data }) : billing;
     return { before: billing, after: updated };
+  });
+}
+
+/**
+ * Save the order the team dragged the list into: the packs shown, top to
+ * bottom. Packs not given keep their place.
+ */
+export async function saveListOrder(db, ids) {
+  return db.$transaction(async (tx) => {
+    const packs = await tx.userPackage.findMany({ where: { id: { in: ids } }, select: { id: true } });
+    const known = new Set(packs.map((p) => p.id));
+    let position = 0;
+    for (const id of ids) {
+      if (!known.has(id)) continue;
+      position += 1;
+      const billing = await ensureBilling(tx, id);
+      if (billing.position !== position) await tx.packageBilling.update({ where: { id: billing.id }, data: { position } });
+    }
+    return { count: position };
   });
 }
 

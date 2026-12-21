@@ -151,6 +151,47 @@ test("filters, search and the learner view", async () => {
   assert.deepEqual(res.body.items.map((c) => c.id), [102]);
 });
 
+test("hiding takes a pack off the list and its totals, nothing else; it can come back", async () => {
+  const before = (await admin.get("/admin/course-payments?state=all")).body;
+  let res = await admin.patch("/admin/course-payments/102", { hidden: true });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.course.hidden, true);
+
+  res = await admin.get("/admin/course-payments?state=all");
+  assert.deepEqual(res.body.items.map((c) => c.id), [100]);
+  assert.equal(res.body.summary.counts.all, before.summary.counts.all - 1);
+  assert.equal(res.body.summary.counts.hidden, 1);
+  res = await admin.get("/admin/course-payments?state=hidden");
+  assert.deepEqual(res.body.items.map((c) => c.id), [102]);
+
+  res = await admin.patch("/admin/course-payments/102", { hidden: false });
+  assert.equal(res.body.course.hidden, false);
+  res = await admin.get("/admin/course-payments?state=all");
+  assert.equal(res.body.summary.counts.hidden, 0);
+  const actions = (await admin.get("/admin/course-payments/102")).body.course.history.map((h) => h.action);
+  assert.ok(actions.includes("course_hidden") && actions.includes("course_shown"));
+});
+
+test("the list keeps the order it was dragged into; new packs show on top", async () => {
+  let res = await admin.get("/admin/course-payments?state=all");
+  // Never arranged: newest first.
+  assert.deepEqual(res.body.items.map((c) => c.id), [100, 102]);
+
+  res = await request(app).put("/admin/course-payments/order").set("x-test-user", String(ADMIN)).send({ ids: [102, 100, 999] });
+  assert.equal(res.status, 200);
+  assert.equal(res.body.count, 2);
+  res = await admin.get("/admin/course-payments?state=all");
+  assert.deepEqual(res.body.items.map((c) => c.id), [102, 100]);
+
+  // A pack activated after the list was arranged shows first, to be placed.
+  db.tables.userPackage.push(userPackage(103, SARA, { title: "Starter", sessionsTotal: 4, sessionsUsed: 0, createdAt: new Date() }));
+  res = await admin.get("/admin/course-payments?state=all");
+  assert.deepEqual(res.body.items.map((c) => c.id), [103, 102, 100]);
+  db.tables.userPackage.pop();
+
+  assert.equal((await request(app).put("/admin/course-payments/order").set("x-test-user", String(ADMIN)).send({ ids: [] })).status, 400);
+});
+
 test("credits and sessions are never changed", () => {
   assert.equal(JSON.stringify(db.tables.userPackage), creditsBefore);
 });

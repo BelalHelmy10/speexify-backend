@@ -1206,6 +1206,10 @@ model PackageBilling {
   priceCents    Int?
   currency      String               @default("EGP")
   notes         String?
+  // Taken off the Course payments list by the team (the pack itself is untouched)
+  hiddenAt      DateTime?
+  // Where the team dragged it in the list ("My order"); empty until arranged
+  position      Float?
   createdAt     DateTime             @default(now())
   updatedAt     DateTime             @updatedAt
   installments  PackageInstallment[]

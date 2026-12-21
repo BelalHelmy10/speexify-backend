@@ -140,6 +140,16 @@ test("catalog price is the package's base EGP amount, none for custom packages",
   assert.equal(catalogPriceCents({ priceUSD: null, priceType: "BUNDLE" }), null);
 });
 
+test("hidden packs leave the totals and only count as hidden", () => {
+  const shown = summarizeCourse({ pack: pack({ id: 1 }), billing: billing(1000) }, NOW);
+  const hidden = summarizeCourse({ pack: pack({ id: 2 }), billing: { ...billing(5000), hiddenAt: day(-1) } }, NOW);
+  assert.equal(hidden.hidden, true);
+  const book = summarizeBook([shown, hidden]);
+  assert.equal(book.counts.all, 1);
+  assert.equal(book.counts.hidden, 1);
+  assert.equal(book.money.agreedCents, EGP(1000));
+});
+
 test("book totals add up across packages", () => {
   const courses = [
     summarizeCourse({ pack: pack({ id: 1 }), billing: billing(3000), payments: [pay(3000)] }, NOW),
