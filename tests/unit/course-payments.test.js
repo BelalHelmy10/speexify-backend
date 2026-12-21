@@ -114,12 +114,24 @@ test("unscheduled money is what's owed beyond the plan", () => {
   assert.equal(c.money.unscheduledCents, EGP(2000));
 });
 
-test("course state follows the credits", () => {
+test("course state follows the sessions held, not just booked", () => {
   assert.equal(courseState(pack({ sessionsUsed: 0 }), NOW), "not_started");
   assert.equal(courseState(pack({ sessionsUsed: 8 }), NOW), "used_up");
+  // All 8 booked, none held yet: not started, not used up.
+  assert.equal(courseState(pack({ sessionsUsed: 8 }), NOW, 8), "not_started");
+  // All booked, 5 held, 3 still ahead: running.
+  assert.equal(courseState(pack({ sessionsUsed: 8 }), NOW, 3), "active");
   assert.equal(courseState(pack({ expiresAt: day(-1) }), NOW), "expired");
   assert.equal(courseState(pack({ status: "canceled" }), NOW), "canceled");
   assert.equal(courseState(pack(), NOW), "active");
+});
+
+test("sessions done leaves out the ones booked ahead", () => {
+  const c = summarizeCourse({ pack: pack({ sessionsUsed: 4, sessionsTotal: 4 }), upcoming: [{ startAt: day(2) }, { startAt: day(5) }] }, NOW);
+  assert.equal(c.sessions.done, 2);
+  assert.equal(c.sessions.upcoming, 2);
+  assert.equal(c.sessions.left, 0);
+  assert.equal(c.state, "active");
 });
 
 test("catalog price is the package's base EGP amount, none for custom packages", () => {

@@ -28,12 +28,24 @@ export class BillingError extends Error {
 
 const time = (value) => new Date(value).getTime();
 
-/** Where the package stands for the learner, from its credits. */
-export function courseState(pack, now = new Date()) {
+/**
+ * Sessions held so far. A booking takes its credit when it's made, so the
+ * credits used include sessions still to come; those aren't done yet.
+ */
+export function sessionsDone(pack, upcomingCount = 0) {
+  const used = usedCreditMinutes(pack) / minutesPerCredit(pack);
+  return formatCreditAmount(Math.max(0, used - upcomingCount));
+}
+
+/**
+ * Where the package stands for the learner. Used up means every session has
+ * been held, not just booked; a pack with sessions still ahead is running.
+ */
+export function courseState(pack, now = new Date(), upcomingCount = 0) {
   if (pack.status && pack.status !== "active") return pack.status;
   if (pack.expiresAt && time(pack.expiresAt) <= time(now)) return "expired";
-  if (remainingCreditMinutes(pack) <= 0) return "used_up";
-  if (usedCreditMinutes(pack) === 0) return "not_started";
+  if (remainingCreditMinutes(pack) <= 0 && upcomingCount === 0) return "used_up";
+  if (sessionsDone(pack, upcomingCount) === 0) return "not_started";
   return "active";
 }
 
@@ -108,13 +120,15 @@ export function summarizeCourse({ pack, learner = null, pkg = null, order = null
     minutesPerSession: pack.minutesPerSession || null,
     assignedAt: pack.createdAt,
     expiresAt: pack.expiresAt || null,
-    state: courseState(pack, now),
+    state: courseState(pack, now, upcomingSorted.length),
     learner: learner
       ? { id: learner.id, name: learner.name || null, email: learner.email || null, phone: learner.phone || null, language: learner.language || null }
       : { id: pack.userId, name: null, email: null, phone: null, language: null },
     sessions: {
       total: pack.sessionsTotal,
       used,
+      // Held so far, and not yet booked.
+      done: sessionsDone(pack, upcomingSorted.length),
       left,
       upcoming: upcomingSorted.length,
       nextAt: upcomingSorted[0]?.startAt || null,
