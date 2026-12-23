@@ -98,6 +98,23 @@ async function destroyRedisClient(client) {
   }
 }
 
+// Where Redis is required, one slow answer must not stop a deploy or a restart.
+async function connectToRedis() {
+  const attempts = SESSION_REDIS_STRICT ? 3 : 1;
+  for (let attempt = 1; ; attempt += 1) {
+    redisClient = createRedisClient();
+    try {
+      await redisClient.connect();
+      return;
+    } catch (err) {
+      if (attempt >= attempts) throw err;
+      logger.warn({ err, attempt }, "[session] Redis didn't answer at startup, trying again");
+      await destroyRedisClient(redisClient);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    }
+  }
+}
+
 async function initializeSessionStore() {
   if (SESSION_FORCE_MEMORY) {
     setMemoryStore("forced_memory_mode", "info");
@@ -114,10 +131,12 @@ async function initializeSessionStore() {
     return;
   }
 
-  redisClient = createRedisClient();
-
   try {
-    await redisClient.connect();
+    // While this file waits for Redis, Node goes on loading the rest of the
+    // server. On a small instance that takes seconds, long enough for the
+    // connection to time out although Redis answered. Load first, then connect.
+    await new Promise((resolve) => setImmediate(resolve));
+    await connectToRedis();
     redisReconnectEnabled = true;
     store = withThrottledTouch(
       new RedisStore({
