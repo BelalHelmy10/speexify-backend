@@ -39,22 +39,57 @@ export function sampleFromStats(stats, previousCounters = {}) {
   const pair = (transport && stats[transport.selectedCandidatePairId]) ||
     reports.find((r) => r.type === "candidate-pair" && r.nominated && r.state === "succeeded");
 
-  // The largest decoded inbound video is what the person is looking at.
+  // A previous layer or a suspended route can still report 720p.
+  const flowing = (r, key, backup) => {
+    const prev = previousCounters[r.id];
+    if (!prev) return true;
+    const name = Number.isFinite(r[key]) ? key : backup;
+    return !Number.isFinite(r[name]) || !Number.isFinite(prev[name]) || r[name] > prev[name];
+  };
   const mainInbound = inboundVideo
-    .filter((r) => num(r.frameHeight))
+    .filter((r) => num(r.frameHeight) && flowing(r, "framesDecoded", "packetsReceived"))
     .sort((a, b) => (num(b.frameHeight) || 0) - (num(a.frameHeight) || 0))[0] || null;
   const activeOutbound = outboundVideo
-    .filter((r) => num(r.frameHeight) && r.active !== false)
+    .filter((r) => num(r.frameHeight) && r.active !== false && flowing(r, "framesEncoded", "bytesSent"))
     .sort((a, b) => (num(b.frameHeight) || 0) - (num(a.frameHeight) || 0))[0] || null;
 
   const counters = {};
+  let freezeMs = null, freezes = null, delay = 0, emitted = 0, traffic = 0;
+  for (const r of reports) {
+    if (r.type !== "outbound-rtp" && r.type !== "inbound-rtp") continue;
+    const prev = previousCounters[r.id];
+    const row = counters[r.id] = {};
+    const delta = key => {
+      if (!Number.isFinite(r[key])) return null;
+      row[key] = r[key];
+      return Number.isFinite(prev?.[key]) && row[key] >= prev[key] ? row[key] - prev[key] : null;
+    };
+    traffic += delta("bytesSent") || 0;
+    traffic += delta("bytesReceived") || 0;
+    delta("framesEncoded");
+    delta("framesDecoded");
+    if (r.type === "inbound-rtp" && r.kind === "video") {
+      const duration = delta("totalFreezesDuration");
+      const count = delta("freezeCount");
+      if (duration !== null) freezeMs = (freezeMs || 0) + Math.round(duration * 1000);
+      if (count !== null) freezes = (freezes || 0) + count;
+    }
+    if (r.type === "inbound-rtp" && r.kind === "audio") {
+      const seconds = delta("jitterBufferDelay");
+      const samples = delta("jitterBufferEmittedCount");
+      if (seconds !== null && samples > 0) {
+        delay += seconds;
+        emitted += samples;
+      }
+    }
+  }
   let lost = 0;
   let received = 0;
   for (const r of [...inboundVideo, ...inboundAudio]) {
     const key = r.id;
     const pl = num(r.packetsLost) ?? 0;
     const pr = num(r.packetsReceived) ?? 0;
-    counters[key] = { packetsLost: pl, packetsReceived: pr };
+    counters[key] = { ...counters[key], packetsLost: pl, packetsReceived: pr };
     const prev = previousCounters[key];
     if (prev && pr >= prev.packetsReceived) {
       lost += Math.max(0, pl - prev.packetsLost);
@@ -82,6 +117,8 @@ export function sampleFromStats(stats, previousCounters = {}) {
   const localCandidate = pair ? stats[pair.localCandidateId] : null;
   return {
     sample: {
+      freezeMs, freezes,
+      jitterBufferMs: emitted ? Math.round(delay * 1000 / emitted) : null,
       recvHeight: mainInbound ? num(mainInbound.frameHeight) : null,
       recvFps: mainInbound ? num(mainInbound.framesPerSecond) : null,
       sendHeight: activeOutbound ? num(activeOutbound.frameHeight) : null,
@@ -93,7 +130,7 @@ export function sampleFromStats(stats, previousCounters = {}) {
       concealedPct: played > 0 ? Math.round((concealed / played) * 1000) / 10 : null,
       relay: localCandidate ? localCandidate.candidateType === "relay" : null,
     },
-    counters,
+    counters, traffic,
   };
 }
 
@@ -123,6 +160,9 @@ export function summarizeSamples(samples) {
   const limited = samples.filter((s) => s.limitation);
   return {
     samples: samples.length,
+    freezeMs: samples.some(s => s.freezeMs != null) ? samples.reduce((n,s) => n + (s.freezeMs || 0), 0) : null,
+    freezes: samples.some(s => s.freezes != null) ? samples.reduce((n,s) => n + (s.freezes || 0), 0) : null,
+    jitterBufferMsP95: percentile(samples.map(s => s.jitterBufferMs), 95),
     recvHeightMedian: median(received.map((s) => s.recvHeight)),
     recvHdPct: share(received, (s) => s.recvHeight >= 720),
     recvLowPct: share(received, (s) => s.recvHeight < 360),

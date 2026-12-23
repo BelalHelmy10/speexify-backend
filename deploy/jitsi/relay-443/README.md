@@ -55,8 +55,11 @@ computer and test a relayed connection with short-lived credentials.
 
 ## Accept it only if
 
-- Three runs of `DIAGNOSTIC_TURN_TLS_ONLY=1 node scripts/diagnoseLiveClassroom.mjs relay`
+- Three runs of `DIAGNOSTIC_TURN_443=1 node scripts/diagnoseLiveClassroom.mjs relay`
   carry audio and video both ways **through the new host on 443**.
+- In the backend runtime, `node scripts/checkScreenShareIce.js --require-443`
+  confirms that authenticated screen-share ICE entries include TLS over TCP
+  port 443. Verify direct screen sharing on the restricted network too.
 - A real device on a network that allows only TCP 443 can hear and see.
 - `measureLiveClassroom.mjs join --relay --runs 3` still passes.
 

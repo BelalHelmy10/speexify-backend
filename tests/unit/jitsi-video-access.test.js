@@ -88,7 +88,7 @@ test("handler issues moderator token to teacher and member token to learner", as
   });
   const teacherRes = fakeRes();
   await make("teacher")({ params: { id: "94" }, viewUserId: 3 }, teacherRes);
-  assert.deepEqual(teacherRes.body, { domain: "meet.example", roomName: "room-94", jwt: "jwt", moderator: true });
+  assert.deepEqual(teacherRes.body, { domain: "meet.example", useBridge: false, roomName: "room-94", jwt: "jwt", moderator: true });
   const learnerRes = fakeRes();
   await make("learner")({ params: { id: "94" }, viewUserId: 3 }, learnerRes);
   assert.equal(learnerRes.body.moderator, false);
@@ -106,4 +106,14 @@ test("handler returns no token when token auth is not configured", async () => {
   await handler({ params: { id: "94" }, viewUserId: 7 }, res);
   assert.equal(res.body.jwt, null);
   assert.equal(res.body.roomName, "speexify-classroom-94");
+});
+
+test("the bridge trial assigns a whole lesson, including after a device switch", async () => {
+  const { bridgeTrial } = await import("../../src/routes/sessions/videoAccess.js");
+  for (let id = 1; id <= 40; id++) {
+    assert.equal(bridgeTrial(id, 25), bridgeTrial(String(id), "25"));
+    assert.equal(bridgeTrial(id, "bad"), false);
+    assert.equal(bridgeTrial(id, 100), true);
+    assert.equal(bridgeTrial(id, 0), false);
+  }
 });

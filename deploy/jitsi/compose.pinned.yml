@@ -1,0 +1,11 @@
+# Verified against the four running containers on 2026-12-23.
+# Explicit override for staging or rollback. Keep the host compose file first.
+services:
+  web:
+    image: jitsi/web@sha256:8fb096c79ab6364323226e7155975fbd8c9c672c9059e3d57949c87415ede911
+  prosody:
+    image: jitsi/prosody@sha256:73249af0374dd20d29b42045e40d8de6f91b1bc09c5601dec6e697c29fa73454
+  jicofo:
+    image: jitsi/jicofo@sha256:5d565ac56c67a6c3b15b6cfd2f93a32cfd61fa1ff4e7848bb0accf43e899e5cf
+  jvb:
+    image: jitsi/jvb@sha256:65b44adf141a035bb833b01d1e7d5ca48bb226cd5b2e5ead9388dc1cc077dc40

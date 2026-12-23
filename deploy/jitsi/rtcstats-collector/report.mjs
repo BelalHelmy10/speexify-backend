@@ -29,6 +29,8 @@ function problemsFor(row) {
   if (row.cpuLimitedPct !== null && row.cpuLimitedPct > 20) problems.push(`CPU-limited ${row.cpuLimitedPct}%`);
   if (row.bandwidthLimitedPct !== null && row.bandwidthLimitedPct > 20) problems.push(`bandwidth-limited ${row.bandwidthLimitedPct}%`);
   if (row.lossPctP95 !== null && row.lossPctP95 > 5) problems.push(`packet loss p95 ${row.lossPctP95}%`);
+  if (row.freezeMs > 1000) problems.push("frozen " + row.freezeMs + "ms");
+  if (row.jitterBufferMsP95 > 200) problems.push("audio buffer p95 " + row.jitterBufferMsP95 + "ms");
   if (Number.isFinite(row.concealedPctP95) && row.concealedPctP95 > 5) problems.push(`broken audio p95 ${row.concealedPctP95}%`);
   if (row.rttMsP95 !== null && row.rttMsP95 > 400) problems.push(`delay p95 ${row.rttMsP95}ms`);
   if (row.recvFpsMedian !== null && row.recvFpsMedian < 12) problems.push(`choppy ${row.recvFpsMedian} fps`);

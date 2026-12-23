@@ -29,6 +29,18 @@ const DENIAL_STATUS = {
   classroom_admission_required: 403,
 };
 
+// Same stable assignment as the web fallback, including after rejoining
+// from a phone. Trial disabled unless configured on the backend.
+export function bridgeTrial(sessionId, percent = process.env.CLASSROOM_BRIDGE_TRIAL_PERCENT) {
+  const share = Number(percent);
+  if (!Number.isFinite(share) || share <= 0) return false;
+  let hash = 0x811c9dc5;
+  for (const character of 'bridge-trial:' + sessionId) {
+    hash = Math.imul(hash ^ character.codePointAt(0), 0x01000193) >>> 0;
+  }
+  return (hash % 10000) / 100 < Math.min(100, share);
+}
+
 export function createVideoAccessHandler({
   authorize = authorizeVideoJoin,
   prismaClient = prisma,
@@ -68,6 +80,7 @@ export function createVideoAccessHandler({
 
       return res.json({
         domain: domain(),
+        useBridge: bridgeTrial(authorization.sessionId),
         roomName,
         jwt,
         moderator,

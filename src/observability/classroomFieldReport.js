@@ -39,6 +39,23 @@ const percent = (part, whole) => (whole ? Math.round((1000 * part) / whole) / 10
 const elapsedOf = (event) => (Number.isFinite(event.details.elapsedMs) ? event.details.elapsedMs : null);
 
 export function summarizeClassroomEvents(events) {
+  const times = {};
+  for (const name of ["access_granted", "iframe_start", "first_audio", "first_video"]) {
+    const values = events.filter(e => e.event === name).map(elapsedOf).filter(Number.isFinite);
+    times[name] = { count: values.length, medianMs: percentile(values, .5), p95Ms: percentile(values, .95) };
+  }
+  const media = [];
+  for (const route of ["p2p", "bridge"]) {
+    for (const group of [false, true]) {
+      const rows = events.filter(e => e.event === "media_sample" && e.details.route === route &&
+        e.details.participants > 0 && (e.details.participants > 1) === group).map(e => e.details);
+      if (!rows.length) continue;
+      const p95 = key => percentile(rows.map(r => r[key]).filter(Number.isFinite), .95);
+      media.push({ route, group, samples: rows.length, rttMsP95: p95("rttMs"), jitterBufferMsP95: p95("jitterBufferMs"),
+        concealPermilleP95: p95("concealPermille"), lossPermilleP95: p95("lossPermille"),
+        freezeMs: rows.reduce((total, row) => total + (row.freezeMs || 0), 0) });
+    }
+  }
   const people = new Map();
   for (const event of [...events].sort((a, b) => a.at - b.at)) {
     const key = `${event.sessionId}|${event.userId}`;
@@ -123,6 +140,7 @@ export function summarizeClassroomEvents(events) {
   }
 
   return {
+    times, media,
     lessons: lessons.size,
     joins: {
       tried: joins.tried,

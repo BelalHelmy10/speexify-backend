@@ -28,6 +28,7 @@ chmod +x "$work/bin/"*
 
 reset_files() {
   rm -rf "$JITSI"/*-backup-*
+  cp "$here/../rtcstats-collector/custom-config.js" "$JITSI/.jitsi-meet-cfg/web/custom-config.js"
   printf 'JWT_APP_SECRET=keep-me\nXMPP_MUC_MODULES=speexify_token_moderator\n' > "$JITSI/.env"
   printf 'min-port=49160\nmax-port=49260\nstatic-auth-secret=keep-me\nuser-quota=12\ntotal-quota=120\n' > "$CONF"
   rm -f "$JITSI/.jitsi-meet-cfg/prosody/prosody-plugins-custom/"* "$JITSI/.jitsi-meet-cfg/web/nginx-custom/"*
@@ -38,7 +39,10 @@ run() { bash "$here/$1.sh" "$2" > "$work/out" 2>&1; }
 passed=0
 check() { if eval "$2"; then passed=$((passed + 1)); echo "ok - $1"; else echo "FAILED - $1"; cat "$work/out"; exit 1; fi; }
 
-for script in pin-images access-control relay-capacity; do
+export MEDIA_CONFIG="$work/media-config.js"
+node "$here/../rtcstats-collector/build-config.mjs" > "$MEDIA_CONFIG" || exit 1
+node --check "$MEDIA_CONFIG" || exit 1
+for script in pin-images access-control relay-capacity media-monitor; do
   reset_files; before="$(snapshot)"
   check "$script: check changes nothing" "run $script check && [ \"\$(snapshot)\" = \"\$before\" ]"
   check "$script: rollback without a backup changes nothing" "! run $script rollback && [ \"\$(snapshot)\" = \"\$before\" ]"
@@ -53,6 +57,10 @@ for script in pin-images access-control relay-capacity; do
   check "$script: applying twice gives the same result" "run $script apply && [ \"\$(snapshot)\" = \"\$applied\" ]"
 done
 
+reset_files; before="$(snapshot)"; run media-monitor apply
+check "monitor: restore previous config" 'run media-monitor rollback && [ "$(snapshot)" = "$before" ]'
+echo "config.local = true" >> "$JITSI/.jitsi-meet-cfg/web/custom-config.js"
+check "monitor: rejects changes outside the deployment" '! run media-monitor apply'
 reset_files; run relay-capacity apply
 check "relay: new limits" "grep -q '^max-port=50159' \"\$CONF\" && grep -q '^user-quota=60' \"\$CONF\" && grep -q '^total-quota=900' \"\$CONF\""
 check "relay: rollback restores the file" "run relay-capacity rollback && grep -q '^max-port=49260' \"\$CONF\" && grep -q '^static-auth-secret=keep-me' \"\$CONF\""

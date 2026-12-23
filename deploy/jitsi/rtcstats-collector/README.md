@@ -1,7 +1,6 @@
 # Classroom video quality collector
 
-Jitsi's embedded call cannot report media statistics to the classroom page,
-so quality is measured on the video host instead. Every participant's browser
+The collector runs independently of the optional [iframe monitor](../host-changes/README.md#media-measurements-and-adaptive-video). Every participant's browser
 streams its WebRTC statistics (Jitsi's built-in rtcstats, protocol
 `3.1_STANDARD`) to this small collector, which records one 10-second quality
 sample per participant and writes a summary when they leave.
@@ -14,7 +13,8 @@ What is stored (in `/opt/speexify-rtcstats/data` on the video host):
   resolution, share of time limited by CPU or bandwidth, packet loss
   (median and p95), audible audio gaps (`concealedPct`: the share of audio the
   browser had to invent, excluding silence; median and p95), round-trip time
-  (median and p95), and relay use.
+  (median and p95), total frozen milliseconds, freeze count, p95 audio
+  jitter buffer delay and relay use. Unsupported counters remain null.
 - `samples/YYYY-MM-DD/<statsSessionId>.jsonl`: the 10-second samples behind
   each summary.
 
@@ -59,7 +59,7 @@ display names and start times.
 | Container | `speexify-rtcstats` (image `speexify-rtcstats:1`), on Docker network `jitsi_meet.jitsi`, 256 MB / 0.5 CPU, restart unless-stopped |
 | Data | `/opt/speexify-rtcstats/data` (owned by uid 1000) |
 | nginx route | `nginx-rtcstats.conf` → `/opt/jitsi/.jitsi-meet-cfg/web/nginx-custom/rtcstats.conf` (`wss://meet.speexify.com/rtcstats/`) |
-| Jitsi setting | `custom-config.js` → `/opt/jitsi/.jitsi-meet-cfg/web/custom-config.js` (appended to `config.js` when the web container starts) |
+| Jitsi setting | `custom-config.js` for collector only, or the generated `media-config.js` with the iframe monitor → `/opt/jitsi/.jitsi-meet-cfg/web/custom-config.js` (appended to `config.js` when the web container starts) |
 
 Update the collector:
 

@@ -41,6 +41,7 @@ test("a sample reports what was seen, sent, limited and lost", () => {
     first.counters
   );
   assert.deepEqual(sample, {
+    freezeMs: null, freezes: null, jitterBufferMs: null,
     recvHeight: 720,
     recvFps: 24,
     sendHeight: 360,

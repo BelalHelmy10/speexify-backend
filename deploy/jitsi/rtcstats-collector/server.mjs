@@ -83,9 +83,9 @@ function recordSample(session) {
   // Prefer the peer connection that is actually carrying media (P2P or JVB).
   let best = null;
   for (const [pcId, pc] of session.pcs) {
-    const { sample, counters } = sampleFromStats(pc.stats, pc.counters);
+    const { sample, counters, traffic } = sampleFromStats(pc.stats, pc.counters);
     pc.counters = counters;
-    const score = (sample.recvHeight || 0) + (sample.sendHeight || 0);
+    const score = (traffic > 0 ? 10000 + traffic : 0) + (sample.recvHeight || 0) + (sample.sendHeight || 0);
     if (!best || score > best.score) best = { pcId, p2p: pc.p2p, sample, score };
   }
   if (!best || best.score === 0 && best.sample.rttMs === null) return;

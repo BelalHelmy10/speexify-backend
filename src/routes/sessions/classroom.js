@@ -1,3 +1,4 @@
+import { mediaDetails } from "../../observability/classroomMedia.js";
 // src/routes/sessions/classroom.js
 // Classroom experience endpoints: notes, resources, learner feedback, summary
 
@@ -201,6 +202,11 @@ function sanitizeClassroomClientErrorReport(input) {
 
 const CLASSROOM_CLIENT_EVENT_NAMES = new Set([
     "join_requested",
+    "access_granted",
+    "iframe_start",
+    "first_audio",
+    "first_video",
+    "media_sample",
     "prejoin_media_failed",
     "jitsi_initializing",
     "join_delayed",
@@ -235,10 +241,15 @@ function sanitizeClassroomClientEvent(input) {
         ? source.viewport
         : {};
     const event = safeString(source.event, 80);
+    // Quality reports never need free-form error strings or user agents.
+    if (["access_granted", "iframe_start", "first_audio", "first_video", "media_sample"].includes(event)) {
+        return { event, details: mediaDetails(rawDetails), receivedAt: new Date().toISOString() };
+    }
 
     return {
         event: CLASSROOM_CLIENT_EVENT_NAMES.has(event) ? event : "unknown",
         details: {
+            ...mediaDetails(rawDetails),
             reason: safeString(rawDetails.reason, 120),
             name: safeString(rawDetails.name, 160),
             type: safeString(rawDetails.type, 160),
