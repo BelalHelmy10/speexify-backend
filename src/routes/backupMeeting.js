@@ -1,5 +1,7 @@
 // Plan B routes: a teacher's permanent Google Meet link, the admin check of
-// it, and moving a live lesson to it when the Speexify classroom fails.
+// it, and moving a live lesson to it when the Speexify classroom fails. The
+// coach can move any lesson with one tap. A one-to-one learner who can't
+// connect can move theirs too; in a group, their tap only alerts the coach.
 
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
@@ -12,7 +14,9 @@ import {
   backupMeetingMessage,
   backupWhatsAppConfiguration,
   isBackupWindowOpen,
+  isOneToOne,
   normalizeMeetUrl,
+  notifyCoachOfBackup,
   notifyLearnersOfBackup,
 } from "../services/backupMeetingService.js";
 
@@ -121,10 +125,10 @@ router.patch("/admin/backup-meetings/:userId", requireAuth, requireAdmin, async 
   }
 });
 
-// ── A lesson: read, switch, undo ───────────────────────────────────────────
+// ── A lesson: read, switch, say what went wrong, undo ──────────────────────
 
 const SESSION_SELECT = {
-  id: true, title: true, status: true, startAt: true, endAt: true, userId: true, teacherId: true,
+  id: true, title: true, type: true, status: true, startAt: true, endAt: true, userId: true, teacherId: true, trainingAdminId: true,
   backupMeetingUrl: true, backupMeetingAt: true, backupMeetingById: true, backupMeetingReason: true,
   teacher: { select: { id: true, name: true, backupMeetingUrl: true } },
   participants: { select: { userId: true, status: true } },
@@ -145,6 +149,12 @@ function sessionState(session, { canSwitch }) {
     url: session.backupMeetingUrl || null,
     switchedAt: session.backupMeetingAt || null,
     teacherName: session.teacher?.name || null,
+    // Whose tap moved it: a coach waits for their learners there, but a learner
+    // who moved the lesson is the one waiting.
+    startedBy: active ? (activeLearnerIds(session).includes(session.backupMeetingById) ? "learner" : "coach") : null,
+    // A one-to-one learner's tap opens Google Meet at once; otherwise it only
+    // tells the coach, and the button says so.
+    ...(canSwitch ? {} : { canMove: isOneToOne(session) && Boolean(session.teacher?.backupMeetingUrl) }),
     ...(canSwitch ? {
       reason: session.backupMeetingReason || null,
       teacherLink: session.teacher?.backupMeetingUrl || null,
@@ -175,12 +185,56 @@ router.get("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
   }
 });
 
+const freshSession = (id) => prisma.session.findUnique({ where: { id }, select: SESSION_SELECT });
+
+/** A listed reason, null when none was given, undefined when it isn't one of ours. */
+function readReason(body) {
+  const reason = String(body?.reason || "");
+  if (!reason) return null;
+  return BACKUP_MEETING_REASONS.includes(reason) ? reason : undefined;
+}
+
+/**
+ * Move the lesson only if nobody else moved it since it was read, so a coach
+ * and a learner tapping at the same moment make one move and one set of
+ * messages. Returns null when somebody else got there first.
+ */
+async function moveLesson({ session, url, byId, reason, note = null, now }) {
+  const { count } = await prisma.session.updateMany({
+    where: { id: session.id, backupMeetingUrl: session.backupMeetingUrl },
+    data: { backupMeetingUrl: url, backupMeetingAt: now, backupMeetingById: byId, backupMeetingReason: reason, backupMeetingNote: note },
+  });
+  return count ? freshSession(session.id) : null;
+}
+
+/**
+ * A learner who can't connect. One-to-one with a saved link: the lesson moves
+ * and the coach hears that the learner is waiting there. In a group, or when
+ * the coach has no link yet, nothing moves: the coach is told and decides.
+ */
+async function moveForLearner(req, res, { session, access }) {
+  if (session.backupMeetingUrl) return res.json({ ...sessionState(session, access), alreadyActive: true });
+  const learnerId = Number(req.user.id);
+  const link = session.teacher?.backupMeetingUrl || null;
+  const now = new Date();
+  if (!link || !isOneToOne(session)) {
+    const { told } = await notifyCoachOfBackup({ session, learnerId, hasLink: Boolean(link), now });
+    logger.info({ sessionId: session.id, learnerId, hasLink: Boolean(link), told }, "[backup-meeting] learner asked to move the lesson");
+    return res.json({ ...sessionState(session, access), requested: true, coachTold: told });
+  }
+  const updated = await moveLesson({ session, url: link, byId: learnerId, reason: "cant_join", now });
+  if (!updated) return res.json({ ...sessionState(await freshSession(session.id), access), alreadyActive: true });
+  await audit(learnerId, "session_backup_meeting_started", "Session", session.id, { reason: "cant_join", byLearner: true });
+  const { told } = await notifyCoachOfBackup({ session: updated, learnerId, url: link, now });
+  logger.info({ sessionId: session.id, learnerId, told }, "[backup-meeting] learner moved their lesson to Google Meet");
+  return res.json({ ...sessionState(updated, access), coachTold: told });
+}
+
 router.post("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
   try {
     const loaded = await loadSession(req, res);
     if (!loaded) return;
     const { session, access } = loaded;
-    if (!access.canSwitch) return res.status(403).json({ error: "Only the lesson's teacher can move it to the backup link" });
     if (session.status === "canceled" || session.status === "completed") {
       return res.status(409).json({ error: "This lesson has already ended." });
     }
@@ -188,8 +242,11 @@ router.post("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
       return res.status(409).json({ error: "You can move a lesson to the backup link from 30 minutes before it starts until it ends." });
     }
 
-    const reason = String(req.body?.reason || "");
-    if (!BACKUP_MEETING_REASONS.includes(reason)) return res.status(400).json({ error: "Choose what went wrong." });
+    if (!access.canSwitch) return await moveForLearner(req, res, { session, access });
+
+    // Optional: one tap moves the lesson, and the reason can follow (PATCH).
+    const reason = readReason(req.body);
+    if (reason === undefined) return res.status(400).json({ error: "Choose what went wrong." });
     const note = String(req.body?.note || "").trim().slice(0, 500) || null;
 
     // The teacher's saved link, unless they paste one now (for example a
@@ -209,11 +266,8 @@ router.post("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
     }
 
     const now = new Date();
-    const updated = await prisma.session.update({
-      where: { id: session.id },
-      data: { backupMeetingUrl: url, backupMeetingAt: now, backupMeetingById: Number(req.user.id), backupMeetingReason: reason, backupMeetingNote: note },
-      select: SESSION_SELECT,
-    });
+    const updated = await moveLesson({ session, url, byId: Number(req.user.id), reason, note, now });
+    if (!updated) return res.json({ ...sessionState(await freshSession(session.id), access), notified: null, alreadyActive: true });
     await audit(req.user.id, "session_backup_meeting_started", "Session", session.id, { reason, note });
 
     const notified = await notifyLearnersOfBackup({ session: updated, url, teacherName: updated.teacher?.name, now });
@@ -225,6 +279,29 @@ router.post("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
   } catch (err) {
     logger.error({ err }, "POST /sessions/:id/backup-meeting failed");
     return res.status(500).json({ error: "Could not move the lesson to the backup link" });
+  }
+});
+
+// What went wrong, asked after the lesson has moved so it never slows it down.
+router.patch("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
+  try {
+    const loaded = await loadSession(req, res);
+    if (!loaded) return;
+    const { session, access } = loaded;
+    if (!access.canSwitch) return res.status(403).json({ error: "Only the lesson's teacher can do this" });
+    if (!session.backupMeetingAt) return res.status(409).json({ error: "This lesson hasn't moved to Google Meet." });
+    const reason = readReason(req.body);
+    if (!reason) return res.status(400).json({ error: "Choose what went wrong." });
+    const note = String(req.body?.note || "").trim().slice(0, 500);
+    const updated = await prisma.session.update({
+      where: { id: session.id },
+      data: { backupMeetingReason: reason, ...(note ? { backupMeetingNote: note } : {}) },
+      select: SESSION_SELECT,
+    });
+    return res.json(sessionState(updated, access));
+  } catch (err) {
+    logger.error({ err }, "PATCH /sessions/:id/backup-meeting failed");
+    return res.status(500).json({ error: "Could not save the reason" });
   }
 });
 

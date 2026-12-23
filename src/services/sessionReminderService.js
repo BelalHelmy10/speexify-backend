@@ -65,6 +65,9 @@ export function buildSessionReminder(session, person, kind) {
     timeUntil: time[language][kind], joinUrl: `${origin}${sessionReminderPath(session.id, language)}`, locale: language,
     // A free session's learner joins with one tap, no sign-in.
     joinLink: isLearner && session.isTrial ? trialJoinUrl(session.id, person.id, language) : null,
+    // Only the coach's own email holds their Google Meet link, so they can send
+    // it themselves if Speexify can't be opened at all.
+    ...(person.id === session.teacherId ? { backupUrl: session.teacher?.backupMeetingUrl || null } : {}),
   });
   const email = isLearner ? bilingualLearnerEmail(render) : render(locale);
   // The bell's copy: Arabic then English, one line each.
@@ -87,7 +90,7 @@ export async function scheduleSessionReminders({ db = prisma, now = new Date(), 
   for (;;) {
     const sessions = await db.session.findMany({
       where: { id: { gt: cursor }, status: "scheduled", startAt: { gte: new Date(now.getTime() - 2 * 60_000), lte: new Date(now.getTime() + 24 * 60 * 60_000) } },
-      include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true } }, trainingAdmin: { select: { name: true } } },
+      include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true, backupMeetingUrl: true } }, trainingAdmin: { select: { name: true } } },
       orderBy: { id: "asc" }, take: 200,
     });
     if (!sessions.length) break;
@@ -163,7 +166,7 @@ export async function checkReminderDelivery(delivery, { db = prisma, now = new D
   if (!Number.isFinite(dueAt.getTime())) return { allowed: false, status: "CANCELED" };
   if (dueAt > now) return { allowed: false, status: "PENDING", nextAttemptAt: dueAt };
   const [session, person] = await Promise.all([
-    db.session.findUnique({ where: { id: delivery.sessionId }, include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true } }, trainingAdmin: { select: { name: true } } } }),
+    db.session.findUnique({ where: { id: delivery.sessionId }, include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true, backupMeetingUrl: true } }, trainingAdmin: { select: { name: true } } } }),
     db.user.findUnique({ where: { id: delivery.userId }, select: { id: true, role: true, name: true, language: true, timezone: true, isDisabled: true, email: true, phone: true, notificationPreferences: true } }),
   ]);
   if (!person || person.isDisabled || !reminderMatchesSession(delivery, session, now)
@@ -181,6 +184,14 @@ export async function checkReminderDelivery(delivery, { db = prisma, now = new D
       : buildBrowserReminder(session, person, kind, language);
     if (fresh.title === delivery.payload?.title && fresh.body === delivery.payload?.body) return { allowed: true };
     return { allowed: true, refresh: { payload: { ...delivery.payload, ...fresh } } };
+  }
+  // A coach may save or change their Google Meet link after the reminder was
+  // queued (up to a day before), so their email is written again as it leaves.
+  if (session.teacherId && person.id === session.teacherId && delivery.channel === "EMAIL" && Number(delivery.attempts || 0) === 0) {
+    const content = buildSessionReminder(session, person, kind);
+    return content.html === delivery.bodyHtml && content.subject === delivery.subject
+      ? { allowed: true }
+      : { allowed: true, refresh: { subject: content.subject, bodyHtml: content.html, payload: delivery.payload } };
   }
   // Upgrade reminders queued before bilingual delivery, or with older wording. Freeze
   // content after the first attempt so provider idempotency remains valid.

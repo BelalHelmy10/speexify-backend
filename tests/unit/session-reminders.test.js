@@ -210,3 +210,30 @@ test("learners get the day before, an hour before and the start; free sessions a
   const check = await checkReminderDelivery({ ...dayBefore, attempts: 0 }, { db: { session: { findUnique: async () => trial }, user: { findUnique: async () => person(1, { notificationPreferences: { reminderTimes: ["1h"] } }) } }, now: new Date("2026-12-04T18:00:30Z") });
   assert.equal(check.allowed, true);
 });
+
+test("the coach's reminder email holds their Google Meet link; the learner's never does", () => {
+  const url = "https://meet.google.com/abc-defg-hij";
+  const lesson = session({ teacher: { name: "Trainer", backupMeetingUrl: url } });
+  const coach = buildSessionReminder(lesson, person(2), "1h");
+  assert.match(coach.html, /Your backup link/);
+  assert.ok(coach.html.includes(`href="${url}"`));
+  assert.match(buildSessionReminder(lesson, person(2, { language: "ar" }), "1h").html, /رابطك البديل/);
+  assert.ok(!buildSessionReminder(lesson, person(1), "1h").html.includes("meet.google.com"));
+  const missing = buildSessionReminder(session(), person(2), "1h").html;
+  assert.match(missing, /You have no backup link yet/);
+  assert.match(missing, /\/settings#backup/);
+});
+
+test("a link saved after the coach's reminder was queued still reaches the email", async () => {
+  const now = new Date("2026-12-05T17:00:01Z");
+  const before = buildSessionReminder(session(), person(2), "1h");
+  const row = { userId: 2, sessionId: 10, sessionStartAt: start, expiresAt: reminderWindow(start, "1h").expiresAt, eventType: "reminder_1h", channel: "EMAIL", recipient: "2@example.test", attempts: 0, subject: before.subject, bodyHtml: before.html, payload: {} };
+  const check = (teacher, extra = {}) => checkReminderDelivery({ ...row, ...extra }, { now, db: {
+    session: { findUnique: async () => session({ teacher }) },
+    user: { findUnique: async () => person(2) },
+  } });
+  assert.deepEqual(await check({ name: "Trainer" }), { allowed: true }, "nothing changed");
+  const refreshed = await check({ name: "Trainer", backupMeetingUrl: "https://meet.google.com/abc-defg-hij" });
+  assert.match(refreshed.refresh.bodyHtml, /meet\.google\.com\/abc-defg-hij/);
+  assert.deepEqual(await check({ name: "Trainer", backupMeetingUrl: "https://meet.google.com/abc-defg-hij" }, { attempts: 1 }), { allowed: true }, "a retry keeps the same email");
+});

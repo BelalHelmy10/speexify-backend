@@ -1,7 +1,8 @@
 // Plan B: a teacher saves their Google Meet link once, then moves a failing
-// lesson to it. Only Meet links are accepted, only the lesson's teacher (or an
-// admin) can switch, learners are told once, and they see the link but not
-// the teacher's tools.
+// lesson to it with one tap. Only Meet links are accepted, learners are told
+// once, and they see the link but not the teacher's tools. A one-to-one
+// learner who can't connect can move their own lesson; in a group, or when the
+// teacher has no link, their tap only tells the teacher.
 import test from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
@@ -28,7 +29,7 @@ const users = new Map([
   [STRANGER, { id: STRANGER, role: "learner", name: "Stranger" }],
 ]);
 const lesson = {
-  id: 42, title: "A1 Unit 04", status: "scheduled", userId: null, teacherId: TEACHER,
+  id: 42, title: "A1 Unit 04", type: "GROUP", status: "scheduled", userId: null, teacherId: TEACHER, trainingAdminId: null,
   startAt: new Date(Date.now() - 10 * 60_000), endAt: new Date(Date.now() + 50 * 60_000),
   backupMeetingUrl: null, backupMeetingAt: null, backupMeetingById: null, backupMeetingReason: null, backupMeetingNote: null,
   participants: [{ userId: LEARNER, status: "booked" }, { userId: OTHER_LEARNER, status: "booked" }, { userId: STRANGER, status: "canceled" }],
@@ -54,8 +55,15 @@ prisma.session.update = async ({ data }) => {
   Object.assign(lesson, data);
   return sessionView();
 };
+// Like the database: the move counts only if nobody moved the lesson first.
+prisma.session.updateMany = async ({ where, data }) => {
+  if (where.id !== lesson.id || where.backupMeetingUrl !== lesson.backupMeetingUrl) return { count: 0 };
+  Object.assign(lesson, data);
+  return { count: 1 };
+};
 prisma.session.findMany = async () => (lesson.backupMeetingAt ? [{ ...lesson, teacher: { name: "Mona Adel" } }] : []);
 prisma.notification.create = async ({ data }) => {
+  if (data.deliveryKey && notifications.some((n) => n.deliveryKey === data.deliveryKey)) throw Object.assign(new Error("duplicate"), { code: "P2002" });
   notifications.push(data);
   return { id: notifications.length, ...data };
 };
@@ -111,14 +119,37 @@ test("an admin marks a link checked, and changing the link clears the check", as
   await as(TEACHER, request(app).put("/me/backup-meeting").send({ url: "https://meet.google.com/abc-defg-hij" }));
 });
 
-test("only the lesson's teacher can switch, and must say what went wrong", async () => {
-  const learner = await as(LEARNER, request(app).post("/sessions/42/backup-meeting").send({ reason: "microphone" }));
-  assert.equal(learner.status, 403);
-  const stranger = await as(STRANGER, request(app).get("/sessions/42/backup-meeting"));
-  assert.equal(stranger.status, 403, "a canceled seat does not see the link");
-  const noReason = await as(TEACHER, request(app).post("/sessions/42/backup-meeting").send({}));
-  assert.equal(noReason.status, 400);
+test("someone outside the lesson can neither see nor move it", async () => {
+  for (const call of [request(app).get("/sessions/42/backup-meeting"), request(app).post("/sessions/42/backup-meeting").send({})]) {
+    const stranger = await as(STRANGER, call);
+    assert.equal(stranger.status, 403, "a canceled seat does not see the link");
+  }
+  const madeUp = await as(TEACHER, request(app).post("/sessions/42/backup-meeting").send({ reason: "bored" }));
+  assert.equal(madeUp.status, 400);
   assert.equal(lesson.backupMeetingUrl, null);
+});
+
+test("in a group, a stuck learner's tap tells the teacher and moves nobody", async () => {
+  const res = await as(OTHER_LEARNER, request(app).post("/sessions/42/backup-meeting").send({ url: "meet.google.com/bad-link-xxx" }));
+  assert.equal(res.status, 200);
+  assert.equal(res.body.requested, true);
+  assert.equal(res.body.coachTold, true);
+  assert.equal(res.body.canMove, false);
+  assert.equal(res.body.active, false);
+  assert.equal(res.body.url, null, "the teacher's link stays private until the lesson moves");
+  assert.equal(res.body.teacherLink, undefined);
+  assert.equal(lesson.backupMeetingUrl, null);
+  assert.equal(notifications.length, 1);
+  const [notice] = notifications;
+  assert.equal(notice.userId, TEACHER);
+  assert.equal(notice.type, "backup_requested");
+  assert.equal(notice.title, "Omar can't connect to the lesson");
+  assert.equal(notice.data.learnerName, "Omar");
+  assert.equal(notice.data.joinUrl, undefined);
+
+  await as(OTHER_LEARNER, request(app).post("/sessions/42/backup-meeting").send({}));
+  assert.equal(notifications.length, 1, "tapping again doesn't ring the teacher again");
+  notifications.length = 0;
 });
 
 test("switching moves the lesson and tells every learner once", async () => {
@@ -147,12 +178,26 @@ test("switching moves the lesson and tells every learner once", async () => {
   assert.equal(notifications.length, 2, "a second click does not message learners again");
 });
 
+test("the teacher can say what went wrong after the move; a learner can't", async () => {
+  const learner = await as(LEARNER, request(app).patch("/sessions/42/backup-meeting").send({ reason: "other" }));
+  assert.equal(learner.status, 403);
+  const empty = await as(TEACHER, request(app).patch("/sessions/42/backup-meeting").send({}));
+  assert.equal(empty.status, 400);
+  const saved = await as(TEACHER, request(app).patch("/sessions/42/backup-meeting").send({ reason: "slow_internet" }));
+  assert.equal(saved.status, 200);
+  assert.equal(saved.body.active, true);
+  assert.equal(lesson.backupMeetingReason, "slow_internet");
+  assert.equal(lesson.backupMeetingNote, "No audio from Sara", "the note stays");
+  lesson.backupMeetingReason = "microphone";
+});
+
 test("learners see the link but not the teacher's tools", async () => {
   const res = await as(LEARNER, request(app).get("/sessions/42/backup-meeting"));
   assert.equal(res.status, 200);
   assert.equal(res.body.active, true);
   assert.equal(res.body.url, "https://meet.google.com/abc-defg-hij");
   assert.equal(res.body.teacherName, "Mona Adel");
+  assert.equal(res.body.startedBy, "coach");
   assert.equal(res.body.message, undefined);
   assert.equal(res.body.reason, undefined);
 });
@@ -194,4 +239,77 @@ test("a teacher with no saved link can paste one, and it is saved for next time"
   const pasted = await as(TEACHER, request(app).post("/sessions/42/backup-meeting").send({ reason: "cant_join", url: "meet.google.com/qrs-tuvw-xyz" }));
   assert.equal(pasted.status, 200);
   assert.equal(users.get(TEACHER).backupMeetingUrl, "https://meet.google.com/qrs-tuvw-xyz");
+});
+
+// ── One-to-one: the learner can start it ───────────────────────────────────
+
+function oneToOne() {
+  Object.assign(lesson, {
+    type: "ONE_ON_ONE", userId: LEARNER, participants: [{ userId: LEARNER, status: "booked" }],
+    backupMeetingUrl: null, backupMeetingAt: null, backupMeetingById: null, backupMeetingReason: null, backupMeetingNote: null,
+  });
+  users.get(TEACHER).backupMeetingUrl = "https://meet.google.com/abc-defg-hij";
+  users.get(TEACHER).language = "en";
+  notifications.length = 0; deliveries.length = 0; emails.length = 0;
+}
+
+test("a one-to-one learner who can't connect moves the lesson, and only the teacher is told", async () => {
+  oneToOne();
+  const before = await as(LEARNER, request(app).get("/sessions/42/backup-meeting"));
+  assert.deepEqual([before.body.canMove, before.body.active, before.body.url], [true, false, null], "the link itself stays private");
+  const res = await as(LEARNER, request(app).post("/sessions/42/backup-meeting").send({}));
+  assert.equal(res.status, 200);
+  assert.equal(res.body.startedBy, "learner");
+  assert.equal(res.body.active, true);
+  assert.equal(res.body.url, "https://meet.google.com/abc-defg-hij");
+  assert.equal(res.body.coachTold, true);
+  assert.equal(res.body.message, undefined);
+  assert.equal(lesson.backupMeetingById, LEARNER);
+  assert.equal(lesson.backupMeetingReason, "cant_join");
+  assert.equal(emails.length, 0, "the learner isn't told what they just did");
+  assert.deepEqual(notifications.map((n) => [n.userId, n.type, n.title]), [[TEACHER, "learner_on_backup", "Sara is waiting on Google Meet"]]);
+  assert.equal(notifications[0].data.joinUrl, "https://meet.google.com/abc-defg-hij");
+
+  const teacher = await as(TEACHER, request(app).post("/sessions/42/backup-meeting").send({}));
+  assert.equal(teacher.body.alreadyActive, true);
+  assert.equal(teacher.body.url, "https://meet.google.com/abc-defg-hij");
+  assert.equal(notifications.length, 1, "joining the learner sends nothing new");
+});
+
+test("both tapping at once makes one move", async () => {
+  oneToOne();
+  const answers = await Promise.all([
+    as(LEARNER, request(app).post("/sessions/42/backup-meeting").send({})),
+    as(TEACHER, request(app).post("/sessions/42/backup-meeting").send({})),
+  ]);
+  assert.deepEqual(answers.map((r) => [r.status, r.body.active, r.body.url]), Array(2).fill([200, true, "https://meet.google.com/abc-defg-hij"]));
+  assert.equal(notifications.length, 1);
+});
+
+test("without a saved link the teacher is asked for one, and the learner stays put", async () => {
+  oneToOne();
+  users.get(TEACHER).backupMeetingUrl = null;
+  const res = await as(LEARNER, request(app).post("/sessions/42/backup-meeting").send({}));
+  assert.equal(res.body.requested, true);
+  assert.equal(res.body.active, false);
+  assert.equal(notifications[0].type, "backup_requested");
+  assert.equal(notifications[0].data.hasLink, false);
+  assert.match(notifications[0].body, /Add your Google Meet link/);
+});
+
+test("a teacher whose account is in Arabic reads Arabic with no Latin letters in it", async () => {
+  oneToOne();
+  users.get(TEACHER).language = "ar";
+  await as(LEARNER, request(app).post("/sessions/42/backup-meeting").send({}));
+  assert.doesNotMatch(`${notifications[0].title} ${notifications[0].body}`, /[A-Za-z]/);
+});
+
+test("a finished or canceled lesson can't be moved by a learner", async () => {
+  oneToOne();
+  for (const status of ["completed", "canceled"]) {
+    lesson.status = status;
+    assert.equal((await as(LEARNER, request(app).post("/sessions/42/backup-meeting").send({}))).status, 409);
+  }
+  lesson.status = "scheduled";
+  assert.equal(notifications.length, 0);
 });

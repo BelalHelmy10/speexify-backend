@@ -8,7 +8,7 @@ import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { createNotification } from "./notificationsService.js";
 import { enqueueEmail } from "./emailService.js";
-import { backupMeetingEmail } from "./emailTemplates.js";
+import { backupMeetingEmail, normalizeEmailLocale } from "./emailTemplates.js";
 import { pushConfiguration } from "./pushNotificationService.js";
 import { pickLanguage } from "./appPushNotices.js";
 import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
@@ -17,6 +17,13 @@ import { toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
 
 export const BACKUP_MEETING_REASONS = Object.freeze(["microphone", "cant_join", "slow_internet", "other"]);
 export const BACKUP_MEETING_EVENT = "class_backup_meeting";
+// Two notices for the coach: a one-to-one learner who couldn't connect is
+// already waiting on Google Meet, or a learner is stuck and asks to move.
+export const LEARNER_ON_BACKUP_EVENT = "learner_on_backup";
+export const BACKUP_REQUESTED_EVENT = "backup_requested";
+// A stuck learner may tap again and again; the coach hears about it once per
+// learner in this time.
+const REQUEST_REPEAT_MS = 3 * 60_000;
 
 const MEET_CODE = /^[a-z]{3}-[a-z]{4}-[a-z]{3}$/;
 // The switch is for a lesson about to start or running: from 30 minutes
@@ -200,4 +207,88 @@ export async function notifyLearnersOfBackup({ session, url, teacherName, db = p
     }
   }
   return { learners: learners.length, whatsapp: whatsappQueued, push: pushQueued };
+}
+
+/** The coach who gives the lesson (an admin, for some training sessions). */
+export function lessonCoachId(session) {
+  return session.teacherId || session.trainingAdminId || null;
+}
+
+/** One learner booked, so their own tap may move the lesson straight away. */
+export function isOneToOne(session) {
+  return session.type === "ONE_ON_ONE" && activeLearnerIds(session).length === 1;
+}
+
+/**
+ * What the coach reads, in the language of their account. The Arabic holds no
+ * learner name, which is often in Latin letters; the alert on the page shows
+ * the name on a line of its own.
+ */
+export function coachBackupCopy({ waiting, hasLink, learnerName, language }) {
+  const name = firstName(learnerName);
+  if (language === "ar") {
+    if (waiting) return { title: "المتعلّم ينتظرك على الرابط البديل", body: "لم يتمكّن من الاتصال داخل الجلسة. انضم إليه الآن." };
+    return {
+      title: "متعلّم لا يستطيع الاتصال بالجلسة",
+      body: hasLink ? "يمكنك نقل الجلسة للجميع إلى الرابط البديل بضغطة واحدة." : "أضف رابطك البديل لنقل الجلسة إليه.",
+    };
+  }
+  if (waiting) return { title: `${name || "Your learner"} is waiting on Google Meet`, body: "They couldn't connect in the classroom. Join them now." };
+  return {
+    title: `${name || "A learner"} can't connect to the lesson`,
+    body: hasLink ? "You can move everyone to Google Meet with one tap." : "Add your Google Meet link to move the lesson there.",
+  };
+}
+
+/**
+ * Tell the coach that a learner is waiting on Google Meet (url set) or is
+ * stuck and can't move the lesson alone (url null): the bell, which also shows
+ * the alert on any open Speexify page, and a browser notification.
+ */
+export async function notifyCoachOfBackup({ session, learnerId, url = null, hasLink = Boolean(url), db = prisma, now = new Date() }) {
+  const coachId = lessonCoachId(session);
+  if (!coachId) return { told: false };
+  const pushEnabled = pushConfiguration().enabled;
+  const people = await db.user.findMany({
+    where: { id: { in: [coachId, learnerId] }, isDisabled: false },
+    select: { id: true, name: true, language: true, ...(pushEnabled ? { pushSubscriptions: { select: { id: true } } } : {}) },
+  });
+  const coach = people.find((person) => person.id === coachId);
+  if (!coach) return { told: false };
+  const learnerName = people.find((person) => person.id === learnerId)?.name || null;
+  const language = normalizeEmailLocale(coach.language);
+  const type = url ? LEARNER_ON_BACKUP_EVENT : BACKUP_REQUESTED_EVENT;
+  const copy = coachBackupCopy({ waiting: Boolean(url), hasLink, learnerName, language });
+  const at = new Date(now).getTime();
+  const key = `${type}:${session.id}:${learnerId}:${url ? at : Math.floor(at / REQUEST_REPEAT_MS)}`;
+  const data = { sessionId: session.id, learnerId, learnerName, hasLink, ...(url ? { joinUrl: url } : {}) };
+
+  let told = false;
+  try {
+    await createNotification({ userId: coachId, type, ...copy, data, skipPreferenceCheck: true, skipDedup: true, deliveryKey: key });
+    told = true;
+  } catch (err) {
+    logger.error({ err, userId: coachId, sessionId: session.id }, "[backup-meeting] coach notice failed");
+  }
+
+  const expiresAt = new Date(at + 15 * 60_000);
+  // Device notifications may only open Speexify pages: the lesson page has
+  // the Google Meet button.
+  const page = `${language === "ar" ? "/ar" : ""}/dashboard/sessions/${session.id}`;
+  const rows = (coach.pushSubscriptions || []).map((subscription) => ({
+    userId: coachId, sessionId: session.id, sessionStartAt: session.startAt,
+    eventType: type, subject: copy.title, bodyHtml: "", nextAttemptAt: now, expiresAt,
+    channel: "PUSH", recipient: String(coachId), pushSubscriptionId: subscription.id,
+    payload: { ...copy, data, url: page, locale: language, expiresAt: expiresAt.toISOString(), userId: coachId },
+    deliveryKey: `${key}:PUSH:${subscription.id}`,
+  }));
+  if (rows.length) {
+    try {
+      await db.notificationDelivery.createMany({ data: rows, skipDuplicates: true });
+      told = true;
+    } catch (err) {
+      logger.error({ err, sessionId: session.id }, "[backup-meeting] could not queue the coach's push");
+    }
+  }
+  return { told };
 }

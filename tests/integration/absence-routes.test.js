@@ -174,3 +174,42 @@ test("only admins tick absences as reviewed", async () => {
     t.restore();
   }
 });
+
+test("the absences list says when a lesson was held on Google Meet instead", async () => {
+  const t = setup(oneToOne());
+  const originals = {
+    findMany: prisma.session.findMany,
+    events: prisma.sessionActivityEvent.findMany,
+    lobby: prisma.classroomLobbyEntry.findMany,
+    groupBy: prisma.sessionParticipant.groupBy,
+    count: prisma.sessionParticipant.count,
+  };
+  const movedAt = new Date(started.getTime() + 5 * 60_000);
+  const lesson = (id, backupMeetingUrl) => ({
+    ...oneToOne(), id, backupMeetingUrl, backupMeetingAt: movedAt, endAt: null, completedAt: null, joinUrl: null, teacher: USERS[20],
+    participants: [{ id, userId: 10, status: "no_show", user: USERS[10], updatedAt: started }],
+    feedback: null, teacherFeedbackComments: null, homeworkAssignments: [], teacherEarning: null,
+  });
+  // Only what the route asks for, so a field missing from its query shows up here.
+  prisma.session.findMany = async ({ select }) =>
+    [lesson(42, "https://meet.google.com/abc-defg-hij"), lesson(43, null)].map((row) => Object.fromEntries(Object.keys(select).map((key) => [key, row[key]])));
+  prisma.sessionActivityEvent.findMany = async () => [];
+  prisma.classroomLobbyEntry.findMany = async () => [];
+  prisma.sessionParticipant.groupBy = async () => [];
+  prisma.sessionParticipant.count = async () => 0;
+  try {
+    const res = await request(t.app).get("/admin/absences").set(t.as(30));
+    assert.equal(res.status, 200);
+    const [moved, normal] = res.body.items.map((item) => item.session);
+    assert.deepEqual([moved.backupMeeting, moved.backupMeetingAt], [true, movedAt.toISOString()]);
+    assert.deepEqual([normal.backupMeeting, normal.backupMeetingAt], [false, null]);
+    assert.equal(JSON.stringify(res.body).includes("meet.google.com"), false, "the link itself isn't needed here");
+  } finally {
+    prisma.session.findMany = originals.findMany;
+    prisma.sessionActivityEvent.findMany = originals.events;
+    prisma.classroomLobbyEntry.findMany = originals.lobby;
+    prisma.sessionParticipant.groupBy = originals.groupBy;
+    prisma.sessionParticipant.count = originals.count;
+    t.restore();
+  }
+});

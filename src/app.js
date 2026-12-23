@@ -1033,6 +1033,7 @@ app.get("/api/teacher/summary", requireAuth, async (req, res) => {
         startAt: true,
         endAt: true,
         joinUrl: true,
+        backupMeetingUrl: true,
         status: true,
         type: true,
         capacity: true,

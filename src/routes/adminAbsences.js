@@ -109,6 +109,8 @@ router.get(
           endAt: true,
           completedAt: true,
           joinUrl: true,
+          backupMeetingUrl: true,
+          backupMeetingAt: true,
           teacher: person,
           participants: {
             select: {
@@ -213,6 +215,9 @@ router.get(
             durationMinutes: durationMinutes(s.startAt, s.endAt),
             completedAt: s.completedAt,
             externalMeeting: Boolean(s.joinUrl),
+            // Plan B: held on Google Meet, so the classroom may have seen nobody.
+            backupMeeting: Boolean(s.backupMeetingUrl),
+            backupMeetingAt: s.backupMeetingUrl ? s.backupMeetingAt : null,
           },
           teacher: shortPerson(s.teacher),
           teacherClassroom: s.teacher ? seen(s.teacher.id) : null,

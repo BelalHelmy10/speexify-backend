@@ -57,3 +57,9 @@ test("a learner let into the classroom earlier isn't told, even with no presence
   assert.equal(await notifyCoachWaiting({ db, now, notify: async (n) => notices.push(n) }), 0);
   assert.deepEqual(asked, { in: ["WAITING", "ADMITTED"] });
 });
+
+test("lessons that moved to Google Meet are never picked up", async () => {
+  let where;
+  await notifyCoachWaiting({ now, notify: async () => {}, db: { session: { findMany: async (query) => ((where = query.where), []) } } });
+  assert.equal(where.backupMeetingUrl, null);
+});

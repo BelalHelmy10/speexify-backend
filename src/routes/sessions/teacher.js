@@ -87,6 +87,7 @@ router.get("/teacher/sessions", requireAuth, async (req, res) => {
                 teacherId: true,
                 status: true,
                 joinUrl: true,
+                backupMeetingUrl: true,
                 feedbackScore: true,
                 createdAt: true,
                 updatedAt: true,
