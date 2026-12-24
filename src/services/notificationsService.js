@@ -25,6 +25,7 @@ import { trialJoinUrl } from "./trialJoinLinks.js";
 import { shouldDeliverInAppNotification } from "../lib/notificationPreferences.js";
 import { REMINDER_TYPES } from "../lib/sessionReminderPolicy.js";
 import { publishNotificationEvent } from "./notificationStreamHub.js";
+import { meetLinkForBooking } from "./meetLinks.js";
 
 async function notifyAdminSessionEvent({
   type,
@@ -231,6 +232,7 @@ export async function sendBookingNotifications({
   learnerIds,
   teacherId,
   bookedBy = null,
+  makeMeetLink = true,
 }) {
   const sessionTitle = session.title || "Lesson";
 
@@ -278,6 +280,8 @@ export async function sendBookingNotifications({
   ]);
 
   const teacherName = teacher?.name || "your teacher";
+  // Made now if the lesson has none yet, so both emails carry it.
+  const meetUrl = await meetLinkForBooking(session, { make: makeMeetLink });
 
   // ─────────────────────────────────────────────────────────────────
   // In-app notifications
@@ -336,6 +340,7 @@ export async function sendBookingNotifications({
         sessionId: session.id,
         // A free session's learner gets a link that needs no sign-in.
         joinLink: session.isTrial ? trialJoinUrl(session.id, learner.id, locale) : null,
+        meetUrl,
         locale,
       }));
 
@@ -368,6 +373,7 @@ export async function sendBookingNotifications({
       learnerCount,
       when,
       joinUrl: session.joinUrl,
+      meetUrl,
       locale,
     });
 

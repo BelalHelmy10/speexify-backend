@@ -9,7 +9,7 @@ import { pretendGoogle } from "../fixtures/pretendGoogle.js";
 process.env.GOOGLE_MEET_CLIENT_ID = "client-id";
 process.env.GOOGLE_MEET_CLIENT_SECRET = "client-secret-for-tests";
 
-const { syncMeetLinks, applyMeetMode, makeTestLink, sealRefreshToken } = await import("../../src/services/meetLinks.js");
+const { syncMeetLinks, applyMeetMode, linkNewLessons, makeTestLink, meetLinkForBooking, sealRefreshToken } = await import("../../src/services/meetLinks.js");
 const { createGoogleCalendar } = await import("../../src/services/googleCalendarMeet.js");
 const { lessonMeetUrl, withLessonCall } = await import("../../src/lib/lessonCall.js");
 
@@ -20,9 +20,9 @@ const START = new Date("2027-01-10T08:00:00Z");
 
 function world({ mode = "chosen", lessons = [], coaches = [] } = {}) {
   const users = [
-    { id: 1, role: "teacher", isDisabled: false, googleMeetEmail: "mona@gmail.test", callsOnMeet: true },
-    { id: 2, role: "teacher", isDisabled: false, googleMeetEmail: "sam@gmail.test", callsOnMeet: false },
-    { id: 3, role: "teacher", isDisabled: false, googleMeetEmail: null, callsOnMeet: false },
+    { id: 1, role: "teacher", email: "mona@speexify.test", isDisabled: false, googleMeetEmail: "mona@gmail.test", callsOnMeet: true },
+    { id: 2, role: "teacher", email: "sam@speexify.test", isDisabled: false, googleMeetEmail: "sam@gmail.test", callsOnMeet: false },
+    { id: 3, role: "teacher", email: "lina@speexify.test", isDisabled: false, googleMeetEmail: null, callsOnMeet: false },
     ...coaches,
   ];
   const db = meetLinksDb({ users, sessions: [], settings: { mode, refreshToken: sealRefreshToken("lasting-secret"), pausedUntil: null, problem: null, problemAt: null } });
@@ -38,7 +38,9 @@ function world({ mode = "chosen", lessons = [], coaches = [] } = {}) {
   lessons.forEach(([id, after, more]) => book(id, after, more));
   const run = (options = {}) => syncMeetLinks({ db, calendar, now: state.now, pause: async () => {}, alert: async (a) => { alerts.push(a); }, ...options });
   const later = (ms) => { state.now = new Date(state.now.getTime() + ms); };
-  return { db, google, alerts, state, book, run, later, isOnMeet: (id) => Boolean(db.linkOf(id)?.active) };
+  // What a booking passes on, pointed at this small world.
+  const now = () => ({ db, calendar, now: state.now, pause: async () => {}, alert: async (a) => { alerts.push(a); } });
+  return { db, google, alerts, state, book, run, later, now, isOnMeet: (id) => Boolean(db.linkOf(id)?.active) };
 }
 
 test("switched off, nothing is made and nothing is asked of Google", async () => {
@@ -73,10 +75,10 @@ test("each lesson of a chosen coach gets its own link, and the coach is invited"
   assert.equal(request.url.searchParams.get("sendUpdates"), "none");
 });
 
-test("only one-to-one lessons of coaches who are on Google Meet, in the next two weeks", async () => {
+test("only one-to-one lessons of coaches who are on Google Meet", async () => {
   const w = world({ lessons: [
     [10, DAY, { teacherId: 2 }], [11, DAY, { teacherId: 3 }], [12, DAY, { type: "GROUP" }], [13, DAY, { type: "TRAINING" }],
-    [14, DAY, { joinUrl: "https://zoom.test/j/1" }], [15, 15 * DAY], [16, DAY, { status: "canceled" }], [17, DAY, { teacherId: null }],
+    [14, DAY, { joinUrl: "https://zoom.test/j/1" }], [16, DAY, { status: "canceled" }], [17, DAY, { teacherId: null }],
   ] });
   await w.run();
   assert.equal(w.google.liveEvents().length, 0);
@@ -85,10 +87,6 @@ test("only one-to-one lessons of coaches who are on Google Meet, in the next two
   await w.run();
   assert.equal(w.isOnMeet(10), true);
   assert.equal(w.db.linkOf(11), null);
-  // The far lesson gets its link once it is two weeks away.
-  w.later(DAY + HOUR);
-  await w.run();
-  assert.equal(w.isOnMeet(15), true);
 });
 
 test("a few links at a time, soonest lesson first", async () => {
@@ -101,30 +99,78 @@ test("a few links at a time, soonest lesson first", async () => {
   assert.equal(w.google.liveEvents().length, 12);
 });
 
-test("lessons scheduled long before it was switched on get their links too, months ahead included", async () => {
-  // About what the real calendar holds: 260 lessons over the next five months.
-  const lessons = Array.from({ length: 260 }, (_, i) => [1000 + i, HOUR + Math.floor(i ** 1.6) * 8 * MIN * 4]);
+test("lessons booked before it was switched on all get their links too, months ahead included", async () => {
+  // About what the real calendar holds: 262 lessons over the next five months.
+  const lessons = Array.from({ length: 262 }, (_, i) => [1000 + i, HOUR + i * 15 * HOUR]);
   const w = world({ mode: "off", lessons });
   await w.run();
   assert.equal(w.google.requests.length, 0);
-  const furthest = lessons.at(-1)[1] / DAY;
-  assert.ok(furthest > 120 && furthest < 200, String(furthest));
+  assert.ok(lessons.at(-1)[1] > 160 * DAY);
 
-  w.db.tables.meetLinkSettings[0].mode = "chosen";
-  // The first evening: every lesson of the next two weeks, soonest first.
-  const near = lessons.filter(([, after]) => after <= 14 * DAY).map(([id]) => id);
-  assert.ok(near.length > 40);
-  for (let i = 0; i < Math.ceil(near.length / 5); i += 1) await w.run();
-  assert.ok(near.every(w.isOnMeet));
+  w.db.tables.meetLinkSettings[0].mode = "everyone";
+  // Five at a time, twice a minute: under half an hour, soonest first.
+  for (let i = 0; i < 53; i += 1) { await w.run(); w.later(30_000); }
+  assert.ok(lessons.every(([id]) => w.isOnMeet(id)));
+  assert.equal(new Set(lessons.map(([id]) => w.db.linkOf(id).url)).size, 262);
+});
 
-  // Then each of the others two weeks before its day, with nobody doing anything.
-  for (let day = 1; day <= furthest; day += 1) {
-    w.later(DAY);
-    for (let i = 0; i < 4; i += 1) await w.run();
-    const due = w.db.tables.session.filter((s) => s.startAt > w.state.now && s.startAt - w.state.now <= 13 * DAY);
-    assert.ok(due.every((s) => w.isOnMeet(s.id)), `day ${day}`);
-  }
-  assert.equal(new Set(lessons.map(([id]) => w.db.linkOf(id).url)).size, 260);
+test("a booking makes its own link at once, ahead of lessons still waiting", async () => {
+  const w = world({ mode: "everyone", lessons: Array.from({ length: 30 }, (_, i) => [100 + i, (i + 1) * HOUR]) });
+  const lesson = w.book(900, 100 * DAY, { teacherId: 2 });
+  const url = await meetLinkForBooking(lesson, w.now());
+  assert.match(url, /^https:\/\/meet\.google\.com\//);
+  assert.equal(url, w.db.linkOf(900).url);
+  assert.equal(w.google.liveEvents().length, 1);
+  assert.deepEqual(w.google.liveEvents()[0].attendees, [{ email: "sam@gmail.test" }]);
+  // Asked again for the emails of a series: read, not made twice.
+  assert.equal(await meetLinkForBooking(lesson, { ...w.now(), make: false }), url);
+  assert.equal(w.google.liveEvents().length, 1);
+});
+
+test("a lesson booked to start in a few minutes is on Google Meet as well", async () => {
+  const w = world({ mode: "everyone" });
+  const lesson = w.book(900, 5 * MIN, { createdAt: START });
+  assert.ok(await meetLinkForBooking(lesson, w.now()));
+  assert.equal(w.isOnMeet(900), true);
+});
+
+test("a series gets all its links", async () => {
+  const w = world({ mode: "everyone", lessons: Array.from({ length: 12 }, (_, i) => [100 + i, (i + 1) * 7 * DAY]) });
+  await linkNewLessons(w.db.tables.session.map((s) => s.id), w.now());
+  assert.ok(w.db.tables.session.every((s) => w.isOnMeet(s.id)));
+});
+
+test("a booking never fails or hangs because of Google", async () => {
+  const w = world({ mode: "everyone" });
+  const lesson = w.book(900, DAY);
+  w.google.failNext = [{ status: 500, reason: "backendError" }];
+  assert.equal(await meetLinkForBooking(lesson, w.now()), null);
+
+  const slow = { ...w.now(), waitMs: 20, calendar: { createEvent: () => new Promise((resolve) => { setTimeout(() => resolve({}), 300).unref(); }), readEvent: async () => ({}) } };
+  const other = w.book(901, 2 * DAY);
+  const began = Date.now();
+  assert.equal(await meetLinkForBooking(other, slow), null);
+  assert.ok(Date.now() - began < 200);
+
+  // Switched off: no link, nothing asked of Google.
+  const off = world({ mode: "off" });
+  assert.equal(await meetLinkForBooking(off.book(902, DAY), off.now()), null);
+  assert.equal(off.google.requests.length, 0);
+});
+
+test("a coach who signs in to Speexify with Gmail needs no address typed in", async () => {
+  const w = world({ mode: "everyone", coaches: [{ id: 4, role: "teacher", email: "Nour@Gmail.com", isDisabled: false, googleMeetEmail: null, callsOnMeet: false }] });
+  w.book(900, DAY, { teacherId: 4 });
+  w.book(901, DAY + HOUR, { teacherId: 3 });
+  await w.run();
+  assert.equal(w.db.linkOf(900).coachEmail, "nour@gmail.com");
+  assert.equal(w.isOnMeet(900), true);
+  assert.equal(w.db.linkOf(901), null); // another kind of address: still needs one
+  // An address saved for them wins, and Google is told.
+  w.db.tables.user.find((u) => u.id === 4).googleMeetEmail = "nour.lessons@gmail.test";
+  w.later(MIN); await w.run();
+  assert.deepEqual(w.google.liveEvents()[0].attendees, [{ email: "nour.lessons@gmail.test" }]);
+  assert.equal(w.isOnMeet(900), true);
 });
 
 test("lessons of a coach who left Google Meet don't hold up the others", async () => {
@@ -290,6 +336,20 @@ test("a test link belongs to no lesson and is cleaned up after a few hours", asy
   w.later(4 * HOUR);
   await w.run();
   assert.equal(w.google.liveEvents().length, 0);
+});
+
+test("the booking and reminder emails carry the link, for the learner and for the coach", async () => {
+  const { bookingLearnerEmail, bookingTeacherEmail, reminderEmail } = await import("../../src/services/emailTemplates.js");
+  const meetUrl = "https://meet.google.com/abc-defg-hij";
+  const about = { name: "A", sessionTitle: "Lesson", teacherName: "Mona", learnerNames: "Omar", learnerCount: 1, when: "Sunday", sessionId: 5, kind: "1h", timeUntil: "1 hour" };
+  for (const locale of ["en", "ar"]) {
+    for (const email of [bookingLearnerEmail, bookingTeacherEmail, (x) => reminderEmail({ ...x, role: "learner" }), (x) => reminderEmail({ ...x, role: "teacher" })]) {
+      assert.match(email({ ...about, locale, meetUrl }).html, /href="https:\/\/meet\.google\.com\/abc-defg-hij"/);
+      assert.doesNotMatch(email({ ...about, locale, meetUrl: null }).html, /meet\.google\.com/);
+    }
+  }
+  // The learner isn't told about the coach's account.
+  assert.doesNotMatch(bookingLearnerEmail({ ...about, locale: "en", meetUrl }).html, /let your learner in/);
 });
 
 test("what learners and coaches read about the lesson", () => {

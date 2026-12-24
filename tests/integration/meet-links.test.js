@@ -183,6 +183,38 @@ test("a test link is made on its own, and Google's setup problem is explained", 
   assert.match(bad.body.error, /Google Calendar API/);
 });
 
+test("booking a class puts its Google Meet link in the learner's and the coach's email", async (t) => {
+  const { sendBookingNotifications } = await import("../../src/services/notificationsService.js");
+  const emails = [];
+  const before = { delivery: prisma.notificationDelivery.create, notification: prisma.notification.create, suppressed: prisma.emailSuppression.findMany };
+  t.after(() => {
+    prisma.notificationDelivery.create = before.delivery;
+    prisma.notification.create = before.notification;
+    prisma.emailSuppression.findMany = before.suppressed;
+  });
+  prisma.notificationDelivery.create = async ({ data }) => { emails.push(data); return { id: emails.length }; };
+  prisma.notification.create = async ({ data }) => ({ id: 1, ...data });
+  prisma.emailSuppression.findMany = async () => [];
+  db.tables.meetLinkSettings[0].mode = "everyone";
+
+  for (const [id, isTrial] of [[77, false], [78, true]]) {
+    emails.length = 0;
+    const startAt = new Date(Date.now() + (60 + id) * 24 * 60 * MIN);
+    const lesson = { ...db.tables.session[0], id, isTrial, startAt, endAt: new Date(+startAt + 30 * MIN), createdAt: new Date() };
+    db.tables.session.push(lesson);
+    await sendBookingNotifications({ session: lesson, learnerIds: [LEARNER], teacherId: COACH, bookedBy: ADMIN });
+    const { url } = db.linkOf(id);
+    assert.match(url, /^https:\/\/meet\.google\.com\//);
+    for (const to of [LEARNER, COACH]) {
+      const email = emails.find((e) => e.recipient === `${to}@example.test`);
+      assert.ok(email.bodyHtml.includes(`href="${url}"`), `lesson ${id}, person ${to}`);
+    }
+  }
+  assert.notEqual(db.linkOf(77).url, db.linkOf(78).url);
+  db.removeSession(77);
+  db.removeSession(78);
+});
+
 test("switching off sends the lesson to the classroom even while Google is down", async () => {
   globalThis.fetch = async () => { throw new TypeError("down"); };
   const off = await as(ADMIN, request(app).put("/admin/meet-links/mode").send({ mode: "off" }));

@@ -20,6 +20,8 @@ export function meetLinksDb({ users = [], sessions = [], settings = null }) {
   function fits(value, rule) {
     if (rule === null || typeof rule !== "object" || rule instanceof Date) return plain(value) === plain(rule);
     return Object.entries(rule).every(([op, want]) => {
+      if (op === "mode") return true;
+      if (op === "endsWith") return String(value ?? "").toLowerCase().endsWith(want);
       if (op === "not") return !fits(value, want);
       if (op === "in") return want.includes(value);
       if (value == null) return false;

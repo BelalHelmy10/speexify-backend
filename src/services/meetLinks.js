@@ -1,11 +1,12 @@
 // Lessons on Google Meet: every upcoming lesson of a coach who is on Google
 // Meet gets its own link, made from the one Google account an admin connected.
 //
-// Nothing here is called when a lesson is booked, moved, given to another
-// coach, cancelled or deleted. Instead this job compares the timetable with
-// what Google has, twice a minute, and corrects the difference. So every way
-// of changing a lesson is covered, also ones added later, and work lost in a
-// restart is simply found again.
+// A new booking makes its link at once, so it can go in the booking email
+// (meetLinkForBooking). Everything else is this job's: twice a minute it
+// compares the whole timetable with what Google has and corrects the
+// difference. So lessons booked earlier, moved, given to another coach,
+// cancelled or deleted are all covered, and work lost in a restart, or a link
+// Google was slow with, is simply found again.
 //
 // A lesson is held on Google Meet only once its link is ready, and that is
 // settled 10 minutes before it starts: no link, or a link that came too late,
@@ -14,6 +15,7 @@
 import crypto from "node:crypto";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
+import { coachGoogleAddress, lessonMeetUrl } from "../lib/lessonCall.js";
 import { openSecret, sealSecret } from "../lib/secretBox.js";
 import { ADMIN_ALERT_TYPES, notifyAdmins } from "./adminAlertsService.js";
 import {
@@ -25,11 +27,14 @@ import {
 
 const MINUTE_MS = 60_000;
 export const MEET_MODES = Object.freeze(["off", "chosen", "everyone"]);
-// Links are made up to two weeks ahead, a few at a time and soonest lesson
-// first: Google may block an account that makes very many events at once.
-export const LINK_AHEAD_MS = 14 * 24 * 60 * MINUTE_MS;
 export const SETTLED_BEFORE_MS = 10 * MINUTE_MS;
+// Lessons already booked get theirs a few at a time, soonest first: Google may
+// block an account that makes very many events at once.
 const PER_RUN = 5;
+// How long a booking waits for its link before the emails go without it.
+const BOOKING_WAIT_MS = 6000;
+// The most links one booking makes itself; a longer series is finished by the job.
+const BOOKING_MAX = 20;
 const CLAIM_MS = 2 * MINUTE_MS;
 const RETRY_MINUTES = [1, 2, 5, 15, 30, 60];
 const SOON_MS = 2 * 60 * MINUTE_MS;
@@ -64,8 +69,8 @@ export function googleCalendarFor(settings) {
   return calendarFor.calendar;
 }
 
-const COACH = { select: { googleMeetEmail: true, callsOnMeet: true, isDisabled: true } };
-const LESSON = { select: { id: true, type: true, status: true, startAt: true, endAt: true, joinUrl: true, teacher: COACH } };
+const COACH = { select: { email: true, googleMeetEmail: true, callsOnMeet: true, isDisabled: true } };
+const LESSON = { select: { id: true, type: true, status: true, startAt: true, endAt: true, createdAt: true, joinUrl: true, teacher: COACH } };
 
 /**
  * Should this lesson be on Google Meet? One-to-one lessons only: on a free
@@ -75,22 +80,24 @@ const LESSON = { select: { id: true, type: true, status: true, startAt: true, en
  */
 export function belongsOnMeet(session, mode) {
   const coach = session?.teacher;
-  if (!coach || coach.isDisabled || !coach.googleMeetEmail || session.joinUrl || session.type !== "ONE_ON_ONE") return false;
+  if (!coach || coach.isDisabled || !coachGoogleAddress(coach) || session.joinUrl || session.type !== "ONE_ON_ONE") return false;
   return mode === "everyone" || (mode === "chosen" && coach.callsOnMeet);
 }
 
 /**
  * Whether the lesson is held on its link, or null to leave it as it is. Going
  * to Google Meet needs a ready link that knows this coach, 10 minutes before
- * the start. Going back to the classroom is possible until the lesson starts.
+ * the start, unless the lesson was booked only just now. Going back to the
+ * classroom is possible until the lesson starts.
  */
 export function settleActive(row, mode, now) {
   const start = new Date(row.session.startAt).getTime();
   if (start <= now.getTime()) return null;
   const wanted = belongsOnMeet(row.session, mode) && Boolean(row.url) && !row.movedBackAt
-    && row.coachEmail === row.session.teacher.googleMeetEmail;
+    && row.coachEmail === coachGoogleAddress(row.session.teacher);
   if (!wanted) return row.active ? false : null;
-  return !row.active && start - now.getTime() > SETTLED_BEFORE_MS ? true : null;
+  const inTime = start - now.getTime() > SETTLED_BEFORE_MS || now - new Date(row.session.createdAt) < SETTLED_BEFORE_MS;
+  return !row.active && inTime ? true : null;
 }
 
 const upcomingLinks = (db, now) => db.sessionMeeting.findMany({
@@ -110,14 +117,18 @@ export async function applyMeetMode({ db = prisma, mode, now = new Date() }) {
   return changed;
 }
 
-async function addMissingRows(db, mode, now) {
+/** A lesson booked just now may start within minutes; others are settled by then. */
+const linkFrom = (now, only) => (only ? now : new Date(now.getTime() + SETTLED_BEFORE_MS));
+
+async function addMissingRows(db, mode, now, only) {
   if (mode === "off") return;
   const sessions = await db.session.findMany({
     where: {
       status: "scheduled", type: "ONE_ON_ONE", meeting: { is: null },
-      startAt: { gt: new Date(now.getTime() + SETTLED_BEFORE_MS), lte: new Date(now.getTime() + LINK_AHEAD_MS) },
+      ...(only ? { id: { in: only } } : {}),
+      startAt: { gt: linkFrom(now, only) },
       OR: [{ joinUrl: null }, { joinUrl: "" }],
-      teacher: { is: { isDisabled: false, googleMeetEmail: { not: null }, ...(mode === "chosen" ? { callsOnMeet: true } : {}) } },
+      teacher: { is: { isDisabled: false, OR: [{ googleMeetEmail: { not: null } }, { email: { endsWith: "@gmail.com", mode: "insensitive" } }], ...(mode === "chosen" ? { callsOnMeet: true } : {}) } },
     },
     select: { id: true, startAt: true, endAt: true, teacher: COACH },
     orderBy: { startAt: "asc" },
@@ -127,7 +138,7 @@ async function addMissingRows(db, mode, now) {
   await db.sessionMeeting.createMany({
     data: sessions.map((session) => ({
       sessionId: session.id, eventId: newEventId(), startAt: session.startAt, endAt: lessonEnd(session),
-      coachEmail: session.teacher.googleMeetEmail, nextTryAt: now,
+      coachEmail: coachGoogleAddress(session.teacher), nextTryAt: now,
     })),
     skipDuplicates: true,
   });
@@ -223,17 +234,17 @@ async function makeLink({ db, calendar, row, now, pause, alert }) {
 }
 
 function outOfDate(row) {
-  const coach = row.session.teacher;
+  const address = coachGoogleAddress(row.session.teacher);
   return new Date(row.startAt).getTime() !== new Date(row.session.startAt).getTime()
     || new Date(row.endAt).getTime() !== new Date(lessonEnd(row.session)).getTime()
     // The previous coach is taken off the event, so they can't just walk in.
-    || Boolean(coach?.googleMeetEmail && coach.googleMeetEmail !== row.coachEmail);
+    || Boolean(address && address !== row.coachEmail);
 }
 
 async function updateLink({ db, calendar, row, now }) {
   const next = {
     startAt: row.session.startAt, endAt: lessonEnd(row.session),
-    coachEmail: row.session.teacher?.googleMeetEmail || row.coachEmail,
+    coachEmail: coachGoogleAddress(row.session.teacher) || row.coachEmail,
   };
   try {
     const event = await calendar.updateEvent(row.eventId, next);
@@ -263,8 +274,9 @@ async function removeLink({ db, calendar, row }) {
 /**
  * One round: settle where upcoming lessons are held, then make, change and
  * remove a few events. Does nothing until an admin has connected an account.
+ * With `only`, it makes the links of those lessons and leaves the rest.
  */
-export async function syncMeetLinks({ db = prisma, now = new Date(), calendar, limit = PER_RUN, pause = sleep, alert = notifyAdmins } = {}) {
+export async function syncMeetLinks({ db = prisma, now = new Date(), calendar, only = null, limit = PER_RUN, pause = sleep, alert = notifyAdmins } = {}) {
   const done = { made: 0, updated: 0, removed: 0, failed: 0 };
   const settings = await loadMeetSettings(db);
   if (!settings) return done;
@@ -273,18 +285,18 @@ export async function syncMeetLinks({ db = prisma, now = new Date(), calendar, l
 
   const google = calendar === undefined ? googleCalendarFor(settings) : calendar;
   if (!google || (settings.pausedUntil && new Date(settings.pausedUntil) > now)) return done;
-  await addMissingRows(db, mode, now);
+  await addMissingRows(db, mode, now, only);
 
   const due = { nextTryAt: { lte: now } };
   const [unwanted, missing, ready] = await Promise.all([
-    db.sessionMeeting.findMany({
+    only ? [] : db.sessionMeeting.findMany({
       where: { ...due, OR: [{ sessionId: null }, { session: { is: { status: "canceled" } } }] }, orderBy: { nextTryAt: "asc" }, take: limit,
     }),
     mode === "off" ? [] : db.sessionMeeting.findMany({
-      where: { ...due, url: null, session: { is: { status: "scheduled", startAt: { gt: new Date(now.getTime() + SETTLED_BEFORE_MS) } } } },
+      where: { ...due, ...(only ? { sessionId: { in: only } } : {}), url: null, session: { is: { status: "scheduled", startAt: { gt: linkFrom(now, only) } } } },
       include: { session: LESSON }, orderBy: { session: { startAt: "asc" } },
     }),
-    db.sessionMeeting.findMany({
+    only ? [] : db.sessionMeeting.findMany({
       where: { ...due, url: { not: null }, session: { is: { status: "scheduled", startAt: { gt: new Date(now.getTime() - 4 * 60 * MINUTE_MS) } } } },
       include: { session: LESSON }, orderBy: { session: { startAt: "asc" } },
     }),
@@ -300,7 +312,7 @@ export async function syncMeetLinks({ db = prisma, now = new Date(), calendar, l
   for (const { row, kind, run } of work) {
     if (!(await claim(db, row, now))) continue;
     // A link still being made may belong to a lesson that has changed since.
-    const current = kind === "made" ? { ...row, startAt: row.session.startAt, endAt: lessonEnd(row.session), coachEmail: row.session.teacher.googleMeetEmail } : row;
+    const current = kind === "made" ? { ...row, startAt: row.session.startAt, endAt: lessonEnd(row.session), coachEmail: coachGoogleAddress(row.session.teacher) } : row;
     try {
       const { startAt, endAt, coachEmail } = current;
       if (kind === "made" && outOfDate(row)) await db.sessionMeeting.update({ where: { id: row.id }, data: { startAt, endAt, coachEmail } });
@@ -322,6 +334,32 @@ export async function syncMeetLinks({ db = prisma, now = new Date(), calendar, l
   // A link made just now is used from now on, not from the next round.
   if (done.made || done.updated) await applyMeetMode({ db, mode, now });
   return done;
+}
+
+/**
+ * The links of lessons booked just now. Never fails a booking and never keeps
+ * it waiting long: a link that isn't there in time is still made, right after
+ * or by the job, and shows on the lesson's page.
+ */
+export async function linkNewLessons(sessionIds, { waitMs = BOOKING_WAIT_MS, ...options } = {}) {
+  if (!sessionIds.length || !googleMeetConfiguration().enabled) return;
+  const work = syncMeetLinks({ ...options, only: sessionIds, limit: BOOKING_MAX })
+    .catch((err) => logger.error({ err }, "[meet-links] links for new lessons failed"));
+  let timer;
+  await Promise.race([work, new Promise((resolve) => { timer = setTimeout(resolve, waitMs); })]);
+  clearTimeout(timer);
+}
+
+/** The Google Meet link to put in a booking's emails, or null. */
+export async function meetLinkForBooking(session, { db = prisma, make = true, ...options } = {}) {
+  if (session?.type !== "ONE_ON_ONE" || !googleMeetConfiguration().enabled) return null;
+  try {
+    if (make) await linkNewLessons([session.id], { db, ...options });
+    return lessonMeetUrl({ meeting: await db.sessionMeeting.findUnique({ where: { sessionId: session.id }, select: { url: true, active: true } }) });
+  } catch (err) {
+    logger.error({ err, sessionId: session.id }, "[meet-links] could not read a new lesson's link");
+    return null;
+  }
 }
 
 /** A link an admin can try with a real phone; its event goes after a few hours. */

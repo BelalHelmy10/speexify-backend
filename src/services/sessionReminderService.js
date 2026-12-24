@@ -69,7 +69,8 @@ export function buildSessionReminder(session, person, kind) {
     // Only the coach's own email holds their Google Meet link, so they can send
     // it themselves if Speexify can't be opened at all.
     // A lesson planned on Google Meet has a link of its own.
-    ...(person.id === session.teacherId ? { backupUrl: session.teacher?.backupMeetingUrl || null, meetUrl: lessonMeetUrl(session) } : {}),
+    ...(person.id === session.teacherId ? { backupUrl: session.teacher?.backupMeetingUrl || null } : {}),
+    meetUrl: lessonMeetUrl(session),
   });
   const email = isLearner ? bilingualLearnerEmail(render) : render(locale);
   // The bell's copy: Arabic then English, one line each.

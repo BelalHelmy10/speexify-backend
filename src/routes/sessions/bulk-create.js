@@ -32,6 +32,7 @@ import {
 import { getBookingCreditPreview } from "../../services/sessionsService.js";
 import { formatCreditAmount } from "../../services/packageCredits.js";
 import { bookingTransaction } from "../../services/bookingTransaction.js";
+import { linkNewLessons } from "../../services/meetLinks.js";
 
 const bulkCreateRouter = Router();
 const SESSION_TYPES = new Set(["ONE_ON_ONE", "GROUP"]);
@@ -528,10 +529,13 @@ bulkCreateRouter.post(
         });
       }
 
+      // All their links in one go, then the emails with whatever is ready.
+      if (finalType === "ONE_ON_ONE") await linkNewLessons(createdSessions.map((session) => session.id), { waitMs: 12_000 });
       for (const session of createdSessions) {
         try {
           await sendBookingNotifications({
             session,
+            makeMeetLink: false,
             learnerIds: finalLearnerIds,
             teacherId: session.teacherId || null,
             bookedBy: req.user.id,

@@ -9,7 +9,6 @@ import { logger } from "../lib/logger.js";
 import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { audit } from "./admin/shared.js";
 import {
-  LINK_AHEAD_MS,
   MEET_MODES,
   applyMeetMode,
   belongsOnMeet,
@@ -26,6 +25,7 @@ import {
   newConnection,
   revokeConnection,
 } from "../services/googleCalendarMeet.js";
+import { coachGoogleAddress } from "../lib/lessonCall.js";
 import { openSecret } from "../lib/secretBox.js";
 
 const router = Router();
@@ -35,7 +35,7 @@ const EMAIL = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
 
 const COACH = { id: true, name: true, email: true, role: true, googleMeetEmail: true, callsOnMeet: true };
 const coachView = (coach) => ({
-  id: coach.id, name: coach.name, email: coach.email, googleEmail: coach.googleMeetEmail, onMeet: coach.callsOnMeet,
+  id: coach.id, name: coach.name, email: coach.email, googleEmail: coachGoogleAddress(coach), onMeet: coach.callsOnMeet,
 });
 
 /** Run a round now, so the page shows the result; the usual one follows anyway. */
@@ -69,14 +69,14 @@ async function overview() {
       select: COACH, orderBy: [{ name: "asc" }, { id: "asc" }],
     }),
     prisma.session.findMany({
-      where: { status: "scheduled", type: "ONE_ON_ONE", startAt: { gt: now, lte: new Date(now.getTime() + LINK_AHEAD_MS) } },
+      where: { status: "scheduled", type: "ONE_ON_ONE", startAt: { gt: now } },
       select: {
         id: true, title: true, type: true, startAt: true, joinUrl: true,
-        teacher: { select: { name: true, googleMeetEmail: true, callsOnMeet: true, isDisabled: true } },
+        teacher: { select: { name: true, email: true, googleMeetEmail: true, callsOnMeet: true, isDisabled: true } },
         user: { select: { name: true } },
         meeting: { select: { url: true, active: true, status: true, movedBackAt: true, lastError: true, attempts: true } },
       },
-      orderBy: { startAt: "asc" }, take: 300,
+      orderBy: { startAt: "asc" }, take: 500,
     }),
   ]);
   const lessons = sessions.map((session) => ({
@@ -95,7 +95,6 @@ async function overview() {
     connectedAt: settings?.connectedAt || null,
     problem: settings?.problem || null,
     mode,
-    linkDaysAhead: LINK_AHEAD_MS / (24 * 60 * 60_000),
     coaches: coaches.map(coachView),
     lessons,
   };
@@ -144,7 +143,7 @@ router.patch("/admin/meet-links/coaches/:userId", ...admin, route("Could not sav
     data.googleMeetEmail = email || null;
   }
   if (req.body?.onMeet !== undefined) data.callsOnMeet = Boolean(req.body.onMeet);
-  const address = data.googleMeetEmail !== undefined ? data.googleMeetEmail : coach.googleMeetEmail;
+  const address = coachGoogleAddress({ ...coach, ...data });
   if (data.callsOnMeet && !address) return res.status(400).json({ error: "Add this coach's Google address first." });
   if (!address) data.callsOnMeet = false;
   await prisma.user.update({ where: { id: userId }, data });

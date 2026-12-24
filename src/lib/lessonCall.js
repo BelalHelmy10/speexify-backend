@@ -7,6 +7,16 @@ export const LESSON_MEETING = Object.freeze({ select: { url: true, active: true,
 /** Lessons that are not held on their own Google Meet link. */
 export const NOT_ON_MEET = Object.freeze({ NOT: { meeting: { is: { active: true } } } });
 
+/**
+ * The Google address a coach joins with: the one saved for them, or the Gmail
+ * address they already use on Speexify. Without one they can't be invited.
+ */
+export function coachGoogleAddress(coach) {
+  if (coach?.googleMeetEmail) return coach.googleMeetEmail;
+  const email = String(coach?.email || "").trim().toLowerCase();
+  return email.endsWith("@gmail.com") ? email : null;
+}
+
 /** The lesson's own link while the lesson is held there, or null. */
 export function lessonMeetUrl(session) {
   return session?.meeting?.active ? session.meeting.url || null : null;
