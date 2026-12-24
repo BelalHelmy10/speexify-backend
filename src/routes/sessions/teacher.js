@@ -118,7 +118,7 @@ router.get("/teacher/sessions", requireAuth, async (req, res) => {
                 (p) => p.status !== "canceled"
             );
             return {
-                ...withLessonCall(s, { forCoach: true }),
+                ...withLessonCall(s),
                 participantCount: activeParticipants.length,
                 // For GROUP sessions, provide a learners array
                 learners:

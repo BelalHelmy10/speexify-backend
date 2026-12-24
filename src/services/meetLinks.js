@@ -8,6 +8,9 @@
 // cancelled or deleted are all covered, and work lost in a restart, or a link
 // Google was slow with, is simply found again.
 //
+// Whoever has the link goes straight in, so nobody waits to be let in and it
+// doesn't matter which Google account they use, or whether they have one.
+//
 // A lesson is held on Google Meet only once its link is ready, and that is
 // settled 10 minutes before it starts: no link, or a link that came too late,
 // means the Speexify classroom, and a running lesson is never moved.
@@ -74,27 +77,28 @@ const LESSON = { select: { id: true, type: true, status: true, startAt: true, en
 
 /**
  * Should this lesson be on Google Meet? One-to-one lessons only: on a free
- * Google account a call with three people stops after an hour. The coach needs
- * a Google address, or they would have to ask to join an empty call. A lesson
- * with its own outside link keeps that link.
+ * Google account a call with three people stops after an hour. A lesson with
+ * its own outside link keeps that link.
  */
 export function belongsOnMeet(session, mode) {
   const coach = session?.teacher;
-  if (!coach || coach.isDisabled || !coachGoogleAddress(coach) || session.joinUrl || session.type !== "ONE_ON_ONE") return false;
+  if (!coach || coach.isDisabled || session.joinUrl || session.type !== "ONE_ON_ONE") return false;
   return mode === "everyone" || (mode === "chosen" && coach.callsOnMeet);
 }
 
+/** The coach's address on the event, or "" for one with no Google account. */
+const invited = (session) => coachGoogleAddress(session.teacher) || "";
+
 /**
  * Whether the lesson is held on its link, or null to leave it as it is. Going
- * to Google Meet needs a ready link that knows this coach, 10 minutes before
- * the start, unless the lesson was booked only just now. Going back to the
+ * to Google Meet needs a ready link 10 minutes before the start, unless the
+ * lesson was booked only just now. Going back to the
  * classroom is possible until the lesson starts.
  */
 export function settleActive(row, mode, now) {
   const start = new Date(row.session.startAt).getTime();
   if (start <= now.getTime()) return null;
-  const wanted = belongsOnMeet(row.session, mode) && Boolean(row.url) && !row.movedBackAt
-    && row.coachEmail === coachGoogleAddress(row.session.teacher);
+  const wanted = belongsOnMeet(row.session, mode) && Boolean(row.url) && !row.movedBackAt;
   if (!wanted) return row.active ? false : null;
   const inTime = start - now.getTime() > SETTLED_BEFORE_MS || now - new Date(row.session.createdAt) < SETTLED_BEFORE_MS;
   return !row.active && inTime ? true : null;
@@ -128,7 +132,7 @@ async function addMissingRows(db, mode, now, only) {
       ...(only ? { id: { in: only } } : {}),
       startAt: { gt: linkFrom(now, only) },
       OR: [{ joinUrl: null }, { joinUrl: "" }],
-      teacher: { is: { isDisabled: false, OR: [{ googleMeetEmail: { not: null } }, { email: { endsWith: "@gmail.com", mode: "insensitive" } }], ...(mode === "chosen" ? { callsOnMeet: true } : {}) } },
+      teacher: { is: { isDisabled: false, ...(mode === "chosen" ? { callsOnMeet: true } : {}) } },
     },
     select: { id: true, startAt: true, endAt: true, teacher: COACH },
     orderBy: { startAt: "asc" },
@@ -138,7 +142,7 @@ async function addMissingRows(db, mode, now, only) {
   await db.sessionMeeting.createMany({
     data: sessions.map((session) => ({
       sessionId: session.id, eventId: newEventId(), startAt: session.startAt, endAt: lessonEnd(session),
-      coachEmail: coachGoogleAddress(session.teacher), nextTryAt: now,
+      coachEmail: invited(session), nextTryAt: now,
     })),
     skipDuplicates: true,
   });
@@ -153,7 +157,19 @@ async function claim(db, row, now) {
   return count === 1;
 }
 
-/** The event with its link: made now, or found again after a cut-off try. */
+/** Google Meet may hear of a link a moment after Calendar has made it. */
+async function openLink(calendar, url, pause) {
+  for (const wait of [...READ_AGAIN_MS, null]) {
+    try {
+      return await calendar.openToAll(url);
+    } catch (err) {
+      if (err.kind !== "gone" || wait === null) throw err;
+      await pause(wait);
+    }
+  }
+}
+
+/** The event with its open link: made now, or found again after a cut-off try. */
 async function eventWithLink(calendar, row, pause) {
   const details = { startAt: row.startAt, endAt: row.endAt, coachEmail: row.coachEmail };
   let event;
@@ -173,7 +189,9 @@ async function eventWithLink(calendar, row, pause) {
     await pause(wait);
     event = await calendar.readEvent(row.eventId);
   }
-  return { url: eventMeetUrl(event) };
+  const url = eventMeetUrl(event);
+  // A link people would have to be let in by is no use to anyone.
+  return { url: url && await openLink(calendar, url, pause) ? url : null };
 }
 
 function retryAt(row, now) {
@@ -200,7 +218,8 @@ async function noteFailure(db, row, message, now, alert) {
 
 const PROBLEMS = {
   reconnect: ["Google Meet needs connecting again", "Speexify can't make new Google Meet links. Links already made still work, and lessons without one use the Speexify classroom."],
-  setup: ["Google Calendar isn't switched on", "The Google project needs the Google Calendar API switched on before Speexify can make links."],
+  setup: ["Google isn't fully switched on", "The Google project needs the Google Calendar API and the Google Meet REST API switched on before Speexify can make links."],
+  refused: ["Google won't open the lesson links", "Google doesn't let this account make links that people can enter without asking. New lessons stay in the Speexify classroom."],
 };
 
 /** A problem with the account itself: stop, tell the team once, try later. */
@@ -234,17 +253,16 @@ async function makeLink({ db, calendar, row, now, pause, alert }) {
 }
 
 function outOfDate(row) {
-  const address = coachGoogleAddress(row.session.teacher);
   return new Date(row.startAt).getTime() !== new Date(row.session.startAt).getTime()
     || new Date(row.endAt).getTime() !== new Date(lessonEnd(row.session)).getTime()
-    // The previous coach is taken off the event, so they can't just walk in.
-    || Boolean(address && address !== row.coachEmail);
+    // The event moves from the previous coach's calendar to the new one's.
+    || invited(row.session) !== row.coachEmail;
 }
 
 async function updateLink({ db, calendar, row, now }) {
   const next = {
     startAt: row.session.startAt, endAt: lessonEnd(row.session),
-    coachEmail: coachGoogleAddress(row.session.teacher) || row.coachEmail,
+    coachEmail: invited(row.session),
   };
   try {
     const event = await calendar.updateEvent(row.eventId, next);
@@ -312,14 +330,14 @@ export async function syncMeetLinks({ db = prisma, now = new Date(), calendar, o
   for (const { row, kind, run } of work) {
     if (!(await claim(db, row, now))) continue;
     // A link still being made may belong to a lesson that has changed since.
-    const current = kind === "made" ? { ...row, startAt: row.session.startAt, endAt: lessonEnd(row.session), coachEmail: coachGoogleAddress(row.session.teacher) } : row;
+    const current = kind === "made" ? { ...row, startAt: row.session.startAt, endAt: lessonEnd(row.session), coachEmail: invited(row.session) } : row;
     try {
       const { startAt, endAt, coachEmail } = current;
       if (kind === "made" && outOfDate(row)) await db.sessionMeeting.update({ where: { id: row.id }, data: { startAt, endAt, coachEmail } });
       if ((await run({ db, calendar: google, row: current, now, pause, alert })) !== false) done[kind] += 1;
     } catch (err) {
       done.failed += 1;
-      if (["reconnect", "setup", "busy"].includes(err.kind)) {
+      if (["reconnect", "setup", "busy", "refused"].includes(err.kind)) {
         await db.sessionMeeting.update({ where: { id: row.id }, data: { nextTryAt: now } });
         await noteAccountProblem(db, settings, err.kind, now, alert);
         return done;

@@ -1,5 +1,5 @@
-// Google's sign-in and Calendar, as far as Speexify uses them: the same web
-// addresses, answers and errors, with events kept in memory.
+// Google's sign-in, Calendar and Meet, as far as Speexify uses them: the same
+// web addresses, answers and errors, with events and calls kept in memory.
 const letters = "abcdefghijklmnopqrstuvwxyz";
 function meetCodeFor(n) {
   const at = (i) => letters[Math.floor(n / 26 ** i) % 26];
@@ -8,8 +8,8 @@ function meetCodeFor(n) {
 const reply = (status, body) => new Response(body == null ? null : JSON.stringify(body), { status });
 const failure = (status, reason) => reply(status, { error: { code: status, errors: [{ reason }] } });
 
-export function pretendGoogle({ email = "links@example.test", scope = "openid email https://www.googleapis.com/auth/calendar.events.owned" } = {}) {
-  const google = { events: new Map(), requests: [], links: 0, failNext: [], slowLink: false, signedOut: false, revoked: false };
+export function pretendGoogle({ email = "links@example.test", scope = "openid email https://www.googleapis.com/auth/calendar.events.owned https://www.googleapis.com/auth/meetings.space.settings" } = {}) {
+  const google = { events: new Map(), calls: new Map(), requests: [], failMeet: [], links: 0, failNext: [], slowLink: false, signedOut: false, revoked: false };
 
   google.fetch = async (input, options = {}) => {
     const url = new URL(input);
@@ -33,7 +33,19 @@ export function pretendGoogle({ email = "links@example.test", scope = "openid em
     return answer(method, url, sent);
   };
 
+  // As Google does: a call is found by its code, and changed by its own name.
+  function meet(method, url, sent) {
+    const failed = google.failMeet.shift();
+    if (failed) return reply(failed.status, { error: { code: failed.status, status: failed.reason, ...(failed.detail ? { details: [{ reason: failed.detail }] } : {}) } });
+    const key = url.pathname.split("/spaces/")[1];
+    const call = method === "GET" ? google.calls.get(key) : [...google.calls.values()].find((c) => c.name === `spaces/${key}`);
+    if (!call) return reply(404, { error: { code: 404, status: "NOT_FOUND" } });
+    if (method === "PATCH" && url.searchParams.get("updateMask") === "config.accessType") call.config.accessType = sent.config.accessType;
+    return reply(200, call);
+  }
+
   function answer(method, url, sent) {
+    if (url.host === "meet.googleapis.com") return meet(method, url, sent);
     const id = url.pathname.split("/events")[1].slice(1);
     if (method === "POST") {
       if (google.events.has(sent.id)) return failure(409, "duplicate");
@@ -56,8 +68,12 @@ export function pretendGoogle({ email = "links@example.test", scope = "openid em
   function addLink(event) {
     if (event.conferenceData.entryPoints) return;
     event.conferenceData.createRequest.status.statusCode = "success";
-    event.conferenceData.entryPoints = [{ entryPointType: "video", uri: `https://meet.google.com/${meetCodeFor(google.links++)}` }];
+    const code = meetCodeFor(google.links++);
+    event.conferenceData.entryPoints = [{ entryPointType: "video", uri: `https://meet.google.com/${code}` }];
+    // On a free account every new call starts like this: strangers must ask.
+    google.calls.set(code, { name: `spaces/Id${google.links}xYz`, meetingCode: code, config: { accessType: "TRUSTED" } });
   }
+  google.isOpen = (url) => google.calls.get(url.split("/").at(-1))?.config.accessType === "OPEN";
   google.liveEvents = () => [...google.events.values()].filter((event) => event.status !== "cancelled");
   return google;
 }

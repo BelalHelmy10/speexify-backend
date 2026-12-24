@@ -146,7 +146,7 @@ function sessionAccess(req, session) {
 /** Where Plan B goes: the lesson's own Google Meet link, or the coach's. */
 const backupLink = (session) => session.meeting?.url || session.teacher?.backupMeetingUrl || null;
 
-function sessionState(session, { canSwitch, isTeacher }) {
+function sessionState(session, { canSwitch }) {
   const own = session.backupMeetingUrl ? null : lessonMeetUrl(session);
   const active = Boolean(session.backupMeetingUrl || own);
   return {
@@ -165,8 +165,6 @@ function sessionState(session, { canSwitch, isTeacher }) {
     ...(canSwitch ? {
       reason: session.backupMeetingReason || null,
       teacherLink: backupLink(session),
-      // The Google address the coach is invited with, so they walk straight in.
-      ...(own && isTeacher ? { joinAs: session.meeting.coachEmail || null } : {}),
       message: active ? backupMeetingMessage({ url: session.backupMeetingUrl || own, teacherName: session.teacher?.name, planned: Boolean(own) }) : null,
     } : {}),
   };

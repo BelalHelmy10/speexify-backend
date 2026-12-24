@@ -377,7 +377,7 @@ export function bookingLearnerEmail({ name, sessionTitle, teacherName, when, joi
         <p><strong>📅 ${emailCopy(l, "when")}:</strong> ${escapeHtml(when)}</p>
       </div>
       ${joinLink ? joinLinkButton(joinLink, l) : sessionId ? emailButton(sessionDetailsUrl(sessionId, l), emailCopy(l, "viewSession")) : safeHref(joinUrl) ? emailButton(joinUrl, emailCopy(l, "joinClassroom")) : ""}
-      ${meetUrl ? meetBlock(meetUrl, l, "learner") : ""}
+      ${meetUrl ? meetBlock(meetUrl, l) : ""}
       <p style="color:#666;font-size:14px;margin-top:30px;">${emailCopy(l, "bookingLearnerNote")}</p>
     `),
   };
@@ -396,7 +396,7 @@ export function bookingTeacherEmail({ name, sessionTitle, learnerNames, learnerC
         <p><strong>📅 ${emailCopy(l, "when")}:</strong> ${escapeHtml(when)}</p>
       </div>
       ${safeHref(joinUrl) ? `<p><a href="${safeHref(joinUrl)}" style="display:inline-block;padding:12px 24px;background:#0066ff;color:#fff;text-decoration:none;border-radius:8px;font-weight:600;">${emailCopy(l, "viewSession")}</a></p>` : ""}
-      ${meetUrl ? meetBlock(meetUrl, l, "teacher") : ""}
+      ${meetUrl ? meetBlock(meetUrl, l) : ""}
     `),
   };
 }
@@ -670,16 +670,14 @@ function coachBackupBlock(url, locale) {
 }
 
 /** The link of a lesson planned on Google Meet, for its coach or its learner. */
-function meetBlock(url, locale, role) {
+function meetBlock(url, locale) {
   const ar = locale === "ar";
   const href = safeHref(url);
   if (!href) return "";
   return `<div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;line-height:1.6;">
       <p style="margin:0 0 6px;"><strong>${ar ? "رابط الجلسة" : "Your Google Meet link"}</strong></p>
       <p style="margin:0 0 6px;direction:ltr;text-align:${ar ? "right" : "left"};word-break:break-all;"><a href="${href}">${href}</a></p>
-      <p style="margin:0;color:#64748b;">${role === "teacher"
-        ? (ar ? "ادخل بحسابك المسجّل لدينا لهذه الجلسات، ثم اسمح للمتعلّم بالدخول إذا طلب ذلك." : "Join with the Google account Speexify has for you, and let your learner in if they ask.")
-        : (ar ? "إذا طُلب منك الانتظار، فسيسمح لك مدرّبك بالدخول." : "If you're asked to wait, your coach will let you in.")}</p></div>`;
+      <p style="margin:0;color:#64748b;">${ar ? "تدخل مباشرة دون انتظار. إذا لم يفتح الرابط على هاتفك، فجرّب متصفحًا آخر." : "You go straight in. If it doesn't open on an iPhone, try it in Safari."}</p></div>`;
 }
 
 export function reminderEmail({ role, kind, name, sessionTitle, teacherName, learnerNames, learnerCount, when, timeUntil, joinUrl, joinLink, backupUrl, meetUrl, locale }) {
@@ -700,7 +698,7 @@ export function reminderEmail({ role, kind, name, sessionTitle, teacherName, lea
         <p><strong>📅 ${emailCopy(l, "when")}:</strong> ${escapeHtml(when)}</p>
       </div>
       ${joinLink ? joinLinkButton(joinLink, l) : safeHref(joinUrl) ? `<p><a href="${safeHref(joinUrl)}" style="display:inline-block;padding:14px 28px;background:#0066ff;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;">${buttonLabel}</a></p>` : ""}
-      ${meetUrl ? meetBlock(meetUrl, l, role) : role === "teacher" && backupUrl !== undefined ? coachBackupBlock(backupUrl, l) : ""}
+      ${meetUrl ? meetBlock(meetUrl, l) : role === "teacher" && backupUrl !== undefined ? coachBackupBlock(backupUrl, l) : ""}
       <p style="color:#64748b;font-size:13px;">${kind === "1h" ? emailCopy(l, "reminderReady") : emailCopy(l, "reminderPrepare")}</p>
     `),
   };

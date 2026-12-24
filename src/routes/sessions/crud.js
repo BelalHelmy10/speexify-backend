@@ -169,7 +169,7 @@ router.get("/sessions/:id", requireAuth, async (req, res) => {
         );
 
         const shaped = {
-            ...withLessonCall(session, { forCoach: isTeacher }),
+            ...withLessonCall(session),
             isLearner,
             isTeacher,
             isAdmin,

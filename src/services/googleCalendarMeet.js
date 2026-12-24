@@ -1,7 +1,7 @@
-// Google Calendar, only as far as Speexify needs it: connect one Google
-// account, and make, change or remove an event that carries a Google Meet
-// link. A free account can do all of this; the Google Meet API itself can't be
-// used with one. Requests go straight to Google's documented web addresses.
+// Google, only as far as Speexify needs it: connect one Google account, make,
+// change or remove a calendar event that carries a Google Meet link, and open
+// that link to whoever has it. Requests go straight to Google's documented web
+// addresses.
 import crypto from "node:crypto";
 import { normalizeMeetUrl } from "./backupMeetingService.js";
 
@@ -9,15 +9,19 @@ const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const REVOKE_URL = "https://oauth2.googleapis.com/revoke";
 const EVENTS_URL = "https://www.googleapis.com/calendar/v3/calendars/primary/events";
-// Only events on calendars this account owns, plus which account it is.
+const MEET_URL = "https://meet.googleapis.com/v2";
+// Only events on calendars this account owns, and the settings of its calls,
+// plus which account it is.
 export const EVENTS_SCOPE = "https://www.googleapis.com/auth/calendar.events.owned";
-const SCOPES = ["openid", "email", EVENTS_SCOPE];
+export const MEET_SCOPE = "https://www.googleapis.com/auth/meetings.space.settings";
+const SCOPES = ["openid", "email", EVENTS_SCOPE, MEET_SCOPE];
 const TIMEOUT_MS = 12_000;
 
 /**
  * kind says what to do about it:
  *   reconnect  the account is no longer connected; an admin must connect again
- *   setup      Google Calendar isn't switched on for the Google project
+ *   setup      Google Calendar or Meet isn't switched on for the Google project
+ *   refused    Google won't let this account open its calls to everyone
  *   busy       Google asks us to slow down
  *   gone       the event no longer exists
  *   exists     an event with this id is already there
@@ -108,8 +112,9 @@ export async function finishConnection({ code, verifier, fetchImpl = fetch }) {
   });
   if (!ok) throw new GoogleMeetError("reconnect", `Google did not accept the connection (${body?.error || "error"})`);
   // Google lets people untick a permission on its screen.
-  if (!String(body?.scope || "").split(" ").includes(EVENTS_SCOPE)) {
-    throw new GoogleMeetError("scope", "Calendar permission was not given");
+  const given = String(body?.scope || "").split(" ");
+  if (![EVENTS_SCOPE, MEET_SCOPE].every((scope) => given.includes(scope))) {
+    throw new GoogleMeetError("scope", "Not every permission was given");
   }
   const email = emailFromIdToken(body.id_token);
   if (!body.refresh_token || !email) throw new GoogleMeetError("reconnect", "Google sent no lasting permission");
@@ -124,15 +129,16 @@ export async function revokeConnection({ refreshToken, fetchImpl = fetch }) {
   });
 }
 
-function eventError({ status, body }) {
-  const reason = body?.error?.errors?.[0]?.reason || body?.error?.status || "";
-  const message = `Google Calendar ${status}${reason ? ` ${reason}` : ""}`;
+function googleError({ status, body }, meet) {
+  const reason = body?.error?.errors?.[0]?.reason || body?.error?.details?.find((detail) => detail.reason)?.reason || body?.error?.status || "";
+  const message = `Google ${meet ? "Meet" : "Calendar"} ${status}${reason ? ` ${reason}` : ""}`;
   if (status === 401) return new GoogleMeetError("reconnect", message);
   if (status === 404 || status === 410) return new GoogleMeetError("gone", message);
   if (status === 409) return new GoogleMeetError("exists", message);
   if (status === 429 || /rateLimit|quota|usageLimits/i.test(reason)) return new GoogleMeetError("busy", message);
   if (/accessNotConfigured|SERVICE_DISABLED/i.test(reason)) return new GoogleMeetError("setup", message);
   if (status === 403 && /insufficientPermissions|ACCESS_TOKEN_SCOPE_INSUFFICIENT/i.test(reason)) return new GoogleMeetError("reconnect", message);
+  if (status === 403 && meet) return new GoogleMeetError("refused", message);
   return new GoogleMeetError("other", message);
 }
 
@@ -166,8 +172,8 @@ export function createGoogleCalendar({ refreshToken, fetchImpl = fetch }) {
     return access.token;
   }
 
-  async function call(method, path, { query = {}, body } = {}) {
-    const url = new URL(`${EVENTS_URL}${path}`);
+  async function call(method, address, { query = {}, body } = {}) {
+    const url = new URL(address);
     for (const [key, value] of Object.entries(query)) url.searchParams.set(key, value);
     const result = await ask(fetchImpl, url, {
       method,
@@ -176,17 +182,18 @@ export function createGoogleCalendar({ refreshToken, fetchImpl = fetch }) {
     });
     if (!result.ok) {
       if (result.status === 401) access = null;
-      throw eventError(result);
+      throw googleError(result, address.startsWith(MEET_URL));
     }
     return result.body;
   }
 
   // Nobody is emailed by Google: Speexify tells people about their lessons.
   const quiet = { conferenceDataVersion: "1", sendUpdates: "none" };
+  const eventAt = (eventId) => `${EVENTS_URL}/${encodeURIComponent(eventId)}`;
 
   return {
-    /** The event names nobody but the coach, who is invited so they never wait. */
-    createEvent: ({ eventId, requestId, startAt, endAt, coachEmail }) => call("POST", "", {
+    /** The event names nobody but the coach, so it is in their own calendar too. */
+    createEvent: ({ eventId, requestId, startAt, endAt, coachEmail }) => call("POST", EVENTS_URL, {
       query: quiet,
       body: {
         id: eventId,
@@ -201,15 +208,28 @@ export function createGoogleCalendar({ refreshToken, fetchImpl = fetch }) {
         conferenceData: meetRequest(requestId),
       },
     }),
-    readEvent: (eventId) => call("GET", `/${encodeURIComponent(eventId)}`),
-    updateEvent: (eventId, { startAt, endAt, coachEmail }) => call("PATCH", `/${encodeURIComponent(eventId)}`, {
+    readEvent: (eventId) => call("GET", eventAt(eventId)),
+    updateEvent: (eventId, { startAt, endAt, coachEmail }) => call("PATCH", eventAt(eventId), {
       query: quiet,
       body: { ...times({ startAt, endAt }), attendees: coachEmail ? [{ email: coachEmail }] : [] },
     }),
     /** Google couldn't make the link the first time: ask again on the same event. */
-    requestMeet: (eventId, requestId) => call("PATCH", `/${encodeURIComponent(eventId)}`, {
+    requestMeet: (eventId, requestId) => call("PATCH", eventAt(eventId), {
       query: quiet, body: { conferenceData: meetRequest(requestId) },
     }),
-    deleteEvent: (eventId) => call("DELETE", `/${encodeURIComponent(eventId)}`, { query: { sendUpdates: "none" } }),
+    deleteEvent: (eventId) => call("DELETE", eventAt(eventId), { query: { sendUpdates: "none" } }),
+    /**
+     * Whoever has the link goes straight in. Otherwise a learner has to ask,
+     * and with a free account only the account that made the link can answer:
+     * not the coach, and that account is never in the lesson.
+     */
+    async openToAll(url) {
+      const space = await call("GET", `${MEET_URL}/spaces${new URL(url).pathname}`);
+      if (space?.config?.accessType === "OPEN") return true;
+      const opened = await call("PATCH", `${MEET_URL}/${space.name}`, {
+        query: { updateMask: "config.accessType" }, body: { config: { accessType: "OPEN" } },
+      });
+      return opened?.config?.accessType === "OPEN";
+    },
   };
 }

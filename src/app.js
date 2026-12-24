@@ -1058,7 +1058,7 @@ app.get("/api/teacher/summary", requireAuth, async (req, res) => {
     // the session.user relation.
     const nextTeachShaped = nextTeach
       ? {
-        ...withLessonCall(nextTeach, { forCoach: true }),
+        ...withLessonCall(nextTeach),
         learners: [
           ...(nextTeach.user ? [nextTeach.user] : []),
           ...(nextTeach.participants || []).map((participant) => participant.user),

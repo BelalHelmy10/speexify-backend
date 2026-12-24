@@ -56,7 +56,52 @@ test("before an account is connected, nothing happens", async () => {
   assert.deepEqual(await w.run(), { made: 0, updated: 0, removed: 0, failed: 0 });
 });
 
-test("each lesson of a chosen coach gets its own link, and the coach is invited", async () => {
+test("a link is used only once everyone who has it can walk straight in", async () => {
+  const w = world({ lessons: [[10, DAY]] });
+  await w.run();
+  assert.equal(w.isOnMeet(10), true);
+  assert.equal(w.google.isOpen(w.db.linkOf(10).url), true);
+  // Google Meet hears of the link a moment after Calendar made it.
+  w.book(11, DAY);
+  w.google.failMeet = [{ status: 404, reason: "NOT_FOUND" }];
+  await w.run();
+  assert.equal(w.google.isOpen(w.db.linkOf(11).url), true);
+
+  // Google can't open it now: nobody gets the link, and it is tried again.
+  const lesson = w.book(12, DAY);
+  w.google.failMeet = [{ status: 503, reason: "UNAVAILABLE" }];
+  assert.equal(await meetLinkForBooking(lesson, w.now()), null);
+  assert.deepEqual([w.isOnMeet(12), w.db.linkOf(12).url], [false, null]);
+  w.later(5 * MIN);
+  await w.run();
+  assert.equal(w.google.isOpen(w.db.linkOf(12).url), true);
+  assert.equal(w.google.liveEvents().length, 3);
+});
+
+test("if Google won't open links for this account, lessons stay in the classroom and the team hears once", async () => {
+  const w = world({ lessons: [[10, DAY], [11, DAY]] });
+  w.google.failMeet = Array(4).fill({ status: 403, reason: "PERMISSION_DENIED" });
+  for (let i = 0; i < 4; i += 1) { await w.run(); w.later(31 * MIN); }
+  assert.deepEqual([w.isOnMeet(10), w.isOnMeet(11)], [false, false]);
+  assert.equal(w.db.tables.meetLinkSettings[0].problem, "refused");
+  assert.equal(w.alerts.length, 1);
+  assert.match(w.alerts[0].title, /won't open/);
+  await w.run();
+  assert.deepEqual([w.isOnMeet(10), w.isOnMeet(11)], [true, true]);
+});
+
+test("a connection from before Speexify asked for the Meet permission says to connect again", async () => {
+  const w = world({ lessons: [[10, DAY]] });
+  w.google.failMeet = [{ status: 403, reason: "PERMISSION_DENIED", detail: "ACCESS_TOKEN_SCOPE_INSUFFICIENT" }];
+  await w.run();
+  assert.equal(w.db.tables.meetLinkSettings[0].problem, "reconnect");
+  w.db.tables.meetLinkSettings[0].pausedUntil = null;
+  w.google.failMeet = [{ status: 403, reason: "PERMISSION_DENIED", detail: "SERVICE_DISABLED" }];
+  await w.run();
+  assert.equal(w.db.tables.meetLinkSettings[0].problem, "setup");
+});
+
+test("each lesson of a chosen coach gets its own link, and is in the coach's calendar", async () => {
   const w = world({ lessons: [[10, DAY], [11, 2 * DAY]] });
   const done = await w.run();
   assert.equal(done.made, 2);
@@ -82,11 +127,13 @@ test("only one-to-one lessons of coaches who are on Google Meet", async () => {
   ] });
   await w.run();
   assert.equal(w.google.liveEvents().length, 0);
-  // Everyone means every coach with a Google address, not one without.
+  // Everyone means every coach, one with no Google address included.
   w.db.tables.meetLinkSettings[0].mode = "everyone";
   await w.run();
   assert.equal(w.isOnMeet(10), true);
-  assert.equal(w.db.linkOf(11), null);
+  assert.equal(w.isOnMeet(11), true);
+  assert.deepEqual(w.google.events.get(w.db.linkOf(11).eventId).attendees, []);
+  assert.deepEqual([12, 13, 14, 16, 17].map(w.db.linkOf), [null, null, null, null, null]);
 });
 
 test("a few links at a time, soonest lesson first", async () => {
@@ -158,14 +205,12 @@ test("a booking never fails or hangs because of Google", async () => {
   assert.equal(off.google.requests.length, 0);
 });
 
-test("a coach who signs in to Speexify with Gmail needs no address typed in", async () => {
+test("a coach who signs in to Speexify with Gmail finds the lesson in their calendar with nothing typed in", async () => {
   const w = world({ mode: "everyone", coaches: [{ id: 4, role: "teacher", email: "Nour@Gmail.com", isDisabled: false, googleMeetEmail: null, callsOnMeet: false }] });
   w.book(900, DAY, { teacherId: 4 });
-  w.book(901, DAY + HOUR, { teacherId: 3 });
   await w.run();
   assert.equal(w.db.linkOf(900).coachEmail, "nour@gmail.com");
   assert.equal(w.isOnMeet(900), true);
-  assert.equal(w.db.linkOf(901), null); // another kind of address: still needs one
   // An address saved for them wins, and Google is told.
   w.db.tables.user.find((u) => u.id === 4).googleMeetEmail = "nour.lessons@gmail.test";
   w.later(MIN); await w.run();
@@ -210,26 +255,24 @@ test("a moved lesson keeps its link and Google learns the new time", async () =>
   assert.equal((await w.run()).updated, 0);
 });
 
-test("a new coach is invited and the old one is taken off, before the link is used again", async () => {
+test("a new coach takes the lesson over with the same link, and Google learns who it is", async () => {
   const w = world({ mode: "everyone", lessons: [[10, DAY]] });
   await w.run();
+  const { url } = w.db.linkOf(10);
   w.db.tables.session[0].teacherId = 2;
-  // While Google can't be told, the new coach would have to ask to come in.
+  // The link in everyone's emails goes on working while Google can't be told.
   w.google.failNext = [{ status: 500, reason: "backendError" }];
   await w.run();
-  assert.equal(w.isOnMeet(10), false);
+  assert.equal(w.isOnMeet(10), true);
   w.later(5 * MIN);
   await w.run();
-  assert.equal(w.isOnMeet(10), true);
+  assert.deepEqual([w.isOnMeet(10), w.db.linkOf(10).url], [true, url]);
   assert.deepEqual(w.google.liveEvents()[0].attendees, [{ email: "sam@gmail.test" }]);
-});
-
-test("a coach with no Google address takes the lesson back to the classroom", async () => {
-  const w = world({ mode: "everyone", lessons: [[10, DAY]] });
-  await w.run();
+  // Then a coach with no Google address: the lesson leaves Sam's calendar.
   w.db.tables.session[0].teacherId = 3;
   await w.run();
-  assert.equal(w.isOnMeet(10), false);
+  assert.deepEqual([w.isOnMeet(10), w.db.linkOf(10).url], [true, url]);
+  assert.deepEqual(w.google.liveEvents()[0].attendees, []);
 });
 
 test("cancelled and deleted lessons lose their Google event", async () => {
@@ -331,6 +374,7 @@ test("a test link belongs to no lesson and is cleaned up after a few hours", asy
   const calendar = createGoogleCalendar({ refreshToken: "lasting-secret", fetchImpl: w.google.fetch });
   const url = await makeTestLink({ db: w.db, coachEmail: "mona@gmail.test", now: w.state.now, calendar, pause: async () => {} });
   assert.match(url, /^https:\/\/meet\.google\.com\//);
+  assert.equal(w.google.isOpen(url), true);
   await w.run();
   assert.equal(w.google.liveEvents().length, 1);
   w.later(4 * HOUR);
@@ -348,20 +392,17 @@ test("the booking and reminder emails carry the link, for the learner and for th
       assert.doesNotMatch(email({ ...about, locale, meetUrl: null }).html, /meet\.google\.com/);
     }
   }
-  // The learner isn't told about the coach's account.
-  assert.doesNotMatch(bookingLearnerEmail({ ...about, locale: "en", meetUrl }).html, /let your learner in/);
 });
 
 test("what learners and coaches read about the lesson", () => {
   const url = "https://meet.google.com/abc-defg-hij";
-  const lesson = { id: 1, backupMeetingUrl: null, meeting: { url, active: true, coachEmail: "mona@gmail.test" } };
+  const lesson = { id: 1, backupMeetingUrl: null, meeting: { url, active: true } };
   assert.equal(lessonMeetUrl(lesson), url);
   assert.deepEqual(withLessonCall(lesson), { id: 1, backupMeetingUrl: url, onMeet: true });
-  assert.equal(withLessonCall(lesson, { forCoach: true }).meetAccount, "mona@gmail.test");
   // Not in use: nobody sees the link.
-  assert.deepEqual(withLessonCall({ ...lesson, meeting: { ...lesson.meeting, active: false } }, { forCoach: true }), { id: 1, backupMeetingUrl: null, onMeet: false });
+  assert.deepEqual(withLessonCall({ ...lesson, meeting: { ...lesson.meeting, active: false } }), { id: 1, backupMeetingUrl: null, onMeet: false });
   // Moved to the coach's own link after a problem: that one is used.
-  const moved = withLessonCall({ ...lesson, backupMeetingUrl: "https://meet.google.com/zzz-zzzz-zzz" }, { forCoach: true });
+  const moved = withLessonCall({ ...lesson, backupMeetingUrl: "https://meet.google.com/zzz-zzzz-zzz" });
   assert.deepEqual(moved, { id: 1, backupMeetingUrl: "https://meet.google.com/zzz-zzzz-zzz", onMeet: false });
   assert.equal(withLessonCall(null), null);
 });

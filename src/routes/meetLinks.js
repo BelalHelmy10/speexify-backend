@@ -143,9 +143,6 @@ router.patch("/admin/meet-links/coaches/:userId", ...admin, route("Could not sav
     data.googleMeetEmail = email || null;
   }
   if (req.body?.onMeet !== undefined) data.callsOnMeet = Boolean(req.body.onMeet);
-  const address = coachGoogleAddress({ ...coach, ...data });
-  if (data.callsOnMeet && !address) return res.status(400).json({ error: "Add this coach's Google address first." });
-  if (!address) data.callsOnMeet = false;
   await prisma.user.update({ where: { id: userId }, data });
   await audit(req.user.id, "meet_links_coach_changed", "User", userId, {
     onMeet: data.callsOnMeet ?? coach.callsOnMeet, addressChanged: data.googleMeetEmail !== undefined && data.googleMeetEmail !== coach.googleMeetEmail,
@@ -164,7 +161,7 @@ router.post("/admin/meet-links/connect", ...admin, route("Could not start connec
 }));
 
 const CONNECT_ERRORS = {
-  scope: "Google was connected without permission for the calendar. Connect again and leave that box ticked.",
+  scope: "Google was connected without every permission. Connect again and tick every box Google shows.",
   reconnect: "Google did not accept the connection. Try connecting again.",
 };
 
@@ -223,7 +220,8 @@ router.delete("/admin/meet-links/connection", ...admin, route("Could not disconn
 
 const TEST_ERRORS = {
   reconnect: "Google says the account isn't connected any more. Connect it again.",
-  setup: "Switch on the Google Calendar API in the Google project, wait a few minutes, then try again.",
+  setup: "Switch on the Google Calendar API and the Google Meet REST API in the Google project, wait a few minutes, then try again.",
+  refused: "Google doesn't let this account make links that people can enter without asking.",
   busy: "Google is asking us to slow down. Try again in a few minutes.",
 };
 
@@ -234,7 +232,7 @@ router.post("/admin/meet-links/test", ...admin, route("Could not make a test lin
   if (coachEmail && !EMAIL.test(coachEmail)) return res.status(400).json({ error: "Write the Google address in full, like name@gmail.com." });
   try {
     const url = await makeTestLink({ coachEmail, calendar });
-    if (!url) return res.status(502).json({ error: "Google made the event but no Meet link. Try again in a minute." });
+    if (!url) return res.status(502).json({ error: "Google made the event but no open Meet link. Try again in a minute." });
     return res.json({ url });
   } catch (err) {
     if (!err.kind) throw err;

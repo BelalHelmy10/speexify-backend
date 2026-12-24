@@ -2,14 +2,15 @@
 // Google Meet link, or on the coach's backup link after a problem.
 
 /** Add to a Session select or include, then answer with withLessonCall(). */
-export const LESSON_MEETING = Object.freeze({ select: { url: true, active: true, coachEmail: true } });
+export const LESSON_MEETING = Object.freeze({ select: { url: true, active: true } });
 
 /** Lessons that are not held on their own Google Meet link. */
 export const NOT_ON_MEET = Object.freeze({ NOT: { meeting: { is: { active: true } } } });
 
 /**
- * The Google address a coach joins with: the one saved for them, or the Gmail
- * address they already use on Speexify. Without one they can't be invited.
+ * The Google address whose calendar shows the coach's lessons: the one saved
+ * for them, or the Gmail address they already use on Speexify. Nobody needs
+ * one to join.
  */
 export function coachGoogleAddress(coach) {
   if (coach?.googleMeetEmail) return coach.googleMeetEmail;
@@ -25,11 +26,9 @@ export function lessonMeetUrl(session) {
 /**
  * A lesson as the website and the app read it. backupMeetingUrl is "the Google
  * Meet to join", which every version of the app already understands; onMeet
- * says it was planned there, so nothing went wrong and nothing moved. The
- * coach also gets the Google address they are invited with: joining with
- * another account would leave them asking to be let in.
+ * says it was planned there, so nothing went wrong and nothing moved.
  */
-export function withLessonCall(session, { forCoach = false } = {}) {
+export function withLessonCall(session) {
   if (!session) return session;
   const { meeting: _meeting, ...rest } = session;
   const own = lessonMeetUrl(session);
@@ -37,6 +36,5 @@ export function withLessonCall(session, { forCoach = false } = {}) {
     ...rest,
     backupMeetingUrl: session.backupMeetingUrl || own,
     onMeet: Boolean(own) && !session.backupMeetingUrl,
-    ...(forCoach && own && !session.backupMeetingUrl ? { meetAccount: session.meeting.coachEmail || null } : {}),
   };
 }

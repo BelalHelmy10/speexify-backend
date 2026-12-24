@@ -88,7 +88,7 @@ test("it starts switched off, and can't be switched on without a Google account"
   assert.equal((await lessonFor(LEARNER)).body.active, false);
 });
 
-test("connecting: Google's answer counts only for the admin who asked, once, with the calendar allowed", async () => {
+test("connecting: Google's answer counts only for the admin who asked, once, with every permission given", async () => {
   const { url, state } = await connect();
   assert.equal(url.origin, "https://accounts.google.com");
   assert.equal(url.searchParams.get("access_type"), "offline");
@@ -110,20 +110,24 @@ test("connecting: Google's answer counts only for the admin who asked, once, wit
   assert.ok(!JSON.stringify(audits).includes("lasting-secret"));
 });
 
-test("connecting without the calendar permission is refused with what to do", async () => {
+test("connecting without one of the permissions is refused with what to do", async () => {
   const before = db.tables.meetLinkSettings[0].refreshToken;
-  const { state } = await connect();
-  globalThis.fetch = pretendGoogle({ scope: "openid email" }).fetch;
-  const done = await as(ADMIN, request(app).post("/admin/meet-links/connect/finish").send({ code: "code", state }));
-  globalThis.fetch = google.fetch;
-  assert.equal(done.status, 400);
-  assert.match(done.body.error, /permission for the calendar/);
-  assert.equal(db.tables.meetLinkSettings[0].refreshToken, before);
+  for (const given of ["calendar.events.owned", "meetings.space.settings"]) {
+    const { url, state } = await connect();
+    assert.ok(url.searchParams.get("scope").includes(given));
+    globalThis.fetch = pretendGoogle({ scope: `openid email https://www.googleapis.com/auth/${given}` }).fetch;
+    const done = await as(ADMIN, request(app).post("/admin/meet-links/connect/finish").send({ code: "code", state }));
+    globalThis.fetch = google.fetch;
+    assert.equal(done.status, 400);
+    assert.match(done.body.error, /tick every box/);
+    assert.equal(db.tables.meetLinkSettings[0].refreshToken, before);
+  }
 });
 
-test("a coach needs a Google address before their lessons go to Google Meet", async () => {
+test("a coach's Google address can be saved, and isn't needed", async () => {
   const change = (body) => as(ADMIN, request(app).patch(`/admin/meet-links/coaches/${COACH}`).send(body));
-  assert.equal((await change({ onMeet: true })).status, 400);
+  const without = await change({ onMeet: true });
+  assert.deepEqual([without.status, without.body.coaches.find((c) => c.id === COACH).onMeet], [200, true]);
   assert.equal((await change({ googleEmail: "not an address" })).status, 400);
   assert.equal((await as(ADMIN, request(app).patch(`/admin/meet-links/coaches/${LEARNER}`).send({ onMeet: true }))).status, 404);
   const saved = await change({ googleEmail: " Mona@Gmail.test ", onMeet: true });
@@ -142,14 +146,15 @@ test("switched on, the lesson has its link at once and each person reads what th
   const learner = (await lessonFor(LEARNER)).body;
   assert.deepEqual([learner.active, learner.planned, learner.url, learner.startedBy], [true, true, url, null]);
   assert.ok(!JSON.stringify(learner).includes("mona@gmail.test"), "learners never see the coach's Google address");
+  assert.equal(google.isOpen(url), true);
   const coach = (await lessonFor(COACH)).body;
-  assert.equal(coach.joinAs, "mona@gmail.test");
+  assert.equal(coach.url, url);
   assert.match(coach.message, /رابط جلستك هنا/);
   assert.equal((await lessonFor(STRANGER)).status, 403);
 
   const page = (await as(LEARNER, request(app).get("/sessions/42"))).body.session;
-  assert.deepEqual([page.backupMeetingUrl, page.onMeet, page.meetAccount, page.meeting], [url, true, undefined, undefined]);
-  assert.equal((await as(COACH, request(app).get("/sessions/42"))).body.session.meetAccount, "mona@gmail.test");
+  assert.deepEqual([page.backupMeetingUrl, page.onMeet, page.meeting], [url, true, undefined]);
+  assert.equal((await as(COACH, request(app).get("/sessions/42"))).body.session.backupMeetingUrl, url);
 });
 
 test("a second tap on Google Meet changes nothing, and nobody is told anything moved", async () => {
@@ -181,6 +186,9 @@ test("a test link is made on its own, and Google's setup problem is explained", 
   const bad = await as(ADMIN, request(app).post("/admin/meet-links/test").send({}));
   assert.equal(bad.status, 502);
   assert.match(bad.body.error, /Google Calendar API/);
+  google.failMeet = [{ status: 403, reason: "PERMISSION_DENIED" }];
+  const refused = await as(ADMIN, request(app).post("/admin/meet-links/test").send({}));
+  assert.match(refused.body.error, /without asking/);
 });
 
 test("booking a class puts its Google Meet link in the learner's and the coach's email", async (t) => {
