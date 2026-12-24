@@ -75,6 +75,7 @@ async function connect() {
 test("only admins reach the settings", async () => {
   for (const id of [COACH, LEARNER]) {
     assert.equal((await as(id, request(app).get("/admin/meet-links"))).status, 403);
+    assert.equal((await as(id, request(app).get("/admin/meet-links/mode"))).status, 403);
     assert.equal((await as(id, request(app).put("/admin/meet-links/mode").send({ mode: "everyone" }))).status, 403);
     assert.equal((await as(id, request(app).post("/admin/meet-links/connect"))).status, 403);
   }
@@ -140,6 +141,7 @@ test("a coach's Google address can be saved, and isn't needed", async () => {
 test("switched on, the lesson has its link at once and each person reads what they need", async () => {
   const on = await as(ADMIN, request(app).put("/admin/meet-links/mode").send({ mode: "chosen" }));
   assert.equal(on.body.lessons[0].state, "meet");
+  assert.deepEqual((await as(ADMIN, request(app).get("/admin/meet-links/mode"))).body, { mode: "chosen" });
   const { url } = on.body.lessons[0];
   assert.match(url, /^https:\/\/meet\.google\.com\//);
 
@@ -215,7 +217,9 @@ test("booking a class puts its Google Meet link in the learner's and the coach's
     assert.match(url, /^https:\/\/meet\.google\.com\//);
     for (const to of [LEARNER, COACH]) {
       const email = emails.find((e) => e.recipient === `${to}@example.test`);
-      assert.ok(email.bodyHtml.includes(`href="${url}"`), `lesson ${id}, person ${to}`);
+      // Their own link, which records the click and goes on to this one.
+      assert.match(email.bodyHtml, new RegExp(`/go/${id}-${to}-[\\w-]{16}\\?s=email&amp;m=${url.split("/").at(-1)}"`), `lesson ${id}, person ${to}`);
+      assert.ok(!email.bodyHtml.includes(url));
     }
   }
   assert.notEqual(db.linkOf(77).url, db.linkOf(78).url);

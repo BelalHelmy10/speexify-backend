@@ -24,5 +24,5 @@ test("rows go in once, keyed so a retry or reconnect doesn't add another", async
   assert.equal(calls.length, 1);
   assert.match(calls[0].sql, /INSERT INTO "SessionActivityEvent"/);
   assert.match(calls[0].sql, /ON CONFLICT \("eventId"\) DO NOTHING/);
-  assert.deepEqual(calls[0].values, ["app-mjq3k2-ab12cd34-join", 391, 220, "join", now]);
+  assert.deepEqual(calls[0].values, ["app-mjq3k2-ab12cd34-join", 391, 220, "join", now, "app"]);
 });

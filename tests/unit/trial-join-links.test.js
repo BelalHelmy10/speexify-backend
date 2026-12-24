@@ -86,3 +86,11 @@ test("a free session's reminder links the learner straight in, but not the train
   const lesson = buildSessionReminder({ ...session, isTrial: false }, { id: 7, role: "learner", name: "Omar", timezone: "Africa/Cairo" }, "1h");
   assert.ok(!lesson.html.includes("/join#"));
 });
+
+test("a sent link says so, and the answer carries the lesson's Google Meet", async () => {
+  assert.match(trialJoinUrl(41, 7, "ar", "shared"), /\/ar\/join#token=41-7-[\w-]{43}&s=shared$/);
+  const meeting = { url: "https://meet.google.com/abc-defg-hij", active: true };
+  const at = { now: new Date("2026-12-20T15:50:00Z") };
+  assert.equal((await findTrialJoin(trialJoinToken(41, 7), { db: fakeDb(trial({ meeting })), ...at })).meetUrl, meeting.url);
+  assert.equal((await findTrialJoin(trialJoinToken(41, 7), { db: fakeDb(trial()), ...at })).meetUrl, null);
+});

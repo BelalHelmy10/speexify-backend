@@ -9,7 +9,7 @@ import { pretendGoogle } from "../fixtures/pretendGoogle.js";
 process.env.GOOGLE_MEET_CLIENT_ID = "client-id";
 process.env.GOOGLE_MEET_CLIENT_SECRET = "client-secret-for-tests";
 
-const { syncMeetLinks, applyMeetMode, linkNewLessons, makeTestLink, meetLinkForBooking, sealRefreshToken } = await import("../../src/services/meetLinks.js");
+const { syncMeetLinks, applyMeetMode, linkNewLessons, makeTestLink, meetLinkForBooking, sealRefreshToken, willBeOnMeet } = await import("../../src/services/meetLinks.js");
 const { createGoogleCalendar } = await import("../../src/services/googleCalendarMeet.js");
 const { lessonMeetUrl, withLessonCall } = await import("../../src/lib/lessonCall.js");
 
@@ -134,6 +134,22 @@ test("only one-to-one lessons of coaches who are on Google Meet", async () => {
   assert.equal(w.isOnMeet(11), true);
   assert.deepEqual(w.google.events.get(w.db.linkOf(11).eventId).attendees, []);
   assert.deepEqual([12, 13, 14, 16, 17].map(w.db.linkOf), [null, null, null, null, null]);
+});
+
+test("the form that creates a class says where its call will be", async () => {
+  const w = world({ mode: "everyone" });
+  const [mona, sam] = w.db.tables.user;
+  const says = (session) => willBeOnMeet({ type: "ONE_ON_ONE", teacher: sam, joinUrl: null, ...session }, w.db);
+  assert.equal(await says({}), true);
+  assert.equal(await says({ teacher: null }), true); // no coach chosen yet
+  assert.equal(await says({ type: "GROUP" }), false);
+  assert.equal(await says({ joinUrl: "https://zoom.test/j/1" }), false);
+  w.db.tables.meetLinkSettings[0].mode = "chosen";
+  assert.deepEqual([await says({ teacher: mona }), await says({})], [true, false]);
+  w.db.tables.meetLinkSettings[0].mode = "off";
+  assert.equal(await says({}), false);
+  Object.assign(w.db.tables.meetLinkSettings[0], { mode: "everyone", refreshToken: null });
+  assert.equal(await says({}), false);
 });
 
 test("a few links at a time, soonest lesson first", async () => {

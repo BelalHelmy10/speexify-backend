@@ -676,7 +676,7 @@ function meetBlock(url, locale) {
   if (!href) return "";
   return `<div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;line-height:1.6;">
       <p style="margin:0 0 6px;"><strong>${ar ? "رابط الجلسة" : "Your Google Meet link"}</strong></p>
-      <p style="margin:0 0 6px;direction:ltr;text-align:${ar ? "right" : "left"};word-break:break-all;"><a href="${href}">${href}</a></p>
+      <p style="margin:0 0 6px;"><a href="${href}" style="color:#f25c2e;font-size:16px;font-weight:700;">${ar ? "ادخل إلى الجلسة" : "Join on Google Meet"}</a></p>
       <p style="margin:0;color:#64748b;">${ar ? "تدخل مباشرة دون انتظار. إذا لم يفتح الرابط على هاتفك، فجرّب متصفحًا آخر." : "You go straight in. If it doesn't open on an iPhone, try it in Safari."}</p></div>`;
 }
 

@@ -730,6 +730,8 @@ model SessionActivityEvent {
   userId Int
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
   action String @db.VarChar(12)
+  // website | app | email | shared (a link someone sent) | whatsapp; null before Dec 24 2026
+  source String? @db.VarChar(16)
   occurredAt DateTime
   receivedAt DateTime @default(now())
 

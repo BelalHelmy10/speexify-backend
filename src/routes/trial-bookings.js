@@ -159,7 +159,7 @@ router.get("/admin/trial-bookings", async (req, res) => {
     return res.type("text/csv").attachment("trial-bookings.csv").send("\uFEFF" + rows.map((row) => row.map(cell).join(",")).join("\r\n"));
   }
   // The learner's no-sign-in join link, for the team to send on WhatsApp.
-  const joinUrl = (b) => (b.session?.status === "scheduled" && b.learnerId ? trialJoinUrl(b.session.id, b.learnerId, b.locale === "ar" ? "ar" : "en") : null);
+  const joinUrl = (b) => (b.session?.status === "scheduled" && b.learnerId ? trialJoinUrl(b.session.id, b.learnerId, b.locale === "ar" ? "ar" : "en", "shared") : null);
   res.json({ items: items.map((b) => ({ ...b, joinUrl: joinUrl(b) })), total });
 });
 router.get("/admin/trial-bookings/invites", async (req, res) => {

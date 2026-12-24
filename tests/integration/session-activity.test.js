@@ -24,6 +24,8 @@ test("session activity accepts assigned learners and teachers, and only admins c
     assert.equal((await request(app).post("/sessions/42/activity").set("x-test-user", "1").set("x-view-as", "3").send(data)).statusCode, 403);
     assert.equal((await request(app).post("/sessions/42/activity").set("x-test-user", "3").send({ ...data, action: "present" })).statusCode, 400);
     assert.equal(writes.length, 2);
+    assert.equal((await request(app).post("/sessions/42/activity").set("x-test-user", "3").send({ ...data, eventId: "app-mjq3k2-ab12cd34" })).statusCode, 200);
+    assert.deepEqual(writes.map(({ values }) => values.at(-1)), ["website", "website", "app"]);
     assert.match(writes[0].sql, /ON CONFLICT \("eventId"\) DO NOTHING/);
     assert.equal((await request(app).get("/admin/sessions/42/activity").set("x-test-user", "3")).statusCode, 403);
     const admin = await request(app).get("/admin/sessions/42/activity").set("x-test-user", "1");

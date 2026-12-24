@@ -2,8 +2,9 @@
 
 A free-session learner joins with one tap, like a Zoom or Google Meet link: no
 sign-in, no password. The link signs them into their own account and opens
-the classroom (from 15 minutes before the start), or the session page if it's
-earlier than that.
+the session (from 15 minutes before the start: its Google Meet, or the
+classroom), or the session page if it's earlier than that. Once the session is
+open, each opening is recorded as a Join click (see session-activity.md).
 
 - Made in `src/services/trialJoinLinks.js`: signed, not stored. It names the
   session and the learner.

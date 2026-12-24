@@ -14,6 +14,7 @@ import { GOOGLE_CLIENT_ID, GOOGLE_IOS_CLIENT_ID } from "../config/env.js";
 import { AppleTokenError, exchangeAppleAuthorizationCode, verifyAppleIdentityToken } from "../services/appleSignIn.js";
 import { createSignInKey, removeSignInKey, useSignInKey } from "../services/appSignInKeys.js";
 import { findTrialJoin } from "../services/trialJoinLinks.js";
+import { saveLinkClick } from "../services/sessionActivity.js";
 import { enqueueEmail } from "../services/emailService.js";
 import { passwordResetEmail } from "../services/emailTemplates.js";
 import { hashConfirmToken, newConfirmToken, queueConfirmEmail } from "../services/emailConfirmation.js";
@@ -660,10 +661,11 @@ router.post("/app-key/remove", authLimiter, validateRequest({ body: AppKeyBodySc
 /*                         FREE SESSION JOIN LINK                             */
 /* ========================================================================== */
 
-const JoinLinkBodySchema = z.object({ token: z.string().trim().min(10).max(120) });
+const JoinLinkBodySchema = z.object({ token: z.string().trim().min(10).max(120), via: z.enum(["email", "shared", "whatsapp"]).catch("email") });
 
 // A free-session learner's join link: it signs them in, with no password, and
-// says where to go: the classroom once it's open, otherwise the session page.
+// says where to go: the lesson once it's open (its Google Meet, or the
+// classroom), otherwise the session page.
 // Someone on the team who opens it stays signed in as themselves.
 router.post("/join-link", joinLinkLimiter, validateRequest({ body: JoinLinkBodySchema }), async (req, res) => {
   res.set({ "Cache-Control": "no-store", Vary: "Cookie" });
@@ -671,8 +673,13 @@ router.post("/join-link", joinLinkLimiter, validateRequest({ body: JoinLinkBodyS
     const join = await findTrialJoin(req.body.token);
     if (join.error) return res.status(join.error === "invalid" ? 404 : 410).json({ error: "This link can't be used", code: join.error });
 
-    const body = { sessionId: join.session.id, open: join.open };
+    const body = { sessionId: join.session.id, open: join.open, meetUrl: join.open ? join.meetUrl : null };
     const current = req.session.user;
+    // A coach or an admin trying the link out isn't the learner coming.
+    if (join.open && !req.session.asUserId && (!current || current.role === "learner")) {
+      await saveLinkClick(prisma, { sessionId: join.session.id, userId: join.user.id, source: req.body.via })
+        .catch((err) => logger.error({ err }, "[join-link] could not record the click"));
+    }
     if (current?.id === join.user.id && !req.session.asUserId) return res.json({ ...body, signedIn: "already" });
     if (current && current.role !== "learner") return res.json({ ...body, signedIn: "staff" });
 

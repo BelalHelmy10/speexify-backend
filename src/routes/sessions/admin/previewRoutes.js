@@ -11,6 +11,7 @@ import {
 
 import { getBookingCreditPreview } from "../../../services/sessionsService.js";
 import { formatCreditAmount, sessionDurationMinutes } from "../../../services/packageCredits.js";
+import { willBeOnMeet } from "../../../services/meetLinks.js";
 
 const router = Router();
 
@@ -333,7 +334,7 @@ async function getCreditPreview(learners, schedule) {
   };
 }
 
-function buildNotificationPreview({ learners, teacher, trainingTeachers = [], joinUrl, type }) {
+function buildNotificationPreview({ learners, teacher, trainingTeachers = [], joinUrl, onMeet, type }) {
   const recipients = [
     ...learners.map((learner) => ({
       role: "learner",
@@ -357,12 +358,12 @@ function buildNotificationPreview({ learners, teacher, trainingTeachers = [], jo
   return {
     willSend: recipients.length > 0,
     channels: ["email", "in-app"],
-    meetingMode: joinUrl ? "External meeting link" : "Built-in classroom link",
+    meetingMode: joinUrl ? "External meeting link" : onMeet ? "Google Meet link, made when you create the class" : "Speexify classroom link",
     recipients,
     summary: [
       type === "TRAINING" ? `unpaid training with ${recipients.length} participant(s)` : `${learners.length} learner${learners.length === 1 ? "" : "s"}`,
       type === "TRAINING" ? "teachers and learners are welcome" : teacher ? "1 teacher" : "no teacher yet",
-      joinUrl ? "external meeting URL included" : "built-in classroom will be used",
+      joinUrl ? "external meeting URL included" : onMeet ? "Google Meet link will be made" : "Speexify classroom will be used",
     ],
   };
 }
@@ -407,6 +408,7 @@ router.post(
                 role: true,
                 timezone: true,
                 isDisabled: true,
+                callsOnMeet: true,
               },
             })
           : Promise.resolve(null),
@@ -544,6 +546,7 @@ router.post(
           teacher,
           trainingTeachers,
           joinUrl: schedule.joinUrl,
+          onMeet: await willBeOnMeet({ type: schedule.type, teacher, joinUrl: schedule.joinUrl }),
           type: schedule.type,
         }),
       });

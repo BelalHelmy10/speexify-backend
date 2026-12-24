@@ -7,6 +7,8 @@
 // (usePresenceReport, client ids starting "app-"). Those are written here as
 // the same join and leave rows, so app joins show beside website joins.
 
+import { saveActivity } from "./sessionActivity.js";
+
 const APP_CLIENT = /^app-[a-z0-9-]{4,60}$/i;
 
 /** The join or leave row for one app classroom event, or null for anything else. */
@@ -21,6 +23,6 @@ export function appActivityFor({ clientId, sequence, event }) {
 export async function recordAppSessionActivity(db, { sessionId, userId, clientId, sequence, event, now = new Date() }) {
   const activity = appActivityFor({ clientId, sequence, event });
   if (!activity) return false;
-  await db.$executeRaw`INSERT INTO "SessionActivityEvent" ("eventId", "sessionId", "userId", "action", "occurredAt") VALUES (${activity.eventId}, ${sessionId}, ${userId}, ${activity.action}, ${now}) ON CONFLICT ("eventId") DO NOTHING`;
+  await saveActivity(db, { ...activity, sessionId, userId, at: now, source: "app" });
   return true;
 }

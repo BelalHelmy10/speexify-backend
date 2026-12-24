@@ -2,6 +2,8 @@
 
 import { feedbackStillDue } from "../../../services/teacherActionItems.js";
 import { trialJoinUrl } from "../../../services/trialJoinLinks.js";
+import { lessonLinksFor } from "../../../services/sessionActivity.js";
+import { LESSON_MEETING, withLessonCall } from "../../../lib/lessonCall.js";
 import {
   Router,
   prisma,
@@ -34,7 +36,7 @@ function learnerJoinLink(session, trialBooking) {
   const learner = session.user;
   if (!session.isTrial || session.status !== "scheduled" || learner?.role !== "learner") return null;
   const locale = (trialBooking?.locale || learner.language) === "ar" ? "ar" : "en";
-  return trialJoinUrl(session.id, learner.id, locale);
+  return trialJoinUrl(session.id, learner.id, locale, "shared");
 }
 
 function parseDateBoundary(value, boundary) {
@@ -175,6 +177,7 @@ router.get("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
           teacher: { select: { id: true, name: true, email: true, phone: true } },
           trainingAdmin: { select: { id: true, name: true, email: true } },
           trialBooking: { select: { locale: true } },
+          meeting: LESSON_MEETING,
           participants: {
             select: {
               userId: true,
@@ -194,19 +197,22 @@ router.get("/admin/sessions", requireAuth, requireAdmin, async (req, res) => {
       const activeParticipants = (s.participants || []).filter(
         (p) => p.status !== "canceled"
       );
+      const learners =
+        s.type === "GROUP" || s.type === "TRAINING"
+          ? activeParticipants.map((p) => ({
+              ...p.user,
+              status: p.status,
+            }))
+          : s.user
+            ? [{ ...s.user, status: "booked" }]
+            : [];
       return {
-        ...s,
+        ...withLessonCall(s),
         participantCount: activeParticipants.length,
         learnerJoinLink: learnerJoinLink(s, trialBooking),
-        learners:
-          s.type === "GROUP" || s.type === "TRAINING"
-            ? activeParticipants.map((p) => ({
-                ...p.user,
-                status: p.status,
-              }))
-            : s.user
-              ? [{ ...s.user, status: "booked" }]
-              : [],
+        // Each person's own link, to send by hand: opening it is recorded.
+        personLinks: lessonLinksFor(s, [s.teacher, ...learners.filter((p) => p.id !== s.teacher?.id)]),
+        learners,
       };
     });
 

@@ -47,10 +47,16 @@ export const absenceToReview = {
 const person = { select: { id: true, name: true, email: true, phone: true, role: true } };
 const shortPerson = (u) => (u ? { id: u.id, name: u.name || u.email, email: u.email, phone: u.phone || null, role: u.role } : null);
 
+// The Join buttons appear 15 minutes before a lesson, but the link in an email
+// works at any time. One opened well before the lesson isn't someone coming.
+const JOIN_COUNTS_FROM_MS = 30 * 60_000;
+
 /** First join, last leave and number of joins for each user, from classroom activity. */
-function presenceBy(events) {
+function presenceBy(events, startAt) {
   const map = new Map();
+  const from = new Date(startAt).getTime() - JOIN_COUNTS_FROM_MS;
   for (const e of events) {
+    if (new Date(e.occurredAt).getTime() < from) continue;
     const row = map.get(e.userId) || { joins: 0, firstJoinAt: null, lastLeaveAt: null };
     if (e.action === "join") {
       row.joins += 1;
@@ -175,7 +181,7 @@ router.get(
       const lobbyByKey = new Map(lobby.map((l) => [`${l.sessionId}:${l.userId}`, l]));
 
       const items = page.map((s) => {
-        const presence = presenceBy(eventsBySession.get(s.id) || []);
+        const presence = presenceBy(eventsBySession.get(s.id) || [], s.startAt);
         const seen = (userId) => {
           const row = presence.get(userId);
           const waiting = lobbyByKey.get(`${s.id}:${userId}`);

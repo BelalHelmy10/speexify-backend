@@ -118,6 +118,13 @@ function route(message, work) {
 
 router.get("/admin/meet-links", ...admin, route("Could not load Google Meet settings.", (_req, res) => answer(res)));
 
+/** Only whether it's on, for the form that creates a class. */
+router.get("/admin/meet-links/mode", ...admin, route("Could not load the Google Meet setting.", async (_req, res) => {
+  const settings = await loadMeetSettings();
+  res.set("Cache-Control", "no-store");
+  return res.json({ mode: googleMeetConfiguration().enabled && settings?.refreshToken ? settings.mode : "off" });
+}));
+
 router.put("/admin/meet-links/mode", ...admin, route("Could not save the setting.", async (req, res) => {
   const mode = String(req.body?.mode || "");
   if (!MEET_MODES.includes(mode)) return res.status(400).json({ error: "Choose off, chosen coaches or everyone." });

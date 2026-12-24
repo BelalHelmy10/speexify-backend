@@ -36,18 +36,22 @@ test("admins get each free session's no-sign-in learner link; other sessions get
     const links = Object.fromEntries(res.body.items.map((item) => [item.id, item.learnerJoinLink]));
 
     // Arabic booking → Arabic page; otherwise the learner's own language.
-    assert.match(links[41], /\/ar\/join#token=41-7-[A-Za-z0-9_-]{43}$/);
-    assert.match(links[42], /[^r]\/join#token=42-7-[A-Za-z0-9_-]{43}$/);
+    assert.match(links[41], /\/ar\/join#token=41-7-[A-Za-z0-9_-]{43}&s=shared$/);
+    assert.match(links[42], /[^r]\/join#token=42-7-[A-Za-z0-9_-]{43}&s=shared$/);
     // Finished, paid, or not a learner's: no link.
     assert.equal(links[43], null);
     assert.equal(links[44], null);
     assert.equal(links[45], null);
+    // Every coming session has each person's own link; a finished one has none.
+    const own = Object.fromEntries(res.body.items.map((item) => [item.id, item.personLinks]));
+    assert.match(own[44][0].url, /\/go\/44-7-[\w-]{16}\?s=shared$/);
+    assert.deepEqual([own[44][0].name, own[44][0].role, own[43].length], ["Omar", "learner", 0]);
     // The booking itself is only read for its language, not sent back.
     assert.equal("trialBooking" in res.body.items[0], false);
     assert.deepEqual(queries[0].include.trialBooking, { select: { locale: true } });
 
     // The link is the real one: it opens session 41 for learner 7.
-    const token = links[41].split("#token=")[1];
+    const token = new URLSearchParams(links[41].split("#")[1]).get("token");
     const db = {
       session: { findUnique: async () => ({ id: 41, isTrial: true, status: "scheduled", userId: 7, startAt: new Date(Date.now() + 3600_000), endAt: null, participants: [] }) },
       user: { findUnique: async () => ({ ...learner, isDisabled: false, deletedAt: null }) },

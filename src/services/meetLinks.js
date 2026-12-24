@@ -86,6 +86,13 @@ export function belongsOnMeet(session, mode) {
   return mode === "everyone" || (mode === "chosen" && coach.callsOnMeet);
 }
 
+/** What the admin's form says before a class is created. */
+export async function willBeOnMeet({ type, teacher, joinUrl }, db = prisma) {
+  if (!googleMeetConfiguration().enabled) return false;
+  const settings = await loadMeetSettings(db);
+  return Boolean(settings?.refreshToken) && belongsOnMeet({ type, teacher: teacher || {}, joinUrl }, settings.mode);
+}
+
 /** The coach's address on the event, or "" for one with no Google account. */
 const invited = (session) => coachGoogleAddress(session.teacher) || "";
 

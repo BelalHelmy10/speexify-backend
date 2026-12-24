@@ -1,6 +1,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { prisma } from "../lib/prisma.js";
 import { SESSION_SECRET } from "../config/env.js";
+import { LESSON_MEETING, lessonMeetUrl } from "../lib/lessonCall.js";
 import { siteUrl } from "./emailTemplates.js";
 
 // A free-session learner's own link into their classroom, like a Zoom or Meet
@@ -42,10 +43,11 @@ export function readTrialJoinToken(token) {
 }
 
 // The token is in the fragment (#token=…), as in the email confirmation link,
-// so it never reaches server logs or another site's referrer.
-export function trialJoinUrl(sessionId, userId, locale = "en") {
+// so it never reaches server logs or another site's referrer. `source` says how
+// the learner gets it, for the record of their click; without one, by email.
+export function trialJoinUrl(sessionId, userId, locale = "en", source = null) {
   const token = trialJoinToken(sessionId, userId);
-  return token ? `${siteUrl()}${locale === "ar" ? "/ar" : ""}/join#token=${token}` : null;
+  return token ? `${siteUrl()}${locale === "ar" ? "/ar" : ""}/join#token=${token}${source ? `&s=${source}` : ""}` : null;
 }
 
 const joinUserSelect = {
@@ -64,16 +66,17 @@ const joinUserSelect = {
 };
 
 /**
- * What a join link opens now. `{ session, user, open }` when it works (`open`:
- * the classroom is open, otherwise the learner sees the session page and when
- * it opens), or `{ error }`: "invalid", "cancelled" or "ended".
+ * What a join link opens now. `{ session, user, open, meetUrl }` when it works
+ * (`open`: the session is open, otherwise the learner sees the session page and
+ * when it opens; `meetUrl`: its Google Meet, or null for the classroom), or
+ * `{ error }`: "invalid", "cancelled" or "ended".
  */
 export async function findTrialJoin(token, { db = prisma, now = new Date() } = {}) {
   const named = readTrialJoinToken(token);
   if (!named) return { error: "invalid" };
   const session = await db.session.findUnique({
     where: { id: named.sessionId },
-    select: { id: true, isTrial: true, status: true, startAt: true, endAt: true, userId: true, participants: { select: { userId: true, status: true } } },
+    select: { id: true, isTrial: true, status: true, startAt: true, endAt: true, userId: true, backupMeetingUrl: true, meeting: LESSON_MEETING, participants: { select: { userId: true, status: true } } },
   });
   const onSession = session && (session.userId === named.userId
     || (session.participants || []).some((p) => p.userId === named.userId && p.status !== "canceled"));
@@ -84,5 +87,5 @@ export async function findTrialJoin(token, { db = prisma, now = new Date() } = {
   if (session.status !== "scheduled" || now.getTime() > end + AFTER_END_MS) return { error: "ended" };
   const user = await db.user.findUnique({ where: { id: named.userId }, select: joinUserSelect });
   if (!user || user.role !== "learner" || user.isDisabled || user.deletedAt) return { error: "invalid" };
-  return { session, user, open: now.getTime() >= start - OPENS_BEFORE_MS };
+  return { session, user, open: now.getTime() >= start - OPENS_BEFORE_MS, meetUrl: session.backupMeetingUrl || lessonMeetUrl(session) };
 }

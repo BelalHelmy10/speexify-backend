@@ -3,6 +3,7 @@
 
 import { Router, prisma, requireAuth, logger } from "./_shared.js";
 import { LESSON_MEETING, withLessonCall } from "../../lib/lessonCall.js";
+import { lessonLinksFor } from "../../services/sessionActivity.js";
 import { isSessionReviewAvailable } from "../../services/sessionReviewService.js";
 import { CLASSROOM_LOBBY_STATUS, findLobbyEntry } from "../../services/classroomStateService.js";
 
@@ -188,6 +189,11 @@ router.get("/sessions/:id", requireAuth, async (req, res) => {
                         ? [{ ...session.user, status: "booked" }]
                         : [],
         };
+
+        // For the coach to send the learner, by WhatsApp for example.
+        if (isTeacher && session.type === "ONE_ON_ONE") {
+            shaped.learnerLink = lessonLinksFor(session, [session.user])[0]?.url || null;
+        }
 
         // Remove redundant fields from response
         delete shaped.teacherFeedbackMessageToLearner;

@@ -22,6 +22,7 @@ import {
 } from "./emailTemplates.js";
 import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
 import { trialJoinUrl } from "./trialJoinLinks.js";
+import { lessonLink } from "./sessionActivity.js";
 import { shouldDeliverInAppNotification } from "../lib/notificationPreferences.js";
 import { REMINDER_TYPES } from "../lib/sessionReminderPolicy.js";
 import { publishNotificationEvent } from "./notificationStreamHub.js";
@@ -281,7 +282,9 @@ export async function sendBookingNotifications({
 
   const teacherName = teacher?.name || "your teacher";
   // Made now if the lesson has none yet, so both emails carry it.
-  const meetUrl = await meetLinkForBooking(session, { make: makeMeetLink });
+  const lessonMeet = await meetLinkForBooking(session, { make: makeMeetLink });
+  // Each person's own link to it, so opening it is recorded.
+  const meetUrlFor = (userId) => lessonMeet && lessonLink({ sessionId: session.id, userId, source: "email", meetUrl: lessonMeet });
 
   // ─────────────────────────────────────────────────────────────────
   // In-app notifications
@@ -340,7 +343,7 @@ export async function sendBookingNotifications({
         sessionId: session.id,
         // A free session's learner gets a link that needs no sign-in.
         joinLink: session.isTrial ? trialJoinUrl(session.id, learner.id, locale) : null,
-        meetUrl,
+        meetUrl: meetUrlFor(learner.id),
         locale,
       }));
 
@@ -373,7 +376,7 @@ export async function sendBookingNotifications({
       learnerCount,
       when,
       joinUrl: session.joinUrl,
-      meetUrl,
+      meetUrl: meetUrlFor(teacher.id),
       locale,
     });
 

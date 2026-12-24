@@ -1,4 +1,5 @@
 import { Router, prisma, requireAuth, requireAdmin, logger } from "./_shared.js";
+import { openLessonLink, saveActivity } from "../../services/sessionActivity.js";
 
 const router = Router();
 
@@ -21,11 +22,30 @@ router.post("/sessions/:id/activity", requireAuth, async (req, res) => {
     }
     const suppliedTime = new Date(occurredAt);
     const time = Number.isFinite(suppliedTime.getTime()) && Math.abs(Date.now() - suppliedTime.getTime()) <= 24 * 60 * 60_000 ? suppliedTime : new Date();
-    await prisma.$executeRaw`INSERT INTO "SessionActivityEvent" ("eventId", "sessionId", "userId", "action", "occurredAt") VALUES (${eventId}, ${sessionId}, ${req.user.id}, ${action}, ${time}) ON CONFLICT ("eventId") DO NOTHING`;
+    // The app's own ids start "app-".
+    await saveActivity(prisma, { eventId, sessionId, userId: req.user.id, action, at: time, source: eventId.startsWith("app-") ? "app" : "website" });
     return res.json({ ok: true });
   } catch (err) {
     logger.error({ err, sessionId }, "Failed to record session activity");
     return res.status(500).json({ error: "Could not record session activity" });
+  }
+});
+
+// Asked by the website's /go/<token> address, which passes the person on. The
+// token is the permission: nobody needs to be signed in.
+router.get("/lesson-links/:token", async (req, res) => {
+  res.set("Cache-Control", "no-store");
+  const current = req.session?.user;
+  try {
+    const answer = await openLessonLink(req.params.token, {
+      source: String(req.query.s || ""), byPerson: req.query.click === "1",
+      viewer: req.session?.asUserId ? { id: null, role: "admin" } : current ? { id: current.id, role: current.role } : null,
+      onError: (err) => logger.error({ err }, "Failed to record a lesson link click"),
+    });
+    return answer.error ? res.status(404).json({ error: "This link can't be used" }) : res.json(answer);
+  } catch (err) {
+    logger.error({ err }, "Failed to open a lesson link");
+    return res.status(500).json({ error: "Could not open the lesson" });
   }
 });
 
@@ -36,7 +56,7 @@ router.get("/admin/sessions/:id/activity", requireAuth, requireAdmin, async (req
   try {
     const session = await prisma.session.findUnique({ where: { id: sessionId }, select: { id: true } });
     if (!session) return res.status(404).json({ error: "Session not found" });
-    const events = await prisma.$queryRaw`SELECT e."eventId", e."userId", e."action", e."occurredAt", e."receivedAt", u."name", u."email", u."role" FROM "SessionActivityEvent" e JOIN "User" u ON u."id" = e."userId" WHERE e."sessionId" = ${sessionId} ORDER BY e."occurredAt" DESC, e."eventId" DESC LIMIT 501`;
+    const events = await prisma.$queryRaw`SELECT e."eventId", e."userId", e."action", e."occurredAt", e."receivedAt", e."source", u."name", u."email", u."role" FROM "SessionActivityEvent" e JOIN "User" u ON u."id" = e."userId" WHERE e."sessionId" = ${sessionId} ORDER BY e."occurredAt" DESC, e."eventId" DESC LIMIT 501`;
     return res.json({ events: events.slice(0, 500), truncated: events.length > 500 });
   } catch (err) {
     logger.error({ err, sessionId }, "Failed to load session activity");

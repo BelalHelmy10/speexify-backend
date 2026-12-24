@@ -7,11 +7,13 @@ import { learnerReminderCopy, learnerReminderText } from "./learnerNotificationC
 import { pushConfiguration } from "./pushNotificationService.js";
 import { buildWhatsAppReminder, toWhatsAppNumber, whatsappConfiguration } from "./whatsappService.js";
 import { trialJoinUrl } from "./trialJoinLinks.js";
+import { lessonLink } from "./sessionActivity.js";
 
 // Bumped when the learner reminder wording changes, so reminders queued
 // with older wording are rewritten before their first send.
 // 3: a free session's reminder carries its no-sign-in join link.
-export const LEARNER_REMINDER_COPY = 3;
+// 4: the Google Meet link is the learner's own, so opening it is recorded.
+export const LEARNER_REMINDER_COPY = 4;
 
 /** One-language reminder for a phone or browser. Learners get Speexify's
  * reminder wording (no session title or time zone inside the Arabic). */
@@ -52,6 +54,7 @@ export function buildSessionReminder(session, person, kind) {
   const path = sessionReminderPath(session.id, locale);
   const origin = String(process.env.FRONTEND_URL || "https://speexify.com").replace(/\/+$/, "");
   const when = formatEmailDate(session.startAt, person.timezone, locale);
+  const lessonMeet = lessonMeetUrl(session);
   const time = {
     en: { "24h": "24 hours", "6h": "6 hours", "1h": "about an hour", "30m": "30 minutes", "15m": "15 minutes", start: "now" },
     ar: { "24h": "24 ساعة", "6h": "6 ساعات", "1h": "ساعة تقريبًا", "30m": "30 دقيقة", "15m": "15 دقيقة", start: "الآن" },
@@ -70,7 +73,7 @@ export function buildSessionReminder(session, person, kind) {
     // it themselves if Speexify can't be opened at all.
     // A lesson planned on Google Meet has a link of its own.
     ...(person.id === session.teacherId ? { backupUrl: session.teacher?.backupMeetingUrl || null } : {}),
-    meetUrl: lessonMeetUrl(session),
+    meetUrl: lessonMeet && lessonLink({ sessionId: session.id, userId: person.id, source: "email", meetUrl: lessonMeet }),
   });
   const email = isLearner ? bilingualLearnerEmail(render) : render(locale);
   // The bell's copy: Arabic then English, one line each.
