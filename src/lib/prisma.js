@@ -1,4 +1,5 @@
 // src/lib/prisma.js
+import "../config/testIsolation.js"; // before Prisma, which loads .env
 import { PrismaClient } from "@prisma/client";
 
 const globalForPrisma = globalThis;

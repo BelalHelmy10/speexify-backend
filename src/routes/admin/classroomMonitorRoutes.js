@@ -1,8 +1,10 @@
 import { Router } from "express";
+import "../../config/testIsolation.js"; // before Prisma, which loads .env
 import { Prisma } from "@prisma/client";
 import { prisma } from "../../lib/prisma.js";
 import { requireAuth, requireAdmin } from "../../middleware/auth-helpers.js";
 import { logger } from "../../lib/logger.js";
+import { LESSON_MEETING, lessonMeetUrl } from "../../lib/lessonCall.js";
 import { describeParticipant } from "../../services/classroomMonitorService.js";
 
 const router = Router();
@@ -23,7 +25,7 @@ router.get("/admin/classroom-monitor", requireAuth, requireAdmin, async (req, re
       },
       select: {
         id: true, title: true, startAt: true, endAt: true, type: true, joinUrl: true,
-        backupMeetingUrl: true, backupMeetingAt: true, backupMeetingReason: true,
+        backupMeetingUrl: true, backupMeetingAt: true, backupMeetingReason: true, meeting: LESSON_MEETING,
         teacher: { select: personSelect }, user: { select: personSelect },
         participants: { where: { status: { not: "canceled" } }, select: { user: { select: personSelect } } },
         classroomLobbyEntries: { select: { userId: true, status: true, updatedAt: true } },
@@ -43,7 +45,7 @@ router.get("/admin/classroom-monitor", requireAuth, requireAdmin, async (req, re
         ...person,
         ...describeParticipant(signals.filter(row => row.sessionId === session.id && row.userId === person.id), session.classroomLobbyEntries.find(row => row.userId === person.id), now.getTime()),
       }));
-      return { id: session.id, title: session.title, startAt: session.startAt, endAt: session.endAt, type: session.type, externalMeeting: Boolean(session.joinUrl), backupMeeting: session.backupMeetingAt ? { active: Boolean(session.backupMeetingUrl), url: session.backupMeetingUrl, at: session.backupMeetingAt, reason: session.backupMeetingReason } : null, participants };
+      return { id: session.id, title: session.title, startAt: session.startAt, endAt: session.endAt, type: session.type, externalMeeting: Boolean(session.joinUrl), meetUrl: session.backupMeetingUrl ? null : lessonMeetUrl(session), backupMeeting: session.backupMeetingAt ? { active: Boolean(session.backupMeetingUrl), url: session.backupMeetingUrl, at: session.backupMeetingAt, reason: session.backupMeetingReason } : null, participants };
     });
     res.json({ items, generatedAt: now.toISOString(), truncated: sessions.length > 300 });
   } catch (err) {

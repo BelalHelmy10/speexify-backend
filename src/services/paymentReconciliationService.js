@@ -1,5 +1,6 @@
 // src/services/paymentReconciliationService.js
 import crypto from "crypto";
+import "../config/testIsolation.js"; // before Prisma, which loads .env
 import { Prisma } from "@prisma/client";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";

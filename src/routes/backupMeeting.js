@@ -6,6 +6,7 @@
 import { Router } from "express";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
+import { LESSON_MEETING, lessonMeetUrl } from "../lib/lessonCall.js";
 import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { audit } from "./admin/shared.js";
 import {
@@ -129,7 +130,7 @@ router.patch("/admin/backup-meetings/:userId", requireAuth, requireAdmin, async 
 
 const SESSION_SELECT = {
   id: true, title: true, type: true, status: true, startAt: true, endAt: true, userId: true, teacherId: true, trainingAdminId: true,
-  backupMeetingUrl: true, backupMeetingAt: true, backupMeetingById: true, backupMeetingReason: true,
+  backupMeetingUrl: true, backupMeetingAt: true, backupMeetingById: true, backupMeetingReason: true, meeting: LESSON_MEETING,
   teacher: { select: { id: true, name: true, backupMeetingUrl: true } },
   participants: { select: { userId: true, status: true } },
 };
@@ -142,23 +143,31 @@ function sessionAccess(req, session) {
   return { isAdmin, isTeacher, isLearner, canSwitch: isAdmin || isTeacher };
 }
 
-function sessionState(session, { canSwitch }) {
-  const active = Boolean(session.backupMeetingUrl);
+/** Where Plan B goes: the lesson's own Google Meet link, or the coach's. */
+const backupLink = (session) => session.meeting?.url || session.teacher?.backupMeetingUrl || null;
+
+function sessionState(session, { canSwitch, isTeacher }) {
+  const own = session.backupMeetingUrl ? null : lessonMeetUrl(session);
+  const active = Boolean(session.backupMeetingUrl || own);
   return {
     active,
-    url: session.backupMeetingUrl || null,
+    url: session.backupMeetingUrl || own,
+    // Planned on Google Meet from the start: nobody moved it, nothing broke.
+    planned: Boolean(own),
     switchedAt: session.backupMeetingAt || null,
     teacherName: session.teacher?.name || null,
     // Whose tap moved it: a coach waits for their learners there, but a learner
     // who moved the lesson is the one waiting.
-    startedBy: active ? (activeLearnerIds(session).includes(session.backupMeetingById) ? "learner" : "coach") : null,
+    startedBy: session.backupMeetingUrl ? (activeLearnerIds(session).includes(session.backupMeetingById) ? "learner" : "coach") : null,
     // A one-to-one learner's tap opens Google Meet at once; otherwise it only
     // tells the coach, and the button says so.
-    ...(canSwitch ? {} : { canMove: isOneToOne(session) && Boolean(session.teacher?.backupMeetingUrl) }),
+    ...(canSwitch ? {} : { canMove: isOneToOne(session) && Boolean(backupLink(session)) }),
     ...(canSwitch ? {
       reason: session.backupMeetingReason || null,
-      teacherLink: session.teacher?.backupMeetingUrl || null,
-      message: active ? backupMeetingMessage({ url: session.backupMeetingUrl, teacherName: session.teacher?.name }) : null,
+      teacherLink: backupLink(session),
+      // The Google address the coach is invited with, so they walk straight in.
+      ...(own && isTeacher ? { joinAs: session.meeting.coachEmail || null } : {}),
+      message: active ? backupMeetingMessage({ url: session.backupMeetingUrl || own, teacherName: session.teacher?.name, planned: Boolean(own) }) : null,
     } : {}),
   };
 }
@@ -213,9 +222,9 @@ async function moveLesson({ session, url, byId, reason, note = null, now }) {
  * the coach has no link yet, nothing moves: the coach is told and decides.
  */
 async function moveForLearner(req, res, { session, access }) {
-  if (session.backupMeetingUrl) return res.json({ ...sessionState(session, access), alreadyActive: true });
+  if (session.backupMeetingUrl || lessonMeetUrl(session)) return res.json({ ...sessionState(session, access), alreadyActive: true });
   const learnerId = Number(req.user.id);
-  const link = session.teacher?.backupMeetingUrl || null;
+  const link = backupLink(session);
   const now = new Date();
   if (!link || !isOneToOne(session)) {
     const { told } = await notifyCoachOfBackup({ session, learnerId, hasLink: Boolean(link), now });
@@ -252,7 +261,7 @@ router.post("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
     // The teacher's saved link, unless they paste one now (for example a
     // teacher who hasn't saved one yet). A pasted link is saved for next time.
     const pasted = String(req.body?.url || "").trim();
-    const url = pasted ? normalizeMeetUrl(pasted) : session.teacher?.backupMeetingUrl || null;
+    const url = pasted ? normalizeMeetUrl(pasted) : backupLink(session);
     if (pasted && !url) return res.status(400).json({ error: INVALID_LINK });
     if (!url) return res.status(400).json({ error: "Add your Google Meet link first.", code: "NO_BACKUP_LINK" });
     if (pasted && access.isTeacher && !session.teacher?.backupMeetingUrl) {
@@ -261,7 +270,7 @@ router.post("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
 
     // Switching again with the same link (a double click, a second learner
     // reporting) changes nothing and does not message learners twice.
-    if (session.backupMeetingUrl === url) {
+    if (session.backupMeetingUrl === url || (!session.backupMeetingUrl && lessonMeetUrl(session) === url)) {
       return res.json({ ...sessionState(session, access), notified: null, alreadyActive: true });
     }
 
@@ -305,15 +314,20 @@ router.patch("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
   }
 });
 
-// The classroom works again: learners go back to the Speexify classroom. The
-// record of the switch (time, reason) stays for admin.
+// Learners go back to the Speexify classroom: it works again, or Google Meet
+// has a problem in a lesson planned there. The record of a switch (time,
+// reason) stays for admin.
 router.delete("/sessions/:id/backup-meeting", requireAuth, async (req, res) => {
   try {
     const loaded = await loadSession(req, res);
     if (!loaded) return;
     const { session, access } = loaded;
     if (!access.canSwitch) return res.status(403).json({ error: "Only the lesson's teacher can do this" });
-    const updated = await prisma.session.update({ where: { id: session.id }, data: { backupMeetingUrl: null }, select: SESSION_SELECT });
+    const updated = await prisma.session.update({
+      where: { id: session.id },
+      data: { backupMeetingUrl: null, ...(session.meeting?.active ? { meeting: { update: { active: false, movedBackAt: new Date() } } } : {}) },
+      select: SESSION_SELECT,
+    });
     await audit(req.user.id, "session_backup_meeting_ended", "Session", session.id, {});
     return res.json(sessionState(updated, access));
   } catch (err) {

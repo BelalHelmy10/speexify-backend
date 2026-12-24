@@ -10,6 +10,7 @@ import { startNotificationDeliveryLoop } from "./src/services/notificationDelive
 import { startSessionReminderScheduler } from "./src/jobs/sessionReminders.js";
 import { startPendingPaymentReconciliationLoop } from "./src/services/providerPaymentReconciliation.js";
 import { startAdminAlertScheduler } from "./src/services/adminAlertScheduler.js";
+import { startMeetLinkLoop } from "./src/services/meetLinks.js";
 
 logger.info({ sessionStore: sessionStoreInfo }, "[boot] Session store configured");
 
@@ -29,6 +30,7 @@ const stopNotificationDelivery = startNotificationDeliveryLoop({
 });
 const stopPaymentReconciliation = startPendingPaymentReconciliationLoop();
 const stopAdminAlerts = startAdminAlertScheduler();
+const stopMeetLinks = startMeetLinkLoop();
 
 server.listen(PORT, "0.0.0.0", () => {
   logger.info(
@@ -43,6 +45,7 @@ function shutdown(signal) {
   stopSessionReminders();
   stopNotificationDelivery();
   stopPaymentReconciliation();
+  stopMeetLinks();
   stopAdminAlerts();
 
   server.close((err) => {

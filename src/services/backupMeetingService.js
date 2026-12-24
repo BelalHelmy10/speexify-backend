@@ -85,8 +85,12 @@ function firstName(name) {
  * first, like every learner message. The Arabic line holds no Latin text, so
  * no teacher name or "Google Meet" in it.
  */
-export function backupMeetingMessage({ url, teacherName }) {
+export function backupMeetingMessage({ url, teacherName, planned = false }) {
   const teacher = String(teacherName || "").trim();
+  // Nothing moved: the lesson was always going to be there.
+  if (planned) {
+    return ["رابط جلستك هنا:", url, teacher ? `Your lesson with ${teacher} is on Google Meet. Join here:` : "Your lesson is on Google Meet. Join here:", url].join("\n");
+  }
   return [
     "جلستك اتنقلت لرابط بديل. ادخل من هنا:",
     url,

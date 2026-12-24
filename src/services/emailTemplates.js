@@ -667,7 +667,18 @@ function coachBackupBlock(url, locale) {
     <p style="margin:0;color:#64748b;">${ar ? "أضف رابطك البديل حتى لا تضيع الجلسة إذا تعطّلت صفحتها." : "Add your Google Meet link, so the lesson can go on if the classroom has a problem."} <a href="${settings}">${ar ? "أضف الرابط" : "Add the link"}</a></p>`);
 }
 
-export function reminderEmail({ role, kind, name, sessionTitle, teacherName, learnerNames, learnerCount, when, timeUntil, joinUrl, joinLink, backupUrl, locale }) {
+/** The coach's own copy of the link for a lesson planned on Google Meet. */
+function coachMeetBlock(url, locale) {
+  const ar = locale === "ar";
+  const href = safeHref(url);
+  if (!href) return "";
+  return `<div style="border:1px solid #e2e8f0;border-radius:12px;padding:14px 16px;margin:16px 0;font-size:14px;line-height:1.6;">
+      <p style="margin:0 0 6px;"><strong>${ar ? "رابط هذه الجلسة" : "This lesson is on Google Meet"}</strong></p>
+      <p style="margin:0 0 6px;direction:ltr;text-align:${ar ? "right" : "left"};word-break:break-all;"><a href="${href}">${href}</a></p>
+      <p style="margin:0;color:#64748b;">${ar ? "ادخل بحسابك المسجّل لدينا لهذه الجلسات، ثم اسمح للمتعلّم بالدخول إذا طلب ذلك." : "Join with the Google account Speexify has for you, and let your learner in if they ask."}</p></div>`;
+}
+
+export function reminderEmail({ role, kind, name, sessionTitle, teacherName, learnerNames, learnerCount, when, timeUntil, joinUrl, joinLink, backupUrl, meetUrl, locale }) {
   const l = normalizeEmailLocale(locale);
   const title = emailCopy(l, "reminderTitle")[kind] || emailCopy(l, "reminderTitle")["24h"];
   const intro = kind === "start"
@@ -685,7 +696,7 @@ export function reminderEmail({ role, kind, name, sessionTitle, teacherName, lea
         <p><strong>📅 ${emailCopy(l, "when")}:</strong> ${escapeHtml(when)}</p>
       </div>
       ${joinLink ? joinLinkButton(joinLink, l) : safeHref(joinUrl) ? `<p><a href="${safeHref(joinUrl)}" style="display:inline-block;padding:14px 28px;background:#0066ff;color:#fff;text-decoration:none;border-radius:10px;font-weight:700;">${buttonLabel}</a></p>` : ""}
-      ${role === "teacher" && backupUrl !== undefined ? coachBackupBlock(backupUrl, l) : ""}
+      ${role === "teacher" && meetUrl ? coachMeetBlock(meetUrl, l) : role === "teacher" && backupUrl !== undefined ? coachBackupBlock(backupUrl, l) : ""}
       <p style="color:#64748b;font-size:13px;">${kind === "1h" ? emailCopy(l, "reminderReady") : emailCopy(l, "reminderPrepare")}</p>
     `),
   };

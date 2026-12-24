@@ -2,6 +2,7 @@
 // Session list and get single session endpoints
 
 import { Router, prisma, requireAuth, logger } from "./_shared.js";
+import { LESSON_MEETING, withLessonCall } from "../../lib/lessonCall.js";
 import { isSessionReviewAvailable } from "../../services/sessionReviewService.js";
 import { CLASSROOM_LOBBY_STATUS, findLobbyEntry } from "../../services/classroomStateService.js";
 
@@ -50,6 +51,7 @@ router.get("/sessions", requireAuth, async (req, res) => {
                 OR: [{ participants: { some: { userId } } }, { userId }],
             },
             include: {
+                meeting: LESSON_MEETING,
                 teacher: { select: { id: true, name: true, email: true } },
                 trainingAdmin: { select: { id: true, name: true, email: true } },
                 user: { select: { id: true, name: true, email: true } }, // Legacy learner
@@ -69,7 +71,7 @@ router.get("/sessions", requireAuth, async (req, res) => {
         // This endpoint is the learner session list. Keep coach working notes
         // private even though Prisma returns scalar fields by default.
         res.json(
-            sessions.map(({ teacherNotes: _privateNotes, ...safeSession }) => safeSession)
+            sessions.map(({ teacherNotes: _privateNotes, ...safeSession }) => withLessonCall(safeSession))
         );
     } catch (err) {
         logger.error({ err }, "GET /sessions failed");
@@ -102,6 +104,7 @@ router.get("/sessions/:id", requireAuth, async (req, res) => {
                     },
                 },
                 feedback: true, // FIX: Use correct relation name
+                meeting: LESSON_MEETING,
             },
         });
 
@@ -166,7 +169,7 @@ router.get("/sessions/:id", requireAuth, async (req, res) => {
         );
 
         const shaped = {
-            ...session,
+            ...withLessonCall(session, { forCoach: isTeacher }),
             isLearner,
             isTeacher,
             isAdmin,

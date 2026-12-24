@@ -10,6 +10,7 @@ import {
     logger,
 } from "./_shared.js";
 import { createNotification } from "../../services/notificationsService.js";
+import { LESSON_MEETING, withLessonCall } from "../../lib/lessonCall.js";
 
 const router = Router();
 const SESSION_LIST_DEFAULT_LIMIT = 10;
@@ -443,6 +444,7 @@ router.get("/me/sessions", requireAuth, async (req, res) => {
                 endAt: true,
                 joinUrl: true,
                 backupMeetingUrl: true,
+                meeting: LESSON_MEETING,
                 status: true,
                 type: true,
                 capacity: true,
@@ -493,7 +495,7 @@ router.get("/me/sessions", requireAuth, async (req, res) => {
             );
 
             return {
-                ...rest,
+                ...withLessonCall(rest),
                 participantCount: activeParticipants.length,
                 // For GROUP sessions, include learner list
                 learners:
@@ -593,6 +595,7 @@ router.get("/me/sessions-between", requireAuth, async (req, res) => {
                 endAt: true,
                 joinUrl: true,
                 backupMeetingUrl: true,
+                meeting: LESSON_MEETING,
                 status: true,
                 type: true,
                 capacity: true,
@@ -621,7 +624,7 @@ router.get("/me/sessions-between", requireAuth, async (req, res) => {
             } = s;
 
             return {
-                ...rest,
+                ...withLessonCall(rest),
                 participantCount: activeCount,
                 teacherFeedback: s.feedback,
                 hasFeedback: sessionHasFeedback(s),

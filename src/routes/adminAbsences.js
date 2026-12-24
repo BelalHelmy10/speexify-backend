@@ -10,6 +10,7 @@ import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
+import { LESSON_MEETING, lessonMeetUrl } from "../lib/lessonCall.js";
 import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import { audit } from "./admin/shared.js";
@@ -111,6 +112,7 @@ router.get(
           joinUrl: true,
           backupMeetingUrl: true,
           backupMeetingAt: true,
+          meeting: LESSON_MEETING,
           teacher: person,
           participants: {
             select: {
@@ -218,6 +220,8 @@ router.get(
             // Plan B: held on Google Meet, so the classroom may have seen nobody.
             backupMeeting: Boolean(s.backupMeetingUrl),
             backupMeetingAt: s.backupMeetingUrl ? s.backupMeetingAt : null,
+            // Held on its own Google Meet link: only taps on Join are known.
+            onMeet: Boolean(lessonMeetUrl(s)) && !s.backupMeetingUrl,
           },
           teacher: shortPerson(s.teacher),
           teacherClassroom: s.teacher ? seen(s.teacher.id) : null,

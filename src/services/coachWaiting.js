@@ -3,11 +3,11 @@
 // of: joined or joining now (the classrooms report it), waiting in the
 // waiting room, or let into the classroom earlier (every app version and the
 // website record that when they join), so nobody already in gets it.
-// A lesson that moved to Google Meet is left alone: the learner may already be
-// there. A learner who said they're running late isn't told. Once per learner per
+// A lesson on Google Meet is left alone: the learner may already be there. A learner who said they're running late isn't told. Once per learner per
 // session; checked every 30 seconds with the reminders.
 
 import { prisma } from "../lib/prisma.js";
+import { NOT_ON_MEET } from "../lib/lessonCall.js";
 import { TTL_MS } from "./classroomMonitorService.js";
 import { learnerNotificationCopy } from "./learnerNotificationCopy.js";
 
@@ -17,7 +17,7 @@ export async function notifyCoachWaiting({ db = prisma, now = new Date(), notify
   if (!notify) ({ createNotification: notify } = await import("./notificationsService.js"));
   const sessions = await db.session.findMany({
     where: {
-      status: "scheduled", teacherId: { not: null }, type: { not: "TRAINING" }, backupMeetingUrl: null,
+      status: "scheduled", teacherId: { not: null }, type: { not: "TRAINING" }, backupMeetingUrl: null, ...NOT_ON_MEET,
       startAt: { gte: new Date(now.getTime() - 15 * MINUTE_MS), lte: new Date(now.getTime() - 3 * MINUTE_MS) },
     },
     select: { id: true, userId: true, teacherId: true, participants: { select: { userId: true, status: true } } },

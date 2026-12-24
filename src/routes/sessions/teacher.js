@@ -1,6 +1,7 @@
 // src/routes/sessions/teacher.js
 // Teacher session list endpoint
 
+import { LESSON_MEETING, withLessonCall } from "../../lib/lessonCall.js";
 import {
     Router,
     prisma,
@@ -88,6 +89,7 @@ router.get("/teacher/sessions", requireAuth, async (req, res) => {
                 status: true,
                 joinUrl: true,
                 backupMeetingUrl: true,
+                meeting: LESSON_MEETING,
                 feedbackScore: true,
                 createdAt: true,
                 updatedAt: true,
@@ -116,7 +118,7 @@ router.get("/teacher/sessions", requireAuth, async (req, res) => {
                 (p) => p.status !== "canceled"
             );
             return {
-                ...s,
+                ...withLessonCall(s, { forCoach: true }),
                 participantCount: activeParticipants.length,
                 // For GROUP sessions, provide a learners array
                 learners:

@@ -86,6 +86,11 @@ model User {
   backupMeetingUrl          String?
   backupMeetingCheckedAt    DateTime?
   backupMeetingCheckedById  Int?
+  // Lessons held on Google Meet: the Google address this coach joins with (they
+  // are invited by it, so they never wait to be let in), and whether their
+  // lessons start there while only chosen coaches are on Google Meet.
+  googleMeetEmail           String?
+  callsOnMeet               Boolean                @default(false)
   assessmentSubmissions     AssessmentSubmission[]
   reviewedAssessments       AssessmentSubmission[] @relation("AssessmentReviewReviewer")
   audits                    Audit[]                @relation("Audit_actor")
@@ -596,6 +601,8 @@ model Session {
   backupMeetingById               Int?
   backupMeetingReason             String?
   backupMeetingNote               String?
+  // The lesson's own Google Meet link, made by services/meetLinks.js.
+  meeting                         SessionMeeting?
 
   feedback SessionFeedback?
   // The free-trial booking this session was made from, if any.
@@ -618,6 +625,56 @@ model Session {
   @@index([status, startAt], map: "Session_status_startAt_idx")
   @@index([teacherId, status, startAt], map: "Session_teacherId_status_startAt_idx")
   @@index([userId, status, startAt], map: "Session_userId_status_startAt_idx")
+}
+
+// A lesson's own Google Meet link. The lesson is held there while "active";
+// otherwise it is in the Speexify classroom. The row outlives its lesson, so
+// the Google event of a deleted lesson can still be removed.
+model SessionMeeting {
+  id        Int      @id @default(autoincrement())
+  sessionId Int?     @unique
+  session   Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
+
+  // Our own id for the Google event, saved before Google is asked, so a retry
+  // finds the first event instead of making a second link.
+  eventId     String    @unique @db.VarChar(64)
+  url         String?
+  // pending (being made) | ready | failed (will be tried again)
+  status      String    @default("pending") @db.VarChar(16)
+  active      Boolean   @default(false)
+  // The coach brought this lesson back to the Speexify classroom.
+  movedBackAt DateTime?
+
+  // What the Google event says now, to see when the lesson has changed.
+  startAt    DateTime
+  endAt      DateTime
+  coachEmail String
+
+  attempts  Int       @default(0)
+  nextTryAt DateTime  @default(now())
+  lastError String?   @db.VarChar(300)
+  readyAt   DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([status, nextTryAt])
+}
+
+// One row: which lessons use Google Meet, and the one Google account that
+// owns every link. The refresh token is encrypted (lib/secretBox.js).
+model MeetLinkSettings {
+  id            Int       @id @default(1)
+  // off | chosen (coaches with callsOnMeet) | everyone
+  mode          String    @default("off") @db.VarChar(16)
+  googleEmail   String?
+  refreshToken  String?
+  connectedAt   DateTime?
+  connectedById Int?
+  // Google asked us to slow down, or the connection needs an admin.
+  pausedUntil   DateTime?
+  problem       String?   @db.VarChar(16)
+  problemAt     DateTime?
+  updatedAt     DateTime  @updatedAt
 }
 
 enum ClassroomLobbyStatus {

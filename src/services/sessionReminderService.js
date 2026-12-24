@@ -1,3 +1,4 @@
+import { LESSON_MEETING, lessonMeetUrl } from "../lib/lessonCall.js";
 import { prisma } from "../lib/prisma.js";
 import { allowsReminder, reminderWindow, sessionReminderPreferences, sessionReminderTimes, sessionRecipientIds, sessionReminderPath, reminderMatchesSession, WHATSAPP_REMINDER_KIND } from "../lib/sessionReminderPolicy.js";
 import { bilingualLearnerEmail, emailCopy, formatEmailDate, normalizeEmailLocale, reminderEmail } from "./emailTemplates.js";
@@ -67,7 +68,8 @@ export function buildSessionReminder(session, person, kind) {
     joinLink: isLearner && session.isTrial ? trialJoinUrl(session.id, person.id, language) : null,
     // Only the coach's own email holds their Google Meet link, so they can send
     // it themselves if Speexify can't be opened at all.
-    ...(person.id === session.teacherId ? { backupUrl: session.teacher?.backupMeetingUrl || null } : {}),
+    // A lesson planned on Google Meet has a link of its own.
+    ...(person.id === session.teacherId ? { backupUrl: session.teacher?.backupMeetingUrl || null, meetUrl: lessonMeetUrl(session) } : {}),
   });
   const email = isLearner ? bilingualLearnerEmail(render) : render(locale);
   // The bell's copy: Arabic then English, one line each.
@@ -90,7 +92,7 @@ export async function scheduleSessionReminders({ db = prisma, now = new Date(), 
   for (;;) {
     const sessions = await db.session.findMany({
       where: { id: { gt: cursor }, status: "scheduled", startAt: { gte: new Date(now.getTime() - 2 * 60_000), lte: new Date(now.getTime() + 24 * 60 * 60_000) } },
-      include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true, backupMeetingUrl: true } }, trainingAdmin: { select: { name: true } } },
+      include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true, backupMeetingUrl: true } }, meeting: LESSON_MEETING, trainingAdmin: { select: { name: true } } },
       orderBy: { id: "asc" }, take: 200,
     });
     if (!sessions.length) break;
@@ -166,7 +168,7 @@ export async function checkReminderDelivery(delivery, { db = prisma, now = new D
   if (!Number.isFinite(dueAt.getTime())) return { allowed: false, status: "CANCELED" };
   if (dueAt > now) return { allowed: false, status: "PENDING", nextAttemptAt: dueAt };
   const [session, person] = await Promise.all([
-    db.session.findUnique({ where: { id: delivery.sessionId }, include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true, backupMeetingUrl: true } }, trainingAdmin: { select: { name: true } } } }),
+    db.session.findUnique({ where: { id: delivery.sessionId }, include: { participants: { include: { user: { select: { name: true } } } }, teacher: { select: { name: true, backupMeetingUrl: true } }, meeting: LESSON_MEETING, trainingAdmin: { select: { name: true } } } }),
     db.user.findUnique({ where: { id: delivery.userId }, select: { id: true, role: true, name: true, language: true, timezone: true, isDisabled: true, email: true, phone: true, notificationPreferences: true } }),
   ]);
   if (!person || person.isDisabled || !reminderMatchesSession(delivery, session, now)
