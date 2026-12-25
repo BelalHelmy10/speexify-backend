@@ -101,7 +101,7 @@ test("a website visitor is placed by Vercel's header, not by Vercel's own server
   const noCountry = {"cf-ipcountry": "AE", "cf-connecting-ip": "76.76.21.21", "x-vercel-ip-country": "XX", "x-vercel-forwarded-for": "127.0.0.1"};
   assert.equal(getTrustedCountryFromHeaders({headers: noCountry}), null);
   assert.equal((await resolvePaymentCountry({headers: noCountry})).countryCode, "EG");
-  // Render adds x-forwarded-host to direct calls too; they keep Cloudflare's country.
+  // Any proxy can add x-forwarded-host, so it doesn't mark a website visit.
   assert.equal(getTrustedCountryFromHeaders({headers: {"cf-ipcountry": "SA", "x-forwarded-host": "api"}}), "SA");
 });
 

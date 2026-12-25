@@ -102,6 +102,14 @@ test("each Gulf country sees its own price, and Paymob charges the EGP equivalen
   } finally {globalThis.fetch = originalFetch; clearRateCache();}
 });
 
+test("a visitor whose country is known is not told it was a guess", async () => {
+  const visitors = [{countryCode: "EG", source: "default"}, {countryCode: "EG", source: "trusted_header"}];
+  const app = express();
+  app.use("/pricing", createPricingRouter({db: {package: {findMany: async () => []}}, resolveCountry: async () => visitors.shift()}));
+  assert.equal((await request(app).get("/pricing/catalog").expect(200)).body.countrySource, "default");
+  assert.equal((await request(app).get("/pricing/catalog").expect(200)).body.countrySource, "trusted_header");
+});
+
 test("a Gulf price is never charged when the exchange rate is unavailable", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => ({ok: false});

@@ -36,7 +36,6 @@ export function normalizeDiscountCode(raw) {
 // the visitor's country itself, "XX" when unknown (its
 // app/api/pricing/catalog/route.js). The mobile app and direct callers send
 // no Vercel headers, so Cloudflare's country is the visitor's.
-// Don't test x-forwarded-host here: Render adds it to every request.
 function cameThroughWebsite(headers) {
   return Boolean(headers["x-vercel-ip-country"] || headers["x-vercel-id"] ||
     headers["x-vercel-forwarded-for"]);

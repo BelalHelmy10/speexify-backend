@@ -42,7 +42,9 @@ export function createPricingRouter({db = prisma, resolveCountry = resolvePaymen
     recordBusinessMetric("pricingCatalog", "requests");
     try {
       const region = await resolveCountry(req);
-      const cacheKey = region.countryCode || "EG";
+      // The source is part of the answer: checkout tells visitors when their
+      // country is a guess, so a guess must not be reused for a known country.
+      const cacheKey = `${region.countryCode || "EG"}:${region.source}`;
       const cached = catalogCache.get(cacheKey);
       if (cached && cached.expiresAt > Date.now()) {
         res.json(cached.payload);
