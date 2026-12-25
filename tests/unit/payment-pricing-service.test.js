@@ -98,9 +98,11 @@ test("a website visitor is placed by Vercel's header, not by Vercel's own server
   const website = {"cf-ipcountry": "DE", "x-vercel-id": "fra1::x", "x-vercel-ip-country": "SA"};
   assert.equal(getTrustedCountryFromHeaders({headers: website}), "SA");
   // A server in Dubai must not make an Egyptian visitor look Emirati.
-  const noCountry = {"cf-ipcountry": "AE", "cf-connecting-ip": "76.76.21.21", "x-forwarded-host": "www.speexify.com", "x-forwarded-for": "127.0.0.1"};
+  const noCountry = {"cf-ipcountry": "AE", "cf-connecting-ip": "76.76.21.21", "x-vercel-ip-country": "XX", "x-vercel-forwarded-for": "127.0.0.1"};
   assert.equal(getTrustedCountryFromHeaders({headers: noCountry}), null);
   assert.equal((await resolvePaymentCountry({headers: noCountry})).countryCode, "EG");
+  // Render adds x-forwarded-host to direct calls too; they keep Cloudflare's country.
+  assert.equal(getTrustedCountryFromHeaders({headers: {"cf-ipcountry": "SA", "x-forwarded-host": "api"}}), "SA");
 });
 
 test("every Gulf country prices all eight packs, and bigger packs cost less per session", () => {
