@@ -1,5 +1,6 @@
 import { createHmac, timingSafeEqual, createHash } from "node:crypto";
 import { SESSION_SECRET } from "../config/env.js";
+import { REGIONAL_PRICES } from "../config/regionalPrices.js";
 
 export const QUOTE_TTL_MS = 15 * 60 * 1000;
 export function pricingError(code, message, status = 409) {
@@ -28,6 +29,7 @@ export function packagePriceVersion(pkg) {
   return createHash("sha256").update(JSON.stringify([
     pkg.id, pkg.priceEGP ?? pkg.priceUSD, pkg.pricingOverrides ?? null,
     pkg.active, pkg.deletedAt ?? null, pkg.priceType, pkg.sessionsPerPack, pkg.durationMin,
+    Object.values(REGIONAL_PRICES).map((region) => region.packages[pkg.catalogKey] ?? null),
   ])).digest("hex");
 }
 export function publicQuote(quote) {
@@ -37,7 +39,7 @@ export function publicQuote(quote) {
   }
   return {
     packageId: quote.packageId, countryCode: quote.countryCode,
-    displayAmount: quote.displayAmount, displayAmountCents: quote.displayAmountCents,
+    displayAmount: quote.displayAmount, originalAmount: quote.originalAmount, displayAmountCents: quote.displayAmountCents,
     displayCurrency: quote.displayCurrency, amountCents, currency: "EGP",
     egpAmount: amountCents / 100, discountPercentage: quote.discountPercentage,
     exchangeRate: quote.exchangeRate,

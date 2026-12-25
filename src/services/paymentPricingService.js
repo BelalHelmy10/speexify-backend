@@ -1,39 +1,7 @@
 // src/services/paymentPricingService.js
 import { logger } from "../lib/logger.js";
 import { convertToEGP } from "./currencyService.js";
-
-const PRICING_REGIONS = {
-  EG: {
-    currency: "EGP",
-    multiplier: 1,
-    name: "Egypt",
-  },
-  US: {
-    currency: "EGP",
-    multiplier: 1,
-    name: "United States",
-  },
-  GB: {
-    currency: "EGP",
-    multiplier: 1,
-    name: "United Kingdom",
-  },
-  AE: {
-    currency: "EGP",
-    multiplier: 1,
-    name: "United Arab Emirates",
-  },
-  SA: {
-    currency: "EGP",
-    multiplier: 1,
-    name: "Saudi Arabia",
-  },
-  DEFAULT: {
-    currency: "EGP",
-    multiplier: 1,
-    name: "International",
-  },
-};
+import { regionalPackagePrice } from "../config/regionalPrices.js";
 
 const PRIVATE_IP_PATTERNS = [
   /^127\./,
@@ -63,19 +31,24 @@ export function normalizeDiscountCode(raw) {
   return code || null;
 }
 
-export function getPricingRegion(countryCode) {
-  const code = normalizeCountryCode(countryCode);
-  return code ? (PRICING_REGIONS[code] || PRICING_REGIONS.DEFAULT) : PRICING_REGIONS.EG;
+// The website reaches this API through Vercel, so Cloudflare (in front of
+// Render) sees Vercel's server, not the visitor. For those requests only
+// Vercel's own visitor headers count. The mobile app and direct callers have
+// no Vercel headers, so Cloudflare's country is the visitor's.
+function cameThroughWebsite(headers) {
+  return Boolean(headers["x-vercel-id"] || headers["x-vercel-forwarded-for"] ||
+    headers["x-vercel-ip-country"] || headers["x-forwarded-host"]);
 }
 
 export function getTrustedCountryFromHeaders(req) {
   const headers = req?.headers || {};
-  const candidates = [
-    headers["cf-ipcountry"],
-    headers["x-vercel-ip-country"],
-    headers["cloudfront-viewer-country"],
-    headers["x-appengine-country"],
-  ];
+  const candidates = cameThroughWebsite(headers)
+    ? [headers["x-vercel-ip-country"]]
+    : [
+        headers["cf-ipcountry"],
+        headers["cloudfront-viewer-country"],
+        headers["x-appengine-country"],
+      ];
 
   for (const candidate of candidates) {
     const code = normalizeCountryCode(Array.isArray(candidate) ? candidate[0] : candidate);
@@ -86,10 +59,12 @@ export function getTrustedCountryFromHeaders(req) {
 }
 
 function extractClientIp(req) {
+  const headers = req?.headers || {};
   const raw =
-    req?.headers?.["cf-connecting-ip"] ||
-    req?.headers?.["x-real-ip"] ||
-    req?.headers?.["x-forwarded-for"] ||
+    (cameThroughWebsite(headers)
+      ? headers["x-vercel-forwarded-for"]
+      : headers["cf-connecting-ip"] || headers["x-real-ip"]) ||
+    headers["x-forwarded-for"] ||
     req?.ip ||
     req?.socket?.remoteAddress ||
     "";
@@ -225,7 +200,7 @@ export async function buildPaymentQuote({ pkg, discount, countryCode }) {
     throw error;
   }
 
-  const { displayAmount, displayCurrency, regionName } = buildDisplayPrice(pkg, countryCode, discountPercentage);
+  const { displayAmount, originalAmount, displayCurrency, regionName } = buildDisplayPrice(pkg, countryCode, discountPercentage);
 
   const conversion =
     displayCurrency === "EGP"
@@ -250,6 +225,7 @@ export async function buildPaymentQuote({ pkg, discount, countryCode }) {
     countryCode: normalizeCountryCode(countryCode) || "EG",
     regionName,
     displayAmount,
+    originalAmount,
     displayAmountCents,
     displayCurrency,
     egpAmountCents,
@@ -258,18 +234,20 @@ export async function buildPaymentQuote({ pkg, discount, countryCode }) {
   };
 }
 
-// All public and payment prices are EGP. Country is retained only as metadata
-// so analytics and future catalog changes can identify the visitor's region.
+// Gulf visitors see the fixed local price of the package; everyone else sees
+// its EGP price. A discount takes the same percentage off either one.
 export function buildDisplayPrice(pkg, countryCode, discountPercentage = 0) {
   const code = normalizeCountryCode(countryCode) || "EG";
-  const region = getPricingRegion(code);
   const base = packageBaseAmountEGP(pkg);
   if (!pkg.active || pkg.deletedAt || pkg.priceType === "CUSTOM" || base <= 0) {
     throw Object.assign(new Error("Package is not available for purchase"), {status: 400, code: "PACKAGE_UNAVAILABLE"});
   }
-  const displayAmount = Math.round(applyDiscount(base, discountPercentage));
+  const local = regionalPackagePrice(pkg, code);
+  const originalAmount = local?.amount ?? Math.round(base);
+  const displayAmount = applyDiscount(originalAmount, discountPercentage);
   if (!Number.isSafeInteger(displayAmount) || displayAmount <= 0 || displayAmount * 100 > 2147483647) {
     throw Object.assign(new Error("Invalid package amount"), {status: 400, code: "INVALID_PAYMENT_AMOUNT"});
   }
-  return {displayAmount, displayCurrency: "EGP", countryCode: code, regionName: "Egypt"};
+  return {displayAmount, originalAmount, displayCurrency: local?.currency || "EGP",
+    countryCode: code, regionName: local?.regionName || "Egypt"};
 }

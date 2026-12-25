@@ -44,12 +44,12 @@ function setup(country = "EG") {
     setStatusPollState: state => {statusPollState = state;}};
 }
 
-test("catalog → signed quote → stored order → Paymob agree across regions with fixed EGP pricing", async () => {
+test("catalog → signed quote → stored order → Paymob agree wherever the EGP price applies", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.fetch = async () => ({ok: false});
   clearRateCache();
   try {
-    for (const country of ["EG", "US", "GB", "AE", "SA", "FR"]) {
+    for (const country of ["EG", "US", "GB", "FR"]) {
       const {app, orders, sent} = setup(country);
       const catalog = (await request(app).get("/pricing/catalog").expect(200)).body;
       const quote = (await request(app).post("/pricing/quote").send({packageId: 3, regionToken: catalog.regionToken}).expect(200)).body;
@@ -69,6 +69,47 @@ test("catalog → signed quote → stored order → Paymob agree across regions 
       assert.equal(discounted.pricing.displayAmount, 4536);
       assert.equal(discounted.pricing.displayCurrency, "EGP");
     }
+  } finally {globalThis.fetch = originalFetch; clearRateCache();}
+});
+
+test("each Gulf country sees its own price, and Paymob charges the EGP equivalent of it", async () => {
+  const originalFetch = globalThis.fetch;
+  const rates = {SAR: 14.37, AED: 14.67, KWD: 173.17, QAR: 14.8, OMR: 140.14, BHD: 143.31};
+  globalThis.fetch = async url => ({ok: true, json: async () => ({rates: {EGP: rates[String(url).slice(-3)]}})});
+  clearRateCache();
+  try {
+    for (const [country, currency, amount] of [
+      ["SA", "SAR", 1190], ["AE", "AED", 1290], ["KW", "KWD", 99],
+      ["QA", "QAR", 1250], ["OM", "OMR", 103], ["BH", "BHD", 103],
+    ]) {
+      const {app, orders, sent} = setup(country);
+      const catalog = (await request(app).get("/pricing/catalog").expect(200)).body;
+      assert.equal(catalog.packages[0].pricing.displayAmount, amount);
+      assert.equal(catalog.packages[0].pricing.displayCurrency, currency);
+      const quote = (await request(app).post("/pricing/quote").send({packageId: 3, regionToken: catalog.regionToken}).expect(200)).body;
+      const cents = Math.round(amount * rates[currency]) * 100;
+      assert.equal(quote.pricing.displayAmount, amount);
+      assert.equal(quote.pricing.amountCents, cents);
+      assert.equal(quote.pricing.currency, "EGP");
+      await request(app).post("/payments/create-intent").send({orderId: "gulf", packageId: 3, quoteToken: quote.quoteToken}).expect(200);
+      assert.deepEqual([sent[0].amountCents, sent[0].currency], [cents, "EGP"]);
+      assert.equal(orders.get("gulf").displayCurrency, currency);
+      assert.equal(orders.get("gulf").displayAmountCents, amount * 100);
+      const discounted = (await request(app).post("/pricing/quote").send({packageId: 3, regionToken: catalog.regionToken, discountCode: "SAVE10"}).expect(200)).body;
+      assert.equal(discounted.pricing.displayAmount, Math.round(amount * 0.9));
+      assert.equal(discounted.pricing.originalAmount, amount);
+    }
+  } finally {globalThis.fetch = originalFetch; clearRateCache();}
+});
+
+test("a Gulf price is never charged when the exchange rate is unavailable", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => ({ok: false});
+  clearRateCache();
+  try {
+    const {app, sent} = setup("SA");
+    await request(app).post("/pricing/quote").send({packageId: 3}).expect(503);
+    assert.equal(sent.length, 0);
   } finally {globalThis.fetch = originalFetch; clearRateCache();}
 });
 

@@ -1,9 +1,12 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { REGIONAL_PRICES } from "../../src/config/regionalPrices.js";
 import {
+  buildDisplayPrice,
   buildPaymentQuote,
   getTrustedCountryFromHeaders,
   normalizeDiscountCode,
+  resolvePaymentCountry,
   validateDiscount,
 } from "../../src/services/paymentPricingService.js";
 
@@ -89,4 +92,26 @@ test("trusted payment country ignores generic client-controlled country headers"
     }),
     "US"
   );
+});
+
+test("a website visitor is placed by Vercel's header, not by Vercel's own server location", async () => {
+  const website = {"cf-ipcountry": "DE", "x-vercel-id": "fra1::x", "x-vercel-ip-country": "SA"};
+  assert.equal(getTrustedCountryFromHeaders({headers: website}), "SA");
+  // A server in Dubai must not make an Egyptian visitor look Emirati.
+  const noCountry = {"cf-ipcountry": "AE", "cf-connecting-ip": "76.76.21.21", "x-forwarded-host": "www.speexify.com", "x-forwarded-for": "127.0.0.1"};
+  assert.equal(getTrustedCountryFromHeaders({headers: noCountry}), null);
+  assert.equal((await resolvePaymentCountry({headers: noCountry})).countryCode, "EG");
+});
+
+test("every Gulf country prices all eight packs, and bigger packs cost less per session", () => {
+  for (const [country, region] of Object.entries(REGIONAL_PRICES)) {
+    for (const format of ["1on1", "group"]) {
+      const rates = [4, 12, 24, 48].map((sessions) => {
+        const price = buildDisplayPrice({catalogKey: `${format}-${sessions}`, active: true, priceUSD: 1000}, country);
+        assert.equal(price.displayCurrency, region.currency);
+        return price.displayAmount / sessions;
+      });
+      assert.deepEqual(rates, [...rates].sort((a, b) => b - a), `${country} ${format}`);
+    }
+  }
 });
