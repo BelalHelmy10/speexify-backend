@@ -1,6 +1,5 @@
-// Course payments: the packs the team activates for learners (not ones bought
-// online), and the money side the team enters for each. See
-// src/services/packageBillingService.js.
+// Course payments: team-activated packs and online purchases the team tracks.
+// See src/services/packageBillingService.js.
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../../lib/prisma.js";

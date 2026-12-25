@@ -1,11 +1,8 @@
 // src/services/packageBillingService.js
 //
-// Course payments: the packs the team activates for a learner (4, 12, 24
-// sessions…, a UserPackage with no paid online order) and the money side the
-// team enters for each: the agreed price, planned payments (any amounts, any
-// dates, or none) and the payments received. Packs bought online through
-// Paymob are paid already and are left out. Sessions and credits are never
-// changed here.
+// Course payments tracks team-activated packs and online purchases with a
+// billing record. The team can set an agreed price, plan payments and record
+// what came in. Sessions and credits are never changed here.
 //
 // What has been paid toward each planned payment is never stored: payments
 // (including a paid Paymob order) are spread over the plan oldest first, every
@@ -256,14 +253,14 @@ export async function hydrateCourses(db, packs, now = new Date()) {
   });
 }
 
-/** A pack bought online is paid through checkout, not tracked here. */
+/** A pack bought online is paid through checkout. */
 export const boughtOnline = (row) => Boolean(row.order && row.order.status === "paid");
 
-/** The packs the team activated (online purchases left out), summarized. */
+/** Include an online purchase once the team sets up course payment tracking. */
 export async function listCourses(db, { where = {}, now = new Date(), take = 3000 } = {}) {
   const packs = await db.userPackage.findMany({ where, orderBy: [{ createdAt: "desc" }, { id: "desc" }], take, select: packSelect });
   const rows = await hydrateCourses(db, packs, now);
-  return rows.filter((row) => !boughtOnline(row)).map((row) => summarizeCourse(row, now));
+  return rows.filter((row) => row.billing || !boughtOnline(row)).map((row) => summarizeCourse(row, now));
 }
 
 /** One package with its payments, sessions and history, for the detail panel. */

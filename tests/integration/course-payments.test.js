@@ -1,7 +1,5 @@
-// Course payments through the admin routes: every pack the team activated
-// for a learner shows up on its own (packs bought online don't); the team
-// sets the price, plans payments with any amounts and dates, records and
-// voids payments; credits are never touched.
+// Exercise course payments through the admin routes: list activated and
+// tracked packages, set prices, plan payments and record or void payments.
 import test from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
@@ -68,11 +66,11 @@ test("only admins see course payments", async () => {
   assert.equal((await as(SARA).get("/admin/course-payments")).status, 403);
 });
 
-test("every pack the team activated shows up, with nothing entered yet; online purchases don't", async () => {
+test("team-activated packs appear before billing setup", async () => {
   const res = await admin.get("/admin/course-payments?state=all");
   assert.equal(res.status, 200);
   const byId = Object.fromEntries(res.body.items.map((c) => [c.id, c]));
-  // 101 was bought online through Paymob: paid already, not listed.
+  // 101 was bought through Paymob and has no billing record yet.
   assert.deepEqual(Object.keys(byId).sort(), ["100", "102"]);
   assert.equal(byId[100].payState, "unset");
   assert.equal(byId[100].catalogPriceCents, 420000);
@@ -209,4 +207,23 @@ test("bad input is refused", async () => {
   assert.equal((await admin.post("/admin/course-payments/100/payments", { amountCents: 100, method: "bitcoin" })).status, 400);
   assert.equal((await admin.put("/admin/course-payments/100/schedule", { items: [{ amountCents: -5 }] })).status, 400);
   assert.equal((await admin.patch("/admin/course-payments/100", {})).status, 400);
+});
+
+test("showing an online purchase includes the existing checkout payment once", async () => {
+  const before = (await admin.get("/admin/course-payments?state=all")).body;
+  const shown = await admin.patch("/admin/course-payments/101", { hidden: false });
+  assert.equal(shown.status, 200);
+  assert.equal(shown.body.course.online.id, "ord_paid");
+  assert.deepEqual(shown.body.course.payments, []);
+
+  const visible = (await admin.get("/admin/course-payments?pay=paid")).body;
+  const course = visible.items.find((item) => item.id === 101);
+  assert.equal(course.money.paidCents, 300000);
+  assert.equal(course.money.outstandingCents, 0);
+  assert.equal(visible.summary.money.collectedCents, before.summary.money.collectedCents + 300000);
+  assert.equal(JSON.stringify(db.tables.userPackage), creditsBefore);
+
+  assert.equal((await admin.patch("/admin/course-payments/101", { hidden: true })).status, 200);
+  assert.deepEqual((await admin.get("/admin/course-payments?state=hidden")).body.items.map((item) => item.id), [101]);
+  assert.equal((await admin.get("/admin/course-payments?state=all")).body.summary.money.collectedCents, before.summary.money.collectedCents);
 });
