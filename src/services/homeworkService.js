@@ -52,6 +52,7 @@ export const COURSE_BANDS = ["A0", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2
  */
 export function templatePlace(template) {
   const id = String(template?.id || "");
+  if (/^journey-a0-01-[123]$/.test(id)) return { course: "journey", band: "A0", unit: 1 };
   const a0 = /^general-a0-(\d+)$/.exec(id);
   if (a0) return { course: "general", band: "A0", unit: Number(a0[1]) };
   const banded = /^general-([abc]\d)-(\d)-(\d+)$/.exec(id);
@@ -118,6 +119,10 @@ export function suggestTemplateId(resourcesUsed) {
       .map((r) => (typeof r === "string" ? r : r?.id))
       .filter(Boolean)
   );
+  const journey = loadHomeworkTemplates().find((t) =>
+    t.pack && opened.has("resource-speexify-journey-a0-01-homework-" + t.pack)
+  );
+  if (journey) return journey.id;
   const match = loadHomeworkTemplates().find((t) =>
     (t.resourceIds || []).some((id) => opened.has(id))
   );
@@ -129,6 +134,12 @@ export function suggestTemplateId(resourcesUsed) {
 /** Every field the learner can fill in for a task, with whether it is required. */
 export function taskFields(task) {
   switch (task.type) {
+    case "journey":
+      return [
+        { key: "reply", kind: "text" },
+        { key: "question", kind: "text", optional: true },
+        { key: "help", kind: "bool", optional: true },
+      ];
     case "match":
     case "rewrite":
       return task.items.map((item) => ({ key: item.id, kind: "text" }));
@@ -171,7 +182,12 @@ export function sanitizeAnswers(content, rawAnswers) {
       if (field.kind === "bool") {
         if (value === true) clean[field.key] = true;
       } else if (typeof value === "string") {
-        const text = value.slice(0, MAX_FIELD_LENGTH);
+        const text = value.slice(0, task.type === "journey" ? 400 : MAX_FIELD_LENGTH);
+        if (task.type === "journey" && field.key === "reply") {
+          if (task.mode === "say" && text !== "aloud") continue;
+          if (task.mode === "pick" && !task.options.includes(text)) continue;
+          if (task.mode === "order" && text.split(" ").sort().join(" ") !== task.options.slice().sort().join(" ")) continue;
+        }
         if (text.trim()) clean[field.key] = text;
       }
     }
@@ -250,6 +266,7 @@ export function isAcceptedAnswer(given, accepted = []) {
 
 /** Whether a task has answers the system can mark on its own. */
 export function isAutoMarked(task) {
+  if (task.type === "journey") return task.mode !== "say";
   if (task.type === "match" || task.type === "gaps") return true;
   if (task.type === "rewrite") return task.items.some((i) => Array.isArray(i.answer) && i.answer.length);
   return false;
@@ -262,7 +279,9 @@ export function isAutoMarked(task) {
 export function markTask(task, taskAnswers = {}) {
   if (!isAutoMarked(task)) return null;
   const fields = {};
-  if (task.type === "match" || task.type === "rewrite") {
+  if (task.type === "journey") {
+    fields.reply = isAcceptedAnswer(taskAnswers.reply, [task.solution]);
+  } else if (task.type === "match" || task.type === "rewrite") {
     for (const item of task.items) {
       if (!Array.isArray(item.answer) || !item.answer.length) continue;
       // In a rewrite task the prompt is the sentence to change, so copying it unchanged
@@ -304,7 +323,7 @@ export function contentForLearner(content) {
   return {
     ...content,
     tasks: (content?.tasks || []).map((task) => {
-      const { models, ...fields } = task;
+      const { models, solution, ...fields } = task;
       // `checkable` tells the page whether to offer "Check my answers".
       const rest = { ...fields, checkable: isAutoMarked(task) };
       if (task.type === "match" || task.type === "rewrite") {

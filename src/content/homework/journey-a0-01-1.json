@@ -1,0 +1,418 @@
+{
+  "id": "journey-a0-01-1",
+  "version": 1,
+  "pack": 1,
+  "title": "Journey A0 · 1 · Remember",
+  "level": "A0",
+  "topic": "Is that my badge?",
+  "minutes": 24,
+  "resourceIds": [
+    "resource-speexify-journey-a0-01-homework-1",
+    "resource-speexify-journey-a0-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Names",
+      "title": "Which badge?",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "badges",
+      "sound": "ow",
+      "tip": "",
+      "options": [
+        "Daniel",
+        "Omar"
+      ],
+      "solution": "Omar"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Names",
+      "title": "Which badge?",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "badges",
+      "sound": "may",
+      "tip": "",
+      "options": [
+        "Maya",
+        "Salma"
+      ],
+      "solution": "Maya"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Names",
+      "title": "Which badge?",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "badges",
+      "sound": "dan",
+      "tip": "",
+      "options": [
+        "Daniel",
+        "Omar"
+      ],
+      "solution": "Daniel"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Names",
+      "title": "Which badge?",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "badges",
+      "sound": "s",
+      "tip": "",
+      "options": [
+        "Salma",
+        "Sara"
+      ],
+      "solution": "Salma"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Omar",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "Omar",
+      "sound": "omarq",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Omar.",
+        "Yes, I am."
+      ],
+      "solution": "Yes, I am."
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Salma",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "Salma",
+      "sound": "as",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Salma.",
+        "Yes, I am."
+      ],
+      "solution": "No, I’m Salma."
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Maya",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "Maya",
+      "sound": "ao",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Maya.",
+        "Yes, I am."
+      ],
+      "solution": "No, I’m Maya."
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Sara",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "badges",
+      "sound": "sara",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Sara.",
+        "Yes, I am."
+      ],
+      "solution": "Yes, I am."
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Daniel",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "Daniel",
+      "sound": "omarq",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Daniel.",
+        "Yes, I am."
+      ],
+      "solution": "No, I’m Daniel."
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Omar",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "Omar",
+      "sound": "as",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Omar.",
+        "Yes, I am."
+      ],
+      "solution": "No, I’m Omar."
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Sara",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "badges",
+      "sound": "as",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Sara.",
+        "Yes, I am."
+      ],
+      "solution": "Yes, I am."
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "You’re Omar",
+      "minutes": 1,
+      "instructions": "Listen, say it and choose.",
+      "art": "Omar",
+      "sound": "ao",
+      "tip": "Listen to the name.",
+      "options": [
+        "No, I’m Omar.",
+        "Yes, I am."
+      ],
+      "solution": "Yes, I am."
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Say hello",
+      "minutes": 1,
+      "instructions": "Tap the words in order. Say the line.",
+      "art": "Omar",
+      "sound": "",
+      "tip": "",
+      "options": [
+        "Hi,",
+        "I’m",
+        "Omar."
+      ],
+      "solution": "Hi, I’m Omar."
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask Salma",
+      "minutes": 1,
+      "instructions": "Tap the words in order. Say the line.",
+      "art": "Salma",
+      "sound": "",
+      "tip": "",
+      "options": [
+        "Are",
+        "Salma?",
+        "you"
+      ],
+      "solution": "Are you Salma?"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Say yes",
+      "minutes": 1,
+      "instructions": "Tap the words in order. Say the line.",
+      "art": "Daniel",
+      "sound": "",
+      "tip": "",
+      "options": [
+        "I",
+        "Yes,",
+        "am."
+      ],
+      "solution": "Yes, I am."
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Correct the name",
+      "minutes": 1,
+      "instructions": "Tap the words in order. Say the line.",
+      "art": "Maya",
+      "sound": "",
+      "tip": "",
+      "options": [
+        "I’m",
+        "Maya.",
+        "No,"
+      ],
+      "solution": "No, I’m Maya."
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask a guest",
+      "minutes": 1,
+      "instructions": "Tap the words in order. Say the line.",
+      "art": "badges",
+      "sound": "",
+      "tip": "",
+      "options": [
+        "What’s",
+        "name?",
+        "your"
+      ],
+      "solution": "What’s your name?"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Say hello to a guest",
+      "minutes": 1,
+      "instructions": "Tap the words in order. Say the line.",
+      "art": "handshake",
+      "sound": "",
+      "tip": "",
+      "options": [
+        "Nice",
+        "meet",
+        "to",
+        "you!"
+      ],
+      "solution": "Nice to meet you!"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "mode": "say",
+      "skill": "Fix the badge",
+      "title": "You’re Daniel",
+      "minutes": 1,
+      "instructions": "“Hi, Dina!”",
+      "art": "Daniel",
+      "sound": "",
+      "tip": "Correct the host.",
+      "example": "No, I’m Daniel.",
+      "modelSound": "",
+      "selfCheck": "Did you give the right name?"
+    },
+    {
+      "id": "t20",
+      "type": "journey",
+      "mode": "say",
+      "skill": "Fix the badge",
+      "title": "You’re Salma",
+      "minutes": 1,
+      "instructions": "“Hi, Sara!”",
+      "art": "Salma",
+      "sound": "",
+      "tip": "Correct the host.",
+      "example": "No, I’m Salma.",
+      "modelSound": "",
+      "selfCheck": "Did you give the right name?"
+    },
+    {
+      "id": "t21",
+      "type": "journey",
+      "mode": "say",
+      "skill": "Fix the badge",
+      "title": "You’re Maya",
+      "minutes": 1,
+      "instructions": "“Hi, Mona!”",
+      "art": "Maya",
+      "sound": "",
+      "tip": "Correct the host.",
+      "example": "No, I’m Maya.",
+      "modelSound": "",
+      "selfCheck": "Did you give the right name?"
+    },
+    {
+      "id": "t22",
+      "type": "journey",
+      "mode": "say",
+      "skill": "Fix the badge",
+      "title": "You’re Omar",
+      "minutes": 1,
+      "instructions": "“Hi, Adam!”",
+      "art": "Omar",
+      "sound": "",
+      "tip": "Correct the host.",
+      "example": "No, I’m Omar.",
+      "modelSound": "",
+      "selfCheck": "Did you give the right name?"
+    },
+    {
+      "id": "t23",
+      "type": "journey",
+      "mode": "say",
+      "skill": "Without help",
+      "title": "Say hello",
+      "minutes": 1,
+      "instructions": "Use your name.",
+      "art": "handshake",
+      "sound": "name",
+      "tip": "Start with “Hi”.",
+      "example": "Hi, I’m [your name].",
+      "modelSound": "maya",
+      "selfCheck": "Did you say the name clearly?"
+    },
+    {
+      "id": "t24",
+      "type": "journey",
+      "mode": "say",
+      "skill": "Without help",
+      "title": "Ask me",
+      "minutes": 1,
+      "instructions": "Ask my name.",
+      "art": "office",
+      "sound": "",
+      "tip": "Start with “What’s”.",
+      "example": "What’s your name?",
+      "modelSound": "name",
+      "selfCheck": "Did you ask a question?"
+    }
+  ]
+}

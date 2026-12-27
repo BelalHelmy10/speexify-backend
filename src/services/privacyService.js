@@ -499,6 +499,16 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       }),
     ]);
 
+    // Privacy deletion keeps the User row, so the foreign-key cascade alone
+    // would leave the learner's voice and questions available to coaches.
+    const homeworkSanitized = await tx.homeworkAssignment.updateMany({
+      where: { learnerId: uid, templateId: { startsWith: "journey-" } },
+      data: { answers: {}, teacherComments: {}, note: null, answersVersion: { increment: 1 } },
+    });
+    const recordingsDeleted = await tx.homeworkRecording.deleteMany({
+      where: { assignment: { learnerId: uid } },
+    });
+
     // The learner's phones and browsers: Face ID sign-in keys and push tokens.
     const [signInKeysDeleted, appPushTokensDeleted, pushSubscriptionsDeleted] = await Promise.all([
       tx.appSignInKey.deleteMany({ where: { userId: uid } }),
@@ -536,6 +546,8 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
         appPushTokensDeleted: appPushTokensDeleted.count,
         pushSubscriptionsDeleted: pushSubscriptionsDeleted.count,
         followUpsDeleted: followUpsDeleted.count,
+        journeyHomeworkSanitized: homeworkSanitized.count,
+        homeworkRecordingsDeleted: recordingsDeleted.count,
       },
     };
   });

@@ -1061,7 +1061,20 @@ enum HomeworkStatus {
   REVIEWED
 }
 
+model HomeworkRecording {
+  assignmentId String
+  assignment   HomeworkAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  taskId       String
+  token        String
+  mime         String
+  audio        Bytes
+  updatedAt    DateTime @updatedAt
+
+  @@id([assignmentId, taskId])
+}
+
 model HomeworkAssignment {
+  recordings HomeworkRecording[]
   id        String   @id @default(cuid())
   sessionId Int?
   session   Session? @relation(fields: [sessionId], references: [id], onDelete: SetNull)
