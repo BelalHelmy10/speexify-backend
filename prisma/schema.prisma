@@ -96,6 +96,7 @@ model User {
   audits                    Audit[]                @relation("Audit_actor")
   onboardingForms           OnboardingForm[]
   freeSessionRequest        FreeSessionRequest?
+  followUps                 FollowUp[]
   teachingSessions          Session[]              @relation("SessionTeacher")
   organizedTrainingSessions Session[]              @relation("TrainingOrganizer")
 
@@ -1350,6 +1351,51 @@ model FreeSessionRequest {
   @@index([status, createdAt])
   @@index([phone])
   @@index([email])
+}
+
+// Follow-ups (/admin/follow-ups): people who want the course but haven't
+// started. Typed in by the team, or taken from the free sessions already given.
+model FollowUp {
+  id             Int       @id @default(autoincrement())
+  name           String
+  phone          String? // with its country code, like +201001234567
+  reason         String    @default("other")
+  note           String    @default("")
+  interest       Int       @default(3) // 3 very interested, 2 interested, 1 maybe
+  // The day to contact them next (a calendar day, no time)
+  nextContactOn  DateTime? @db.Date
+  // open | started | closed | skipped (a free session the team chose not to follow up)
+  state          String    @default("open")
+  wants          String?
+  goal           String?
+  country        String?
+  language       String    @default("ar")
+  source         String?
+  planDiscussed  String?
+  // The free session they came from: "trial:<booking id>" or "session:<id>"
+  sourceKey      String?   @unique
+  learnerId      Int?
+  learner        User?     @relation(fields: [learnerId], references: [id], onDelete: SetNull)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+  entries        FollowUpEntry[]
+
+  @@index([state, nextContactOn])
+  @@index([phone])
+  @@index([learnerId])
+}
+
+// What happened with each person, newest first on the page.
+model FollowUpEntry {
+  id         Int      @id @default(autoincrement())
+  followUpId Int
+  followUp   FollowUp @relation(fields: [followUpId], references: [id], onDelete: Cascade)
+  kind       String // added | free_session | talked | message | no_reply | started | not_interested | reopened
+  note       String   @default("")
+  actorId    Int?
+  at         DateTime @default(now())
+
+  @@index([followUpId, at])
 }
 
 model AssessmentSubmission {

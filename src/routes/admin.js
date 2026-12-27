@@ -9,6 +9,7 @@ import registrationsRoutes from "./admin/registrationsRoutes.js";
 import recordingsRoutes from "./admin/recordingsRoutes.js";
 import classroomMonitorRoutes from "./admin/classroomMonitorRoutes.js";
 import coursePaymentsRoutes from "./admin/coursePaymentsRoutes.js";
+import followUpsRoutes from "./admin/followUpsRoutes.js";
 
 const router = Router();
 
@@ -22,5 +23,6 @@ router.use(registrationsRoutes);
 router.use(recordingsRoutes);
 router.use(classroomMonitorRoutes);
 router.use(coursePaymentsRoutes);
+router.use(followUpsRoutes);
 
 export default router;

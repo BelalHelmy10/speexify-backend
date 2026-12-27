@@ -1,5 +1,6 @@
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
+import { internationalPhone } from "../lib/phone.js";
 import { revokeAppleRefreshToken } from "./appleSignIn.js";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
@@ -374,6 +375,7 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       select: {
         id: true,
         email: true,
+        phone: true,
         isDisabled: true,
       },
     });
@@ -504,6 +506,13 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       tx.pushSubscription.deleteMany({ where: { userId: uid } }),
     ]);
 
+    // The team's own notes about them (/admin/follow-ups), also when they were
+    // typed in by hand with the same number.
+    const phone = internationalPhone(user.phone);
+    const followUpsDeleted = await tx.followUp.deleteMany({
+      where: { OR: [{ learnerId: uid }, ...(phone ? [{ phone }] : [])] },
+    });
+
     return {
       processed: true,
       userId: uid,
@@ -526,6 +535,7 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
         signInKeysDeleted: signInKeysDeleted.count,
         appPushTokensDeleted: appPushTokensDeleted.count,
         pushSubscriptionsDeleted: pushSubscriptionsDeleted.count,
+        followUpsDeleted: followUpsDeleted.count,
       },
     };
   });
