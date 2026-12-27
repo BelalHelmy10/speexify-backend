@@ -44,7 +44,7 @@ async function withToken(token, run) {
 
 test("a good set passes the checks, and every bundled course set would too", () => {
   assert.equal(homeworkProblem(makeSet()), null);
-  for (const t of loadHomeworkTemplates().filter((item) => item.tasks.every((task) => task.type !== "journey"))) {
+  for (const t of loadHomeworkTemplates().filter((item) => !item.id.startsWith("journey-"))) {
     assert.equal(homeworkProblem(t), null, t.id);
   }
 });

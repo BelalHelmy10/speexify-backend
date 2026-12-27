@@ -1,0 +1,263 @@
+{
+  "id": "ascend-a0-02-3",
+  "version": 1,
+  "title": "3 · Passport control",
+  "topic": "Speexify Ascend · A0 · Unit 02 · Passport, please!",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-02-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "First traveler",
+      "instructions": "Say hello. Ask for the passport and the name.",
+      "picture": "airport",
+      "example": "Hello! Passport, please. What's your name?",
+      "selfCheck": "Is your voice friendly?",
+      "pictureAlt": "An airport"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "Where from?",
+      "instructions": "Ask the traveler the next question.",
+      "picture": "passport",
+      "example": "Where are you from?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An empty passport",
+      "modelSound": "w1"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "This is Carmen",
+      "instructions": "Look at the passport. Tell your boss.",
+      "picture": "p-carmen",
+      "example": "This is Carmen. She's from Spain. She's Spanish.",
+      "selfCheck": "Did you say she?",
+      "pictureAlt": "Passport: Carmen, Spain"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "This is Jack",
+      "instructions": "Look at the passport. Tell your boss.",
+      "picture": "p-jack",
+      "example": "This is Jack. He's from the US. He's American.",
+      "selfCheck": "Did you say he?",
+      "pictureAlt": "Passport: Jack, the US"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "This is Sofia",
+      "instructions": "Look at the passport. Tell your boss.",
+      "picture": "p-sofia",
+      "example": "This is Sofia. She's from Argentina.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Passport: Sofia, Argentina"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "This is Omar",
+      "instructions": "Look at the passport. Tell your boss.",
+      "picture": "p-omar",
+      "example": "This is Omar. He's from Saudi Arabia.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Passport: Omar, Saudi Arabia"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your boss asks",
+      "title": "Is she from Turkey?",
+      "instructions": "Listen. Look at the passport. Answer.",
+      "picture": "p-elif",
+      "example": "Yes, she is. She's from Turkey.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Passport: Elif, Turkey",
+      "sound": "q2",
+      "modelSound": "y2"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your boss asks",
+      "title": "Is he from Chile?",
+      "instructions": "Listen. Look at the passport. Answer.",
+      "picture": "p-diego",
+      "example": "No, he isn't. He's from Mexico.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Passport: Diego, Mexico",
+      "sound": "q1",
+      "modelSound": "n1"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet people",
+      "title": "Talk to Aisha",
+      "instructions": "Listen to Aisha. Say hello, your name and your country.",
+      "picture": "stamp-hello",
+      "example": "Hi, Aisha! I'm Lina. I'm from Egypt. Nice to meet you.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A stamp: Hello",
+      "sound": "aisha"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet people",
+      "title": "Hello in five countries",
+      "instructions": "Say hello in three languages. Then say the countries.",
+      "picture": "stamps",
+      "example": "Hola! Chile. Hei! Finland. Assalamu alaikum! Egypt.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Stamps: Hola, Hei, Salam"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your people",
+      "title": "Your friend",
+      "instructions": "Talk about a friend. Name, city, country.",
+      "picture": "group",
+      "example": "My friend is Karim. He's from Cairo. It's in Egypt.",
+      "selfCheck": "Did you use he or she?",
+      "pictureAlt": "Friends talk"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your people",
+      "title": "A famous person",
+      "instructions": "Don't say the name! Your coach guesses.",
+      "picture": "poster",
+      "example": "He's from Argentina. He's very good. He's number ten!",
+      "selfCheck": "Is it easy to guess?",
+      "pictureAlt": "A poster: World Music Festival"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your people",
+      "title": "Your food",
+      "instructions": "Three foods. Where are they from?",
+      "picture": "pizza",
+      "example": "Pizza: it's from Italy. Sushi: it's from Japan. Koshary: it's from Egypt.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A slice of pizza"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Your voice passport",
+      "instructions": "Your name, your city, your country, your nationality and your days for English.",
+      "picture": "passport",
+      "example": "Hello! I'm Lina. I'm from Giza. It's in Egypt. I'm Egyptian. My English class is on Sunday. Bye!",
+      "selfCheck": "Did you say all five things?",
+      "pictureAlt": "An empty passport"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Ask one person today: “Where are you from?” Tell your coach the answer.",
+      "picture": "airport",
+      "example": "Her name is Maria. She's from Italy.",
+      "selfCheck": "Was it easy or hard?",
+      "pictureAlt": "An airport"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "w1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ac2e5859bb683a3418c895bd6fb42f34466b66e9.mp3",
+        "from": 3.45,
+        "to": 5.11
+      },
+      "q2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b309d4025c47085832b30f32d7b34a75ae6e2b62.mp3",
+        "from": 24.71,
+        "to": 26.41
+      },
+      "y2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b309d4025c47085832b30f32d7b34a75ae6e2b62.mp3",
+        "from": 26.43,
+        "to": 28.21
+      },
+      "q1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b309d4025c47085832b30f32d7b34a75ae6e2b62.mp3",
+        "from": 17.65,
+        "to": 19.17
+      },
+      "n1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b309d4025c47085832b30f32d7b34a75ae6e2b62.mp3",
+        "from": 21.27,
+        "to": 22.87
+      },
+      "aisha": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4f83ac768308256faf30666b8b2a7a7af7202649.mp3",
+        "from": 225.8,
+        "to": 230.45
+      }
+    },
+    "pictures": {
+      "airport": "https://cdn.sanity.io/files/rdg57gpl/production/c233f31111461d38fd21d23b9ce77de6f207cdd9.jpg",
+      "passport": "https://cdn.sanity.io/files/rdg57gpl/production/c1f91b139a094636cfe0746613f4809749eb8c27.jpg",
+      "p-carmen": "https://cdn.sanity.io/files/rdg57gpl/production/f8797c954715cb59efb3b693e89fdfefcd3d27fe.jpg",
+      "p-jack": "https://cdn.sanity.io/files/rdg57gpl/production/3f9f43558f6e10d61dec4e051f46b4e06109b328.jpg",
+      "p-sofia": "https://cdn.sanity.io/files/rdg57gpl/production/321232ff71d0982922fef14ab5aa25524ee13db8.jpg",
+      "p-omar": "https://cdn.sanity.io/files/rdg57gpl/production/351530d56ca2cdbc5ce4c55fd2b7baceb03291a2.jpg",
+      "p-elif": "https://cdn.sanity.io/files/rdg57gpl/production/6c59c73b528cba9e9ff6614f66d7aac4cbc8b311.jpg",
+      "p-diego": "https://cdn.sanity.io/files/rdg57gpl/production/f3b4952cdefa2d31d7a3890fa09fb29c4b3492bd.jpg",
+      "stamp-hello": "https://cdn.sanity.io/files/rdg57gpl/production/20dae54e34969be71d0f1a82af1ee1a485fba6f1.jpg",
+      "stamps": "https://cdn.sanity.io/files/rdg57gpl/production/05acdf354c4b7e9a33273b241b7872c40588f319.jpg",
+      "group": "https://cdn.sanity.io/files/rdg57gpl/production/8b2a5f2250f7fe239c925e78d89da133c4b596f5.jpg",
+      "poster": "https://cdn.sanity.io/files/rdg57gpl/production/8daf86db85edecbf0c6de7e6d480cd8dc0e4f3e6.jpg",
+      "pizza": "https://cdn.sanity.io/files/rdg57gpl/production/d9c3072d6173ffb81eea43f8576e0dbd622ed5a1.jpg"
+    }
+  }
+}
