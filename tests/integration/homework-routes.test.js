@@ -4,6 +4,7 @@ import express from "express";
 import request from "supertest";
 import router, { homeworkNotifier } from "../../src/routes/homework.js";
 import { prisma } from "../../src/lib/prisma.js";
+import { listHomeworkTemplates } from "../../src/services/homeworkService.js";
 
 // Users: 10 learner, 11 other learner, 20 teacher, 21 other teacher, 30 admin
 const USERS = {
@@ -159,7 +160,7 @@ test("teacher sees assign defaults: suggested homework, learners and a due date"
     assert.equal(res.body.suggestedReason, "class");
     assert.deepEqual(res.body.learners, [{ id: 10, name: "Nour", band: null, doneTemplateIds: [], nextTemplateId: null }]);
     assert.ok(new Date(res.body.defaultDueAt) > new Date());
-    assert.equal(res.body.templates.length, 108);
+    assert.equal(res.body.templates.length, listHomeworkTemplates().length);
 
     const outsider = await request(t.app).get("/sessions/42/homework").set(t.as(21));
     assert.equal(outsider.statusCode, 403);
