@@ -1,0 +1,275 @@
+{
+  "id": "ascend-a0-03-3",
+  "version": 1,
+  "title": "3 · One night at the hotel",
+  "topic": "Speexify Ascend · A0 · Unit 03 · How do you spell it?",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-03-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Front desk",
+      "title": "A guest is here",
+      "instructions": "It is 8:00 in the evening. Say hello and help.",
+      "picture": "front-desk",
+      "example": "Good evening! Welcome to the Speexify Hotel. How can I help you?",
+      "selfCheck": "Is your voice friendly?",
+      "pictureAlt": "The front desk of a hotel"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Front desk",
+      "title": "The name",
+      "instructions": "Ask two questions about the name.",
+      "picture": "card",
+      "example": "What's your first name? What's your last name?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A check-in card",
+      "modelSound": "last"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Front desk",
+      "title": "Oh, a long name!",
+      "instructions": "Listen to Jenny. Say you don't understand. Ask again.",
+      "picture": "p-jenny",
+      "example": "Sorry, can you repeat that, please? How do you spell it?",
+      "selfCheck": "Was it polite?",
+      "pictureAlt": "Jenny New York",
+      "sound": "ziel",
+      "modelSound": "repeat"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Front desk",
+      "title": "Check it",
+      "instructions": "Say the letters on the badge. Then ask “Is that right?”",
+      "picture": "b-allen",
+      "example": "A-L-L-E-N. Is that right?",
+      "selfCheck": "Did you say L two times?",
+      "pictureAlt": "A badge: Allen Byrne"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Front desk",
+      "title": "P or B?",
+      "instructions": "Help the guest. Say the letters with a country.",
+      "picture": "k-bp",
+      "example": "B, as in Brazil. P, as in Peru.",
+      "selfCheck": "Can people hear B and P?",
+      "pictureAlt": "Keys: B, P"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Front desk",
+      "title": "Here you are",
+      "instructions": "Give the key. Say the room. Say something nice!",
+      "picture": "k-6",
+      "example": "Here's your key. You're in room 6B. Enjoy your stay!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Keys: 6B, 6D",
+      "modelSound": "stay"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Guest list",
+      "title": "Sofia",
+      "instructions": "Look at the badge. Say the name. Spell the last name.",
+      "picture": "g-sofia",
+      "example": "This is Sofia Vega. V-E-G-A.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Sofia Vega"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Guest list",
+      "title": "Diego",
+      "instructions": "Look at the badge. Say the name. Spell the last name.",
+      "picture": "g-diego",
+      "example": "This is Diego Paz. P-A-Z.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Diego Paz"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Guest list",
+      "title": "Yuki",
+      "instructions": "Look at the badge. Say the name. Spell the last name.",
+      "picture": "g-yuki",
+      "example": "This is Yuki Kato. K-A-T-O.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Yuki Kato"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the guest",
+      "title": "Good afternoon",
+      "instructions": "Listen and answer. Your name and your reservation.",
+      "picture": "front-desk",
+      "example": "Hello! My name's Lina Hassan. I have a reservation.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "The front desk of a hotel",
+      "sound": "r1",
+      "modelSound": "r3"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the guest",
+      "title": "Spell it, please",
+      "instructions": "Listen and answer. Spell your last name.",
+      "picture": "card",
+      "example": "It's Hassan. H-A-S-S-A-N.",
+      "selfCheck": "Was it slow and clear?",
+      "pictureAlt": "A check-in card",
+      "sound": "r4"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the guest",
+      "title": "My name is wrong!",
+      "instructions": "Your badge is wrong. Tell them and spell your name.",
+      "picture": "b-wrong",
+      "example": "Oh, my name's wrong. It's Lina: L-I-N-A.",
+      "selfCheck": "Were you polite?",
+      "pictureAlt": "A badge with a wrong name"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "In your room",
+      "title": "Five things",
+      "instructions": "Look around you now. Say five things. Spell one.",
+      "picture": "room",
+      "example": "A door, a window, a chair, a table, a laptop. L-A-P-T-O-P.",
+      "selfCheck": "Did you say five things?",
+      "pictureAlt": "A door, a window, a chair, a table and a laptop"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Call the restaurant",
+      "instructions": "Order a table. Say the day, how many people, and spell your name.",
+      "picture": "menu",
+      "example": "Hello! A table for Friday, please. Four people. My name's Lina Hassan. H-A-S-S-A-N. Thank you! Bye.",
+      "selfCheck": "Did you say the day, the people and the name?",
+      "pictureAlt": "A restaurant book: Reservations",
+      "sound": "help"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Ask one person today: “How do you spell your name?” Tell your coach.",
+      "picture": "help",
+      "example": "Her name is Mariam. M-A-R-I-A-M.",
+      "selfCheck": "Was it easy or hard?",
+      "pictureAlt": "A speech bubble: Sorry?"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "last": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/39ea57b412d8ea9ae1bd17977ec5163685da8155.mp3",
+        "from": 10.29,
+        "to": 12.09
+      },
+      "ziel": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3224b761e9b15a42053303090c3d527c7392b601.mp3",
+        "from": 28.17,
+        "to": 40.59
+      },
+      "repeat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/19e66391d15ba965477e3bdd9ee1b999fe902265.mp3",
+        "from": 44.45,
+        "to": 47.47
+      },
+      "stay": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2c4ff50693972879cdb7ca558f7d047e6ecfb025.mp3",
+        "from": 81.87,
+        "to": 84.27
+      },
+      "r1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 6.15,
+        "to": 7.49
+      },
+      "r3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 14.03,
+        "to": 15.59
+      },
+      "r4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 18.33,
+        "to": 20.45
+      },
+      "help": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d3da8c1f7e8346a2b301696223be2e7026931b5e.mp3",
+        "from": 20.67,
+        "to": 22.05
+      }
+    },
+    "pictures": {
+      "front-desk": "https://cdn.sanity.io/files/rdg57gpl/production/551994674e6582bb39e0b00a9b9ca96a14feef0b.jpg",
+      "card": "https://cdn.sanity.io/files/rdg57gpl/production/d2ffd7d05191e5b8c85fd5954e37c3d3f9ce7400.jpg",
+      "p-jenny": "https://cdn.sanity.io/files/rdg57gpl/production/cc545471fff5afc96b2e1e18625ffe12fc2e5644.jpg",
+      "b-allen": "https://cdn.sanity.io/files/rdg57gpl/production/9ae840d48f9df6c193ef6f55bc9ecf413e800154.jpg",
+      "k-bp": "https://cdn.sanity.io/files/rdg57gpl/production/c52d76100d3bb1ad73cd5235da10bb1ec8320471.jpg",
+      "k-6": "https://cdn.sanity.io/files/rdg57gpl/production/3241a918bab18a1be93ea196ff6e755c50204a91.jpg",
+      "g-sofia": "https://cdn.sanity.io/files/rdg57gpl/production/1da72aad33fdc542463177107c19a4a52085aac9.jpg",
+      "g-diego": "https://cdn.sanity.io/files/rdg57gpl/production/28a412894bc36f548dca00cb30ddce12b5717695.jpg",
+      "g-yuki": "https://cdn.sanity.io/files/rdg57gpl/production/2a399fd1acc9017f0779f3914028ad2781ea7201.jpg",
+      "b-wrong": "https://cdn.sanity.io/files/rdg57gpl/production/ff277cd933bbfce0a1874d00a25c39048bfbde4a.jpg",
+      "room": "https://cdn.sanity.io/files/rdg57gpl/production/aa8005bfe7e31c8e695873033f5ad52da4e2c174.jpg",
+      "menu": "https://cdn.sanity.io/files/rdg57gpl/production/ebada55bc2d6ebb92acf12c11b238c7ec99d05c7.jpg",
+      "help": "https://cdn.sanity.io/files/rdg57gpl/production/90068e335ab7ef7b6947c077665c058aaaacd210.jpg"
+    }
+  }
+}
