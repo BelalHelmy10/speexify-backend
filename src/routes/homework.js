@@ -15,6 +15,7 @@
 //   PATCH  /homework/:id/review            teacher/admin: comments, mark as reviewed
 //   DELETE /homework/:id                   teacher/admin: remove an assignment
 
+import { mergeAnswers, parseTake, saveTake } from "../services/homeworkVoice.js";
 import { Router } from "express";
 import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
@@ -165,6 +166,10 @@ function toSummary(a) {
 function toDetail(a, { asTeacher }) {
   const base = toSummary(a);
   const submitted = a.status === "SUBMITTED" || a.status === "REVIEWED";
+  if (asTeacher && !submitted && a.content.tasks.some((t) => t.type === "journey")) {
+    return { ...base, content: a.content, answers: {}, answersVersion: a.answersVersion,
+      marks: { byTask: {}, fields: {} }, teacherComments: a.teacherComments || {}, viewer: "teacher" };
+  }
   const marks = submitted || asTeacher ? markAll(a.content, a.answers).byTask : {};
   const fieldMarks = {};
   if (submitted || asTeacher) {
@@ -549,6 +554,59 @@ async function requireOwnerForWrite(req, res) {
   return a;
 }
 
+// One private take per assignment task. Null explicitly removes it.
+const VoiceParams = HomeworkParams.extend({ taskId: z.string().regex(/^t[0-9]{1,3}$/) });
+const VoiceBody = AnswersBody.extend({ audio: z.string().max(1400000).nullable() });
+router.put("/homework/:id/voice/:taskId", requireAuth,
+  validateRequest({ params: VoiceParams, body: VoiceBody }), async (req, res) => {
+    try {
+      const a = await requireOwnerForWrite(req, res);
+      if (!a) return;
+      const { taskId } = req.params;
+      if (!a.content.tasks.some((t) => t.id === taskId && t.type === "journey" && t.mode === "say")) {
+        return res.status(400).json({ error: "Choose a speaking task" });
+      }
+      const { audio, baseVersion, answers } = req.body;
+      if (!OPEN_STATUSES.includes(a.status) || baseVersion !== a.answersVersion) {
+        return res.status(409).json({ error: "Your work changed. Reload before recording again." });
+      }
+      const take = audio === null ? null : parseTake(audio);
+      if (audio !== null && !take) {
+        return res.status(400).json({ error: "Use a short WebM, MP4 or Ogg audio recording under 1 MB." });
+      }
+      const saved = await saveTake(prisma, a, taskId, baseVersion, answers, take);
+      if (!saved) return res.status(409).json({ error: "Your work changed. Reload before recording again." });
+      res.set("Cache-Control", "private, no-store").json(saved);
+    } catch (e) {
+      logger.error({ code: e.code, homeworkId: req.params.id }, "Homework voice save failed");
+      res.status(500).json({ error: "Could not save the recording. Please retry." });
+    }
+  });
+
+router.get("/homework/:id/voice/:taskId", requireAuth,
+  validateRequest({ params: VoiceParams }), async (req, res) => {
+    res.set({ "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+      "Content-Security-Policy": "default-src 'none'; sandbox" });
+    try {
+      const a = await loadAssignment(req.params.id);
+      const sent = ["SUBMITTED", "REVIEWED"].includes(a?.status);
+      if (!a || isImpersonating(req) || !(isOwner(req, a) || (sent && canTeach(req, a)))) {
+        return res.status(403).json({ error: "Recording unavailable" });
+      }
+      const taskId = req.params.taskId;
+      const token = a.answers[taskId]?.recording;
+      if (!token) return res.status(404).end();
+      const take = await prisma.homeworkRecording.findUnique({
+        where: { assignmentId_taskId: { assignmentId: a.id, taskId } },
+      });
+      if (!take || take.token !== token) return res.status(404).end();
+      res.set("Content-Type", take.mime).send(Buffer.from(take.audio));
+    } catch (e) {
+      logger.error({ code: e.code }, "Homework voice playback failed");
+      res.status(500).json({ error: "Could not load recording" });
+    }
+  });
+
 router.patch(
   "/homework/:id/answers",
   requireAuth,
@@ -560,7 +618,7 @@ router.patch(
       if (!OPEN_STATUSES.includes(a.status)) {
         return res.status(409).json({ error: "This homework has been submitted and can't be changed", status: a.status });
       }
-      const answers = sanitizeAnswers(a.content, req.body.answers);
+      const answers = mergeAnswers(a, req.body.answers);
       if (answersTooLarge(answers)) return res.status(413).json({ error: "Your answers are too long to save" });
 
       const completedTasks = countCompletedTasks(a.content, answers);
@@ -627,9 +685,11 @@ router.post(
       if (!OPEN_STATUSES.includes(a.status)) {
         return res.status(409).json({ error: "This homework was already submitted", status: a.status });
       }
-      const answers = req.body.answers ? sanitizeAnswers(a.content, req.body.answers) : a.answers || {};
+      const answers = req.body.answers ? mergeAnswers(a, req.body.answers) : a.answers || {};
+      const journey = a.content.tasks.some((t) => t.type === "journey");
+      if (journey && req.body.baseVersion == null) return res.status(400).json({error: "Reload to check your latest answers."});
       if (answersTooLarge(answers)) return res.status(413).json({ error: "Your answers are too long to save" });
-      if (req.body.answers && req.body.baseVersion !== undefined && req.body.baseVersion !== a.answersVersion) {
+      if (req.body.baseVersion !== undefined && req.body.baseVersion !== a.answersVersion) {
         return res.status(409).json({
           error: "Your homework was updated somewhere else",
           conflict: true,
@@ -638,9 +698,12 @@ router.post(
           status: a.status,
         });
       }
+      if (journey && countCompletedTasks(a.content, answers) !== a.content.tasks.length) {
+        return res.status(400).json({ error: "Complete every activity before submitting." });
+      }
       const now = new Date();
       const result = await prisma.homeworkAssignment.updateMany({
-        where: { id: a.id, status: { in: OPEN_STATUSES } },
+        where: { id: a.id, answersVersion: a.answersVersion, status: { in: OPEN_STATUSES } },
         data: {
           answers,
           answersVersion: { increment: 1 },
@@ -651,7 +714,7 @@ router.post(
           lastActivityAt: now,
         },
       });
-      if (result.count === 0) return res.status(409).json({ error: "This homework was already submitted" });
+      if (result.count === 0) return res.status(409).json({ error: "This homework changed. Reload to see the latest version." });
 
       const updated = await loadAssignment(a.id);
       try {
@@ -677,7 +740,7 @@ router.patch(
     try {
       const a = await loadAssignment(req.params.id);
       if (!a) return res.status(404).json({ error: "Homework not found" });
-      if (!canTeach(req, a)) return res.status(403).json({ error: "Only the teacher can review this homework" });
+      if (isImpersonating(req) || !canTeach(req, a)) return res.status(403).json({ error: "Only the teacher can review this homework" });
 
       const taskIds = new Set((a.content?.tasks || []).map((t) => t.id));
       const comments = { ...(a.teacherComments || {}) };

@@ -159,7 +159,7 @@ test("teacher sees assign defaults: suggested homework, learners and a due date"
     assert.equal(res.body.suggestedReason, "class");
     assert.deepEqual(res.body.learners, [{ id: 10, name: "Nour", band: null, doneTemplateIds: [], nextTemplateId: null }]);
     assert.ok(new Date(res.body.defaultDueAt) > new Date());
-    assert.equal(res.body.templates.length, 102);
+    assert.equal(res.body.templates.length, 105);
 
     const outsider = await request(t.app).get("/sessions/42/homework").set(t.as(21));
     assert.equal(outsider.statusCode, 403);
@@ -394,6 +394,74 @@ test("lists show learners their own homework and teachers what they assigned", a
     assert.equal(teacher.body.viewer, "teacher");
     assert.equal(teacher.body.assignments[0].learner.name, "Nour");
   } finally {
+    t.restore();
+  }
+});
+
+test("Journey voice drafts, removal, submission, feedback and access stay scoped to one assignment", async () => {
+  const t = setup({ session: makeSession({ resourcesUsed: ["resource-speexify-journey-a0-01-lesson"] }) });
+  const original = { transaction: prisma.$transaction, findUnique: prisma.homeworkRecording.findUnique };
+  let take = null;
+  prisma.$transaction = async (work) => work({
+    homeworkAssignment: prisma.homeworkAssignment,
+    homeworkRecording: {
+      upsert: async ({ create }) => { take = create; },
+      deleteMany: async () => { take = null; },
+    },
+  });
+  prisma.homeworkRecording.findUnique = async () => take;
+  try {
+    const plan = await request(t.app).get("/sessions/42/homework").set(t.as(20)).expect(200);
+    assert.equal(plan.body.suggestedTemplateId, "journey-a0-01-1");
+    assert.deepEqual(plan.body.templates.filter(x => x.course === "journey").map(x=>x.taskCount),[24,18,14]);
+    const result = await request(t.app).post("/sessions/42/homework").set(t.as(20)).send({templateId:"journey-a0-01-1"}).expect(201);
+    const id = result.body.created[0].id;
+    const url = "/homework/" + id;
+    const voice = url + "/voice/t19";
+    const detail = async (user) => (await request(t.app).get(url).set(t.as(user)).expect(200)).body.homework;
+    const task = (await detail(10)).content.tasks[0];
+    assert.equal(task.solution,undefined);
+    const answers = Object.fromEntries(t.rows.get(id).content.tasks.map(q=>[q.id,{reply:q.solution || "aloud"}]));
+    answers.t19 = { help:true, question:"My name?",recording:"bogus",reply:"recorded" };
+    const audio = "data:audio/webm;codecs=opus;base64," + Buffer.concat([Buffer.from("1a45dfa3","hex"),Buffer.from("webm A_OPUS"),Buffer.alloc(38)]).toString("base64");
+    const write = (baseVersion, data=audio, user=10, target=voice) =>
+      request(t.app).put(target).set(t.as(user)).send({baseVersion,answers,audio:data});
+    await write(0,audio,11).expect(403);
+    await write(0,audio,20).expect(403);
+    await write(0,"not audio").expect(400);
+    await write(0,audio,10,url+"/voice/t1").expect(400);
+    await request(t.app).post(url+"/submit").set(t.as(10)).send({baseVersion:0,answers}).expect(400);
+    await write(0).expect(200);
+    const first = take.token;
+    await write(0).expect(409);
+    await write(1,null).expect(200);
+    await request(t.app).get(voice).set(t.as(10)).expect(404);
+    await write(2).expect(200);
+    await write(3).expect(200);
+    assert.notEqual(take.token,first);
+    assert.deepEqual((await detail(20)).answers,{});
+    await request(t.app).get(voice).set(t.as(20)).expect(403);
+    await request(t.app).get(voice).set(t.as(10)).expect(200);
+    await request(t.app).patch(url+"/answers").set(t.as(10)).send({baseVersion:4,answers}).expect(200);
+    const submitted = await request(t.app).post(url+"/submit").set(t.as(10)).send({baseVersion:5,answers}).expect(200);
+    assert.equal(submitted.body.homework.autoScore.correct,18);
+    assert.equal((await detail(20)).answers.t19.recording,take.token);
+    assert.equal(t.sent.submitted.length,1);
+    await write(6,null).expect(409);
+    await request(t.app).get(voice).set(t.as(11)).expect(403);
+    await request(t.app).get(voice).set(t.as(21)).expect(403);
+    await request(t.app).get(voice).set(t.as(30,{"x-test-as":"10"})).expect(403);
+    await request(t.app).get(voice).set(t.as(20)).expect("Cache-Control",/no-store/).expect(200);
+    const review = (user,markReviewed)=>request(t.app).patch(url+"/review").set(t.as(user)).send({comments:{t19:"Clear name!"},overall:"Keep going",markReviewed});
+    await review(21,true).expect(403);
+    await review(20,false).expect(200);
+    assert.deepEqual((await detail(10)).teacherComments,{});
+    await review(20,true).expect(200);
+    assert.equal((await detail(10)).teacherComments.t19,"Clear name!");
+    assert.equal(t.sent.reviewed.length,1);
+  } finally {
+    prisma.$transaction = original.transaction;
+    prisma.homeworkRecording.findUnique = original.findUnique;
     t.restore();
   }
 });
