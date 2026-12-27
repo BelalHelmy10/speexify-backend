@@ -1,0 +1,492 @@
+{
+  "id": "ascend-a0-03-1",
+  "version": 1,
+  "title": "1 · Find the key",
+  "topic": "Speexify Ascend · A0 · Unit 03 · How do you spell it?",
+  "level": "A0",
+  "minutes": 17,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-03-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Letters",
+      "title": "Which key?",
+      "picture": "k-ea",
+      "options": [
+        "E",
+        "A"
+      ],
+      "solution": "A",
+      "instructions": "Listen. Which key is it?",
+      "pictureAlt": "Keys: E, A",
+      "sound": "q1"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Letters",
+      "title": "Which key?",
+      "picture": "k-ei",
+      "options": [
+        "I",
+        "E"
+      ],
+      "solution": "E",
+      "instructions": "Listen. Which key is it?",
+      "pictureAlt": "Keys: E, I",
+      "sound": "q2"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Letters",
+      "title": "Which key?",
+      "picture": "k-bp",
+      "options": [
+        "B",
+        "P"
+      ],
+      "solution": "B",
+      "instructions": "Listen. Which key is it?",
+      "pictureAlt": "Keys: B, P",
+      "sound": "q3"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Letters",
+      "title": "Which key?",
+      "picture": "k-gj",
+      "options": [
+        "G",
+        "J"
+      ],
+      "solution": "J",
+      "instructions": "Listen. Which key is it?",
+      "pictureAlt": "Keys: G, J",
+      "sound": "q5"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Letters",
+      "title": "Which key?",
+      "picture": "k-bv",
+      "options": [
+        "B",
+        "F",
+        "V"
+      ],
+      "solution": "V",
+      "instructions": "Listen. Which key is it?",
+      "pictureAlt": "Keys: B, V",
+      "sound": "LV"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Letters",
+      "title": "Which key?",
+      "picture": "k-gj",
+      "options": [
+        "J",
+        "G",
+        "C"
+      ],
+      "solution": "G",
+      "instructions": "Listen. Which key is it?",
+      "pictureAlt": "Keys: G, J",
+      "sound": "LG"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Letters",
+      "title": "Which key?",
+      "picture": "k-iy",
+      "options": [
+        "I",
+        "E",
+        "Y"
+      ],
+      "solution": "Y",
+      "instructions": "Listen. Which key is it?",
+      "pictureAlt": "Keys: I, Y",
+      "sound": "LY"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "On the street",
+      "title": "What do you hear?",
+      "picture": "street",
+      "options": [
+        "ETM",
+        "ATM",
+        "ATN"
+      ],
+      "solution": "ATM",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Signs on the street",
+      "sound": "ATM"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "On the street",
+      "title": "What do you hear?",
+      "picture": "street",
+      "options": [
+        "VIP",
+        "BIP",
+        "VAP"
+      ],
+      "solution": "VIP",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Signs on the street",
+      "sound": "VIP"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Spelling",
+      "title": "What is the word?",
+      "picture": "bell",
+      "options": [
+        "boot",
+        "book",
+        "look"
+      ],
+      "solution": "book",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hotel bell",
+      "sound": "bspell"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Names",
+      "title": "What's Rob's last name?",
+      "picture": "p-rob",
+      "options": [
+        "Walker",
+        "Walter",
+        "Wolker"
+      ],
+      "solution": "Walker",
+      "instructions": "Listen to the letters. Then choose.",
+      "pictureAlt": "Rob London",
+      "sound": "r9"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Names",
+      "title": "What's Lisa's last name?",
+      "picture": "front-desk",
+      "options": [
+        "Carlton",
+        "Charlton",
+        "Carldon"
+      ],
+      "solution": "Carlton",
+      "instructions": "Listen to the letters. Then choose.",
+      "pictureAlt": "The front desk of a hotel",
+      "sound": "lisa"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Hotel",
+      "title": "Which room is Paulo in?",
+      "picture": "k-6",
+      "options": [
+        "6D",
+        "6B",
+        "6P"
+      ],
+      "solution": "6B",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Keys: 6B, 6D",
+      "sound": "key"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Hotel",
+      "title": "Which room is Rob in?",
+      "picture": "p-rob",
+      "options": [
+        "321",
+        "312",
+        "231"
+      ],
+      "solution": "321",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Rob London",
+      "sound": "robin"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Hotel",
+      "title": "Jenny is here for …",
+      "picture": "p-jenny",
+      "options": [
+        "three nights",
+        "five nights",
+        "nine nights"
+      ],
+      "solution": "five nights",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Jenny New York",
+      "sound": "jin"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Restaurant",
+      "title": "A table for …",
+      "picture": "menu",
+      "options": [
+        "two",
+        "three",
+        "four"
+      ],
+      "solution": "three",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A restaurant book: Reservations",
+      "sound": "resto"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about a word",
+      "picture": "bell",
+      "solution": "How do you spell it?",
+      "options": [
+        "spell",
+        "How",
+        "it?",
+        "you",
+        "do"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A hotel bell"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "You did not hear",
+      "picture": "help",
+      "solution": "Can you repeat that, please?",
+      "options": [
+        "that,",
+        "you",
+        "please?",
+        "Can",
+        "repeat"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A speech bubble: Sorry?"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "At the hotel",
+      "picture": "front-desk",
+      "solution": "I have a reservation.",
+      "options": [
+        "reservation.",
+        "I",
+        "a",
+        "have"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "The front desk of a hotel"
+    },
+    {
+      "id": "t20",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your first name",
+      "instructions": "Listen and answer. Then spell your name.",
+      "picture": "card",
+      "example": "It's Lina. L-I-N-A.",
+      "selfCheck": "Did you say all your letters?",
+      "pictureAlt": "A check-in card",
+      "sound": "first"
+    },
+    {
+      "id": "t21",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your last name",
+      "instructions": "Listen and answer. Then spell your last name.",
+      "picture": "card",
+      "example": "It's Hassan. H-A-S-S-A-N.",
+      "selfCheck": "Was it slow and clear?",
+      "pictureAlt": "A check-in card",
+      "sound": "last"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "q1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ce01b775d56542e3af3fff213d91cd6b6bce9aa4.mp3",
+        "from": 4.85,
+        "to": 5.71
+      },
+      "q2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ce01b775d56542e3af3fff213d91cd6b6bce9aa4.mp3",
+        "from": 9.15,
+        "to": 10.03
+      },
+      "q3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ce01b775d56542e3af3fff213d91cd6b6bce9aa4.mp3",
+        "from": 22.89,
+        "to": 23.75
+      },
+      "q5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ce01b775d56542e3af3fff213d91cd6b6bce9aa4.mp3",
+        "from": 31.99,
+        "to": 32.95
+      },
+      "LV": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/990a1d23c94338cb0b5f26ace764e72b432b79dd.mp3",
+        "from": 57.47,
+        "to": 58.47
+      },
+      "LG": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/990a1d23c94338cb0b5f26ace764e72b432b79dd.mp3",
+        "from": 23.73,
+        "to": 24.67
+      },
+      "LY": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/990a1d23c94338cb0b5f26ace764e72b432b79dd.mp3",
+        "from": 64.59,
+        "to": 65.59
+      },
+      "ATM": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dbc246348013a83a43d536786e8ae82602508340.mp3",
+        "from": 24.83,
+        "to": 26.21
+      },
+      "VIP": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dbc246348013a83a43d536786e8ae82602508340.mp3",
+        "from": 4.91,
+        "to": 6.41
+      },
+      "bspell": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bd1212e802d9c803d6b6e73104760bd6402280af.mp3",
+        "from": 9.05,
+        "to": 12.83
+      },
+      "r9": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 40.83,
+        "to": 45.55
+      },
+      "lisa": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2083d84e9cdea9cb654cc0ff6a82128ad76069b9.mp3",
+        "from": 10.17,
+        "to": 34.71
+      },
+      "key": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a33f86f64675425340577aa9f170e5df755bf087.mp3",
+        "from": 42.07,
+        "to": 70.05
+      },
+      "robin": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c634a35c6049fdea5122ea42f9212127e67beb55.mp3",
+        "from": 3.83,
+        "to": 33.65
+      },
+      "jin": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fbac32f42a5fcc8a08815288456422967f86a43f.mp3",
+        "from": 3.79,
+        "to": 53.47
+      },
+      "resto": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3224b761e9b15a42053303090c3d527c7392b601.mp3",
+        "from": 3.97,
+        "to": 53.61
+      },
+      "first": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/39ea57b412d8ea9ae1bd17977ec5163685da8155.mp3",
+        "from": 4.69,
+        "to": 6.55
+      },
+      "last": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/39ea57b412d8ea9ae1bd17977ec5163685da8155.mp3",
+        "from": 10.29,
+        "to": 12.09
+      }
+    },
+    "pictures": {
+      "k-ea": "https://cdn.sanity.io/files/rdg57gpl/production/1002cc8adbe77525c2a94b70ee6c7fef44da4587.jpg",
+      "k-ei": "https://cdn.sanity.io/files/rdg57gpl/production/6213c5c06f0ddf5f8cb7af6ea064830034c56ab4.jpg",
+      "k-bp": "https://cdn.sanity.io/files/rdg57gpl/production/c52d76100d3bb1ad73cd5235da10bb1ec8320471.jpg",
+      "k-gj": "https://cdn.sanity.io/files/rdg57gpl/production/086e572e83b665f0458ec25f012b53feb8e4a882.jpg",
+      "k-bv": "https://cdn.sanity.io/files/rdg57gpl/production/84c343be788b8af19cf041e75557a09dcf9febbd.jpg",
+      "k-iy": "https://cdn.sanity.io/files/rdg57gpl/production/a49d56af2bae08f9cf1de942a18a4b67e4f016cb.jpg",
+      "street": "https://cdn.sanity.io/files/rdg57gpl/production/6f08a5946cde8e2ad8ed079b87ba9175561a7579.jpg",
+      "bell": "https://cdn.sanity.io/files/rdg57gpl/production/1707671bdf59154e9270772f68f8244acf9bd034.jpg",
+      "p-rob": "https://cdn.sanity.io/files/rdg57gpl/production/77c5e9c9cfd012aca2659a152e81c116db5f0793.jpg",
+      "front-desk": "https://cdn.sanity.io/files/rdg57gpl/production/551994674e6582bb39e0b00a9b9ca96a14feef0b.jpg",
+      "k-6": "https://cdn.sanity.io/files/rdg57gpl/production/3241a918bab18a1be93ea196ff6e755c50204a91.jpg",
+      "p-jenny": "https://cdn.sanity.io/files/rdg57gpl/production/cc545471fff5afc96b2e1e18625ffe12fc2e5644.jpg",
+      "menu": "https://cdn.sanity.io/files/rdg57gpl/production/ebada55bc2d6ebb92acf12c11b238c7ec99d05c7.jpg",
+      "help": "https://cdn.sanity.io/files/rdg57gpl/production/90068e335ab7ef7b6947c077665c058aaaacd210.jpg",
+      "card": "https://cdn.sanity.io/files/rdg57gpl/production/d2ffd7d05191e5b8c85fd5954e37c3d3f9ce7400.jpg"
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "id": "ascend-a0-03-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 03 · How do you spell it?",
+  "level": "A0",
+  "minutes": 26,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-03-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Letter music",
+      "title": "train",
+      "instructions": "Listen. Say the four letters.",
+      "picture": "s-train",
+      "example": "A · H · J · K",
+      "selfCheck": "Is it the same sound in “train”?",
+      "pictureAlt": "train: the letters A, H, J, K",
+      "sound": "trainset",
+      "modelSound": "trainset",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Letter music",
+      "title": "tree",
+      "instructions": "Listen. Say all nine letters. Smile!",
+      "picture": "s-tree",
+      "example": "B · C · D · E · G · P · T · V · Z",
+      "selfCheck": "Can people hear B and P?",
+      "pictureAlt": "tree: the letters B, C, D, E, G, P, T, V, Z",
+      "sound": "treeset",
+      "modelSound": "treeset",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Letter music",
+      "title": "egg",
+      "instructions": "Listen. Say the six letters.",
+      "picture": "s-egg",
+      "example": "F · L · M · N · S · X",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "egg: the letters F, L, M, N, S, X",
+      "sound": "eggset",
+      "modelSound": "eggset",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Letter music",
+      "title": "bike",
+      "instructions": "Listen. Say the two letters.",
+      "picture": "s-bike",
+      "example": "I · Y",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "bike: the letters I, Y",
+      "sound": "bikeset",
+      "modelSound": "bikeset",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Letter music",
+      "title": "boot",
+      "instructions": "Listen. Say the three letters.",
+      "picture": "s-boot",
+      "example": "Q · U · W",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "boot: the letters Q, U, W",
+      "sound": "bootset",
+      "modelSound": "bootset",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Help!",
+      "title": "Repeat, please",
+      "instructions": "Listen. Say it with the same music.",
+      "picture": "help",
+      "example": "Sorry, can you repeat that, please?",
+      "selfCheck": "Is “repeat” strong?",
+      "pictureAlt": "A speech bubble: Sorry?",
+      "sound": "repeat",
+      "modelSound": "repeat",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Help!",
+      "title": "I don't understand",
+      "instructions": "Listen and say it.",
+      "picture": "help",
+      "example": "I don't understand.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A speech bubble: Sorry?",
+      "sound": "understand",
+      "modelSound": "understand",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Help!",
+      "title": "Sorry, I'm late",
+      "instructions": "Listen. Say it with a sorry face!",
+      "picture": "help",
+      "example": "Sorry, I'm late.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A speech bubble: Sorry?",
+      "sound": "late",
+      "modelSound": "late",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Greetings",
+      "title": "Good evening",
+      "instructions": "Listen. You work at the hotel. Say it with a smile.",
+      "picture": "front-desk",
+      "example": "Good evening, madam.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "The front desk of a hotel",
+      "sound": "ge",
+      "modelSound": "ge",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the desk",
+      "title": "I'm Rob",
+      "instructions": "Listen. Say it. Then say your name.",
+      "picture": "p-rob",
+      "example": "My name's Rob Walker.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Rob London",
+      "sound": "r2",
+      "modelSound": "r2",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the desk",
+      "title": "A reservation",
+      "instructions": "Listen and say it.",
+      "picture": "p-rob",
+      "example": "I have a reservation.",
+      "selfCheck": "Is it reser-VA-tion?",
+      "pictureAlt": "Rob London",
+      "sound": "r3",
+      "modelSound": "r3",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the desk",
+      "title": "The magic question",
+      "instructions": "Listen. Say it three times. Be fast!",
+      "picture": "bell",
+      "example": "How do you spell it?",
+      "selfCheck": "Does it sound like one word?",
+      "pictureAlt": "A hotel bell",
+      "sound": "r6",
+      "modelSound": "r6",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the desk",
+      "title": "Sign here",
+      "instructions": "Listen. You are at the front desk. Say it.",
+      "picture": "front-desk",
+      "example": "Can you sign here, please?",
+      "selfCheck": "Does your voice go up?",
+      "pictureAlt": "The front desk of a hotel",
+      "sound": "sign",
+      "modelSound": "sign",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the desk",
+      "title": "Your room",
+      "instructions": "Listen and say it. Then change the room.",
+      "picture": "k-6",
+      "example": "You're in room 321.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Keys: 6B, 6D",
+      "sound": "r12",
+      "modelSound": "r12",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "How can I help you?",
+      "instructions": "Listen and say it.",
+      "picture": "menu",
+      "example": "How can I help you?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A restaurant book: Reservations",
+      "sound": "help",
+      "modelSound": "help",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "A table, please",
+      "instructions": "Listen and say it.",
+      "picture": "menu",
+      "example": "A table for tomorrow, please.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A restaurant book: Reservations",
+      "sound": "table3",
+      "modelSound": "table3",
+      "showModel": true
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Big one",
+      "title": "Jenny's last name",
+      "instructions": "Listen. It is long! Spell it with Jenny.",
+      "picture": "p-jenny",
+      "example": "Z-I-E-L-I-N-S-K-I",
+      "selfCheck": "Did you say nine letters?",
+      "pictureAlt": "Jenny New York",
+      "sound": "ziel",
+      "modelSound": "ziel",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "trainset": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97d2f7184e2ec0a05942799219fbe688c74537b7.mp3",
+        "from": 5.87,
+        "to": 10.61
+      },
+      "treeset": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97d2f7184e2ec0a05942799219fbe688c74537b7.mp3",
+        "from": 15.67,
+        "to": 28.97
+      },
+      "eggset": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97d2f7184e2ec0a05942799219fbe688c74537b7.mp3",
+        "from": 33.55,
+        "to": 40.99
+      },
+      "bikeset": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97d2f7184e2ec0a05942799219fbe688c74537b7.mp3",
+        "from": 46.43,
+        "to": 48.75
+      },
+      "bootset": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97d2f7184e2ec0a05942799219fbe688c74537b7.mp3",
+        "from": 59.29,
+        "to": 63.19
+      },
+      "repeat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/19e66391d15ba965477e3bdd9ee1b999fe902265.mp3",
+        "from": 44.45,
+        "to": 47.47
+      },
+      "understand": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/19e66391d15ba965477e3bdd9ee1b999fe902265.mp3",
+        "from": 58.15,
+        "to": 59.83
+      },
+      "late": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/19e66391d15ba965477e3bdd9ee1b999fe902265.mp3",
+        "from": 68.41,
+        "to": 69.79
+      },
+      "ge": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2c4ff50693972879cdb7ca558f7d047e6ecfb025.mp3",
+        "from": 3.07,
+        "to": 4.41
+      },
+      "r2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 9.17,
+        "to": 11.33
+      },
+      "r3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 14.03,
+        "to": 15.59
+      },
+      "r6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 25.85,
+        "to": 27.41
+      },
+      "sign": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2c4ff50693972879cdb7ca558f7d047e6ecfb025.mp3",
+        "from": 62.35,
+        "to": 64.31
+      },
+      "r12": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05fb48fbe51efd0e5fc63491cc84befdc5ff3a21.mp3",
+        "from": 58.35,
+        "to": 60.91
+      },
+      "help": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d3da8c1f7e8346a2b301696223be2e7026931b5e.mp3",
+        "from": 20.67,
+        "to": 22.05
+      },
+      "table3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d3da8c1f7e8346a2b301696223be2e7026931b5e.mp3",
+        "from": 23.73,
+        "to": 25.77
+      },
+      "ziel": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3224b761e9b15a42053303090c3d527c7392b601.mp3",
+        "from": 28.17,
+        "to": 40.59
+      }
+    },
+    "pictures": {
+      "s-train": "https://cdn.sanity.io/files/rdg57gpl/production/19cb8b205e5b07585040d82529f99fdde13988f4.jpg",
+      "s-tree": "https://cdn.sanity.io/files/rdg57gpl/production/58de5f2810b7b80737a36c94871c691071b34db8.jpg",
+      "s-egg": "https://cdn.sanity.io/files/rdg57gpl/production/4928449f505717b4efbec13cb5913cff591bec97.jpg",
+      "s-bike": "https://cdn.sanity.io/files/rdg57gpl/production/d93e554843a4f1c17672a935fe308faf681f58ee.jpg",
+      "s-boot": "https://cdn.sanity.io/files/rdg57gpl/production/1731441f75fbf81b912f537c395953335a876721.jpg",
+      "help": "https://cdn.sanity.io/files/rdg57gpl/production/90068e335ab7ef7b6947c077665c058aaaacd210.jpg",
+      "front-desk": "https://cdn.sanity.io/files/rdg57gpl/production/551994674e6582bb39e0b00a9b9ca96a14feef0b.jpg",
+      "p-rob": "https://cdn.sanity.io/files/rdg57gpl/production/77c5e9c9cfd012aca2659a152e81c116db5f0793.jpg",
+      "bell": "https://cdn.sanity.io/files/rdg57gpl/production/1707671bdf59154e9270772f68f8244acf9bd034.jpg",
+      "k-6": "https://cdn.sanity.io/files/rdg57gpl/production/3241a918bab18a1be93ea196ff6e755c50204a91.jpg",
+      "menu": "https://cdn.sanity.io/files/rdg57gpl/production/ebada55bc2d6ebb92acf12c11b238c7ec99d05c7.jpg",
+      "p-jenny": "https://cdn.sanity.io/files/rdg57gpl/production/cc545471fff5afc96b2e1e18625ffe12fc2e5644.jpg"
+    }
+  }
+}
