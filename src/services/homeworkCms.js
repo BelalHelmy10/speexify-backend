@@ -67,11 +67,41 @@ const TASK_CHECKS = {
     if (!unique(task.parts.map((p) => p.id))) return "has two parts with the same id";
     return texts(task.checklist) ? null : "has a checklist that is not a list of lines";
   },
+  // One small activity: choose, put words in order, or say it (recorded).
+  journey(task) {
+    if (task.mode === "say") return textOrNone(task.example) ? null : "has an example that is not text";
+    if (task.mode !== "pick" && task.mode !== "order") return `has an unknown mode "${task.mode}"`;
+    if (!list(task.options) || !task.options.every(text) || !unique(task.options)) return "needs options that are all different";
+    if (!text(task.solution)) return "needs its solution";
+    const words = task.solution.split(" ");
+    const fits = task.mode === "pick"
+      ? task.options.includes(task.solution)
+      : words.length === task.options.length && [...words].sort().join(" ") === [...task.options].sort().join(" ");
+    return fits ? null : "has a solution that its options can't make";
+  },
   checklist(task) {
     if (!list(task.steps) || !task.steps.every(text)) return "needs steps";
     return texts(task.checklist) && textOrNone(task.reflection) ? null : "has a checklist that is not a list of lines";
   },
 };
+
+const fromCms = (url) => /^https:\/\/cdn\.sanity\.io\/(?:files|images)\//.test(url || "");
+
+/** Sounds and pictures a set brings with it: { sounds: { key: { url, from, to } }, pictures: { key: url } }. */
+function mediaProblem(set) {
+  const { sounds = {}, pictures = {} } = set.media || {};
+  for (const [key, sound] of Object.entries(sounds)) {
+    const part = sound?.to == null || (Number(sound.from) >= 0 && Number(sound.to) > Number(sound.from));
+    if (!fromCms(sound?.url) || !part) return `sound "${key}" is not a CMS file with a start and an end`;
+  }
+  for (const [key, url] of Object.entries(pictures)) if (!fromCms(url)) return `picture "${key}" is not a CMS file`;
+  for (const task of set.tasks) {
+    for (const key of [task.sound, task.modelSound]) if (key && !Object.hasOwn(sounds, key)) return `task ${task.id}: no sound "${key}"`;
+    if (task.picture && !Object.hasOwn(pictures, task.picture)) return `task ${task.id}: no picture "${task.picture}"`;
+    if (task.type === "journey" && !set.media) return `task ${task.id}: the set needs its media`;
+  }
+  return null;
+}
 
 /** What is wrong with a set, in words, or null when it is ready to assign. */
 export function homeworkProblem(set) {
@@ -90,7 +120,7 @@ export function homeworkProblem(set) {
     const problem = TASK_CHECKS[task.type](task);
     if (problem) return `task ${task.id}: ${problem}`;
   }
-  return null;
+  return mediaProblem(set);
 }
 
 /** The sets in a CMS answer that are ready to use. The others are logged and left out. */

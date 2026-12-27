@@ -1,0 +1,457 @@
+{
+  "id": "ascend-a0-01-1",
+  "version": 2,
+  "title": "1 · Whose cup is it?",
+  "topic": "Speexify Ascend · A0 · Unit 01 · The name on the cup",
+  "level": "A0",
+  "minutes": 18,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen",
+      "title": "What's her name?",
+      "picture": "cups-helen",
+      "options": [
+        "Ellen",
+        "Helen",
+        "Diana"
+      ],
+      "solution": "Helen",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Three cups: Ellen, Helen and Diana",
+      "sound": "conv1"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen",
+      "title": "Is it her cup?",
+      "picture": "cup-diana",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "solution": "No",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cup with the name Diana",
+      "sound": "conv2"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen",
+      "title": "What's his name?",
+      "picture": "cups-tom",
+      "options": [
+        "Tim",
+        "Dom",
+        "Tom"
+      ],
+      "solution": "Tom",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Three cups: Tim, Dom and Tom",
+      "sound": "conv3"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen",
+      "title": "What's his drink?",
+      "picture": "drinks",
+      "options": [
+        "A cappuccino",
+        "A tea"
+      ],
+      "solution": "A tea",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cappuccino and a tea",
+      "sound": "conv4"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen",
+      "title": "Three drinks",
+      "picture": "trays",
+      "options": [
+        "A",
+        "B",
+        "C"
+      ],
+      "solution": "B",
+      "instructions": "Listen. Which one is right?",
+      "pictureAlt": "A: one tea, two cappuccinos. B: two teas, one cappuccino. C: two teas, two cappuccinos",
+      "sound": "drinks"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Short forms",
+      "title": "What do you hear?",
+      "picture": "cup-you",
+      "options": [
+        "I'm",
+        "You're"
+      ],
+      "solution": "You're",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cup with the word You",
+      "sound": "youre"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Short forms",
+      "title": "And now?",
+      "picture": "cup-me",
+      "options": [
+        "I'm",
+        "I'm not",
+        "You aren't"
+      ],
+      "solution": "I'm not",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cup with the word Me",
+      "sound": "imnot"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Numbers",
+      "title": "Which number?",
+      "picture": "photo-call",
+      "options": [
+        "5",
+        "7",
+        "9"
+      ],
+      "solution": "7",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman on a video call",
+      "sound": "n7"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Numbers",
+      "title": "Which number?",
+      "picture": "photo-call",
+      "options": [
+        "3",
+        "8",
+        "10"
+      ],
+      "solution": "3",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman on a video call",
+      "sound": "n3"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Numbers",
+      "title": "What's next?",
+      "picture": "photo-call",
+      "options": [
+        "4",
+        "7",
+        "8"
+      ],
+      "solution": "7",
+      "instructions": "Listen to two numbers. Choose the next one.",
+      "pictureAlt": "A woman on a video call",
+      "sound": "x5"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Days",
+      "title": "Which day?",
+      "picture": "photo-phone",
+      "options": [
+        "Tuesday",
+        "Thursday",
+        "Sunday"
+      ],
+      "solution": "Thursday",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman with a phone",
+      "sound": "thu"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Days",
+      "title": "Which day?",
+      "picture": "photo-phone",
+      "options": [
+        "Saturday",
+        "Sunday",
+        "Friday"
+      ],
+      "solution": "Saturday",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman with a phone",
+      "sound": "sat"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask the name",
+      "picture": "cup-blank",
+      "solution": "What's your name?",
+      "options": [
+        "your",
+        "name?",
+        "What's"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A cup with no name"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask Helen",
+      "picture": "photo-talk",
+      "solution": "Are you Helen?",
+      "options": [
+        "Helen?",
+        "Are",
+        "you"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Two people talk in a café"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Wrong cup!",
+      "picture": "cup-dom",
+      "solution": "No, I'm not.",
+      "options": [
+        "not.",
+        "No,",
+        "I'm"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A cup with the name Dom"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Meet someone",
+      "picture": "photo-hands",
+      "solution": "Nice to meet you.",
+      "options": [
+        "you.",
+        "to",
+        "Nice",
+        "meet"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Two people shake hands"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "In the café",
+      "instructions": "Listen to the question. Say your name.",
+      "picture": "cup-blank",
+      "example": "I'm Hana.",
+      "selfCheck": "Did you say your name slowly?",
+      "pictureAlt": "A cup with no name",
+      "sound": "l1b"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Not Diana!",
+      "instructions": "Listen. You are not Diana. Say your real name.",
+      "picture": "cup-diana",
+      "example": "No, I'm not. I'm Helen.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cup with the name Diana",
+      "sound": "l2a",
+      "modelSound": "l2b"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Answer Tom",
+      "instructions": "Listen and answer.",
+      "picture": "photo-hands",
+      "example": "Nice to meet you.",
+      "selfCheck": "Did you smile? People can hear a smile.",
+      "pictureAlt": "Two people shake hands",
+      "sound": "l3c",
+      "modelSound": "l3d"
+    },
+    {
+      "id": "t20",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Zero to ten",
+      "instructions": "Say 0 to 10. Then say 10 to 0.",
+      "picture": "numbers",
+      "example": "Zero, one, two, three … ten. Ten, nine, eight … zero.",
+      "selfCheck": "Can you do it in 15 seconds?",
+      "pictureAlt": "The numbers 0 to 10"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "conv1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e0b4989121d997898d068745410c91f421914de8.mp3",
+        "from": 5,
+        "to": 19.2
+      },
+      "conv2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e0b4989121d997898d068745410c91f421914de8.mp3",
+        "from": 23.5,
+        "to": 38
+      },
+      "conv3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e0b4989121d997898d068745410c91f421914de8.mp3",
+        "from": 42,
+        "to": 57
+      },
+      "conv4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e0b4989121d997898d068745410c91f421914de8.mp3",
+        "from": 62.5,
+        "to": 77.2
+      },
+      "drinks": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/79b34fe94405e71cd947bca62982e7c943043556.mp3",
+        "from": 3.2,
+        "to": 18.2
+      },
+      "youre": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7c5ca85b224259260304e49ffc39cc92004579bd.mp3",
+        "from": 15.45,
+        "to": 16.6
+      },
+      "imnot": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7c5ca85b224259260304e49ffc39cc92004579bd.mp3",
+        "from": 24,
+        "to": 25.2
+      },
+      "n7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6bbc8ca329a4fab34170a5687409335e422d2354.mp3",
+        "from": 27.05,
+        "to": 28.1
+      },
+      "n3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6bbc8ca329a4fab34170a5687409335e422d2354.mp3",
+        "from": 15.55,
+        "to": 16.55
+      },
+      "x5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e288ba89a72c409f099ff968731ac61618b31c48.mp3",
+        "from": 21.95,
+        "to": 24.35
+      },
+      "thu": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/95a05db346970765eb8dee652289e3525e85fb65.mp3",
+        "from": 13.4,
+        "to": 14.8
+      },
+      "sat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/95a05db346970765eb8dee652289e3525e85fb65.mp3",
+        "from": 19.85,
+        "to": 21.3
+      },
+      "l1b": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 9.1,
+        "to": 10.55
+      },
+      "l2a": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 33.65,
+        "to": 35.3
+      },
+      "l2b": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 37.5,
+        "to": 40.35
+      },
+      "l3c": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 69.85,
+        "to": 72.65
+      },
+      "l3d": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 75.9,
+        "to": 77.85
+      }
+    },
+    "pictures": {
+      "cups-helen": "https://cdn.sanity.io/files/rdg57gpl/production/f6574dd5b4af10c85e2adf15471b0dc0699e6c3b.jpg",
+      "cup-diana": "https://cdn.sanity.io/files/rdg57gpl/production/a5af3541d7eeb71e9677d705f9a0a4fa8ad250cd.jpg",
+      "cups-tom": "https://cdn.sanity.io/files/rdg57gpl/production/96c249cd7adb2e4ae486d4c20b48bc760d459269.jpg",
+      "drinks": "https://cdn.sanity.io/files/rdg57gpl/production/389eb1e1fee652738cbe68f1eb1c6de72ba1d9b1.jpg",
+      "trays": "https://cdn.sanity.io/files/rdg57gpl/production/41a2a6ee583892ab7952421759ada04d3cc12a5c.jpg",
+      "cup-you": "https://cdn.sanity.io/files/rdg57gpl/production/543daad0f829a9e635de1a2c62cd094074e68325.jpg",
+      "cup-me": "https://cdn.sanity.io/files/rdg57gpl/production/74f6b57ed13931c7ed8a5d69136a64ad4705ddc7.jpg",
+      "photo-call": "https://cdn.sanity.io/files/rdg57gpl/production/d113ab8c7cf5daaba9bd578491b7d7922763308b.jpg",
+      "photo-phone": "https://cdn.sanity.io/files/rdg57gpl/production/093d353a9924e411b1d374e574e443f8bdf0000e.jpg",
+      "cup-blank": "https://cdn.sanity.io/files/rdg57gpl/production/00393866825b15fcabe1c971b8f423dbfd61e909.jpg",
+      "photo-talk": "https://cdn.sanity.io/files/rdg57gpl/production/043bf44f7d2688023c0f4c96fbadefadb6e8902d.jpg",
+      "cup-dom": "https://cdn.sanity.io/files/rdg57gpl/production/df9349adefb3308ba91fcd42e4f81cf676f54a33.jpg",
+      "photo-hands": "https://cdn.sanity.io/files/rdg57gpl/production/f4a0855af7b2041b96b200f32d27c3e2f4958254.jpg",
+      "numbers": "https://cdn.sanity.io/files/rdg57gpl/production/34988a28f807609628c15189d9b06a141fc8438e.jpg"
+    }
+  }
+}

@@ -4,7 +4,8 @@
 // Templates live in src/content/homework/*.json. They are generated from the
 // lesson source in materials/trial-session/src (export-homework.mjs), so the
 // PDF and the interactive version always share the same text.
-// New sets come from the CMS instead (homeworkCms.js), with no deploy.
+// New sets come from the CMS (homeworkCms.js), with no deploy. The Ascend A0
+// Unit 01 sets are in both, so they also work without SANITY_READ_TOKEN.
 //
 // Answers are stored per task id, then per field key:
 //   match    : { [itemId]: "c" }

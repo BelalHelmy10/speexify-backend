@@ -17,7 +17,7 @@ const makeSet = (id = "ascend-a0-01-1", extra = {}) => ({
   topic: "Speexify Ascend · A0 · Unit 01",
   level: "A0",
   minutes: 20,
-  resourceIds: ["resource-speexify-ascend-a0-01-lesson", `resource-speexify-ascend-a0-01-homework-${id.at(-1)}`],
+  resourceIds: [`resource-speexify-${id.slice(0, -2)}-lesson`, `resource-speexify-${id.slice(0, -2)}-homework-${id.at(-1)}`],
   tasks: [
     { id: "t1", type: "match", title: "Greetings", instructions: "Choose.", options: [{ key: "a", label: "Hi" }], items: [{ id: "i1", prompt: "You meet a friend.", answer: ["a"] }] },
     { id: "t2", type: "gaps", title: "Gaps", instructions: "Write.", bank: [], items: [{ id: "i1", text: "___ you Mei? Yes, I ___.", answers: [["Are"], ["am"]] }] },
@@ -65,6 +65,29 @@ test("a set that would break a page or its marking is refused, with the reason",
     [withTask({ type: "checklist", steps: [] }), /needs steps/],
   ];
   for (const [set, reason] of cases) assert.match(homeworkProblem(set) || "", reason);
+});
+
+test("a spoken set with its own sounds and pictures passes, and broken media is refused", () => {
+  const file = "https://cdn.sanity.io/files/p/production/a.mp3";
+  const spoken = (tasks, media) => makeSet("ascend-a0-01-1", {
+    tasks: tasks.map((task, i) => ({ id: `t${i}`, type: "journey", title: "T", instructions: "I", ...task })),
+    media: media || { sounds: { hi: { url: file, from: 1, to: 2 } }, pictures: { cup: file } },
+  });
+  const good = [
+    { mode: "pick", options: ["Yes", "No"], solution: "No", sound: "hi", picture: "cup" },
+    { mode: "order", options: ["you", "Are", "Tom?"], solution: "Are you Tom?" },
+    { mode: "say", example: "I'm Tom.", modelSound: "hi" },
+  ];
+  assert.equal(homeworkProblem(spoken(good)), null);
+  for (const [set, reason] of [
+    [spoken([{ mode: "pick", options: ["Yes", "No"], solution: "Maybe" }]), /can't make/],
+    [spoken([{ mode: "order", options: ["you", "Are"], solution: "Are you Tom?" }]), /can't make/],
+    [spoken([{ mode: "sing" }]), /unknown mode/],
+    [spoken([{ mode: "say", sound: "nope" }]), /no sound "nope"/],
+    [spoken([{ mode: "say", picture: "nope" }]), /no picture "nope"/],
+    [spoken(good, { sounds: { hi: { url: "https://example.com/a.mp3", from: 1, to: 2 } }, pictures: { cup: file } }), /not a CMS file/],
+    [spoken(good, { sounds: { hi: { url: file, from: 2, to: 1 } }, pictures: { cup: file } }), /start and an end/],
+  ]) assert.match(homeworkProblem(set) || "", reason);
 });
 
 test("one broken document never hides the others", () => {
@@ -139,21 +162,21 @@ test("when the CMS fails, the last good sets stay and it is asked again later", 
 test("CMS sets join the bundled ones in the picker, and leave when unpublished", async () => {
   const originals = { ...cmsHomework };
   const bundled = listHomeworkTemplates().length;
-  let sets = [makeSet(), makeSet("ascend-a0-01-2"), makeSet("general-a0-01", { title: "Corrected" })];
+  let sets = [makeSet("ascend-a0-99-1"), makeSet("ascend-a0-99-2"), makeSet("general-a0-01", { title: "Corrected" })];
   cmsHomework.current = () => sets;
   cmsHomework.refresh = async () => sets;
   try {
     await refreshHomeworkTemplates();
     assert.equal(listHomeworkTemplates().length, bundled + 2, "a set with a bundled id replaces it");
     assert.equal(getHomeworkTemplate("general-a0-01").title, "Corrected");
-    const listed = listHomeworkTemplates().find((t) => t.id === "ascend-a0-01-2");
-    assert.deepEqual([listed.course, listed.band, listed.unit, listed.taskCount], ["ascend", "A0", 1, 5]);
+    const listed = listHomeworkTemplates().find((t) => t.id === "ascend-a0-99-2");
+    assert.deepEqual([listed.course, listed.band, listed.unit, listed.taskCount], ["ascend", "A0", 99, 5]);
     // Opening the lesson suggests the first set; opening a set's own pages suggests that one.
-    assert.equal(suggestTemplateId(["resource-speexify-ascend-a0-01-lesson"]), "ascend-a0-01-1");
-    assert.equal(suggestTemplateId(["resource-speexify-ascend-a0-01-lesson", "resource-speexify-ascend-a0-01-homework-2"]), "ascend-a0-01-2");
+    assert.equal(suggestTemplateId(["resource-speexify-ascend-a0-99-lesson"]), "ascend-a0-99-1");
+    assert.equal(suggestTemplateId(["resource-speexify-ascend-a0-99-lesson", "resource-speexify-ascend-a0-99-homework-2"]), "ascend-a0-99-2");
     sets = [];
     assert.equal(listHomeworkTemplates().length, bundled);
-    assert.equal(getHomeworkTemplate("ascend-a0-01-1"), null);
+    assert.equal(getHomeworkTemplate("ascend-a0-99-1"), null);
   } finally {
     Object.assign(cmsHomework, originals);
   }
