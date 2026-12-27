@@ -1,0 +1,391 @@
+{
+  "id": "ascend-a0-01-2",
+  "version": 2,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 01 · The name on the cup",
+  "level": "A0",
+  "minutes": 24,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Sounds",
+      "title": "h like house",
+      "instructions": "Listen and say the three words. Feel the air on your hand.",
+      "picture": "sound-h",
+      "example": "hi · hello · Helen",
+      "selfCheck": "Can you feel the air?",
+      "pictureAlt": "house",
+      "sound": "hwords",
+      "modelSound": "hwords",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Sounds",
+      "title": "i like bike",
+      "instructions": "Listen and say the four words.",
+      "picture": "sound-i",
+      "example": "I'm · nice · five · nine",
+      "selfCheck": "Open your mouth wide.",
+      "pictureAlt": "bike",
+      "sound": "iwords",
+      "modelSound": "iwords",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Sounds",
+      "title": "ee like tree",
+      "instructions": "Listen and say the four words. Smile!",
+      "picture": "sound-ee",
+      "example": "meet · three · tea · please",
+      "selfCheck": "Is your smile big?",
+      "pictureAlt": "tree",
+      "sound": "eewords",
+      "modelSound": "eewords",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Sounds",
+      "title": "Same sound?",
+      "picture": "photo-phone",
+      "options": [
+        "bike",
+        "tree"
+      ],
+      "solution": "bike",
+      "instructions": "Listen. Which word has the same sound?",
+      "pictureAlt": "A woman with a phone",
+      "sound": "nine"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Sounds",
+      "title": "Same sound?",
+      "picture": "photo-phone",
+      "options": [
+        "bike",
+        "tree"
+      ],
+      "solution": "tree",
+      "instructions": "Listen. Which word has the same sound?",
+      "pictureAlt": "A woman with a phone",
+      "sound": "please"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Say it fast",
+      "title": "Hello, Helen!",
+      "instructions": "Listen. Say it three times. Be fast!",
+      "picture": "cup-helen",
+      "example": "Hello, Helen!",
+      "selfCheck": "Can you hear the h two times?",
+      "pictureAlt": "A cup with the name Helen",
+      "sound": "s1",
+      "modelSound": "s1",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Say it fast",
+      "title": "Hi, I'm Mike.",
+      "instructions": "Listen. Say it three times. Then use your name.",
+      "picture": "cup-mike",
+      "example": "Hi, I'm Mike.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cup with the name Mike",
+      "sound": "s2",
+      "modelSound": "s2",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Say it fast",
+      "title": "Three teas, please.",
+      "instructions": "Listen. Say it three times. Be fast!",
+      "picture": "teas-3",
+      "example": "Three teas, please.",
+      "selfCheck": "Can you smile and say it?",
+      "pictureAlt": "Three teas",
+      "sound": "s3",
+      "modelSound": "s3",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Copy the line",
+      "title": "Order a drink",
+      "instructions": "Listen. Say it with the same music.",
+      "picture": "drinks",
+      "example": "A cappuccino, please.",
+      "selfCheck": "Is your voice friendly?",
+      "pictureAlt": "A cappuccino and a tea",
+      "sound": "l1a",
+      "modelSound": "l1a",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Copy the line",
+      "title": "Wrong name",
+      "instructions": "Listen. Say it with the same music.",
+      "picture": "cup-diana",
+      "example": "No, I'm not. I'm Helen.",
+      "selfCheck": "Is “Helen” strong?",
+      "pictureAlt": "A cup with the name Diana",
+      "sound": "l2b",
+      "modelSound": "l2b",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Copy the line",
+      "title": "Yes, I am.",
+      "instructions": "Listen. Say it with the same music.",
+      "picture": "photo-talk",
+      "example": "Yes, I am. And you're Tom.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two people talk in a café",
+      "sound": "l3b",
+      "modelSound": "l3b",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Copy the line",
+      "title": "Tom, not Dom!",
+      "instructions": "Listen. Say it with the same music.",
+      "picture": "cup-dom",
+      "example": "No, I'm Tom, not Dom.",
+      "selfCheck": "Is “Tom” strong?",
+      "pictureAlt": "A cup with the name Dom",
+      "sound": "l4e",
+      "modelSound": "l4e",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Copy the line",
+      "title": "You, too",
+      "instructions": "Listen to Tom and Katie. Say both people.",
+      "picture": "photo-hands",
+      "example": "Hi, I'm Tom. Hi, I'm Katie. Nice to meet you. You, too.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two people shake hands",
+      "sound": "too",
+      "modelSound": "too",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Numbers",
+      "title": "What's next?",
+      "instructions": "Listen to two numbers. Say all three.",
+      "picture": "next",
+      "example": "Seven, eight, nine.",
+      "selfCheck": "Did you say nine?",
+      "pictureAlt": "Two numbers and a question mark",
+      "sound": "x1",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Numbers",
+      "title": "What's next?",
+      "instructions": "Listen to two numbers. Say all three.",
+      "picture": "next",
+      "example": "Eight, nine, ten.",
+      "selfCheck": "Did you say ten?",
+      "pictureAlt": "Two numbers and a question mark",
+      "sound": "x6",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Days",
+      "title": "Seven days",
+      "instructions": "Listen and say the days.",
+      "picture": "days",
+      "example": "Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday",
+      "selfCheck": "Is the first part of each word strong?",
+      "pictureAlt": "The seven days",
+      "sound": "week",
+      "modelSound": "week",
+      "showModel": true
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Goodbye",
+      "title": "See you!",
+      "instructions": "Listen. Say it. Then change the day.",
+      "picture": "photo-walk",
+      "example": "See you on Friday. See you on Monday.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A woman walks and talks",
+      "sound": "bye2",
+      "modelSound": "bye2",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "hwords": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1a2eaa0349ca7bdc993b6a203baf96510565d663.mp3",
+        "from": 6.85,
+        "to": 13.7
+      },
+      "iwords": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1a2eaa0349ca7bdc993b6a203baf96510565d663.mp3",
+        "from": 20.35,
+        "to": 30.5
+      },
+      "eewords": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1a2eaa0349ca7bdc993b6a203baf96510565d663.mp3",
+        "from": 37.05,
+        "to": 46.85
+      },
+      "nine": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1a2eaa0349ca7bdc993b6a203baf96510565d663.mp3",
+        "from": 29.3,
+        "to": 30.5
+      },
+      "please": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1a2eaa0349ca7bdc993b6a203baf96510565d663.mp3",
+        "from": 45.65,
+        "to": 46.85
+      },
+      "s1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/99763e0c69345ccbe65fb33c4f255522c7eb5975.mp3",
+        "from": 3.3,
+        "to": 4.65
+      },
+      "s2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/99763e0c69345ccbe65fb33c4f255522c7eb5975.mp3",
+        "from": 6.4,
+        "to": 8.15
+      },
+      "s3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/99763e0c69345ccbe65fb33c4f255522c7eb5975.mp3",
+        "from": 10.3,
+        "to": 12.4
+      },
+      "l1a": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 4.35,
+        "to": 6.35
+      },
+      "l2b": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 37.5,
+        "to": 40.35
+      },
+      "l3b": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 62.75,
+        "to": 66.05
+      },
+      "l4e": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 105.5,
+        "to": 108.9
+      },
+      "too": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a0f2c15451e8673806e4807fb98553b9dbc5a12a.mp3",
+        "from": 27.55,
+        "to": 32.95
+      },
+      "x1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e288ba89a72c409f099ff968731ac61618b31c48.mp3",
+        "from": 9.4,
+        "to": 11.5
+      },
+      "x6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e288ba89a72c409f099ff968731ac61618b31c48.mp3",
+        "from": 53.4,
+        "to": 55.7
+      },
+      "week": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/95a05db346970765eb8dee652289e3525e85fb65.mp3",
+        "from": 3.8,
+        "to": 24.4
+      },
+      "bye2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d46bb84bcac1a7a03acff87cc7518c4f7b800f37.mp3",
+        "from": 7.65,
+        "to": 9.6
+      }
+    },
+    "pictures": {
+      "sound-h": "https://cdn.sanity.io/files/rdg57gpl/production/eb93e979f4bc08ac9975b4a5a659c6aa4fc426ba.jpg",
+      "sound-i": "https://cdn.sanity.io/files/rdg57gpl/production/7e1189a9fc0ebbec5e49a7be3b4209ef246d159e.jpg",
+      "sound-ee": "https://cdn.sanity.io/files/rdg57gpl/production/d34a4db113c99f0b81e653e81f296ffad08a0437.jpg",
+      "photo-phone": "https://cdn.sanity.io/files/rdg57gpl/production/093d353a9924e411b1d374e574e443f8bdf0000e.jpg",
+      "cup-helen": "https://cdn.sanity.io/files/rdg57gpl/production/df76ec1ab50fd9336e1f5311628b29f53bbd1630.jpg",
+      "cup-mike": "https://cdn.sanity.io/files/rdg57gpl/production/31c3a9635a3790ee450b6080c4bcab96ba164d92.jpg",
+      "teas-3": "https://cdn.sanity.io/files/rdg57gpl/production/1dc2127518d0b5d6f409d9abb41b6cf8c06be03f.jpg",
+      "drinks": "https://cdn.sanity.io/files/rdg57gpl/production/389eb1e1fee652738cbe68f1eb1c6de72ba1d9b1.jpg",
+      "cup-diana": "https://cdn.sanity.io/files/rdg57gpl/production/a5af3541d7eeb71e9677d705f9a0a4fa8ad250cd.jpg",
+      "photo-talk": "https://cdn.sanity.io/files/rdg57gpl/production/043bf44f7d2688023c0f4c96fbadefadb6e8902d.jpg",
+      "cup-dom": "https://cdn.sanity.io/files/rdg57gpl/production/df9349adefb3308ba91fcd42e4f81cf676f54a33.jpg",
+      "photo-hands": "https://cdn.sanity.io/files/rdg57gpl/production/f4a0855af7b2041b96b200f32d27c3e2f4958254.jpg",
+      "next": "https://cdn.sanity.io/files/rdg57gpl/production/31c41588474b60a1eb335882e1bed7e72b28a2fc.jpg",
+      "days": "https://cdn.sanity.io/files/rdg57gpl/production/095aeac7556a64d0dbff27917bd9efba1a082072.jpg",
+      "photo-walk": "https://cdn.sanity.io/files/rdg57gpl/production/f4abae09331e70d7bba9a1000b366dafad79a249.jpg"
+    }
+  }
+}

@@ -4,6 +4,8 @@
 // Templates live in src/content/homework/*.json. They are generated from the
 // lesson source in materials/trial-session/src (export-homework.mjs), so the
 // PDF and the interactive version always share the same text.
+// New sets come from the CMS (homeworkCms.js), with no deploy. The Ascend A0
+// Unit 01 sets are in both, so they also work without SANITY_READ_TOKEN.
 //
 // Answers are stored per task id, then per field key:
 //   match    : { [itemId]: "c" }
@@ -15,6 +17,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { cmsHomework } from "./homeworkCms.js";
 
 const TEMPLATE_DIR = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -26,7 +29,7 @@ export const MAX_ANSWERS_BYTES = 200_000;
 
 let cache = null;
 
-export function loadHomeworkTemplates({ refresh = false } = {}) {
+function bundledTemplates({ refresh = false } = {}) {
   if (cache && !refresh) return cache;
   const files = fs.existsSync(TEMPLATE_DIR)
     ? fs.readdirSync(TEMPLATE_DIR).filter((f) => f.endsWith(".json"))
@@ -35,6 +38,22 @@ export function loadHomeworkTemplates({ refresh = false } = {}) {
     .map((file) => JSON.parse(fs.readFileSync(path.join(TEMPLATE_DIR, file), "utf8")))
     .sort((a, b) => String(a.id).localeCompare(String(b.id)));
   return cache;
+}
+
+/** Every set: the bundled ones and the CMS ones. A CMS set replaces a bundled one with the same id. */
+export function loadHomeworkTemplates(options) {
+  const bundled = bundledTemplates(options);
+  const fromCms = cmsHomework.current();
+  if (!fromCms.length) return bundled;
+  const replaced = new Set(fromCms.map((t) => t.id));
+  return [...bundled.filter((t) => !replaced.has(t.id)), ...fromCms].sort((a, b) =>
+    String(a.id).localeCompare(String(b.id))
+  );
+}
+
+/** Bring in what was published in the CMS lately. Call it before reading templates in a request. */
+export async function refreshHomeworkTemplates() {
+  await cmsHomework.refresh();
 }
 
 export function getHomeworkTemplate(id) {
@@ -48,15 +67,18 @@ export const COURSE_BANDS = ["A0", "A1.1", "A1.2", "A2.1", "A2.2", "B1.1", "B1.2
  * Where a template sits in the course, read from its id:
  *   general-a0-05   → { course: "general", band: "A0",   unit: 5 }
  *   general-a1-1-10 → { course: "general", band: "A1.1", unit: 10 }
+ * Other courses have several sets per unit, so their ids end in the set number:
+ *   ascend-a0-01-2  → { course: "ascend", band: "A0", unit: 1 }
  * Anything else is a stand-alone set, grouped by its topic and level.
  */
 export function templatePlace(template) {
   const id = String(template?.id || "");
-  if (/^journey-a0-01-[123]$/.test(id)) return { course: "journey", band: "A0", unit: 1 };
   const a0 = /^general-a0-(\d+)$/.exec(id);
   if (a0) return { course: "general", band: "A0", unit: Number(a0[1]) };
   const banded = /^general-([abc]\d)-(\d)-(\d+)$/.exec(id);
   if (banded) return { course: "general", band: `${banded[1].toUpperCase()}.${banded[2]}`, unit: Number(banded[3]) };
+  const own = /^([a-z]+)-(a0|[abc]\d-\d)-(\d+)-\d+$/.exec(id);
+  if (own && own[1] !== "general") return { course: own[1], band: own[2].toUpperCase().replace("-", "."), unit: Number(own[3]) };
   return { course: "extra", band: template?.level || null, unit: null };
 }
 
@@ -123,6 +145,11 @@ export function suggestTemplateId(resourcesUsed) {
     t.pack && opened.has("resource-speexify-journey-a0-01-homework-" + t.pack)
   );
   if (journey) return journey.id;
+  // Units with several sets: the set whose own pages were opened, not just the lesson's.
+  const ownPages = loadHomeworkTemplates().find((t) =>
+    (t.resourceIds || []).some((id) => /-homework-\d+$/.test(id) && opened.has(id))
+  );
+  if (ownPages) return ownPages.id;
   const match = loadHomeworkTemplates().find((t) =>
     (t.resourceIds || []).some((id) => opened.has(id))
   );

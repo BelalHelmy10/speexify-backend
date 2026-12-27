@@ -1,0 +1,279 @@
+{
+  "id": "ascend-a0-01-3",
+  "version": 2,
+  "title": "3 · Your café is open",
+  "topic": "Speexify Ascend · A0 · Unit 01 · The name on the cup",
+  "level": "A0",
+  "minutes": 24,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "Ask the customer",
+      "instructions": "Listen to the customer. Ask the name.",
+      "picture": "photo-bar",
+      "example": "What's your name?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "People work in a café",
+      "sound": "l1a",
+      "modelSound": "l1b"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "Next customer",
+      "instructions": "Listen. Say “Hi” and ask the name.",
+      "picture": "photo-bar",
+      "example": "Hi! What's your name?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "People work in a café",
+      "sound": "l4a",
+      "modelSound": "l1b"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "Call Hana",
+      "instructions": "Look at the drinks and the cup. Call the customer.",
+      "picture": "order-hana",
+      "example": "Two teas for Hana!",
+      "selfCheck": "Is your voice loud? The café is busy!",
+      "pictureAlt": "Hana: two teas"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "Call Omar",
+      "instructions": "Look at the drinks and the cup. Call the customer.",
+      "picture": "order-omar",
+      "example": "One cappuccino for Omar!",
+      "selfCheck": "Is your voice loud?",
+      "pictureAlt": "Omar: one cappuccino"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "Call Lina",
+      "instructions": "Look at the drinks and the cup. Call the customer.",
+      "picture": "order-lina",
+      "example": "One tea and two cappuccinos for Lina!",
+      "selfCheck": "Did you say all the drinks?",
+      "pictureAlt": "Lina: one tea and two cappuccinos"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You work here",
+      "title": "Is it Tom?",
+      "instructions": "You have a cup. Ask the man.",
+      "picture": "cup-tom",
+      "example": "Excuse me. Are you Tom?",
+      "selfCheck": "Does your voice go up?",
+      "pictureAlt": "A cup with the name Tom"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Wrong cup",
+      "title": "You're Tom",
+      "instructions": "Your cup says Dom. Say the problem.",
+      "picture": "cup-dom",
+      "example": "No, I'm not Dom. I'm Tom.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cup with the name Dom",
+      "modelSound": "l4e"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Wrong cup",
+      "title": "You're Ahmed",
+      "instructions": "Your cup says Adam. Say the problem.",
+      "picture": "cup-adam",
+      "example": "I'm not Adam. I'm Ahmed.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cup with the name Adam"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Wrong cup",
+      "title": "Your name",
+      "instructions": "The name on your cup is wrong. Say your real name.",
+      "picture": "cup-question",
+      "example": "No, I'm not. I'm …",
+      "selfCheck": "Did you say your real name two times?",
+      "pictureAlt": "A cup with question marks",
+      "sound": "l2a"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet people",
+      "title": "A new friend",
+      "instructions": "This is Karim. Say hello, your name and one nice sentence.",
+      "picture": "photo-man",
+      "example": "Hi, Karim! I'm Lina. Nice to meet you.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Karim on a video call"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet people",
+      "title": "Are you Helen?",
+      "instructions": "Listen and answer. Say your real name.",
+      "picture": "photo-talk",
+      "example": "No, I'm not. I'm Lina. Nice to meet you.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two people talk in a café",
+      "sound": "l3a"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your week",
+      "title": "Your English days",
+      "instructions": "When is your English class? Say the days.",
+      "picture": "days",
+      "example": "My English class is on Sunday and Wednesday.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "The seven days"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your week",
+      "title": "A phone number",
+      "instructions": "Say this number. Then say it fast.",
+      "picture": "phone-number",
+      "example": "Five, five, five, zero, seven, three, nine.",
+      "selfCheck": "Can you say it in three seconds?",
+      "pictureAlt": "555 0739"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Goodbye",
+      "title": "Bye!",
+      "instructions": "Say goodbye. Say when you see your friend.",
+      "picture": "photo-walk",
+      "example": "Bye! See you on Saturday.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A woman walks and talks"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Your hello message",
+      "instructions": "Your coach opens your message. Say hello, your name, two numbers you like, your class days and goodbye.",
+      "picture": "cup-me",
+      "example": "Hello! I'm Lina. Seven and nine. My English class is on Sunday and Wednesday. See you on Sunday. Bye!",
+      "selfCheck": "Did you say all five things?",
+      "pictureAlt": "A cup with the word Me"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Say “Hi! Nice to meet you” to one person in English today. Then tell your coach the name.",
+      "picture": "photo-friends",
+      "example": "Hi! Nice to meet you. … His name is Karim.",
+      "selfCheck": "Was it easy or hard?",
+      "pictureAlt": "Friends in a café"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "l1a": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 4.35,
+        "to": 6.35
+      },
+      "l1b": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 9.1,
+        "to": 10.55
+      },
+      "l4a": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 85.75,
+        "to": 88.3
+      },
+      "l4e": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 105.5,
+        "to": 108.9
+      },
+      "l2a": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 33.65,
+        "to": 35.3
+      },
+      "l3a": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25abec5a7e861477cfb3415cf07aef3dad23bf91.mp3",
+        "from": 56.6,
+        "to": 59.3
+      }
+    },
+    "pictures": {
+      "photo-bar": "https://cdn.sanity.io/files/rdg57gpl/production/42e0ef0d1b568fb68f44ca34b20af33778c1dcfd.jpg",
+      "order-hana": "https://cdn.sanity.io/files/rdg57gpl/production/99e9e08347be5af34196d6417ff5735bc69ae50b.jpg",
+      "order-omar": "https://cdn.sanity.io/files/rdg57gpl/production/d5a740f7cae808660cb90f3b598a4fb02f518103.jpg",
+      "order-lina": "https://cdn.sanity.io/files/rdg57gpl/production/39156e3dc99d3f4742766fa286b0d5f82ff86035.jpg",
+      "cup-tom": "https://cdn.sanity.io/files/rdg57gpl/production/42a59c7df6a12c2b806faf570f5eb3d0fc6fc1d5.jpg",
+      "cup-dom": "https://cdn.sanity.io/files/rdg57gpl/production/df9349adefb3308ba91fcd42e4f81cf676f54a33.jpg",
+      "cup-adam": "https://cdn.sanity.io/files/rdg57gpl/production/fa4e05bf96991b06c29b8aa71b01937f5ba72dbf.jpg",
+      "cup-question": "https://cdn.sanity.io/files/rdg57gpl/production/3b62ef16a2e5d269438f512b6ee8afd3fd660834.jpg",
+      "photo-man": "https://cdn.sanity.io/files/rdg57gpl/production/f1d8cc15e8de6436e96be784449499e17e0200c5.jpg",
+      "photo-talk": "https://cdn.sanity.io/files/rdg57gpl/production/043bf44f7d2688023c0f4c96fbadefadb6e8902d.jpg",
+      "days": "https://cdn.sanity.io/files/rdg57gpl/production/095aeac7556a64d0dbff27917bd9efba1a082072.jpg",
+      "phone-number": "https://cdn.sanity.io/files/rdg57gpl/production/3c65bae37b19d5ab48bb7fda9528d0220c27aecd.jpg",
+      "photo-walk": "https://cdn.sanity.io/files/rdg57gpl/production/f4abae09331e70d7bba9a1000b366dafad79a249.jpg",
+      "cup-me": "https://cdn.sanity.io/files/rdg57gpl/production/74f6b57ed13931c7ed8a5d69136a64ad4705ddc7.jpg",
+      "photo-friends": "https://cdn.sanity.io/files/rdg57gpl/production/d1d40bc1f5a226a7e2c6983f5530c69735c073ff.jpg"
+    }
+  }
+}

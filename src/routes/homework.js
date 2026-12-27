@@ -32,6 +32,7 @@ import {
   markAll,
   markTask,
   nextTemplateFor,
+  refreshHomeworkTemplates,
   sanitizeAnswers,
   suggestTemplateId,
 } from "../services/homeworkService.js";
@@ -211,10 +212,11 @@ function defaultDueAt(nextSessionStart, now = new Date()) {
 
 // ─── templates ────────────────────────────────────────────────────────────
 
-router.get("/homework/templates", requireAuth, (req, res) => {
+router.get("/homework/templates", requireAuth, async (req, res) => {
   if (!(isAdmin(req) || req.user.role === "teacher")) {
     return res.status(403).json({ error: "Only teachers can assign homework" });
   }
+  await refreshHomeworkTemplates();
   res.json({ templates: listHomeworkTemplates() });
 });
 
@@ -281,6 +283,7 @@ router.get(
                 return [];
               })
           : [],
+        refreshHomeworkTemplates(),
       ]);
       const learners = learnerIds
         .map((id) => people.get(id))
@@ -373,6 +376,7 @@ router.post(
         return res.status(400).json({ error: "You can assign homework once the session has started" });
       }
 
+      await refreshHomeworkTemplates();
       const template = getHomeworkTemplate(req.body.templateId);
       if (!template) return res.status(400).json({ error: "Unknown homework" });
 
