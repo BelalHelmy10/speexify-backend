@@ -1,0 +1,294 @@
+{
+  "id": "ascend-a0-01-2",
+  "version": 1,
+  "topic": "Speexify Ascend · A0 · Unit 01 · Homework 2",
+  "title": "Hear it, say it",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-ascend-a0-01-lesson",
+    "resource-speexify-ascend-a0-01-homework-2"
+  ],
+  "vocab": [
+    {
+      "term": "Hello · Hi · Good morning · Good afternoon · Good evening",
+      "example": "Good morning! I'm Mei."
+    },
+    {
+      "term": "I'm … · You're … · Are you …?",
+      "example": "Are you Diana? No, I'm not. I'm Helen."
+    },
+    {
+      "term": "Yes, I am. · No, I'm not.",
+      "example": "Are you Sam? Yes, I am."
+    },
+    {
+      "term": "How are you? · Fine, thanks. And you?",
+      "example": "Hi, Leila. How are you? Fine, thanks."
+    },
+    {
+      "term": "Nice to meet you. · Nice to meet you, too.",
+      "example": "I'm Omar. Nice to meet you."
+    },
+    {
+      "term": "zero … ten",
+      "example": "My number is zero, seven, three…"
+    },
+    {
+      "term": "Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · Sunday",
+      "example": "My classes are on Monday and Thursday."
+    },
+    {
+      "term": "Goodbye · Bye · See you tomorrow · See you on Friday · Good night",
+      "example": "Bye! See you on Friday."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "Which sound?",
+      "skill": "Pronunciation",
+      "minutes": 4,
+      "instructions": "Which sound do you hear in each word? Say each word out loud first.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "/h/ like hello"
+        },
+        {
+          "key": "b",
+          "label": "/aɪ/ like hi"
+        },
+        {
+          "key": "c",
+          "label": "/iː/ like tea"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "nine",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "please",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Helen",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "five",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "three",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i6",
+          "prompt": "house",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Listen and repeat",
+      "skill": "Shadowing",
+      "minutes": 8,
+      "instructions": "Play the tracks in your homework audio bar. Pause after each line and copy the speaker.",
+      "type": "checklist",
+      "steps": [
+        "Track 1.3: repeat the café conversations line by line. Copy the rhythm.",
+        "Track 1.12: say “Hello, Helen! Hi, I'm Mike. Three teas, please.” three times, faster each time.",
+        "Track 1.14: say goodbye like the speakers: “Goodbye, Tom. See you on Friday.”",
+        "Record yourself saying one conversation. Listen. Record it again and send the best one."
+      ],
+      "checklist": [
+        "I paused and repeated every line",
+        "I made the /h/ sound with a little air",
+        "I sent my best recording"
+      ],
+      "reflection": "Which line sounds most like the speaker now?"
+    },
+    {
+      "id": "t3",
+      "title": "Fast days",
+      "skill": "Speaking",
+      "minutes": 4,
+      "instructions": "Say all seven days in under ten seconds. Record it.",
+      "type": "checklist",
+      "steps": [
+        "Say Monday to Sunday slowly, with the stress on the first part: MONday, TUESday.",
+        "Now say them fast, in under ten seconds.",
+        "Say them backwards: Sunday, Saturday…"
+      ],
+      "checklist": [],
+      "reflection": "How many seconds did it take?"
+    },
+    {
+      "id": "t4",
+      "title": "Numbers in words",
+      "skill": "Vocabulary",
+      "minutes": 3,
+      "instructions": "Write the phone number in words. Then say it fast.",
+      "type": "rewrite",
+      "lines": 1,
+      "placeholder": "",
+      "models": null,
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "0 7 3",
+          "answer": [
+            "zero, seven, three"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "5 1 8",
+          "answer": [
+            "five, one, eight"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "9 4 6 2",
+          "answer": [
+            "nine, four, six, two"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t5",
+      "title": "Reply fast",
+      "skill": "Speaking",
+      "minutes": 3,
+      "instructions": "Choose the best reply. Then say both lines out loud.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "Fine, thanks. And you?"
+        },
+        {
+          "key": "b",
+          "label": "Nice to meet you, too."
+        },
+        {
+          "key": "c",
+          "label": "No, I'm not. I'm Sam."
+        },
+        {
+          "key": "d",
+          "label": "Bye! See you on Monday."
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "How are you?",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "Nice to meet you.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "Are you Diego?",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "Goodbye! See you on Monday.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "Strong part of the word",
+      "skill": "Pronunciation",
+      "minutes": 3,
+      "instructions": "Which part of the word is strong? Say it out loud first.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "first part"
+        },
+        {
+          "key": "b",
+          "label": "second part"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "MONday",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "hello",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "SATurday",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "goodbye",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i5",
+          "prompt": "SEVen",
+          "answer": [
+            "a"
+          ]
+        }
+      ]
+    }
+  ],
+  "minutes": 25
+}

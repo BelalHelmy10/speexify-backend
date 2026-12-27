@@ -1,0 +1,223 @@
+{
+  "id": "ascend-a0-01-3",
+  "version": 1,
+  "topic": "Speexify Ascend · A0 · Unit 01 · Homework 3",
+  "title": "Live it",
+  "level": "A0",
+  "resourceIds": [
+    "resource-speexify-ascend-a0-01-lesson",
+    "resource-speexify-ascend-a0-01-homework-3"
+  ],
+  "vocab": [
+    {
+      "term": "Hello · Hi · Good morning · Good afternoon · Good evening",
+      "example": "Good morning! I'm Mei."
+    },
+    {
+      "term": "I'm … · You're … · Are you …?",
+      "example": "Are you Diana? No, I'm not. I'm Helen."
+    },
+    {
+      "term": "Yes, I am. · No, I'm not.",
+      "example": "Are you Sam? Yes, I am."
+    },
+    {
+      "term": "How are you? · Fine, thanks. And you?",
+      "example": "Hi, Leila. How are you? Fine, thanks."
+    },
+    {
+      "term": "Nice to meet you. · Nice to meet you, too.",
+      "example": "I'm Omar. Nice to meet you."
+    },
+    {
+      "term": "zero … ten",
+      "example": "My number is zero, seven, three…"
+    },
+    {
+      "term": "Monday · Tuesday · Wednesday · Thursday · Friday · Saturday · Sunday",
+      "example": "My classes are on Monday and Thursday."
+    },
+    {
+      "term": "Goodbye · Bye · See you tomorrow · See you on Friday · Good night",
+      "example": "Bye! See you on Friday."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "title": "My name badge",
+      "skill": "Writing",
+      "minutes": 4,
+      "instructions": "Write a short hello for your new class group.",
+      "type": "writing",
+      "minWords": 8,
+      "maxWords": 40,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "1 · Greeting",
+          "hint": "Hi everyone! / Good evening!"
+        },
+        {
+          "id": "p2",
+          "label": "2 · Your name",
+          "hint": "I'm …"
+        },
+        {
+          "id": "p3",
+          "label": "3 · Your class days",
+          "hint": "My classes are on … and …"
+        },
+        {
+          "id": "p4",
+          "label": "4 · Goodbye",
+          "hint": "Nice to meet you! See you on …"
+        }
+      ],
+      "checklist": [
+        "I'm with a capital I",
+        "Days with a capital letter: Monday"
+      ]
+    },
+    {
+      "id": "t2",
+      "title": "Answer me",
+      "skill": "Speaking",
+      "minutes": 6,
+      "instructions": "Answer each question out loud. Record your answers in one voice note.",
+      "type": "checklist",
+      "steps": [
+        "“Hello! What's your name?”",
+        "“Are you Diana?”",
+        "“How are you today?”",
+        "“What day is it today?”",
+        "“OK, bye! See you on Friday!”"
+      ],
+      "checklist": [],
+      "reflection": ""
+    },
+    {
+      "id": "t3",
+      "title": "My hello video",
+      "skill": "Speaking",
+      "minutes": 6,
+      "instructions": "Record a 30-second video or voice note for your trainer. Tick each thing you say.",
+      "type": "checklist",
+      "steps": [
+        "Say hello for the time of day.",
+        "Say your name: I'm …",
+        "Say your favourite number from 0 to 10.",
+        "Say the days of your classes.",
+        "Say goodbye: See you on …"
+      ],
+      "checklist": [],
+      "reflection": ""
+    },
+    {
+      "id": "t4",
+      "title": "Real-life challenge",
+      "skill": "Speaking",
+      "minutes": 4,
+      "instructions": "Use English for real this week.",
+      "type": "checklist",
+      "steps": [
+        "Say hello and “Nice to meet you” in English to a friend or family member.",
+        "Tell your trainer who it was and what you said."
+      ],
+      "checklist": [],
+      "reflection": "Who did you say hello to? What did you say?"
+    },
+    {
+      "id": "t5",
+      "title": "What do you say?",
+      "skill": "Real life",
+      "minutes": 3,
+      "instructions": "Choose what you say in each situation. Then say it.",
+      "type": "match",
+      "options": [
+        {
+          "key": "a",
+          "label": "Nice to meet you!"
+        },
+        {
+          "key": "b",
+          "label": "See you on Monday!"
+        },
+        {
+          "key": "c",
+          "label": "Good night!"
+        },
+        {
+          "key": "d",
+          "label": "How are you?"
+        }
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "prompt": "You meet a new classmate.",
+          "answer": [
+            "a"
+          ]
+        },
+        {
+          "id": "i2",
+          "prompt": "It's Friday. Class finishes.",
+          "answer": [
+            "b"
+          ]
+        },
+        {
+          "id": "i3",
+          "prompt": "You go to bed.",
+          "answer": [
+            "c"
+          ]
+        },
+        {
+          "id": "i4",
+          "prompt": "You see your friend Leila.",
+          "answer": [
+            "d"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "t6",
+      "title": "A message to Mei",
+      "skill": "Writing",
+      "minutes": 4,
+      "instructions": "Mei is new in your class. Write her a short hello.",
+      "type": "writing",
+      "minWords": 8,
+      "maxWords": 40,
+      "parts": [
+        {
+          "id": "p1",
+          "label": "1 · Hello",
+          "hint": "Hi Mei!"
+        },
+        {
+          "id": "p2",
+          "label": "2 · Your name",
+          "hint": "I'm …"
+        },
+        {
+          "id": "p3",
+          "label": "3 · A question",
+          "hint": "How are you?"
+        },
+        {
+          "id": "p4",
+          "label": "4 · Goodbye",
+          "hint": "See you on …!"
+        }
+      ],
+      "checklist": [
+        "a question mark at the end of the question"
+      ]
+    }
+  ],
+  "minutes": 27
+}
