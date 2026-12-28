@@ -1,0 +1,151 @@
+{
+  "id": "ascend-a1-1-05-3",
+  "version": 1,
+  "title": "3 · My place in the world",
+  "topic": "Speexify Ascend · A1.1 · Unit 5 · Around town",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-05-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Help!",
+      "title": "Hungry",
+      "instructions": "A tourist asks you. Listen and help: use a real place near your home.",
+      "picture": "temple",
+      "example": "Hmm, not in the station. But there's a great fish restaurant on my street, next to the bank. It's open now!",
+      "selfCheck": "Did you say where it is?",
+      "pictureAlt": "A busy market street at night",
+      "sound": "anyRest"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Help!",
+      "title": "My head hurts",
+      "instructions": "Your friend says: “My head hurts!” Help. Look at the map.",
+      "picture": "pharmacy",
+      "example": "Oh no! There's a pharmacy across from the café, next to the school. Let's go!",
+      "selfCheck": "Did you say next to or across from?",
+      "pictureAlt": "Medicine"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Help!",
+      "title": "Ask about a hotel",
+      "instructions": "Call a hotel in a new city. Ask four questions with Is there and Are there.",
+      "picture": "hotel",
+      "example": "Hello! Is there a restaurant in the hotel? Are there any stores near you? Is there a bus to the airport? And is there Wi-Fi in the rooms?",
+      "selfCheck": "Four questions?",
+      "pictureAlt": "A hotel"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My place",
+      "title": "Good and bad",
+      "instructions": "Talk about your neighborhood: two good things and one bad thing.",
+      "picture": "cat",
+      "example": "My neighborhood is very friendly, and there are a lot of small stores. There's a nice café, too. But it's noisy at night, because there are a lot of cars.",
+      "selfCheck": "Did you say because?",
+      "pictureAlt": "A street cat"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My place",
+      "title": "My favorite place",
+      "instructions": "Talk about your favorite place in your city. What is there? How often do you go?",
+      "picture": "nile",
+      "example": "I love the park near the river. There are some old trees and a small café. I go there once a week with my daughter. We always have ice cream!",
+      "selfCheck": "What is there, and how often?",
+      "pictureAlt": "Cairo and the Nile"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My place",
+      "title": "My dream town",
+      "instructions": "Tell us about your dream town. Five things that are there, and two things that are not.",
+      "picture": "lake",
+      "example": "In my town, there are a lot of trees and there's a big library. There are three pools and there's a free bus. There's an ice cream store on every street! There aren't any cars, and there's no homework!",
+      "selfCheck": "Five and two?",
+      "pictureAlt": "A small green town near the water"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My podcast",
+      "instructions": "Make a podcast: “Walk with me!” Talk about a place for one minute, but don’t say the name. Your coach guesses it.",
+      "picture": "forest",
+      "example": "Welcome to Walk with Me! Listen: there are a lot of people here. There's a river, and there are some beautiful old boats. There are small stores with gold and silver. There's a big blue sky. So, where am I?",
+      "selfCheck": "Did you keep the name secret?",
+      "pictureAlt": "The sun in a forest"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "New in town",
+      "instructions": "A friend with two children wants to live near you. Is it a good idea? Say why.",
+      "picture": "oxford",
+      "example": "Yes, I think it's a good idea! There's a school on my street and there are two parks. It's safe and clean. But there aren't any big supermarkets, so you need a car.",
+      "selfCheck": "Yes or no, and why?",
+      "pictureAlt": "An old street with a small bridge"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A real question",
+      "instructions": "Ask a person from another city: What is there in your city? What isn’t there? Tell your coach.",
+      "picture": "blossom",
+      "example": "My friend Yuki lives in Nara, in Japan. There are a lot of parks and there are deer on the street! There isn't an airport.",
+      "selfCheck": "Did you use there is and there are?",
+      "pictureAlt": "Pink flowers in a park"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "anyRest": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b4bdb4ac5db9c7445347024a9311240204538597.mp3",
+        "from": 39.33,
+        "to": 41.53
+      }
+    },
+    "pictures": {
+      "temple": "https://cdn.sanity.io/files/rdg57gpl/production/1f710ea50f4aa5b875b65eda65a0ec160eceb934.jpg",
+      "pharmacy": "https://cdn.sanity.io/files/rdg57gpl/production/81ba8de64b0ef2c50ded380683b8298f51538894.jpg",
+      "hotel": "https://cdn.sanity.io/files/rdg57gpl/production/764ceb4b94f68c8b1be1ca9ac49405490ed48b75.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/e8327ed1fe0d9437d07b6882c32091acbef82501.jpg",
+      "nile": "https://cdn.sanity.io/files/rdg57gpl/production/f2e2d7c532c175389a29b3bc62d0db74bfcefa0d.jpg",
+      "lake": "https://cdn.sanity.io/files/rdg57gpl/production/1db9bad7a6b297a49eab867431fe74b694891abd.jpg",
+      "forest": "https://cdn.sanity.io/files/rdg57gpl/production/c51e864e9de2ac97cf700f0a50f70a56306f117b.jpg",
+      "oxford": "https://cdn.sanity.io/files/rdg57gpl/production/72c3c75fe3671f4e3b3bd5afc563c5d58f2e73fc.jpg",
+      "blossom": "https://cdn.sanity.io/files/rdg57gpl/production/e8dd5835075f21c94ac146cc270eceddb9c71652.jpg"
+    }
+  }
+}

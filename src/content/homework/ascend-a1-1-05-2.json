@@ -1,0 +1,303 @@
+{
+  "id": "ascend-a1-1-05-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 5 · Around town",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-05-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "There is, there are",
+      "title": "A train at four",
+      "instructions": "Listen: there’s_a_train. One long word!",
+      "picture": "train",
+      "example": "There's a train at four o'clock.",
+      "selfCheck": "Did you join there’s_a?",
+      "pictureAlt": "A train",
+      "sound": "train",
+      "modelSound": "train",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "There is, there are",
+      "title": "A lot of cars",
+      "instructions": "Listen: a_lot_of. Then say it about your street.",
+      "picture": "town",
+      "example": "There are a lot of cars.",
+      "selfCheck": "a_lot_of: is it fast?",
+      "pictureAlt": "A long street in an old town",
+      "sound": "cars",
+      "modelSound": "cars",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "There is, there are",
+      "title": "No airport",
+      "instructions": "Listen and say it. Then change “an airport”.",
+      "picture": "lake",
+      "example": "There isn't an airport here.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A small green town near the water",
+      "sound": "airport",
+      "modelSound": "airport",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Bus to the airport",
+      "instructions": "Listen and say it. Your voice goes up.",
+      "picture": "bridge",
+      "example": "Is there a bus to the airport?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A big bridge in New York",
+      "sound": "busQ",
+      "modelSound": "busQ",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Any taxis?",
+      "instructions": "Listen and say it.",
+      "picture": "temple",
+      "example": "Are there any taxis?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A busy market street at night",
+      "sound": "taxis",
+      "modelSound": "taxis",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Near here",
+      "instructions": "Listen and say it. Then ask about a pharmacy.",
+      "picture": "phone",
+      "example": "Excuse me, is there a payphone near here?",
+      "selfCheck": "Is it polite?",
+      "pictureAlt": "No phone",
+      "sound": "payQ",
+      "modelSound": "payQ",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "I don’t think so",
+      "instructions": "Listen. Say it nicely.",
+      "picture": "cat",
+      "example": "I don't think so. No, there isn't an internet café.",
+      "selfCheck": "Is THINK strong? Tongue out!",
+      "pictureAlt": "A street cat",
+      "sound": "dontThink",
+      "modelSound": "dontThink",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "Over there",
+      "instructions": "Listen and point!",
+      "picture": "phone",
+      "example": "There's a payphone over there.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "No phone",
+      "sound": "phoneT",
+      "modelSound": "phoneT",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "Thanks for your help",
+      "instructions": "Listen and say it with a smile.",
+      "picture": "atm",
+      "example": "Great. Thanks for your help.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An ATM",
+      "sound": "thanks",
+      "modelSound": "thanks",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "New York",
+      "title": "Museums",
+      "instructions": "Listen and say it. Then say it about your city.",
+      "picture": "bridge",
+      "example": "There are some interesting museums near the park.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A big bridge in New York",
+      "sound": "museums",
+      "modelSound": "museums",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Yasmin",
+      "title": "The water",
+      "instructions": "Listen. Say it very quietly, like a podcast.",
+      "picture": "boat",
+      "example": "And do you hear the water?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man in a boat on a river",
+      "sound": "water",
+      "modelSound": "water",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Yasmin",
+      "title": "Ocean and beaches",
+      "instructions": "Listen and say it slowly.",
+      "picture": "ocean",
+      "example": "There's an ocean and some beautiful beaches.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A beach and the ocean",
+      "sound": "ocean",
+      "modelSound": "ocean",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Two sounds",
+      "title": "Near and there",
+      "instructions": "Listen. Then say: near, here, there, chair.",
+      "picture": "blossom",
+      "example": "They're over there, on the chairs.",
+      "selfCheck": "there and chair: the same sound?",
+      "pictureAlt": "Pink flowers in a park",
+      "sound": "overT",
+      "modelSound": "overT",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "train": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/22271565b7627a8c474b3d4ed261eab90c5895d6.mp3",
+        "from": 7.49,
+        "to": 9.85
+      },
+      "cars": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/22271565b7627a8c474b3d4ed261eab90c5895d6.mp3",
+        "from": 20.27,
+        "to": 22.33
+      },
+      "airport": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/22271565b7627a8c474b3d4ed261eab90c5895d6.mp3",
+        "from": 26.15,
+        "to": 28.19
+      },
+      "busQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/22271565b7627a8c474b3d4ed261eab90c5895d6.mp3",
+        "from": 38.11,
+        "to": 40.11
+      },
+      "taxis": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/22271565b7627a8c474b3d4ed261eab90c5895d6.mp3",
+        "from": 43.29,
+        "to": 45.21
+      },
+      "payQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b21dced6aa2ac1917b040d3a523cb03e5da41025.mp3",
+        "from": 35.37,
+        "to": 37.87
+      },
+      "dontThink": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b21dced6aa2ac1917b040d3a523cb03e5da41025.mp3",
+        "from": 45.27,
+        "to": 50.07
+      },
+      "phoneT": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b4bdb4ac5db9c7445347024a9311240204538597.mp3",
+        "from": 7.49,
+        "to": 9.31
+      },
+      "thanks": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b21dced6aa2ac1917b040d3a523cb03e5da41025.mp3",
+        "from": 98.57,
+        "to": 101.97
+      },
+      "museums": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7015539f343f97667492969c12273fe2438a25a4.mp3",
+        "from": 44.07,
+        "to": 47.73
+      },
+      "water": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/055486ba93af69d59c41d7181e346caece94810b.mp3",
+        "from": 22.47,
+        "to": 24.53
+      },
+      "ocean": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/055486ba93af69d59c41d7181e346caece94810b.mp3",
+        "from": 44.85,
+        "to": 49.03
+      },
+      "overT": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/146ad526d1c2d2c97e3b1cacff4d2d5c0a45e412.mp3",
+        "from": 23.81,
+        "to": 26.51
+      }
+    },
+    "pictures": {
+      "train": "https://cdn.sanity.io/files/rdg57gpl/production/98d4cad204f872ba8ef946c3605a7fe14b3289ce.jpg",
+      "town": "https://cdn.sanity.io/files/rdg57gpl/production/99e5c334e761f864c2e99e62eea5f5f24408c13c.jpg",
+      "lake": "https://cdn.sanity.io/files/rdg57gpl/production/1db9bad7a6b297a49eab867431fe74b694891abd.jpg",
+      "bridge": "https://cdn.sanity.io/files/rdg57gpl/production/54de7da1053efafc5ca149578cc44c1abd432a41.jpg",
+      "temple": "https://cdn.sanity.io/files/rdg57gpl/production/1f710ea50f4aa5b875b65eda65a0ec160eceb934.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/e77028eca89ebca0a33d1b88eb876d7594093ea0.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/e8327ed1fe0d9437d07b6882c32091acbef82501.jpg",
+      "atm": "https://cdn.sanity.io/files/rdg57gpl/production/1357ca003d7c8781b2f564c2182bed59ed391985.jpg",
+      "boat": "https://cdn.sanity.io/files/rdg57gpl/production/182f95c965fa6515bab3f9e67ddb74368ad25da9.jpg",
+      "ocean": "https://cdn.sanity.io/files/rdg57gpl/production/3973bd25417eeabb48d04f4c55f6031e33157388.jpg",
+      "blossom": "https://cdn.sanity.io/files/rdg57gpl/production/e8dd5835075f21c94ac146cc270eceddb9c71652.jpg"
+    }
+  }
+}

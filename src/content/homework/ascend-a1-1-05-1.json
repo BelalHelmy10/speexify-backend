@@ -1,0 +1,369 @@
+{
+  "id": "ascend-a1-1-05-1",
+  "version": 1,
+  "title": "1 · Is there …?",
+  "topic": "Speexify Ascend · A1.1 · Unit 5 · Around town",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-05-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Places",
+      "title": "What do you hear?",
+      "picture": "map",
+      "options": [
+        "supermarket",
+        "museum",
+        "movie theater"
+      ],
+      "solution": "supermarket",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A map of a town with twelve places",
+      "sound": "pSuper"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Places",
+      "title": "Where can you buy this?",
+      "picture": "books",
+      "options": [
+        "in a bookstore",
+        "in a hospital",
+        "at the zoo"
+      ],
+      "solution": "in a bookstore",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A man in a small bookstore"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The map",
+      "title": "Look at the map. Which is right?",
+      "picture": "map",
+      "options": [
+        "There's a hospital.",
+        "There are two restaurants.",
+        "There isn't a park."
+      ],
+      "solution": "There are two restaurants.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A map of a town with twelve places"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The map",
+      "title": "Is there a zoo in this town?",
+      "picture": "map",
+      "options": [
+        "Yes, there is.",
+        "No, there isn't.",
+        "No, there aren't."
+      ],
+      "solution": "No, there isn't.",
+      "instructions": "Look at the map. Choose and say it.",
+      "pictureAlt": "A map of a town with twelve places"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The map",
+      "title": "Where is the hotel?",
+      "picture": "map",
+      "options": [
+        "Next to the park",
+        "Next to the museum",
+        "Across from the café"
+      ],
+      "solution": "Next to the park",
+      "instructions": "Look at the map. Choose and say it.",
+      "pictureAlt": "A map of a town with twelve places"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "There is, there are",
+      "title": "Which is right?",
+      "picture": "lions",
+      "options": [
+        "There is two lions.",
+        "There are two lions.",
+        "They are two lions here is."
+      ],
+      "solution": "There are two lions.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Two lions"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "There is, there are",
+      "title": "What do you hear?",
+      "picture": "town",
+      "options": [
+        "There aren't any cars.",
+        "There are a lot of cars.",
+        "There's a car."
+      ],
+      "solution": "There aren't any cars.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A long street in an old town",
+      "sound": "noCars"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "New York",
+      "title": "Is there a restaurant in her hotel?",
+      "picture": "hotel",
+      "options": [
+        "Yes, there is.",
+        "No, there isn't."
+      ],
+      "solution": "No, there isn't.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hotel",
+      "sound": "noRest"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "New York",
+      "title": "What is in the park?",
+      "picture": "lions",
+      "options": [
+        "A zoo",
+        "A hotel",
+        "A school"
+      ],
+      "solution": "A zoo",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two lions",
+      "sound": "zoo"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "At the station",
+      "title": "Is there an internet café in the station?",
+      "picture": "train",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "solution": "No",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A train",
+      "sound": "dontThink"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "At the station",
+      "title": "How much is this hotel?",
+      "picture": "hotel",
+      "options": [
+        "$215",
+        "$250",
+        "$280"
+      ],
+      "solution": "$250",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hotel",
+      "sound": "expensive"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "At the station",
+      "title": "Where is the ATM?",
+      "picture": "atm",
+      "options": [
+        "Over there",
+        "On Judd Street",
+        "In the hotel"
+      ],
+      "solution": "Over there",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An ATM",
+      "sound": "atm"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Yasmin",
+      "title": "What is near Yasmin?",
+      "picture": "ocean",
+      "options": [
+        "A river and a zoo",
+        "An ocean and beaches",
+        "Hotels and stores"
+      ],
+      "solution": "An ocean and beaches",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A beach and the ocean",
+      "sound": "ocean"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask on the street",
+      "picture": "atm",
+      "solution": "Is there a bank near here?",
+      "options": [
+        "a",
+        "Is",
+        "near",
+        "there",
+        "here?",
+        "bank"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "An ATM"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about food",
+      "picture": "temple",
+      "solution": "Are there any good restaurants here?",
+      "options": [
+        "any",
+        "Are",
+        "restaurants",
+        "there",
+        "here?",
+        "good"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A busy market street at night"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "No buses!",
+      "picture": "town",
+      "solution": "There aren't any buses at night.",
+      "options": [
+        "any",
+        "There",
+        "at",
+        "aren't",
+        "night.",
+        "buses"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A long street in an old town"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Near my home",
+      "instructions": "Say four things near your home. Say one thing that is not there.",
+      "picture": "oxford",
+      "example": "There's a small supermarket next to my home. There are two cafés and a lot of trees. There's a school across from my window. But there isn't a bank!",
+      "selfCheck": "Did you say there’s and there are?",
+      "pictureAlt": "An old street with a small bridge"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "pSuper": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f2fc40cd6976cbdbd7ef1571b1fe093916d50e4a.mp3",
+        "from": 36.63,
+        "to": 38.01
+      },
+      "noCars": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/22271565b7627a8c474b3d4ed261eab90c5895d6.mp3",
+        "from": 31.59,
+        "to": 34.17
+      },
+      "noRest": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7015539f343f97667492969c12273fe2438a25a4.mp3",
+        "from": 55.27,
+        "to": 57.95
+      },
+      "zoo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7015539f343f97667492969c12273fe2438a25a4.mp3",
+        "from": 48.07,
+        "to": 51.69
+      },
+      "dontThink": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b21dced6aa2ac1917b040d3a523cb03e5da41025.mp3",
+        "from": 45.27,
+        "to": 50.07
+      },
+      "expensive": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b21dced6aa2ac1917b040d3a523cb03e5da41025.mp3",
+        "from": 80.47,
+        "to": 90.57
+      },
+      "atm": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b21dced6aa2ac1917b040d3a523cb03e5da41025.mp3",
+        "from": 75.77,
+        "to": 79.07
+      },
+      "ocean": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/055486ba93af69d59c41d7181e346caece94810b.mp3",
+        "from": 44.85,
+        "to": 49.03
+      }
+    },
+    "pictures": {
+      "map": "https://cdn.sanity.io/files/rdg57gpl/production/a9eb711ca728edc141ad1c25a31782e0685bc7d5.jpg",
+      "books": "https://cdn.sanity.io/files/rdg57gpl/production/82283a55e7342f3c93991ddfa9a383eb719fbbda.jpg",
+      "lions": "https://cdn.sanity.io/files/rdg57gpl/production/60ebee818c0f8f3a6b1b336814607af515a1814f.jpg",
+      "town": "https://cdn.sanity.io/files/rdg57gpl/production/99e5c334e761f864c2e99e62eea5f5f24408c13c.jpg",
+      "hotel": "https://cdn.sanity.io/files/rdg57gpl/production/764ceb4b94f68c8b1be1ca9ac49405490ed48b75.jpg",
+      "train": "https://cdn.sanity.io/files/rdg57gpl/production/98d4cad204f872ba8ef946c3605a7fe14b3289ce.jpg",
+      "atm": "https://cdn.sanity.io/files/rdg57gpl/production/1357ca003d7c8781b2f564c2182bed59ed391985.jpg",
+      "ocean": "https://cdn.sanity.io/files/rdg57gpl/production/3973bd25417eeabb48d04f4c55f6031e33157388.jpg",
+      "temple": "https://cdn.sanity.io/files/rdg57gpl/production/1f710ea50f4aa5b875b65eda65a0ec160eceb934.jpg",
+      "oxford": "https://cdn.sanity.io/files/rdg57gpl/production/72c3c75fe3671f4e3b3bd5afc563c5d58f2e73fc.jpg"
+    }
+  }
+}
