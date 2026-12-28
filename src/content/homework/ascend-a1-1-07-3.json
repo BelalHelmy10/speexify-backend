@@ -1,0 +1,163 @@
+{
+  "id": "ascend-a1-1-07-3",
+  "version": 1,
+  "title": "3 · Guess where I am!",
+  "topic": "Speexify Ascend · A1.1 · Unit 7 · Right now",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-07-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look!",
+      "title": "My street now",
+      "instructions": "Go to the window. Say five things that are happening right now.",
+      "picture": "umb",
+      "example": "It's a sunny day. A woman is walking her dog. Two boys are playing soccer. A man is washing his car, and he's singing! My neighbor is drinking coffee.",
+      "selfCheck": "Five things with -ing?",
+      "pictureAlt": "A woman with an umbrella in the rain"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look!",
+      "title": "The photo",
+      "instructions": "Look at the worker. What is he doing? What is he thinking? Where is he going after work?",
+      "picture": "worker",
+      "example": "He's wearing an orange jacket. He's looking at his phone. Maybe he's reading a message from his daughter. He's thinking about dinner!",
+      "selfCheck": "He’s + -ing?",
+      "pictureAlt": "A worker in an orange jacket"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look!",
+      "title": "One person I love",
+      "instructions": "Think of a person in your family. What do they usually do at this time? What are they doing right now?",
+      "picture": "cook",
+      "example": "My mother usually watches TV at this time. But today is Friday, so I think she's cooking. She's making fish, and my father is helping her.",
+      "selfCheck": "usually + now?",
+      "pictureAlt": "Eggs in a pan"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "A bad time",
+      "instructions": "Your friend calls. You are very busy! Say what you are doing and when to call again.",
+      "picture": "shower",
+      "example": "Oh, hi! I'm sorry, this isn't a good time. I'm driving and it's raining. Can you call me at eight?",
+      "selfCheck": "What, and when?",
+      "pictureAlt": "A shower",
+      "sound": "goodT"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "My news",
+      "instructions": "Listen and answer. Say three things about your life these days.",
+      "picture": "phone",
+      "example": "Well, I'm studying English, of course! I'm working on a big project, and I'm looking for a new apartment. I'm not sleeping a lot!",
+      "selfCheck": "Three things?",
+      "pictureAlt": "A woman on the phone",
+      "sound": "days"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Neighbors",
+      "title": "Turn it down",
+      "instructions": "It is 1 a.m. Your neighbors are having a party. Talk to them. Be nice!",
+      "picture": "party",
+      "example": "Hi! I live next door. I'm sorry, but it's one o'clock and my baby is trying to sleep. Could you turn the music down, please? Happy birthday, by the way!",
+      "selfCheck": "Were you nice?",
+      "pictureAlt": "A party in the yard",
+      "sound": "happen"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet me",
+      "title": "Find me!",
+      "instructions": "You are meeting a friend at a big station. Say where you are standing, what you are wearing and what is near you.",
+      "picture": "head",
+      "example": "I'm standing near the big clock, next to a small café. I'm wearing a green jacket and I'm holding a yellow bag. Can you see me? I'm waving!",
+      "selfCheck": "standing, wearing, holding?",
+      "pictureAlt": "A man with headphones on the street"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "The surprise call",
+      "instructions": "You are in a strange place. Leave a video message. Don’t say the place! What is happening around you?",
+      "picture": "camel",
+      "example": "Hi! Guess where I am! The sun is going down and it's getting cold. People are making tea on a small fire. I'm sitting next to a camel, and it's eating my hat! I'm having a great time.",
+      "selfCheck": "Did you keep it secret?",
+      "pictureAlt": "Camels in the desert"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A real call",
+      "instructions": "Call or message a friend: What are you doing right now? What are you doing these days? Tell your coach.",
+      "picture": "window",
+      "example": "My friend Hany is waiting for a bus right now, and he's not happy! These days, he's learning German, because he's looking for a job in Berlin.",
+      "selfCheck": "he’s + -ing?",
+      "pictureAlt": "A woman sits in a big window"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "goodT": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f2d343cc34571f26621d2e7dbcdf32dfba5dfb81.mp3",
+        "from": 14.72,
+        "to": 16.89
+      },
+      "days": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fa09bba19de5725b3eaacd32305042de2313d7f.mp3",
+        "from": 30.17,
+        "to": 33.19
+      },
+      "happen": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7d023ef15ee1ad24bf22510b7e4081632d805a56.mp3",
+        "from": 44.62,
+        "to": 46.57
+      }
+    },
+    "pictures": {
+      "umb": "https://cdn.sanity.io/files/rdg57gpl/production/6f4a7d574d9d8ef7ad2089235bd63dc89b5e12a1.jpg",
+      "worker": "https://cdn.sanity.io/files/rdg57gpl/production/5a4709613e3c1a4af9ccfd1c219e1f04175f7222.jpg",
+      "cook": "https://cdn.sanity.io/files/rdg57gpl/production/54506f123c0bf65086e1c531d3f474c13f838ed2.jpg",
+      "shower": "https://cdn.sanity.io/files/rdg57gpl/production/500f39762442cf79f5a62d3d95812daeca6fe0a3.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/5b3a70357edd66778a6effd9f1316d476e2579c1.jpg",
+      "party": "https://cdn.sanity.io/files/rdg57gpl/production/08ca777e493c3a0d9ea4b3615a14a4cbafeb1036.jpg",
+      "head": "https://cdn.sanity.io/files/rdg57gpl/production/2dc6fbb5e5196c79d8cfbb6afcb79fba06964305.jpg",
+      "camel": "https://cdn.sanity.io/files/rdg57gpl/production/9496a7b379fde03d21f4d335376ce3a1b0455aa1.jpg",
+      "window": "https://cdn.sanity.io/files/rdg57gpl/production/876b582e917f3528d57d143bd04ffe3e931cb761.jpg"
+    }
+  }
+}

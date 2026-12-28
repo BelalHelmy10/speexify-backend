@@ -1,0 +1,408 @@
+{
+  "id": "ascend-a1-1-07-1",
+  "version": 1,
+  "title": "1 · What are they doing?",
+  "topic": "Speexify Ascend · A1.1 · Unit 7 · Right now",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-07-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Right now",
+      "title": "What is she doing?",
+      "picture": "mom",
+      "options": [
+        "She's walking.",
+        "She's cooking.",
+        "She's sleeping."
+      ],
+      "solution": "She's walking.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A woman walks with a baby in her arms"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Right now",
+      "title": "What do you hear?",
+      "picture": "teeth",
+      "options": [
+        "I'm brushing my hair.",
+        "I'm brushing my teeth.",
+        "I'm washing my teeth."
+      ],
+      "solution": "I'm brushing my teeth.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A toothbrush",
+      "sound": "cTeeth"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Right now",
+      "title": "Which is right?",
+      "picture": "climb",
+      "options": [
+        "He climbing.",
+        "He is climb.",
+        "He's climbing."
+      ],
+      "solution": "He's climbing.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Someone climbs a mountain"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Right now",
+      "title": "yes or no?",
+      "picture": "soccer",
+      "options": [
+        "He's playing.",
+        "He isn't playing."
+      ],
+      "solution": "He isn't playing.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A soccer ball",
+      "sound": "n3"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Right now",
+      "title": "What is the answer?",
+      "picture": "shower",
+      "options": [
+        "Yes, she is.",
+        "Yes, she does.",
+        "Yes, she can."
+      ],
+      "solution": "Yes, she is.",
+      "instructions": "Listen to the question. Choose the answer.",
+      "pictureAlt": "A shower",
+      "sound": "qShow"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Tony",
+      "title": "How is Mexico City?",
+      "picture": "drops",
+      "options": [
+        "It's hot.",
+        "It's raining.",
+        "It's noisy."
+      ],
+      "solution": "It's raining.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Rain on a window",
+      "sound": "rain"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Tony",
+      "title": "What is Lily doing?",
+      "picture": "window",
+      "options": [
+        "Her homework",
+        "The dishes",
+        "Yoga"
+      ],
+      "solution": "Her homework",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman sits in a big window",
+      "sound": "lily"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Tony",
+      "title": "What is the noise? What does Tony say?",
+      "picture": "radio",
+      "options": [
+        "It's the children.",
+        "It's the TV.",
+        "It's the rain."
+      ],
+      "solution": "It's the TV.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A radio",
+      "sound": "noise"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The noise",
+      "title": "What is Mom doing?",
+      "picture": "cook",
+      "options": [
+        "Cooking and singing",
+        "Cooking and listening to the radio",
+        "Reading in the kitchen"
+      ],
+      "solution": "Cooking and listening to the radio",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Eggs in a pan",
+      "sound": "mom"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The noise",
+      "title": "What are the neighbors doing?",
+      "picture": "party",
+      "options": [
+        "They're having a party.",
+        "They're having dinner.",
+        "They're moving house."
+      ],
+      "solution": "They're having a party.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A party in the yard",
+      "sound": "party"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Every day or now?",
+      "title": "Which is right?",
+      "picture": "dishes",
+      "options": [
+        "I usually cook, but today my son is cooking.",
+        "I usually cooking, but today my son cooks.",
+        "I am usually cook, but today my son cook."
+      ],
+      "solution": "I usually cook, but today my son is cooking.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Plates"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Every day or now?",
+      "title": "What is different today?",
+      "picture": "bike",
+      "options": [
+        "They're early.",
+        "They're late.",
+        "There is no school."
+      ],
+      "solution": "They're late.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A bike",
+      "sound": "late"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "On the phone",
+      "title": "Is it a good time?",
+      "picture": "phone",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "solution": "No",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman on the phone",
+      "sound": "notGood"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "On the phone",
+      "title": "What do you say?",
+      "picture": "phone",
+      "options": [
+        "Not bad, thanks.",
+        "I'm going by bus.",
+        "Yes, it is."
+      ],
+      "solution": "Not bad, thanks.",
+      "instructions": "Listen. Choose the answer and say it.",
+      "pictureAlt": "A woman on the phone",
+      "sound": "goingQ"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about now",
+      "picture": "baby",
+      "solution": "What are the children doing?",
+      "options": [
+        "the",
+        "What",
+        "doing?",
+        "are",
+        "children"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A baby eats"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Too much noise!",
+      "picture": "head",
+      "solution": "I'm trying to study in here!",
+      "options": [
+        "to",
+        "I'm",
+        "here!",
+        "trying",
+        "in",
+        "study"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A man with headphones on the street"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Not eating",
+      "picture": "milk",
+      "solution": "Julia isn't eating her breakfast.",
+      "options": [
+        "eating",
+        "Julia",
+        "breakfast.",
+        "isn't",
+        "her"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A glass of milk"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Me, right now",
+      "instructions": "What are you doing right now? What are you wearing? What can you hear?",
+      "picture": "window",
+      "example": "I'm sitting in the kitchen and I'm doing my homework. I'm wearing a blue T-shirt. My neighbor is playing music!",
+      "selfCheck": "-ing three times?",
+      "pictureAlt": "A woman sits in a big window"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "cTeeth": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/130c2ab6f6b64ffadf0cec9828efa2071592818f.mp3",
+        "from": 31.73,
+        "to": 33.21
+      },
+      "n3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6dd055eaaf1331aeb2abdb096880ddb32dcb688b.mp3",
+        "from": 18.13,
+        "to": 20.39
+      },
+      "qShow": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6dd055eaaf1331aeb2abdb096880ddb32dcb688b.mp3",
+        "from": 55.83,
+        "to": 57.62
+      },
+      "rain": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/418068427781defbe1bb596854baf2556111bbc1.mp3",
+        "from": 12.87,
+        "to": 16.77
+      },
+      "lily": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/418068427781defbe1bb596854baf2556111bbc1.mp3",
+        "from": 27.47,
+        "to": 31.27
+      },
+      "noise": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/418068427781defbe1bb596854baf2556111bbc1.mp3",
+        "from": 42.77,
+        "to": 48.49
+      },
+      "mom": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7d023ef15ee1ad24bf22510b7e4081632d805a56.mp3",
+        "from": 25.37,
+        "to": 29.77
+      },
+      "party": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7d023ef15ee1ad24bf22510b7e4081632d805a56.mp3",
+        "from": 50.97,
+        "to": 53.67
+      },
+      "late": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f2d343cc34571f26621d2e7dbcdf32dfba5dfb81.mp3",
+        "from": 32.65,
+        "to": 36.13
+      },
+      "notGood": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f2d343cc34571f26621d2e7dbcdf32dfba5dfb81.mp3",
+        "from": 52.59,
+        "to": 55.73
+      },
+      "goingQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fa09bba19de5725b3eaacd32305042de2313d7f.mp3",
+        "from": 19.47,
+        "to": 21.45
+      }
+    },
+    "pictures": {
+      "mom": "https://cdn.sanity.io/files/rdg57gpl/production/a1d7dc322cd5271ea85e263a1f8591494314358f.jpg",
+      "teeth": "https://cdn.sanity.io/files/rdg57gpl/production/26cacd74fc7f82cab97cf9b00e900a6ff4859f51.jpg",
+      "climb": "https://cdn.sanity.io/files/rdg57gpl/production/84c527fd6fcaaad617bffa563d9eefec4f868db4.jpg",
+      "soccer": "https://cdn.sanity.io/files/rdg57gpl/production/2d9a9dff33bdc7605b55a6040b2017870aefc3e8.jpg",
+      "shower": "https://cdn.sanity.io/files/rdg57gpl/production/500f39762442cf79f5a62d3d95812daeca6fe0a3.jpg",
+      "drops": "https://cdn.sanity.io/files/rdg57gpl/production/719756e2d05bcba49da5800e23a989be0fd13797.jpg",
+      "window": "https://cdn.sanity.io/files/rdg57gpl/production/876b582e917f3528d57d143bd04ffe3e931cb761.jpg",
+      "radio": "https://cdn.sanity.io/files/rdg57gpl/production/ff6160415d636a24485d0cd0d8a207008c796481.jpg",
+      "cook": "https://cdn.sanity.io/files/rdg57gpl/production/54506f123c0bf65086e1c531d3f474c13f838ed2.jpg",
+      "party": "https://cdn.sanity.io/files/rdg57gpl/production/08ca777e493c3a0d9ea4b3615a14a4cbafeb1036.jpg",
+      "dishes": "https://cdn.sanity.io/files/rdg57gpl/production/c2289e507317035d32779fd88820c5db3d76bed1.jpg",
+      "bike": "https://cdn.sanity.io/files/rdg57gpl/production/0ec909c2a9d4fc5f3854fb09f13433a808262749.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/5b3a70357edd66778a6effd9f1316d476e2579c1.jpg",
+      "baby": "https://cdn.sanity.io/files/rdg57gpl/production/b80e0fb3a2d9284443ed1c8c680498acf14e392f.jpg",
+      "head": "https://cdn.sanity.io/files/rdg57gpl/production/2dc6fbb5e5196c79d8cfbb6afcb79fba06964305.jpg",
+      "milk": "https://cdn.sanity.io/files/rdg57gpl/production/ec66dbac11a8c219b95ae9459d9c9a57082f8172.jpg"
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "id": "ascend-a1-1-07-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 7 · Right now",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-07-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Right now",
+      "title": "Cleaning the kitchen",
+      "instructions": "Listen and say it. Then change “the kitchen”.",
+      "picture": "dishes",
+      "example": "I'm cleaning the kitchen.",
+      "selfCheck": "Did you say I’M?",
+      "pictureAlt": "Plates",
+      "sound": "cClean",
+      "modelSound": "cClean",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Right now",
+      "title": "Not raining",
+      "instructions": "Listen and say it.",
+      "picture": "umb",
+      "example": "It isn't raining.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A woman with an umbrella in the rain",
+      "sound": "n5",
+      "modelSound": "n5",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Right now",
+      "title": "They aren’t listening",
+      "instructions": "Listen. Say it like a tired teacher!",
+      "picture": "baby",
+      "example": "They aren't listening to the teacher.",
+      "selfCheck": "Is AREN’T strong?",
+      "pictureAlt": "A baby eats",
+      "sound": "n7",
+      "modelSound": "n7",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "What’s he doing?",
+      "instructions": "Listen: What’s_he_doing? One long word.",
+      "picture": "worker",
+      "example": "What's he doing?",
+      "selfCheck": "Did you join the words?",
+      "pictureAlt": "A worker in an orange jacket",
+      "sound": "qHe",
+      "modelSound": "qHe",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "What’s happening?",
+      "instructions": "Listen and say it. You hear a big noise!",
+      "picture": "party",
+      "example": "What's happening next door?",
+      "selfCheck": "Are you surprised?",
+      "pictureAlt": "A party in the yard",
+      "sound": "happen",
+      "modelSound": "happen",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Neighbors",
+      "title": "Not again!",
+      "instructions": "Listen. Say it with feeling.",
+      "picture": "dog",
+      "example": "Not again!",
+      "selfCheck": "Can people hear that you are tired of it?",
+      "pictureAlt": "A dog",
+      "sound": "again",
+      "modelSound": "again",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Neighbors",
+      "title": "About the noise",
+      "instructions": "Listen and say it. Nice, but strong.",
+      "picture": "radio",
+      "example": "Actually, I want to talk to you about the noise.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A radio",
+      "sound": "talk",
+      "modelSound": "talk",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Neighbors",
+      "title": "A great time",
+      "instructions": "Listen and say it. You are very happy!",
+      "picture": "party",
+      "example": "Yes, we're having a great time!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A party in the yard",
+      "sound": "great",
+      "modelSound": "great",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The call",
+      "title": "How’s it going?",
+      "instructions": "Listen: How’s_it_going? Fast!",
+      "picture": "phone",
+      "example": "How's it going?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A woman on the phone",
+      "sound": "goingQ",
+      "modelSound": "goingQ",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The call",
+      "title": "A good time?",
+      "instructions": "Listen and say it.",
+      "picture": "phone",
+      "example": "Is this a good time to call?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A woman on the phone",
+      "sound": "goodT",
+      "modelSound": "goodT",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The call",
+      "title": "These days",
+      "instructions": "Listen and say it.",
+      "picture": "window",
+      "example": "Really? What are you doing these days?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A woman sits in a big window",
+      "sound": "days",
+      "modelSound": "days",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The call",
+      "title": "Hear all about it",
+      "instructions": "Listen. Say it to a good friend.",
+      "picture": "phone",
+      "example": "I want to hear all about it.",
+      "selfCheck": "all_about_it: one long word?",
+      "pictureAlt": "A woman on the phone",
+      "sound": "hearAll",
+      "modelSound": "hearAll",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet me",
+      "title": "A black jacket",
+      "instructions": "Listen. Then say where you are standing and what you are wearing.",
+      "picture": "head",
+      "example": "I'm standing near the box office. I'm wearing a black jacket.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man with headphones on the street",
+      "sound": "standing",
+      "modelSound": "standing",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "cClean": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/130c2ab6f6b64ffadf0cec9828efa2071592818f.mp3",
+        "from": 9.35,
+        "to": 11.07
+      },
+      "n5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6dd055eaaf1331aeb2abdb096880ddb32dcb688b.mp3",
+        "from": 31.29,
+        "to": 33.01
+      },
+      "n7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6dd055eaaf1331aeb2abdb096880ddb32dcb688b.mp3",
+        "from": 44.03,
+        "to": 46.59
+      },
+      "qHe": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6dd055eaaf1331aeb2abdb096880ddb32dcb688b.mp3",
+        "from": 76.69,
+        "to": 78.21
+      },
+      "happen": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7d023ef15ee1ad24bf22510b7e4081632d805a56.mp3",
+        "from": 44.62,
+        "to": 46.57
+      },
+      "again": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7d023ef15ee1ad24bf22510b7e4081632d805a56.mp3",
+        "from": 53.77,
+        "to": 55.27
+      },
+      "talk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8f57e4d82d46a48b349f7a5c77a33833b23cfa71.mp3",
+        "from": 25.37,
+        "to": 29.87
+      },
+      "great": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8f57e4d82d46a48b349f7a5c77a33833b23cfa71.mp3",
+        "from": 36.67,
+        "to": 39.87
+      },
+      "goingQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fa09bba19de5725b3eaacd32305042de2313d7f.mp3",
+        "from": 19.47,
+        "to": 21.45
+      },
+      "goodT": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f2d343cc34571f26621d2e7dbcdf32dfba5dfb81.mp3",
+        "from": 14.72,
+        "to": 16.89
+      },
+      "days": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fa09bba19de5725b3eaacd32305042de2313d7f.mp3",
+        "from": 30.17,
+        "to": 33.19
+      },
+      "hearAll": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fa09bba19de5725b3eaacd32305042de2313d7f.mp3",
+        "from": 60.77,
+        "to": 63.23
+      },
+      "standing": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0ba9d0c2dac3fcad6b42181b46ef7c75437ae947.mp3",
+        "from": 53.97,
+        "to": 59.27
+      }
+    },
+    "pictures": {
+      "dishes": "https://cdn.sanity.io/files/rdg57gpl/production/c2289e507317035d32779fd88820c5db3d76bed1.jpg",
+      "umb": "https://cdn.sanity.io/files/rdg57gpl/production/6f4a7d574d9d8ef7ad2089235bd63dc89b5e12a1.jpg",
+      "baby": "https://cdn.sanity.io/files/rdg57gpl/production/b80e0fb3a2d9284443ed1c8c680498acf14e392f.jpg",
+      "worker": "https://cdn.sanity.io/files/rdg57gpl/production/5a4709613e3c1a4af9ccfd1c219e1f04175f7222.jpg",
+      "party": "https://cdn.sanity.io/files/rdg57gpl/production/08ca777e493c3a0d9ea4b3615a14a4cbafeb1036.jpg",
+      "dog": "https://cdn.sanity.io/files/rdg57gpl/production/9a9522f0bdf36faf4d604ffb815c2dc8a9bf8830.jpg",
+      "radio": "https://cdn.sanity.io/files/rdg57gpl/production/ff6160415d636a24485d0cd0d8a207008c796481.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/5b3a70357edd66778a6effd9f1316d476e2579c1.jpg",
+      "window": "https://cdn.sanity.io/files/rdg57gpl/production/876b582e917f3528d57d143bd04ffe3e931cb761.jpg",
+      "head": "https://cdn.sanity.io/files/rdg57gpl/production/2dc6fbb5e5196c79d8cfbb6afcb79fba06964305.jpg"
+    }
+  }
+}
