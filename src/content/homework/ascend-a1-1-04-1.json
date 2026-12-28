@@ -1,0 +1,387 @@
+{
+  "id": "ascend-a1-1-04-1",
+  "version": 1,
+  "title": "1 · Can or can’t?",
+  "topic": "Speexify Ascend · A1.1 · Unit 4 · What can you do?",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-04-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Skills",
+      "title": "What can he do?",
+      "picture": "violin",
+      "options": [
+        "He can play the violin.",
+        "He can plays the violin.",
+        "He can to play the violin."
+      ],
+      "solution": "He can play the violin.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A man plays the violin on the street"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Skills",
+      "title": "What do you hear?",
+      "picture": "robot",
+      "options": [
+        "fix things",
+        "six things",
+        "fish things"
+      ],
+      "solution": "fix things",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A friendly white robot",
+      "sound": "kFix"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Good ears",
+      "title": "can or can’t?",
+      "picture": "traffic",
+      "options": [
+        "You can sit here.",
+        "You can't sit here."
+      ],
+      "solution": "You can't sit here.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A driver looks at the traffic",
+      "sound": "w3b"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Good ears",
+      "title": "can or can’t?",
+      "picture": "job",
+      "options": [
+        "I can help you.",
+        "I can't help you."
+      ],
+      "solution": "I can help you.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two people shake hands",
+      "sound": "w2a"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Good ears",
+      "title": "can or can’t?",
+      "picture": "skate",
+      "options": [
+        "Max can go with me.",
+        "Max can't go with me."
+      ],
+      "solution": "Max can't go with me.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A man skateboards",
+      "sound": "w4b"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Signs",
+      "title": "What does the sign say?",
+      "picture": "nophoto",
+      "options": [
+        "You can't take photos here.",
+        "You can take photos here.",
+        "You don't take photos here."
+      ],
+      "solution": "You can't take photos here.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A sign: no photos"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Signs",
+      "title": "Is it OK?",
+      "picture": "card",
+      "options": [
+        "You can use your card.",
+        "You need cash."
+      ],
+      "solution": "You can use your card.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A credit card",
+      "sound": "s2"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Mom’s present",
+      "title": "What can Mom do?",
+      "picture": "cake",
+      "options": [
+        "Play the guitar",
+        "Dance",
+        "Drive"
+      ],
+      "solution": "Play the guitar",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A birthday cake",
+      "sound": "sGuitar"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Mom’s present",
+      "title": "Can she dance?",
+      "picture": "jump",
+      "options": [
+        "Yes, very well.",
+        "Yes, a little.",
+        "No, not at all."
+      ],
+      "solution": "No, not at all.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A dancer jumps on the street",
+      "sound": "sTerr"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Anna",
+      "title": "What does Anna want?",
+      "picture": "traffic",
+      "options": [
+        "A new car",
+        "Driving lessons",
+        "A taxi"
+      ],
+      "solution": "Driving lessons",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A driver looks at the traffic",
+      "sound": "bookL"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Anna",
+      "title": "Can Anna park there?",
+      "picture": "cheetah",
+      "options": [
+        "Yes, she can.",
+        "No, she can't."
+      ],
+      "solution": "No, she can't.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A big cat behind the wheel of a car",
+      "sound": "parkNo"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The interview",
+      "title": "What is the question?",
+      "picture": "pizza",
+      "options": [
+        "Can you start today?",
+        "Can you start tomorrow?",
+        "Can you stop tomorrow?"
+      ],
+      "solution": "Can you start tomorrow?",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A pizza",
+      "sound": "startT"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The interview",
+      "title": "Choose a good answer",
+      "picture": "job",
+      "options": [
+        "Yes, I think so. I can work well on a team.",
+        "No, I am tired.",
+        "Yes, it is a job."
+      ],
+      "solution": "Yes, I think so. I can work well on a team.",
+      "instructions": "Listen to the question. Choose the best answer and say it.",
+      "pictureAlt": "Two people shake hands",
+      "sound": "right"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about languages",
+      "picture": "sheet",
+      "solution": "What languages can you speak?",
+      "options": [
+        "can",
+        "What",
+        "speak?",
+        "languages",
+        "you"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Glasses on music"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Sorry!",
+      "picture": "swim",
+      "solution": "She can't swim very well.",
+      "options": [
+        "swim",
+        "She",
+        "well.",
+        "can't",
+        "very"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A man in the sea"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask nicely",
+      "picture": "nophone",
+      "solution": "Can I use your phone, please?",
+      "options": [
+        "use",
+        "Can",
+        "phone,",
+        "I",
+        "please?",
+        "your"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A sign: no phones"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "My skills",
+      "instructions": "Say two things you can do very well, one thing you can do a little, and one thing you can’t do.",
+      "picture": "climb",
+      "example": "I can cook very well, and I can drive at night. I can speak a little French. I can't sing at all!",
+      "selfCheck": "Four things?",
+      "pictureAlt": "Someone climbs a red mountain"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "kFix": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ea07dbfc3d86dd279620026cddd44e154896917b.mp3",
+        "from": 13.27,
+        "to": 14.59
+      },
+      "w3b": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05d0f72cc3485891c20a407c9a1149942e4e7810.mp3",
+        "from": 21.07,
+        "to": 22.55
+      },
+      "w2a": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05d0f72cc3485891c20a407c9a1149942e4e7810.mp3",
+        "from": 11.73,
+        "to": 13.03
+      },
+      "w4b": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/05d0f72cc3485891c20a407c9a1149942e4e7810.mp3",
+        "from": 28.57,
+        "to": 30.25
+      },
+      "s2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d12f9e70a80b49f4b63e496764cde02fe30c2839.mp3",
+        "from": 9.89,
+        "to": 12.59
+      },
+      "sGuitar": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3723d2ea55fa8374800859a0b35bedcd8461be24.mp3",
+        "from": 32.09,
+        "to": 35.35
+      },
+      "sTerr": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3723d2ea55fa8374800859a0b35bedcd8461be24.mp3",
+        "from": 48.57,
+        "to": 52.53
+      },
+      "bookL": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/df5c4c2eb119be047093f82f820cd8e348b27ddb.mp3",
+        "from": 9.75,
+        "to": 12.83
+      },
+      "parkNo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ca52b7faca9b111d7a4e28a872041c97b2c945ed.mp3",
+        "from": 38.97,
+        "to": 42.57
+      },
+      "startT": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4b6e650b0be3b6d498d843e090ce690bd2e4f5c1.mp3",
+        "from": 52.73,
+        "to": 55.93
+      },
+      "right": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8e3db949ba60106621be1ee3961d15bfed6236b8.mp3",
+        "from": 14.51,
+        "to": 18.51
+      }
+    },
+    "pictures": {
+      "violin": "https://cdn.sanity.io/files/rdg57gpl/production/033f5e060bb8b359842e3d4824de4f11bcb88f6d.jpg",
+      "robot": "https://cdn.sanity.io/files/rdg57gpl/production/5256aa36dcfcbb0312e59423a51e6a491d723b55.jpg",
+      "traffic": "https://cdn.sanity.io/files/rdg57gpl/production/44e18be5710544f27cbdedf90bfcfdb627b4b69b.jpg",
+      "job": "https://cdn.sanity.io/files/rdg57gpl/production/410f6cf865628d2278b0bfc2f2cebd3c7dcc81bc.jpg",
+      "skate": "https://cdn.sanity.io/files/rdg57gpl/production/ffa3d24ce2fb458b5cf5828a3a94a728ef6c148c.jpg",
+      "nophoto": "https://cdn.sanity.io/files/rdg57gpl/production/ad32ba39e017c311f8a333f133a9efb933848beb.jpg",
+      "card": "https://cdn.sanity.io/files/rdg57gpl/production/400a2e28986e92214f99d240dd14a7fd29d233f4.jpg",
+      "cake": "https://cdn.sanity.io/files/rdg57gpl/production/44fdc17d184ac0d3f1c85c757af8e8c90734755b.jpg",
+      "jump": "https://cdn.sanity.io/files/rdg57gpl/production/46690234d5c709215657fde2c30498d9d85ca104.jpg",
+      "cheetah": "https://cdn.sanity.io/files/rdg57gpl/production/bcdd74550cedc159f5de1d6e86472d0e075d879e.jpg",
+      "pizza": "https://cdn.sanity.io/files/rdg57gpl/production/8d2c9b15bf2ee2dc49fc3f5d5b022af5b072f734.jpg",
+      "sheet": "https://cdn.sanity.io/files/rdg57gpl/production/ed04b6f4d95c306ed46df7449503f5b145e5aa80.jpg",
+      "swim": "https://cdn.sanity.io/files/rdg57gpl/production/b6c775ac56fb0be7d3f0fc009e0222afc9aa182d.jpg",
+      "nophone": "https://cdn.sanity.io/files/rdg57gpl/production/ca1c00ed6e6143b8fe9f510cd24876ae68a20504.jpg",
+      "climb": "https://cdn.sanity.io/files/rdg57gpl/production/84c527fd6fcaaad617bffa563d9eefec4f868db4.jpg"
+    }
+  }
+}

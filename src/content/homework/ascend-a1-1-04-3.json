@@ -1,0 +1,177 @@
+{
+  "id": "ascend-a1-1-04-3",
+  "version": 1,
+  "title": "3 · You got the job!",
+  "topic": "Speexify Ascend · A1.1 · Unit 4 · What can you do?",
+  "level": "A1",
+  "minutes": 15,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-04-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My skills",
+      "title": "Good and bad",
+      "instructions": "Talk for 40 seconds. What are you good at? What are you terrible at?",
+      "picture": "guitar",
+      "example": "I'm good at cooking and I can play a little guitar. I can fix small things in the house. But I'm terrible at singing. My children say: Dad, please stop!",
+      "selfCheck": "Did you say good at and terrible at?",
+      "pictureAlt": "A man plays the guitar"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My skills",
+      "title": "I want to learn …",
+      "instructions": "What do you want to learn this year? Why? When can you start?",
+      "picture": "surf",
+      "example": "I want to learn to swim, because I live near the sea. I can start in June. I can go to the pool twice a week.",
+      "selfCheck": "Did you say why and when?",
+      "pictureAlt": "Someone surfs"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "My family can …",
+      "instructions": "Talk about three people in your family. What can they do? What can’t they do?",
+      "picture": "cake",
+      "example": "My grandmother can make amazing bread. My uncle can speak four languages. My little brother can't sit for five minutes!",
+      "selfCheck": "can + verb, no s?",
+      "pictureAlt": "A birthday cake"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Rules",
+      "title": "Welcome to my house",
+      "instructions": "A friend stays in your home. Say three things they can do and two things they can’t do.",
+      "picture": "nophone",
+      "example": "You can use the kitchen, and you can sleep late. You can watch TV, too. But you can't smoke here, and you can't talk to my cat before breakfast!",
+      "selfCheck": "Three can, two can’t?",
+      "pictureAlt": "A sign: no phones"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Rules",
+      "title": "At work or school",
+      "instructions": "What can you do at your work or school? What can’t you do?",
+      "picture": "noswim",
+      "example": "We can drink coffee in the office, and we can work at home on Thursday. But we can't use our phones in meetings.",
+      "selfCheck": "Did you say can and can’t clearly?",
+      "pictureAlt": "A sign: no swimming"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Book it",
+      "instructions": "Call a gym. Say hello, ask to book a class, ask about the time and the price.",
+      "picture": "jump",
+      "example": "Hi! Can I book a dance class, please? Can I come on Monday evening? What time does it start? And can I pay by card?",
+      "selfCheck": "Did you say Can I …?",
+      "pictureAlt": "A dancer jumps on the street",
+      "sound": "help"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The interview",
+      "title": "Interview: the start",
+      "instructions": "Listen and answer. Give two good reasons.",
+      "picture": "job",
+      "example": "Yes, I think so. I can work fast, and I'm good with people. I can speak Arabic and English, too.",
+      "selfCheck": "Two reasons?",
+      "pictureAlt": "Two people shake hands",
+      "sound": "right"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The interview",
+      "title": "Interview: early!",
+      "instructions": "Listen and answer. Say yes or no and say more.",
+      "picture": "early",
+      "example": "Yes, I can. I usually get up at six, because my children go to school early. No problem!",
+      "selfCheck": "Did you say more?",
+      "pictureAlt": "An alarm clock",
+      "sound": "early"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My video for a job",
+      "instructions": "Make a one-minute video for a job: your name, three skills, languages, what you like, when you can start.",
+      "picture": "robot",
+      "example": "Hello! My name's Salma. I'm from Mansoura. I can work well on a team, I can drive, and I can use computers very well. I speak Arabic and English, and a little German. I love meeting new people. I can start on Sunday. Thank you!",
+      "selfCheck": "Name, skills, languages, start?",
+      "pictureAlt": "A friendly white robot"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A real question",
+      "instructions": "Ask two people: What can you do very well? What can’t you do at all? Tell your coach the answers.",
+      "picture": "flute",
+      "example": "My friend Tarek can cook fish very well, but he can't swim at all! My mother can fix clothes, but she can't use her new phone.",
+      "selfCheck": "can and can’t for two people?",
+      "pictureAlt": "A man plays a flute"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "help": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/df5c4c2eb119be047093f82f820cd8e348b27ddb.mp3",
+        "from": 6.41,
+        "to": 8.69
+      },
+      "right": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8e3db949ba60106621be1ee3961d15bfed6236b8.mp3",
+        "from": 14.51,
+        "to": 18.51
+      },
+      "early": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4b6e650b0be3b6d498d843e090ce690bd2e4f5c1.mp3",
+        "from": 109.57,
+        "to": 111.31
+      }
+    },
+    "pictures": {
+      "guitar": "https://cdn.sanity.io/files/rdg57gpl/production/3aa5432cc7c3a64e3f54b02402df74520fa78f85.jpg",
+      "surf": "https://cdn.sanity.io/files/rdg57gpl/production/5a4a7c6cca356e34e0e8509a03ec8cba97cabf4a.jpg",
+      "cake": "https://cdn.sanity.io/files/rdg57gpl/production/44fdc17d184ac0d3f1c85c757af8e8c90734755b.jpg",
+      "nophone": "https://cdn.sanity.io/files/rdg57gpl/production/ca1c00ed6e6143b8fe9f510cd24876ae68a20504.jpg",
+      "noswim": "https://cdn.sanity.io/files/rdg57gpl/production/d2c8ba68bb224206bea2425eba34a5cc031598ad.jpg",
+      "jump": "https://cdn.sanity.io/files/rdg57gpl/production/46690234d5c709215657fde2c30498d9d85ca104.jpg",
+      "job": "https://cdn.sanity.io/files/rdg57gpl/production/410f6cf865628d2278b0bfc2f2cebd3c7dcc81bc.jpg",
+      "early": "https://cdn.sanity.io/files/rdg57gpl/production/b6743b13857814bb45b3ab917439e136da2f6015.jpg",
+      "robot": "https://cdn.sanity.io/files/rdg57gpl/production/5256aa36dcfcbb0312e59423a51e6a491d723b55.jpg",
+      "flute": "https://cdn.sanity.io/files/rdg57gpl/production/abe5960432c2aee7b5ab0d73fd72d10fa6e4bf74.jpg"
+    }
+  }
+}

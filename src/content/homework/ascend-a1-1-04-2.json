@@ -1,0 +1,301 @@
+{
+  "id": "ascend-a1-1-04-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 4 · What can you do?",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-04-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "can",
+      "title": "I can park here",
+      "instructions": "Listen. “Can” is very small: c’n.",
+      "picture": "traffic",
+      "example": "I can park here.",
+      "selfCheck": "Is PARK strong, and “can” small?",
+      "pictureAlt": "A driver looks at the traffic",
+      "sound": "c1",
+      "modelSound": "c1",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "can’t",
+      "title": "I can’t park there",
+      "instructions": "Listen. Now CAN’T is strong!",
+      "picture": "cheetah",
+      "example": "I can't park there.",
+      "selfCheck": "Is CAN’T long and strong?",
+      "pictureAlt": "A big cat behind the wheel of a car",
+      "sound": "c2",
+      "modelSound": "c2",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "can",
+      "title": "He can help us",
+      "instructions": "Listen and say it.",
+      "picture": "job",
+      "example": "He can help us.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two people shake hands",
+      "sound": "c5",
+      "modelSound": "c5",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "can’t",
+      "title": "No lunch outside",
+      "instructions": "Listen and say it. Then say why: it’s cold!",
+      "picture": "surf",
+      "example": "We can't have lunch outside.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Someone surfs",
+      "sound": "c8",
+      "modelSound": "c8",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Can you sing?",
+      "instructions": "Listen and say it. Then ask about three more skills.",
+      "picture": "sing",
+      "example": "Can you sing?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A woman sings",
+      "sound": "sing",
+      "modelSound": "sing",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "When can I start?",
+      "instructions": "Listen and say it.",
+      "picture": "early",
+      "example": "When can I start?",
+      "selfCheck": "can_I: did you join it?",
+      "pictureAlt": "An alarm clock",
+      "sound": "when",
+      "modelSound": "when",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Can I book …?",
+      "instructions": "Listen and say it. Then book a table, a room, a class.",
+      "picture": "traffic",
+      "example": "Can I book some driving lessons, please?",
+      "selfCheck": "Did you say please?",
+      "pictureAlt": "A driver looks at the traffic",
+      "sound": "bookL",
+      "modelSound": "bookL",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "No, sorry",
+      "instructions": "Listen. Say no nicely.",
+      "picture": "early",
+      "example": "No, sorry. I can't.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An alarm clock",
+      "sound": "sorryNo",
+      "modelSound": "sorryNo",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "So nervous!",
+      "instructions": "Listen and say it like Anna.",
+      "picture": "cheetah",
+      "example": "I'm very nervous!",
+      "selfCheck": "Can people hear that you are nervous?",
+      "pictureAlt": "A big cat behind the wheel of a car",
+      "sound": "nervous",
+      "modelSound": "nervous",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The interview",
+      "title": "Good with people",
+      "instructions": "Listen and say it. Then answer.",
+      "picture": "job",
+      "example": "Are you good with people?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two people shake hands",
+      "sound": "withP",
+      "modelSound": "withP",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The interview",
+      "title": "On a team",
+      "instructions": "Listen and say it.",
+      "picture": "pizza",
+      "example": "Because I can work well with people on a team.",
+      "selfCheck": "Did you say because?",
+      "pictureAlt": "A pizza",
+      "sound": "team",
+      "modelSound": "team",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The interview",
+      "title": "Two languages",
+      "instructions": "Listen. Then say your languages.",
+      "picture": "sheet",
+      "example": "I can speak two languages. I mean, I speak Spanish and English.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Glasses on music",
+      "sound": "two",
+      "modelSound": "two",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The interview",
+      "title": "What other things?",
+      "instructions": "Listen and say it.",
+      "picture": "guitar",
+      "example": "What other things can you do well?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man plays the guitar",
+      "sound": "other",
+      "modelSound": "other",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "c1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5808afbe786fa769ed568843c9cba04f05aa17ba.mp3",
+        "from": 2.87,
+        "to": 4.43
+      },
+      "c2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5808afbe786fa769ed568843c9cba04f05aa17ba.mp3",
+        "from": 6.29,
+        "to": 8.15
+      },
+      "c5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5808afbe786fa769ed568843c9cba04f05aa17ba.mp3",
+        "from": 17.13,
+        "to": 18.55
+      },
+      "c8": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5808afbe786fa769ed568843c9cba04f05aa17ba.mp3",
+        "from": 27.89,
+        "to": 30.29
+      },
+      "sing": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dc58f6721b26bdca039f8d4e19cd0d3abd9aca39.mp3",
+        "from": 7.15,
+        "to": 8.27
+      },
+      "when": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/df5c4c2eb119be047093f82f820cd8e348b27ddb.mp3",
+        "from": 15.03,
+        "to": 16.87
+      },
+      "bookL": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/df5c4c2eb119be047093f82f820cd8e348b27ddb.mp3",
+        "from": 9.75,
+        "to": 12.83
+      },
+      "sorryNo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/df5c4c2eb119be047093f82f820cd8e348b27ddb.mp3",
+        "from": 23.85,
+        "to": 26.61
+      },
+      "nervous": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ca52b7faca9b111d7a4e28a872041c97b2c945ed.mp3",
+        "from": 7.97,
+        "to": 10.17
+      },
+      "withP": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4b6e650b0be3b6d498d843e090ce690bd2e4f5c1.mp3",
+        "from": 92.97,
+        "to": 95.09
+      },
+      "team": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8e3db949ba60106621be1ee3961d15bfed6236b8.mp3",
+        "from": 25.41,
+        "to": 28.29
+      },
+      "two": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8e3db949ba60106621be1ee3961d15bfed6236b8.mp3",
+        "from": 63.01,
+        "to": 67.77
+      },
+      "other": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8e3db949ba60106621be1ee3961d15bfed6236b8.mp3",
+        "from": 60.09,
+        "to": 62.29
+      }
+    },
+    "pictures": {
+      "traffic": "https://cdn.sanity.io/files/rdg57gpl/production/44e18be5710544f27cbdedf90bfcfdb627b4b69b.jpg",
+      "cheetah": "https://cdn.sanity.io/files/rdg57gpl/production/bcdd74550cedc159f5de1d6e86472d0e075d879e.jpg",
+      "job": "https://cdn.sanity.io/files/rdg57gpl/production/410f6cf865628d2278b0bfc2f2cebd3c7dcc81bc.jpg",
+      "surf": "https://cdn.sanity.io/files/rdg57gpl/production/5a4a7c6cca356e34e0e8509a03ec8cba97cabf4a.jpg",
+      "sing": "https://cdn.sanity.io/files/rdg57gpl/production/959b5b8b6cbd0fbd54aa3926c211db8ebd12a200.jpg",
+      "early": "https://cdn.sanity.io/files/rdg57gpl/production/b6743b13857814bb45b3ab917439e136da2f6015.jpg",
+      "pizza": "https://cdn.sanity.io/files/rdg57gpl/production/8d2c9b15bf2ee2dc49fc3f5d5b022af5b072f734.jpg",
+      "sheet": "https://cdn.sanity.io/files/rdg57gpl/production/ed04b6f4d95c306ed46df7449503f5b145e5aa80.jpg",
+      "guitar": "https://cdn.sanity.io/files/rdg57gpl/production/3aa5432cc7c3a64e3f54b02402df74520fa78f85.jpg"
+    }
+  }
+}
