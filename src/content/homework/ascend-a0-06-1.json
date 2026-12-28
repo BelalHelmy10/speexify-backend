@@ -1,0 +1,432 @@
+{
+  "id": "ascend-a0-06-1",
+  "version": 1,
+  "title": "1 · What would you like?",
+  "topic": "Speexify Ascend · A0 · Unit 06 · Café time",
+  "level": "A0",
+  "minutes": 16,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-06-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Food and drink",
+      "title": "What do you hear?",
+      "picture": "cafe",
+      "options": [
+        "cheese",
+        "chocolate",
+        "chicken"
+      ],
+      "solution": "cheese",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A waiter and two people at a café",
+      "sound": "cheese"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Food and drink",
+      "title": "What do you hear?",
+      "picture": "cafe",
+      "options": [
+        "juice",
+        "fruit",
+        "bread"
+      ],
+      "solution": "fruit",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A waiter and two people at a café",
+      "sound": "fruit"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Food and drink",
+      "title": "What do you hear?",
+      "picture": "cafe",
+      "options": [
+        "milk",
+        "mint",
+        "meat"
+      ],
+      "solution": "milk",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A waiter and two people at a café",
+      "sound": "milk"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "At home",
+      "title": "What does James have?",
+      "picture": "hands",
+      "options": [
+        "coffee with milk",
+        "coffee with sugar",
+        "tea with sugar"
+      ],
+      "solution": "coffee with sugar",
+      "instructions": "Listen to Adam and James. Then choose.",
+      "pictureAlt": "Three friends with coffees",
+      "sound": "adam"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "At home",
+      "title": "A biscuit is …",
+      "picture": "words",
+      "options": [
+        "a cookie",
+        "a cake",
+        "a sandwich"
+      ],
+      "solution": "a cookie",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cookie in the US, a biscuit in the UK",
+      "sound": "usa"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In London",
+      "title": "What does Rob have?",
+      "picture": "toast",
+      "options": [
+        "a cheese sandwich and a Coke",
+        "a tuna sandwich and a coffee",
+        "a burger and a Coke"
+      ],
+      "solution": "a cheese sandwich and a Coke",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hot cheese sandwich",
+      "sound": "rob"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In London",
+      "title": "How much is it?",
+      "picture": "oj",
+      "options": [
+        "£2.18",
+        "£2.80",
+        "£8.20"
+      ],
+      "solution": "£2.80",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A glass of orange juice",
+      "sound": "fOJP"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In London",
+      "title": "How much is it?",
+      "picture": "sandwich",
+      "options": [
+        "£4.50",
+        "£5.15",
+        "£4.15"
+      ],
+      "solution": "£4.15",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A big sandwich",
+      "sound": "fSandP"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In New York",
+      "title": "What is Amy's lunch?",
+      "picture": "deli",
+      "options": [
+        "a salad and water",
+        "a cheese sandwich, a cappuccino and a brownie",
+        "a burger and a cookie"
+      ],
+      "solution": "a cheese sandwich, a cappuccino and a brownie",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A person eats a salad",
+      "sound": "amy"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Orders",
+      "title": "How much is it?",
+      "picture": "p-coffee",
+      "options": [
+        "$5.50",
+        "$5.15",
+        "$15.50"
+      ],
+      "solution": "$5.50",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A coffee, with a price tag",
+      "sound": "o2"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Orders",
+      "title": "What water is it?",
+      "picture": "water",
+      "options": [
+        "still",
+        "sparkling"
+      ],
+      "solution": "sparkling",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A glass of water with lemon",
+      "sound": "o4"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Nice words",
+      "title": "You want a coffee. What is nice?",
+      "picture": "coffee",
+      "options": [
+        "Give me a coffee.",
+        "I'd like a coffee, please.",
+        "I want coffee!"
+      ],
+      "solution": "I'd like a coffee, please.",
+      "instructions": "Choose the nice sentence. Say it.",
+      "pictureAlt": "A cup of coffee"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Nice words",
+      "title": "Would you like a coffee?",
+      "picture": "cotea",
+      "options": [
+        "Yes, please.",
+        "Yes, I like.",
+        "Yes, you like."
+      ],
+      "solution": "Yes, please.",
+      "instructions": "Listen. What is the right answer?",
+      "pictureAlt": "Coffee and tea",
+      "sound": "would"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask for a sandwich",
+      "picture": "sandwich",
+      "solution": "Can I have a sandwich, please?",
+      "options": [
+        "have",
+        "Can",
+        "please?",
+        "a",
+        "I",
+        "sandwich,"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A big sandwich"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Say it nicely",
+      "picture": "water",
+      "solution": "I'd like some water, please.",
+      "options": [
+        "water,",
+        "like",
+        "I'd",
+        "please.",
+        "some"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A glass of water with lemon"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask your friend",
+      "picture": "hands",
+      "solution": "Would you like another coffee?",
+      "options": [
+        "another",
+        "you",
+        "coffee?",
+        "Would",
+        "like"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Three friends with coffees"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask the price",
+      "picture": "p-cake",
+      "solution": "How much is that?",
+      "options": [
+        "is",
+        "How",
+        "that?",
+        "much"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A cake, with a price tag"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Coffee or tea?",
+      "instructions": "Listen and answer.",
+      "picture": "cotea",
+      "example": "Tea, please. With sugar!",
+      "selfCheck": "Did you say please?",
+      "pictureAlt": "Coffee and tea",
+      "sound": "cot"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your number one",
+      "instructions": "What is your number one food? And your number one drink?",
+      "picture": "fruit",
+      "example": "My number one is chocolate. And my number one drink is orange juice.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Red and blue fruit"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "cheese": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ddc489ae44db545276e28c327c05f04593570617.mp3",
+        "from": 61.29,
+        "to": 62.35
+      },
+      "fruit": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ddc489ae44db545276e28c327c05f04593570617.mp3",
+        "from": 47.71,
+        "to": 48.49
+      },
+      "milk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ddc489ae44db545276e28c327c05f04593570617.mp3",
+        "from": 94.81,
+        "to": 95.61
+      },
+      "adam": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bada2f909c9821bd2813572b12b97f33e3a52319.mp3",
+        "from": 8.47,
+        "to": 53.47
+      },
+      "usa": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fe1efc5eda1079c050dabe19e3399c6985c6e709.mp3",
+        "from": 30.87,
+        "to": 36.47
+      },
+      "rob": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0d32bbfb6b35e0c137f5d6bc941a3a12ae248ff7.mp3",
+        "from": 1.47,
+        "to": 26.57
+      },
+      "fOJP": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/137262e5cc7f6ff73549de581d23403d41056678.mp3",
+        "from": 73.59,
+        "to": 75.69
+      },
+      "fSandP": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/137262e5cc7f6ff73549de581d23403d41056678.mp3",
+        "from": 41.93,
+        "to": 44.25
+      },
+      "amy": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ef5934e0989c4e0ab03435f80bdac67e504415fa.mp3",
+        "from": 46.27,
+        "to": 51.57
+      },
+      "o2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d8dc38c382a7ad5097dddbb20b35644fe0b8a698.mp3",
+        "from": 22.47,
+        "to": 34.87
+      },
+      "o4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d8dc38c382a7ad5097dddbb20b35644fe0b8a698.mp3",
+        "from": 72.07,
+        "to": 83.87
+      },
+      "would": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cd4c2342522aa9792b7a25234bf1904bfbf3326f.mp3",
+        "from": 19.09,
+        "to": 20.65
+      },
+      "cot": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bada2f909c9821bd2813572b12b97f33e3a52319.mp3",
+        "from": 8.67,
+        "to": 10.17
+      }
+    },
+    "pictures": {
+      "cafe": "https://cdn.sanity.io/files/rdg57gpl/production/f0d467caf985f05d97578bc1460ed77d6162553f.jpg",
+      "hands": "https://cdn.sanity.io/files/rdg57gpl/production/dd37306185a5270fea2584bd64e8e16308331b79.jpg",
+      "words": "https://cdn.sanity.io/files/rdg57gpl/production/e235024b782a0bcf3b4250632fc1c983bf114841.jpg",
+      "toast": "https://cdn.sanity.io/files/rdg57gpl/production/7ce54d47c511a9d68b88ddd4046e8b6e03e31b64.jpg",
+      "oj": "https://cdn.sanity.io/files/rdg57gpl/production/3257498d92fe71f1e076dd415b57a8286e88cbdb.jpg",
+      "sandwich": "https://cdn.sanity.io/files/rdg57gpl/production/196b0198fee3dbac0f3979f99a7dd45a0a1545f1.jpg",
+      "deli": "https://cdn.sanity.io/files/rdg57gpl/production/8312094e162485e62bf6da6937a9628f17a7f84a.jpg",
+      "p-coffee": "https://cdn.sanity.io/files/rdg57gpl/production/9735035f079e2486016bec8344dd6f10e6e77a5a.jpg",
+      "water": "https://cdn.sanity.io/files/rdg57gpl/production/5a63cc76329cbfb5e2b85d9e23c9de980361e276.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/4a2a67ed88e54ed4005efb4c52a107e9e28e3bbb.jpg",
+      "cotea": "https://cdn.sanity.io/files/rdg57gpl/production/edaa23fe314e5bed8aef6b55fba77e9799275a70.jpg",
+      "p-cake": "https://cdn.sanity.io/files/rdg57gpl/production/d1831ea0a8adbf9de0ae3975beeda8957c86f705.jpg",
+      "fruit": "https://cdn.sanity.io/files/rdg57gpl/production/7a87f01bd577fedd715421455a72c5d5574daada.jpg"
+    }
+  }
+}

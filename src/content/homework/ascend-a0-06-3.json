@@ -1,0 +1,260 @@
+{
+  "id": "ascend-a0-06-3",
+  "version": 1,
+  "title": "3 · The café is open",
+  "topic": "Speexify Ascend · A0 · Unit 06 · Café time",
+  "level": "A0",
+  "minutes": 21,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-06-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are hungry",
+      "title": "Who's next?",
+      "instructions": "Listen. Order one food and one drink.",
+      "picture": "menu",
+      "example": "Hi! Can I have a cheese sandwich and an orange juice, please?",
+      "selfCheck": "Food, drink, please?",
+      "pictureAlt": "A café menu with prices",
+      "sound": "r1",
+      "modelSound": "r2"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are hungry",
+      "title": "Anything else?",
+      "instructions": "Listen and answer.",
+      "picture": "cookies",
+      "example": "Yes, a cookie, please.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Chocolate cookies",
+      "sound": "any"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are hungry",
+      "title": "Ice and lemon?",
+      "instructions": "Listen and answer.",
+      "picture": "water",
+      "example": "Ice, please. No lemon, thanks.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A glass of water with lemon",
+      "sound": "r5"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are hungry",
+      "title": "Pay",
+      "instructions": "Ask the price. It is $10.90. Give the money.",
+      "picture": "menu",
+      "example": "How much is that? Ten ninety. Here you are. Thank you!",
+      "selfCheck": "Did you ask and say thank you?",
+      "pictureAlt": "A café menu with prices",
+      "modelSound": "hm"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At your home",
+      "title": "A friend is here",
+      "instructions": "Give your friend two drinks to choose from.",
+      "picture": "cotea",
+      "example": "Would you like a coffee or a tea? With milk? Sugar?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Coffee and tea",
+      "modelSound": "would"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At your home",
+      "title": "Something to eat",
+      "instructions": "You have three things to eat. Say them and ask.",
+      "picture": "fruit",
+      "example": "I have fruit, cheese and cookies. Would you like a cookie?",
+      "selfCheck": "Did you say three things?",
+      "pictureAlt": "Red and blue fruit"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At your home",
+      "title": "No, thanks!",
+      "instructions": "Your friend wants to give you six sugars! Say no, nicely.",
+      "picture": "croissant",
+      "example": "No, thanks! One, please.",
+      "selfCheck": "Was it nice?",
+      "pictureAlt": "A big cup of coffee with milk",
+      "modelSound": "nt"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the waiter",
+      "title": "Good morning",
+      "instructions": "Say hello to two people. Ask what they would like.",
+      "picture": "cafe",
+      "example": "Good morning! How can I help you? What would you like?",
+      "selfCheck": "Is your voice friendly?",
+      "pictureAlt": "A waiter and two people at a café",
+      "modelSound": "jhelp"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the waiter",
+      "title": "Say it back",
+      "instructions": "The man has a coffee, no milk, two sugars. Say the order.",
+      "picture": "man",
+      "example": "One coffee, no milk, two sugars. Is that right?",
+      "selfCheck": "Did you check?",
+      "pictureAlt": "A man drinks coffee"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the waiter",
+      "title": "The price",
+      "instructions": "A sandwich is $6.75. A coffee is $3. Say the price of the two.",
+      "picture": "menu",
+      "example": "That's nine seventy-five, please.",
+      "selfCheck": "Is it nine seventy-five?",
+      "pictureAlt": "A café menu with prices"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the waiter",
+      "title": "Oh no, no cheese!",
+      "instructions": "You have no cheese sandwiches. Say sorry and give a new idea.",
+      "picture": "toast",
+      "example": "Oh, sorry! No cheese sandwiches today. Would you like a salad?",
+      "selfCheck": "Did you say sorry and ask?",
+      "pictureAlt": "A hot cheese sandwich"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Breakfast for three",
+      "instructions": "Order for you and two friends. Say everything in one go.",
+      "picture": "yogurt",
+      "example": "Hi! I'd like three coffees, two sandwiches and a yogurt, please. And can I have some water?",
+      "selfCheck": "Did you order for three people?",
+      "pictureAlt": "Yogurt with fruit, and milk"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Your café",
+      "instructions": "You have a café. Say its name, four things and the prices.",
+      "picture": "menu",
+      "example": "Welcome to Café Lina! Coffee is $2. Tea is $1.50. A cake is $4 and a cookie is $1.",
+      "selfCheck": "Did you say four prices?",
+      "pictureAlt": "A café menu with prices"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "In a café or at home today, say one order in English. Tell your coach what you said.",
+      "picture": "barista",
+      "example": "Can I have a tea with milk, please?",
+      "selfCheck": "Was it easy or hard?",
+      "pictureAlt": "A worker makes a coffee with milk"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "r1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9155649fd1f0cd2922416d53e8fcf240f6f98d2c.mp3",
+        "from": 3.45,
+        "to": 4.57
+      },
+      "r2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9155649fd1f0cd2922416d53e8fcf240f6f98d2c.mp3",
+        "from": 6.35,
+        "to": 8.91
+      },
+      "any": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d8dc38c382a7ad5097dddbb20b35644fe0b8a698.mp3",
+        "from": 28.87,
+        "to": 30.17
+      },
+      "r5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9155649fd1f0cd2922416d53e8fcf240f6f98d2c.mp3",
+        "from": 17.83,
+        "to": 19.15
+      },
+      "hm": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d8dc38c382a7ad5097dddbb20b35644fe0b8a698.mp3",
+        "from": 80.67,
+        "to": 81.97
+      },
+      "would": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cd4c2342522aa9792b7a25234bf1904bfbf3326f.mp3",
+        "from": 19.09,
+        "to": 20.65
+      },
+      "nt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bada2f909c9821bd2813572b12b97f33e3a52319.mp3",
+        "from": 14.67,
+        "to": 15.77
+      },
+      "jhelp": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ef5934e0989c4e0ab03435f80bdac67e504415fa.mp3",
+        "from": 6.77,
+        "to": 8.57
+      }
+    },
+    "pictures": {
+      "menu": "https://cdn.sanity.io/files/rdg57gpl/production/cc39c909b3a9e32bc2a85db2fc4aa56bd2341a7a.jpg",
+      "cookies": "https://cdn.sanity.io/files/rdg57gpl/production/f5c4589e8eeb073d08308e68a4c915fcde6b5dde.jpg",
+      "water": "https://cdn.sanity.io/files/rdg57gpl/production/5a63cc76329cbfb5e2b85d9e23c9de980361e276.jpg",
+      "cotea": "https://cdn.sanity.io/files/rdg57gpl/production/edaa23fe314e5bed8aef6b55fba77e9799275a70.jpg",
+      "fruit": "https://cdn.sanity.io/files/rdg57gpl/production/7a87f01bd577fedd715421455a72c5d5574daada.jpg",
+      "croissant": "https://cdn.sanity.io/files/rdg57gpl/production/6c47943fbec7e974c5a8952290395851eb0d27c8.jpg",
+      "cafe": "https://cdn.sanity.io/files/rdg57gpl/production/f0d467caf985f05d97578bc1460ed77d6162553f.jpg",
+      "man": "https://cdn.sanity.io/files/rdg57gpl/production/e0b018ee3005a781a894cafbaf1a6d1e484e2faa.jpg",
+      "toast": "https://cdn.sanity.io/files/rdg57gpl/production/7ce54d47c511a9d68b88ddd4046e8b6e03e31b64.jpg",
+      "yogurt": "https://cdn.sanity.io/files/rdg57gpl/production/7efc032eeaddd23a6af0a8fc3a9c91376dd49970.jpg",
+      "barista": "https://cdn.sanity.io/files/rdg57gpl/production/f22799c8b4fe162f9b014a3ec11aa69f12f96726.jpg"
+    }
+  }
+}
