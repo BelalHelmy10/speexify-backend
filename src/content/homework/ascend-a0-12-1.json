@@ -1,0 +1,442 @@
+{
+  "id": "ascend-a0-12-1",
+  "version": 1,
+  "title": "1 · At the party",
+  "topic": "Speexify Ascend · A0 · Unit 12 · Party time",
+  "level": "A0",
+  "minutes": 15,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-12-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Invitations",
+      "title": "When is the party?",
+      "picture": "balloons",
+      "options": [
+        "On Friday at 8:00",
+        "On Sunday at 8:00",
+        "On Friday at 9:00"
+      ],
+      "solution": "On Friday at 8:00",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Balloons in the sky",
+      "sound": "friday"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Invitations",
+      "title": "Answer her: yes!",
+      "picture": "dj",
+      "options": [
+        "Yes, I'd love to!",
+        "Yes, I'm a party!",
+        "Yes, I like a coffee."
+      ],
+      "solution": "Yes, I'd love to!",
+      "instructions": "Listen. You want to go! What do you say? Say it, too.",
+      "pictureAlt": "A man plays music at a party",
+      "sound": "invite"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Invitations",
+      "title": "Why can’t he come?",
+      "picture": "drinks",
+      "options": [
+        "He's tired.",
+        "He's busy.",
+        "He's hungry."
+      ],
+      "solution": "He's busy.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Red drinks on a table",
+      "sound": "busy"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "At the door",
+      "title": "What do you hear?",
+      "picture": "choc",
+      "options": [
+        "This is four, too.",
+        "This is for you.",
+        "This is your food."
+      ],
+      "solution": "This is for you.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A chocolate birthday cake",
+      "sound": "forYou"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "At the door",
+      "title": "Is it his birthday today?",
+      "picture": "hb",
+      "options": [
+        "Yes, it is.",
+        "No, it isn't."
+      ],
+      "solution": "No, it isn't.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cake with candles: Happy birthday",
+      "sound": "isnt"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Names",
+      "title": "Where is her father from?",
+      "picture": "fatima",
+      "options": [
+        "England",
+        "Egypt",
+        "Spain"
+      ],
+      "solution": "Egypt",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman with a black hat",
+      "sound": "egypt"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Names",
+      "title": "Tony Morelli is …",
+      "picture": "tony",
+      "options": [
+        "Italian.",
+        "American.",
+        "Spanish."
+      ],
+      "solution": "American.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A man on the phone",
+      "sound": "american"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Names",
+      "title": "Where are Haru’s parents from?",
+      "picture": "two",
+      "options": [
+        "China",
+        "Japan",
+        "the US"
+      ],
+      "solution": "Japan",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two people with drinks",
+      "sound": "parents"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "Who is Sarah?",
+      "picture": "sarah",
+      "options": [
+        "His sister",
+        "His best friend",
+        "His teacher"
+      ],
+      "solution": "His best friend",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman with red hair",
+      "sound": "best"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "Mark is his manager. Is he nice?",
+      "picture": "mark",
+      "options": [
+        "Yes, very nice.",
+        "No, not really."
+      ],
+      "solution": "Yes, very nice.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A man with glasses",
+      "sound": "nice"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Quick answers",
+      "title": "Answer this question",
+      "picture": "table",
+      "options": [
+        "At one thirty.",
+        "On Monday.",
+        "Yes, I do."
+      ],
+      "solution": "At one thirty.",
+      "instructions": "Listen to the question. Choose the answer and say it.",
+      "pictureAlt": "Lots of food on a table",
+      "sound": "bLunch"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Quick answers",
+      "title": "Answer this question",
+      "picture": "dance",
+      "options": [
+        "Yes, I am.",
+        "No, I don't.",
+        "At ten."
+      ],
+      "solution": "No, I don't.",
+      "instructions": "Listen to the question. Choose the answer and say it.",
+      "pictureAlt": "A woman dances in the sun",
+      "sound": "bPost"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Quick answers",
+      "title": "Answer this question",
+      "picture": "sue",
+      "options": [
+        "No, I'm from Cairo.",
+        "No, I don't.",
+        "It's over there."
+      ],
+      "solution": "No, I'm from Cairo.",
+      "instructions": "Listen to the question. Choose the answer and say it.",
+      "pictureAlt": "A woman laughs",
+      "sound": "around"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Something nice",
+      "title": "Your friend has new shoes. What do you say?",
+      "picture": "lily",
+      "options": [
+        "I love your shoes! It's beautiful.",
+        "I love your shoes! They're beautiful."
+      ],
+      "solution": "I love your shoes! They're beautiful.",
+      "instructions": "Choose and say it with a smile.",
+      "pictureAlt": "A woman in a red jacket"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Goodbye",
+      "title": "What does she want to do?",
+      "picture": "firework",
+      "options": [
+        "Go home",
+        "Eat something",
+        "Listen to music"
+      ],
+      "solution": "Go home",
+      "instructions": "Listen. She looks at the time …",
+      "pictureAlt": "Fireworks in a blue sky",
+      "sound": "thats"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Offer a drink",
+      "picture": "drinks",
+      "solution": "Would you like a coffee, too?",
+      "options": [
+        "like",
+        "Would",
+        "too?",
+        "you",
+        "coffee,",
+        "a"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Red drinks on a table"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Is it an Italian name?",
+      "picture": "tony",
+      "solution": "Yes, it is, but I'm American.",
+      "options": [
+        "but",
+        "Yes,",
+        "American.",
+        "it",
+        "I'm",
+        "is,"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A man on the phone"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Say goodbye",
+      "picture": "two",
+      "solution": "I hope we meet again!",
+      "options": [
+        "we",
+        "I",
+        "again!",
+        "hope",
+        "meet"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Two people with drinks"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Hello!",
+      "instructions": "You are at a party. Say hello, say your name, say something nice.",
+      "picture": "dj",
+      "example": "Hi! I'm Karim. This is a great party! I love the music.",
+      "selfCheck": "Did you say three things?",
+      "pictureAlt": "A man plays music at a party"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "friday": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e594ccd29c5876608782f736d3344b2a86cda358.mp3",
+        "from": 21.55,
+        "to": 23.99
+      },
+      "invite": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e594ccd29c5876608782f736d3344b2a86cda358.mp3",
+        "from": 4.75,
+        "to": 8.05
+      },
+      "busy": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e594ccd29c5876608782f736d3344b2a86cda358.mp3",
+        "from": 45.07,
+        "to": 47.07
+      },
+      "forYou": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a56a1325d7c4490f3888860b6b4644f6634f225a.mp3",
+        "from": 12.97,
+        "to": 14.47
+      },
+      "isnt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a56a1325d7c4490f3888860b6b4644f6634f225a.mp3",
+        "from": 26.07,
+        "to": 28.57
+      },
+      "egypt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5a0a8d133ac9a7da4148a560e4f820d87c72aba7.mp3",
+        "from": 55.35,
+        "to": 57.47
+      },
+      "american": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5a0a8d133ac9a7da4148a560e4f820d87c72aba7.mp3",
+        "from": 20.57,
+        "to": 22.67
+      },
+      "parents": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5a0a8d133ac9a7da4148a560e4f820d87c72aba7.mp3",
+        "from": 28.21,
+        "to": 29.77
+      },
+      "best": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/89c008a12ee68ecc4088f61e8eab0a32b20e3406.mp3",
+        "from": 18.41,
+        "to": 21.71
+      },
+      "nice": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/89c008a12ee68ecc4088f61e8eab0a32b20e3406.mp3",
+        "from": 36.67,
+        "to": 38.93
+      },
+      "bLunch": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3b445f7169e84e0ac206d261b561603ef5ffcada.mp3",
+        "from": 3.17,
+        "to": 6.09
+      },
+      "bPost": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a4a6f63ac01c5e84d649998816180d80f838408.mp3",
+        "from": 25.23,
+        "to": 27.03
+      },
+      "around": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/543cbf690bde9266406590589acd1b0aad4bd974.mp3",
+        "from": 15.35,
+        "to": 17.07
+      },
+      "thats": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25a228a4aec10f4e4cc9ecb7f8cf09344c6669f0.mp3",
+        "from": 24.87,
+        "to": 26.47
+      }
+    },
+    "pictures": {
+      "balloons": "https://cdn.sanity.io/files/rdg57gpl/production/28fbe2d516f17232cc49c5396732481b6c0bd181.jpg",
+      "dj": "https://cdn.sanity.io/files/rdg57gpl/production/2d073069dd933713da8cfd3dcd2068c7f70f2663.jpg",
+      "drinks": "https://cdn.sanity.io/files/rdg57gpl/production/6d435db056b8c6db8fe92cc393ce2ace8880b125.jpg",
+      "choc": "https://cdn.sanity.io/files/rdg57gpl/production/60aa465c5972deb9f4b42ebb7fd6fc76b8f6f097.jpg",
+      "hb": "https://cdn.sanity.io/files/rdg57gpl/production/5fcefd78a807e3103ded2574b1ef847fe287023c.jpg",
+      "fatima": "https://cdn.sanity.io/files/rdg57gpl/production/69f3f345e81a83e22dbf10382f1dfa75073f7a48.jpg",
+      "tony": "https://cdn.sanity.io/files/rdg57gpl/production/3a03c17f27c4fb8e1d8a6ee9a54f349ffe2bfee4.jpg",
+      "two": "https://cdn.sanity.io/files/rdg57gpl/production/94db00ddd20b2c96e747fc18c2493b977ae17422.jpg",
+      "sarah": "https://cdn.sanity.io/files/rdg57gpl/production/81c77240b2590c9011f55fff192ebebb2a6db53c.jpg",
+      "mark": "https://cdn.sanity.io/files/rdg57gpl/production/84760c3c45b7240503f069025c385bab6e498f7a.jpg",
+      "table": "https://cdn.sanity.io/files/rdg57gpl/production/3aef44c671b8d51cb9063734754bd853223ccef0.jpg",
+      "dance": "https://cdn.sanity.io/files/rdg57gpl/production/4a12c4d405d8600c3b205cf2dae0d54c3308beba.jpg",
+      "sue": "https://cdn.sanity.io/files/rdg57gpl/production/d4d1af213c51779f6fbefc31e949186c50827ceb.jpg",
+      "lily": "https://cdn.sanity.io/files/rdg57gpl/production/6f77ebf5da64442665f050c5c190be1d8a64ca25.jpg",
+      "firework": "https://cdn.sanity.io/files/rdg57gpl/production/61cddcb6d918d7cce7063e8c9d72a7e4d3565034.jpg"
+    }
+  }
+}
