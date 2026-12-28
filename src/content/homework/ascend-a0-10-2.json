@@ -1,0 +1,346 @@
+{
+  "id": "ascend-a0-10-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 10 · My life",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-10-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "W and V",
+      "title": "want",
+      "instructions": "Make a kiss: www. Listen and say it.",
+      "picture": "coffee",
+      "example": "want",
+      "selfCheck": "Is it a kiss, not teeth?",
+      "pictureAlt": "A cup of coffee",
+      "sound": "sWant",
+      "modelSound": "sWant",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "W and V",
+      "title": "very",
+      "instructions": "Teeth on your lip: vvv. Listen and say it.",
+      "picture": "phone",
+      "example": "very",
+      "selfCheck": "Does it buzz like a phone?",
+      "pictureAlt": "A phone",
+      "sound": "sVery",
+      "modelSound": "sVery",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "W and V",
+      "title": "live",
+      "instructions": "Listen. The end is vvv, not fff.",
+      "picture": "apt",
+      "example": "live",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A pink apartment building",
+      "sound": "sLive",
+      "modelSound": "sLive",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "W and V",
+      "title": "where",
+      "instructions": "Listen and say it. Then say: Where do you live?",
+      "picture": "ny",
+      "example": "where",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A busy street in New York",
+      "sound": "sWhere",
+      "modelSound": "sWhere",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Things we do",
+      "title": "Listen to the radio",
+      "instructions": "Listen. Say it like one word.",
+      "picture": "records",
+      "example": "listen to the radio",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Music records and headphones",
+      "sound": "vRadio",
+      "modelSound": "vRadio",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Things we do",
+      "title": "Go to English classes",
+      "instructions": "Listen and say it.",
+      "picture": "desk",
+      "example": "go to English classes",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A desk with a phone and a notebook",
+      "sound": "vClass",
+      "modelSound": "vClass",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "D'you",
+      "title": "Do you like New York?",
+      "instructions": "Listen. Say “do you” fast: d’you.",
+      "picture": "skyline",
+      "example": "Do you like New York?",
+      "selfCheck": "Is “do you” small and fast?",
+      "pictureAlt": "New York in the evening",
+      "sound": "ny",
+      "modelSound": "ny",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "D'you",
+      "title": "Do you have children?",
+      "instructions": "Listen and say it. Then change the last word.",
+      "picture": "cab",
+      "example": "Do you have children?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Yellow taxis on a street",
+      "sound": "kids",
+      "modelSound": "kids",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "D'you",
+      "title": "Where do you live?",
+      "instructions": "Listen. Say it three times. Be fast!",
+      "picture": "apt",
+      "example": "Where do you live?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A pink apartment building",
+      "sound": "whereliv",
+      "modelSound": "whereliv",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "No, I don't",
+      "instructions": "Listen and say it. Then say it for your home.",
+      "picture": "home",
+      "example": "No, I don't. I live in a house.",
+      "selfCheck": "Is “don’t” strong?",
+      "pictureAlt": "A living room with a blue couch",
+      "sound": "noHouse",
+      "modelSound": "noHouse",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "But …",
+      "instructions": "Listen and say it. Then say it with your two cities.",
+      "picture": "taxi",
+      "example": "I'm from Manchester, but I live in London.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A taxi sign",
+      "sound": "london",
+      "modelSound": "london",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "A great city",
+      "instructions": "Listen. Say it about your city.",
+      "picture": "ny",
+      "example": "It's a great city, but it's very expensive.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A busy street in New York",
+      "sound": "city",
+      "modelSound": "city",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tennis",
+      "title": "How about you?",
+      "instructions": "Listen. Your voice goes down at the end.",
+      "picture": "tennis",
+      "example": "How about you?",
+      "selfCheck": "Is “you” strong?",
+      "pictureAlt": "Two table tennis bats and a ball",
+      "sound": "habout",
+      "modelSound": "habout",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tennis",
+      "title": "Me too!",
+      "instructions": "Listen. Say it with a big smile.",
+      "picture": "tennis",
+      "example": "Me too!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two table tennis bats and a ball",
+      "sound": "metoo",
+      "modelSound": "metoo",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the plane",
+      "title": "What a surprise!",
+      "instructions": "Listen. You meet a friend on a plane. Say it!",
+      "picture": "seats",
+      "example": "Oh, what a nice surprise! We meet again!",
+      "selfCheck": "Are you happy?",
+      "pictureAlt": "People on a plane",
+      "sound": "again",
+      "modelSound": "again",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "sWant": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a83f92e3e4ab9ce5fc9e3583ef2b92845fa97f6.mp3",
+        "from": 5.73,
+        "to": 6.61
+      },
+      "sVery": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a83f92e3e4ab9ce5fc9e3583ef2b92845fa97f6.mp3",
+        "from": 19.91,
+        "to": 21.01
+      },
+      "sLive": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a83f92e3e4ab9ce5fc9e3583ef2b92845fa97f6.mp3",
+        "from": 25.65,
+        "to": 26.63
+      },
+      "sWhere": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a83f92e3e4ab9ce5fc9e3583ef2b92845fa97f6.mp3",
+        "from": 13.89,
+        "to": 14.79
+      },
+      "vRadio": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/eb36b14a4cf495113f7f214d70b6b69c997c187b.mp3",
+        "from": 25.51,
+        "to": 27.31
+      },
+      "vClass": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/eb36b14a4cf495113f7f214d70b6b69c997c187b.mp3",
+        "from": 77.37,
+        "to": 79.23
+      },
+      "ny": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 39.27,
+        "to": 41.47
+      },
+      "kids": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 49.17,
+        "to": 50.97
+      },
+      "whereliv": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7e40eb6fe0b3e117d9c794fab8258ab683d167f9.mp3",
+        "from": 4.87,
+        "to": 6.47
+      },
+      "noHouse": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7e40eb6fe0b3e117d9c794fab8258ab683d167f9.mp3",
+        "from": 12.77,
+        "to": 15.67
+      },
+      "london": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 29.87,
+        "to": 33.17
+      },
+      "city": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 41.87,
+        "to": 45.17
+      },
+      "habout": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a4a6f63ac01c5e84d649998816180d80f838408.mp3",
+        "from": 18.29,
+        "to": 19.57
+      },
+      "metoo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a50c6bb093a941e024a42e4a6797bebeda006a35.mp3",
+        "from": 13.37,
+        "to": 14.57
+      },
+      "again": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/db9f48fbf93f3db55ce57d703196d18b195441b6.mp3",
+        "from": 32.07,
+        "to": 39.17
+      }
+    },
+    "pictures": {
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/4a2a67ed88e54ed4005efb4c52a107e9e28e3bbb.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/5dbb551db29040a8ba47583f3ffbd744f9561e61.jpg",
+      "apt": "https://cdn.sanity.io/files/rdg57gpl/production/74a5d29c7815b3b03f7848ad6c8eccf85b31ecc2.jpg",
+      "ny": "https://cdn.sanity.io/files/rdg57gpl/production/acd29b987dd0f5c031f6acf7b0d7572af775d7e8.jpg",
+      "records": "https://cdn.sanity.io/files/rdg57gpl/production/9b2cda764d52b3ad0cc2fd8e56ce2507d404b2ed.jpg",
+      "desk": "https://cdn.sanity.io/files/rdg57gpl/production/0ffd52f2a3dcdccc9ca6b7443878a81eae7d2544.jpg",
+      "skyline": "https://cdn.sanity.io/files/rdg57gpl/production/5c8430f6b3b33247540f60bf9438fe80f3e8144e.jpg",
+      "cab": "https://cdn.sanity.io/files/rdg57gpl/production/2e1e9c8dd7aeae21e32a32060ffd840de90f79af.jpg",
+      "home": "https://cdn.sanity.io/files/rdg57gpl/production/8b80e0dc8030919326051367caca6a576ca02e9e.jpg",
+      "taxi": "https://cdn.sanity.io/files/rdg57gpl/production/b263fb911be22b8d3fd76545eb7ae89eda49239a.jpg",
+      "tennis": "https://cdn.sanity.io/files/rdg57gpl/production/f3c277d0dd72d2ae728e54da9187b5bbf95ae0e5.jpg",
+      "seats": "https://cdn.sanity.io/files/rdg57gpl/production/2d35fe863cca3e0a421b638f9dad2fe0435ced07.jpg"
+    }
+  }
+}

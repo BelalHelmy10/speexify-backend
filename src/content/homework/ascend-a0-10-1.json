@@ -1,0 +1,418 @@
+{
+  "id": "ascend-a0-10-1",
+  "version": 1,
+  "title": "1 · What do they do?",
+  "topic": "Speexify Ascend · A0 · Unit 10 · My life",
+  "level": "A0",
+  "minutes": 16,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-10-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Things we do",
+      "title": "… TV",
+      "picture": "tv",
+      "options": [
+        "look",
+        "watch",
+        "see"
+      ],
+      "solution": "watch",
+      "instructions": "Which word is right? Choose it. Then say the full thing.",
+      "pictureAlt": "An old TV"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Things we do",
+      "title": "… the radio",
+      "picture": "records",
+      "options": [
+        "listen to",
+        "listen",
+        "hear to"
+      ],
+      "solution": "listen to",
+      "instructions": "Which word is right? Choose it. Then say the full thing.",
+      "pictureAlt": "Music records and headphones"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Things we do",
+      "title": "… in a bank",
+      "picture": "bank",
+      "options": [
+        "work",
+        "make",
+        "study"
+      ],
+      "solution": "work",
+      "instructions": "Which word is right? Choose it. Then say the full thing.",
+      "pictureAlt": "A man with glasses"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Things we do",
+      "title": "What do you hear?",
+      "picture": "paper",
+      "options": [
+        "read the newspaper",
+        "eat the newspaper",
+        "need the newspaper"
+      ],
+      "solution": "read the newspaper",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A person reads the newspaper",
+      "sound": "vPaper"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Yes and no",
+      "title": "What do you hear?",
+      "picture": "yogurt",
+      "options": [
+        "They have meat.",
+        "They don't have meat."
+      ],
+      "solution": "They don't have meat.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Yogurt with fruit",
+      "sound": "theyDont"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Yes and no",
+      "title": "Which is right?",
+      "picture": "coffee",
+      "options": [
+        "I no drink coffee.",
+        "I don't drink coffee.",
+        "I'm not drink coffee."
+      ],
+      "solution": "I don't drink coffee.",
+      "instructions": "You say no to coffee. Which is right? Say it.",
+      "pictureAlt": "A cup of coffee"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Breakfast",
+      "title": "Where does Ashley have breakfast?",
+      "picture": "ashley",
+      "options": [
+        "at home",
+        "in a café",
+        "at work"
+      ],
+      "solution": "in a café",
+      "instructions": "Listen to Ashley. Then choose.",
+      "pictureAlt": "Ashley from the US",
+      "sound": "ashley"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Breakfast",
+      "title": "What does Rob say?",
+      "picture": "rob",
+      "options": [
+        "I don't eat in the morning.",
+        "I have a big breakfast.",
+        "I have lunch at two."
+      ],
+      "solution": "I don't eat in the morning.",
+      "instructions": "Listen to Rob. Then choose.",
+      "pictureAlt": "Rob from Canada",
+      "sound": "rob"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Breakfast",
+      "title": "Sakura and her family drink …",
+      "picture": "sakura",
+      "options": [
+        "coffee",
+        "orange juice",
+        "green tea"
+      ],
+      "solution": "green tea",
+      "instructions": "Listen to Sakura. Then choose.",
+      "pictureAlt": "Sakura from Japan",
+      "sound": "sakura"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the taxi",
+      "title": "She lives in …",
+      "picture": "taxi",
+      "options": [
+        "Manchester",
+        "London",
+        "New York"
+      ],
+      "solution": "London",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A taxi sign",
+      "sound": "london"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the taxi",
+      "title": "New York is …",
+      "picture": "skyline",
+      "options": [
+        "great, but expensive",
+        "expensive and boring",
+        "cheap and great"
+      ],
+      "solution": "great, but expensive",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "New York in the evening",
+      "sound": "city"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Do you …?",
+      "title": "Do you live near here?",
+      "picture": "apt",
+      "options": [
+        "Yes, I live.",
+        "Yes, I do.",
+        "Yes, I am."
+      ],
+      "solution": "Yes, I do.",
+      "instructions": "Listen. What is the right answer?",
+      "pictureAlt": "A pink apartment building",
+      "sound": "q2"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Do you …?",
+      "title": "Do they like children?",
+      "picture": "walk",
+      "options": [
+        "Yes, they do.",
+        "Yes, they like.",
+        "Yes, they are."
+      ],
+      "solution": "Yes, they do.",
+      "instructions": "Listen. What is the right answer?",
+      "pictureAlt": "Two people walk in a park",
+      "sound": "q4"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the US",
+      "title": "What is different for the man from Japan?",
+      "picture": "home",
+      "options": [
+        "People live in small apartments.",
+        "People live in big houses.",
+        "People live in hotels."
+      ],
+      "solution": "People live in big houses.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A living room with a blue couch",
+      "sound": "houses"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about home",
+      "picture": "apt",
+      "solution": "Do you live in a house?",
+      "options": [
+        "live",
+        "Do",
+        "house?",
+        "you",
+        "a",
+        "in"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A pink apartment building"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Say no",
+      "picture": "seats",
+      "solution": "I don't like this fish.",
+      "options": [
+        "like",
+        "I",
+        "fish.",
+        "don't",
+        "this"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "People on a plane"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about breakfast",
+      "picture": "breakfast",
+      "solution": "What do you have for breakfast?",
+      "options": [
+        "have",
+        "What",
+        "breakfast?",
+        "do",
+        "for",
+        "you"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Coffee with milk"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Do you have a dog?",
+      "instructions": "Say yes or no. Then say one more thing.",
+      "picture": "dog",
+      "example": "No, I don't. But I have two cats!",
+      "selfCheck": "Did you say do or don’t?",
+      "pictureAlt": "A small dog"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your evening",
+      "instructions": "Say three things you do in the evening.",
+      "picture": "home",
+      "example": "I watch TV. I listen to music. I call my family.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A living room with a blue couch"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "vPaper": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/eb36b14a4cf495113f7f214d70b6b69c997c187b.mp3",
+        "from": 30.99,
+        "to": 32.73
+      },
+      "theyDont": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fec7319877e50bebd724e94182bf551093750991.mp3",
+        "from": 27.03,
+        "to": 29.37
+      },
+      "ashley": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e9e37a8bde2854ce8f4eca32568043144bb84d73.mp3",
+        "from": 5.77,
+        "to": 20.87
+      },
+      "rob": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e9e37a8bde2854ce8f4eca32568043144bb84d73.mp3",
+        "from": 43.27,
+        "to": 53.47
+      },
+      "sakura": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e9e37a8bde2854ce8f4eca32568043144bb84d73.mp3",
+        "from": 59.27,
+        "to": 84.47
+      },
+      "london": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 29.87,
+        "to": 33.17
+      },
+      "city": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 41.87,
+        "to": 45.17
+      },
+      "q2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2f23bb096cc7223c757dd671c2a25f91cd2e04d0.mp3",
+        "from": 10.71,
+        "to": 12.51
+      },
+      "q4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2f23bb096cc7223c757dd671c2a25f91cd2e04d0.mp3",
+        "from": 26.93,
+        "to": 28.69
+      },
+      "houses": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/00139d3249842a8fb656030ed6580a0fa58c63ab.mp3",
+        "from": 26.47,
+        "to": 31.17
+      }
+    },
+    "pictures": {
+      "tv": "https://cdn.sanity.io/files/rdg57gpl/production/e20c00059e18b1380192cdb3f2fad23931f3ffb6.jpg",
+      "records": "https://cdn.sanity.io/files/rdg57gpl/production/9b2cda764d52b3ad0cc2fd8e56ce2507d404b2ed.jpg",
+      "bank": "https://cdn.sanity.io/files/rdg57gpl/production/01e5a6444f86bd25a4f1b4dfed8e8077e7e3117c.jpg",
+      "paper": "https://cdn.sanity.io/files/rdg57gpl/production/9646a9d1c42f17c821913d1a7365a46262d4366d.jpg",
+      "yogurt": "https://cdn.sanity.io/files/rdg57gpl/production/7efc032eeaddd23a6af0a8fc3a9c91376dd49970.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/4a2a67ed88e54ed4005efb4c52a107e9e28e3bbb.jpg",
+      "ashley": "https://cdn.sanity.io/files/rdg57gpl/production/8d451c1ef14102a88765684904a6c09939b09438.jpg",
+      "rob": "https://cdn.sanity.io/files/rdg57gpl/production/c55700a71530f233103197c0f096acd1e5c793e2.jpg",
+      "sakura": "https://cdn.sanity.io/files/rdg57gpl/production/a4565b35ec18252bf83e17b6fe4d8022a78eb140.jpg",
+      "taxi": "https://cdn.sanity.io/files/rdg57gpl/production/b263fb911be22b8d3fd76545eb7ae89eda49239a.jpg",
+      "skyline": "https://cdn.sanity.io/files/rdg57gpl/production/5c8430f6b3b33247540f60bf9438fe80f3e8144e.jpg",
+      "apt": "https://cdn.sanity.io/files/rdg57gpl/production/74a5d29c7815b3b03f7848ad6c8eccf85b31ecc2.jpg",
+      "walk": "https://cdn.sanity.io/files/rdg57gpl/production/2d26dd25e30836fb1a6b01a57f3992d477f434eb.jpg",
+      "home": "https://cdn.sanity.io/files/rdg57gpl/production/8b80e0dc8030919326051367caca6a576ca02e9e.jpg",
+      "seats": "https://cdn.sanity.io/files/rdg57gpl/production/2d35fe863cca3e0a421b638f9dad2fe0435ced07.jpg",
+      "breakfast": "https://cdn.sanity.io/files/rdg57gpl/production/6c47943fbec7e974c5a8952290395851eb0d27c8.jpg",
+      "dog": "https://cdn.sanity.io/files/rdg57gpl/production/fe2d76b7140ec294e24d2f510b952e4bd1a4517e.jpg"
+    }
+  }
+}
