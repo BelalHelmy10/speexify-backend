@@ -1,0 +1,165 @@
+{
+  "id": "ascend-a1-1-02-3",
+  "version": 1,
+  "title": "3 · You and the people you love",
+  "topic": "Speexify Ascend · A1.1 · Unit 2 · Things I love",
+  "level": "A1",
+  "minutes": 15,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-02-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "About me",
+      "title": "A perfect morning",
+      "instructions": "What do you love doing in the morning? What do you hate? Talk for 40 seconds.",
+      "picture": "rose",
+      "example": "I love having coffee in the garden. I like listening to music, but I hate talking before nine! On Friday, I love sleeping late, because I'm always tired.",
+      "selfCheck": "Did you say because?",
+      "pictureAlt": "Red and pink roses"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "About me",
+      "title": "Alone or with friends?",
+      "instructions": "Shopping, cooking, watching movies: alone or with friends? Say why.",
+      "picture": "market",
+      "example": "I like shopping alone, because my friends are very slow. I prefer cooking with my sister. And I love watching movies with friends, because we laugh a lot.",
+      "selfCheck": "Did you say why three times?",
+      "pictureAlt": "Fresh vegetables at a market"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Opinions",
+      "title": "On the street",
+      "instructions": "Listen. Someone asks you. Say your opinion and one more thing.",
+      "picture": "movie",
+      "example": "No, I hate them! I don't sleep after horror movies. I prefer comedies.",
+      "selfCheck": "Did you say it or them?",
+      "pictureAlt": "Popcorn",
+      "sound": "qHorror"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Opinions",
+      "title": "A singer",
+      "instructions": "Talk about a singer or band you love. Who? What? Why? How often do you listen?",
+      "picture": "show",
+      "example": "I love Amr Diab. I think he's amazing! I listen to him in the car every day. My brother doesn't like him, but he's wrong!",
+      "selfCheck": "him, her or them?",
+      "pictureAlt": "A big concert"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Ask Nina",
+      "instructions": "Nina loves camping. Ask her five questions.",
+      "picture": "nina",
+      "example": "Where do you go camping? How often do you go? Who do you go with? What do you eat? What do you hate about camping?",
+      "selfCheck": "Question word, do, you, verb?",
+      "pictureAlt": "Nina"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Ask about Leo",
+      "instructions": "Leo is Nina’s friend. Ask Nina about him. Three questions with does.",
+      "picture": "photo",
+      "example": "What does Leo do? Where does he live? What does he like doing on the weekend?",
+      "selfCheck": "No s on the verb?",
+      "pictureAlt": "A man takes a photo"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "My best friend",
+      "instructions": "What does your best friend love, like and hate doing? Say five things.",
+      "picture": "chess",
+      "example": "My best friend is Ali. He loves playing chess. He likes eating out, but he hates cooking. He doesn't like running. He loves talking!",
+      "selfCheck": "loves, likes, hates: the s?",
+      "pictureAlt": "A chess game"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "Travel with Karim?",
+      "instructions": "Karim loves sleeping under the stars. He hates big cities. Is he a good travel friend for you? Why?",
+      "picture": "karim",
+      "example": "No, sorry, Karim! I hate camping, and I love big cities. But we both like good food.",
+      "selfCheck": "Did you say why?",
+      "pictureAlt": "Karim"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "The perfect weekend",
+      "instructions": "Make a perfect weekend for a person you love. Say what you do and why.",
+      "picture": "tent",
+      "example": "This weekend is for my mother. On Friday, we have breakfast in a café, because she loves eating out. Then we go for a walk near the sea. She hates cooking, so I cook dinner!",
+      "selfCheck": "Did you say because she loves …?",
+      "pictureAlt": "Tents in the forest at night"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A real question",
+      "instructions": "Ask one person: What do you love doing? What do you hate doing? Tell your coach the answers here.",
+      "picture": "fest",
+      "example": "My colleague Heba loves painting. She hates driving in Cairo. She prefers taking the metro!",
+      "selfCheck": "Did you say loves, hates?",
+      "pictureAlt": "Friends sit on the grass at a music day"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "qHorror": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6f4ad59a4c64eed14ea2002fed98cfb503e7da40.mp3",
+        "from": 8.87,
+        "to": 10.95
+      }
+    },
+    "pictures": {
+      "rose": "https://cdn.sanity.io/files/rdg57gpl/production/6ab825dd41dadc159c95a8a36bb04e302e850003.jpg",
+      "market": "https://cdn.sanity.io/files/rdg57gpl/production/f06e63fe437eb75f262982633548dccd642cc0d6.jpg",
+      "movie": "https://cdn.sanity.io/files/rdg57gpl/production/b36c5841f407d9369eba22e14befa988c6e05568.jpg",
+      "show": "https://cdn.sanity.io/files/rdg57gpl/production/8f3649e71f5427e5e72381ced8eae9e5eceb748c.jpg",
+      "nina": "https://cdn.sanity.io/files/rdg57gpl/production/a957b7d7325a71c4d2302ce49fca4fa1f610482f.jpg",
+      "photo": "https://cdn.sanity.io/files/rdg57gpl/production/20bcb04247ea0f194811fa686aa23855fa3cc7a6.jpg",
+      "chess": "https://cdn.sanity.io/files/rdg57gpl/production/e5e251d50df1a9300bf8400c4790521840a9980f.jpg",
+      "karim": "https://cdn.sanity.io/files/rdg57gpl/production/1a76de5a8f1ed70e27e4ca19d697c818923b4a61.jpg",
+      "tent": "https://cdn.sanity.io/files/rdg57gpl/production/880437872e64b40e37c83a11e3b0b78476ae33bf.jpg",
+      "fest": "https://cdn.sanity.io/files/rdg57gpl/production/fb5878a71944a6db4d71312f8465a8bbd6951ec4.jpg"
+    }
+  }
+}

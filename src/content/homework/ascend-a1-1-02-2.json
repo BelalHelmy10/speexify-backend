@@ -1,0 +1,325 @@
+{
+  "id": "ascend-a1-1-02-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 2 · Things I love",
+  "level": "A1",
+  "minutes": 21,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-02-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Love and hate",
+      "title": "I love cooking",
+      "instructions": "Listen. LOVE is strong!",
+      "picture": "pan",
+      "example": "I love cooking.",
+      "selfCheck": "Can people hear your love?",
+      "pictureAlt": "Vegetables cook on a fire",
+      "sound": "loveCook",
+      "modelSound": "loveCook",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Love and hate",
+      "title": "Early mornings",
+      "instructions": "Listen. Say it like you really hate it!",
+      "picture": "up",
+      "example": "I hate getting up early.",
+      "selfCheck": "Did you join getting_up?",
+      "pictureAlt": "An alarm clock",
+      "sound": "hateUp",
+      "modelSound": "hateUp",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Love and hate",
+      "title": "On the weekend",
+      "instructions": "Listen and say the question. Then answer it.",
+      "picture": "dance",
+      "example": "What do you like doing on the weekend?",
+      "selfCheck": "Is “do you” small?",
+      "pictureAlt": "A person near a lake in the evening",
+      "sound": "qWeekend",
+      "modelSound": "qWeekend",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Opinions",
+      "title": "Amazing!",
+      "instructions": "Listen and say it. Then say it about a food.",
+      "picture": "show",
+      "example": "Yes, they're amazing!",
+      "selfCheck": "Is MAZ strong?",
+      "pictureAlt": "A big concert",
+      "sound": "amazing",
+      "modelSound": "amazing",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Opinions",
+      "title": "Awful!",
+      "instructions": "Listen and say it. Then say it about a movie.",
+      "picture": "hate",
+      "example": "I think they're awful.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An unhappy face",
+      "sound": "awful",
+      "modelSound": "awful",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Opinions",
+      "title": "I really like him",
+      "instructions": "Listen. Then say it about a singer or a player.",
+      "picture": "sing",
+      "example": "I really like him. I think he's great.",
+      "selfCheck": "like_him: did you join it?",
+      "pictureAlt": "A woman sings",
+      "sound": "him",
+      "modelSound": "him",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Opinions",
+      "title": "I prefer …",
+      "instructions": "Listen. Then say two things you prefer.",
+      "picture": "movie",
+      "example": "No, I don't like them. I prefer dramas.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Popcorn",
+      "sound": "dramas",
+      "modelSound": "dramas",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Alone?",
+      "title": "Terrible dancer",
+      "instructions": "Listen and say it. Then: I’m a terrible …",
+      "picture": "mia",
+      "example": "Because I know I'm a terrible dancer.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Mia",
+      "sound": "dancer",
+      "modelSound": "dancer",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Alone?",
+      "title": "Walking and talking",
+      "instructions": "Listen. Two ng sounds!",
+      "picture": "fest",
+      "example": "Because I like walking and talking.",
+      "selfCheck": "No hard g at the end?",
+      "pictureAlt": "Friends sit on the grass at a music day",
+      "sound": "talking",
+      "modelSound": "talking",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Your sister",
+      "instructions": "Listen and say it. Then ask about a brother.",
+      "picture": "nina",
+      "example": "What does your sister do?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Nina",
+      "sound": "q3",
+      "modelSound": "q3",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Who with?",
+      "instructions": "Listen and say it. “With” is at the end!",
+      "picture": "karim",
+      "example": "Who does she live with?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Karim",
+      "sound": "q7",
+      "modelSound": "q7",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Why are you late?",
+      "instructions": "Listen and say it. Then answer!",
+      "picture": "up",
+      "example": "Why are you late?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An alarm clock",
+      "sound": "bLate",
+      "modelSound": "bLate",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Talk",
+      "title": "What about you?",
+      "instructions": "Listen and say it. Then change “cooking”.",
+      "picture": "pan",
+      "example": "I love cooking. What about you?",
+      "selfCheck": "Did your voice change on “you”?",
+      "pictureAlt": "Vegetables cook on a fire",
+      "sound": "d1",
+      "modelSound": "d1",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Talk",
+      "title": "I love it!",
+      "instructions": "Listen and say it.",
+      "picture": "van",
+      "example": "Yes, I do. I love bike riding!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An old yellow van in the forest",
+      "sound": "d6",
+      "modelSound": "d6",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "loveCook": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/45f8e1d337570184142d455b2e75b4039ec5ee1e.mp3",
+        "from": 5.93,
+        "to": 7.59
+      },
+      "hateUp": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/45f8e1d337570184142d455b2e75b4039ec5ee1e.mp3",
+        "from": 17.21,
+        "to": 19.23
+      },
+      "qWeekend": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/45f8e1d337570184142d455b2e75b4039ec5ee1e.mp3",
+        "from": 2.89,
+        "to": 5.39
+      },
+      "amazing": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fd2cdfca2fe468d91fbb551d84dd9f6ffe32d156.mp3",
+        "from": 30.17,
+        "to": 32.37
+      },
+      "awful": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fd2cdfca2fe468d91fbb551d84dd9f6ffe32d156.mp3",
+        "from": 51.37,
+        "to": 53.75
+      },
+      "him": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fd2cdfca2fe468d91fbb551d84dd9f6ffe32d156.mp3",
+        "from": 68.27,
+        "to": 71.37
+      },
+      "dramas": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6f4ad59a4c64eed14ea2002fed98cfb503e7da40.mp3",
+        "from": 10.95,
+        "to": 14.95
+      },
+      "dancer": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/36d615ead4354f73ed858e02728bd08ce107c3a0.mp3",
+        "from": 56.07,
+        "to": 59.45
+      },
+      "talking": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/36d615ead4354f73ed858e02728bd08ce107c3a0.mp3",
+        "from": 89.49,
+        "to": 92.45
+      },
+      "q3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1b1577816ea610a768fc8909a04371921e82f0cc.mp3",
+        "from": 10.23,
+        "to": 12.15
+      },
+      "q7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1b1577816ea610a768fc8909a04371921e82f0cc.mp3",
+        "from": 25.81,
+        "to": 27.33
+      },
+      "bLate": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a8472320a5688877afbdea5717d51efc513e3e95.mp3",
+        "from": 26.43,
+        "to": 28.01
+      },
+      "d1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/46e69c18b600438c530da04ce558e411068e5db0.mp3",
+        "from": 3.01,
+        "to": 5.95
+      },
+      "d6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/46e69c18b600438c530da04ce558e411068e5db0.mp3",
+        "from": 29.73,
+        "to": 32.89
+      }
+    },
+    "pictures": {
+      "pan": "https://cdn.sanity.io/files/rdg57gpl/production/b1b9703b06bc7c3ad2f81e849f26020f88e5764b.jpg",
+      "up": "https://cdn.sanity.io/files/rdg57gpl/production/ca2e3787b7195e2f6488ff6e61869fd97975aea2.jpg",
+      "dance": "https://cdn.sanity.io/files/rdg57gpl/production/a387bfabff5206d8ad30540bda50b43490384b6f.jpg",
+      "show": "https://cdn.sanity.io/files/rdg57gpl/production/8f3649e71f5427e5e72381ced8eae9e5eceb748c.jpg",
+      "hate": "https://cdn.sanity.io/files/rdg57gpl/production/270889dafa0ecc6e04277adfef3dd0f96fb83418.jpg",
+      "sing": "https://cdn.sanity.io/files/rdg57gpl/production/959b5b8b6cbd0fbd54aa3926c211db8ebd12a200.jpg",
+      "movie": "https://cdn.sanity.io/files/rdg57gpl/production/b36c5841f407d9369eba22e14befa988c6e05568.jpg",
+      "mia": "https://cdn.sanity.io/files/rdg57gpl/production/2b25618acf82a24ab4198b67377575eb40ac8e7c.jpg",
+      "fest": "https://cdn.sanity.io/files/rdg57gpl/production/fb5878a71944a6db4d71312f8465a8bbd6951ec4.jpg",
+      "nina": "https://cdn.sanity.io/files/rdg57gpl/production/a957b7d7325a71c4d2302ce49fca4fa1f610482f.jpg",
+      "karim": "https://cdn.sanity.io/files/rdg57gpl/production/1a76de5a8f1ed70e27e4ca19d697c818923b4a61.jpg",
+      "van": "https://cdn.sanity.io/files/rdg57gpl/production/bf11356266ac07da288fb8456661326e2e9647a1.jpg"
+    }
+  }
+}

@@ -1,0 +1,403 @@
+{
+  "id": "ascend-a1-1-02-1",
+  "version": 1,
+  "title": "1 · Love it or hate it?",
+  "topic": "Speexify Ascend · A1.1 · Unit 2 · Things I love",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-02-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Activities",
+      "title": "What does he love doing?",
+      "picture": "mural",
+      "options": [
+        "He loves painting.",
+        "He loves reading.",
+        "He loves sleeping."
+      ],
+      "solution": "He loves painting.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A man paints big flowers on a wall"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Activities",
+      "title": "What do you hear?",
+      "picture": "market",
+      "options": [
+        "eating out",
+        "reading out",
+        "sitting out"
+      ],
+      "solution": "eating out",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Fresh vegetables at a market",
+      "sound": "eating"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Activities",
+      "title": "What do you hear?",
+      "picture": "dance",
+      "options": [
+        "going to work",
+        "going for a walk",
+        "going for a week"
+      ],
+      "solution": "going for a walk",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A person near a lake in the evening",
+      "sound": "walk"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Love and hate",
+      "title": "How does she feel?",
+      "picture": "up",
+      "options": [
+        "She loves it.",
+        "She thinks it's OK.",
+        "She hates it."
+      ],
+      "solution": "She hates it.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An alarm clock",
+      "sound": "hateUp"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Love and hate",
+      "title": "Which is right?",
+      "picture": "tent",
+      "options": [
+        "I love camp.",
+        "I love camping.",
+        "I'm love camping."
+      ],
+      "solution": "I love camping.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Tents in the forest at night"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Love and hate",
+      "title": "Which is right?",
+      "picture": "sing",
+      "options": [
+        "She doesn't like singing.",
+        "She don't like singing.",
+        "She doesn't likes sing."
+      ],
+      "solution": "She doesn't like singing.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A woman sings"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Alone?",
+      "title": "Greta likes dancing …",
+      "picture": "mia",
+      "options": [
+        "alone",
+        "with friends",
+        "at parties"
+      ],
+      "solution": "alone",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Mia",
+      "sound": "greta"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Alone?",
+      "title": "Why does Mike shop with friends?",
+      "picture": "market",
+      "options": [
+        "It is cheap.",
+        "They tell him what looks good.",
+        "He hates shopping."
+      ],
+      "solution": "They tell him what looks good.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Fresh vegetables at a market",
+      "sound": "mike"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Alone?",
+      "title": "What does Andy do in his car?",
+      "picture": "van",
+      "options": [
+        "He sleeps.",
+        "He sings.",
+        "He talks on the phone."
+      ],
+      "solution": "He sings.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An old yellow van in the forest",
+      "sound": "andy"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Opinions",
+      "title": "What does he think of these movies?",
+      "picture": "movie",
+      "options": [
+        "They're great.",
+        "They're OK.",
+        "They're awful."
+      ],
+      "solution": "They're awful.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Popcorn",
+      "sound": "m3"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Opinions",
+      "title": "Your friend asks: Do you like cats?",
+      "picture": "monkey",
+      "options": [
+        "Yes, I love it.",
+        "Yes, I love them.",
+        "Yes, I love him."
+      ],
+      "solution": "Yes, I love them.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A monkey thinks"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Opinions",
+      "title": "What does she prefer?",
+      "picture": "movie",
+      "options": [
+        "horror movies",
+        "dramas",
+        "comedies"
+      ],
+      "solution": "dramas",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Popcorn",
+      "sound": "dramas"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Questions",
+      "title": "What is the answer?",
+      "picture": "nina",
+      "options": [
+        "With her sister.",
+        "In London.",
+        "Every day."
+      ],
+      "solution": "With her sister.",
+      "instructions": "Listen to the question. Choose the answer.",
+      "pictureAlt": "Nina",
+      "sound": "q7"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Questions",
+      "title": "Ask about music",
+      "picture": "phones",
+      "solution": "What music do you like?",
+      "options": [
+        "do",
+        "What",
+        "like?",
+        "music",
+        "you"
+      ],
+      "instructions": "Tap the words. Then say the question.",
+      "pictureAlt": "Headphones and flowers"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Questions",
+      "title": "Ask about her job",
+      "picture": "photo",
+      "solution": "What does your sister do?",
+      "options": [
+        "your",
+        "What",
+        "do?",
+        "does",
+        "sister"
+      ],
+      "instructions": "Tap the words. Then say the question.",
+      "pictureAlt": "A man takes a photo"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Questions",
+      "title": "Ask about the gym",
+      "picture": "hike",
+      "solution": "When does Jane go to the gym?",
+      "options": [
+        "go",
+        "When",
+        "the",
+        "does",
+        "gym?",
+        "Jane",
+        "to"
+      ],
+      "instructions": "Tap the words. Then say the question.",
+      "pictureAlt": "A hiking boot"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Questions",
+      "title": "Ask about the weekend",
+      "picture": "fest",
+      "solution": "What do you like doing on Friday?",
+      "options": [
+        "doing",
+        "What",
+        "you",
+        "Friday?",
+        "do",
+        "on",
+        "like"
+      ],
+      "instructions": "Tap the words. Then say the question.",
+      "pictureAlt": "Friends sit on the grass at a music day"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Love, like, hate",
+      "instructions": "Say one thing you love doing, one thing you like doing, and one thing you hate doing.",
+      "picture": "love",
+      "example": "I love cooking for my family. I like watching old movies. I hate doing housework!",
+      "selfCheck": "Did you say -ing three times?",
+      "pictureAlt": "A face full of love"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "eating": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e7f8d88ad2c934d5bf4656b4364c29734e724818.mp3",
+        "from": 28.67,
+        "to": 29.73
+      },
+      "walk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e7f8d88ad2c934d5bf4656b4364c29734e724818.mp3",
+        "from": 37.99,
+        "to": 39.45
+      },
+      "hateUp": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/45f8e1d337570184142d455b2e75b4039ec5ee1e.mp3",
+        "from": 17.21,
+        "to": 19.23
+      },
+      "greta": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/36d615ead4354f73ed858e02728bd08ce107c3a0.mp3",
+        "from": 45.95,
+        "to": 59.45
+      },
+      "mike": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/36d615ead4354f73ed858e02728bd08ce107c3a0.mp3",
+        "from": 32.75,
+        "to": 42.31
+      },
+      "andy": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/36d615ead4354f73ed858e02728bd08ce107c3a0.mp3",
+        "from": 95.95,
+        "to": 106.89
+      },
+      "m3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fd2cdfca2fe468d91fbb551d84dd9f6ffe32d156.mp3",
+        "from": 45.45,
+        "to": 53.75
+      },
+      "dramas": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6f4ad59a4c64eed14ea2002fed98cfb503e7da40.mp3",
+        "from": 10.95,
+        "to": 14.95
+      },
+      "q7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1b1577816ea610a768fc8909a04371921e82f0cc.mp3",
+        "from": 25.81,
+        "to": 27.33
+      }
+    },
+    "pictures": {
+      "mural": "https://cdn.sanity.io/files/rdg57gpl/production/aff1272b426e0c0205f2716207e074dbc4371281.jpg",
+      "market": "https://cdn.sanity.io/files/rdg57gpl/production/f06e63fe437eb75f262982633548dccd642cc0d6.jpg",
+      "dance": "https://cdn.sanity.io/files/rdg57gpl/production/a387bfabff5206d8ad30540bda50b43490384b6f.jpg",
+      "up": "https://cdn.sanity.io/files/rdg57gpl/production/ca2e3787b7195e2f6488ff6e61869fd97975aea2.jpg",
+      "tent": "https://cdn.sanity.io/files/rdg57gpl/production/880437872e64b40e37c83a11e3b0b78476ae33bf.jpg",
+      "sing": "https://cdn.sanity.io/files/rdg57gpl/production/959b5b8b6cbd0fbd54aa3926c211db8ebd12a200.jpg",
+      "mia": "https://cdn.sanity.io/files/rdg57gpl/production/2b25618acf82a24ab4198b67377575eb40ac8e7c.jpg",
+      "van": "https://cdn.sanity.io/files/rdg57gpl/production/bf11356266ac07da288fb8456661326e2e9647a1.jpg",
+      "movie": "https://cdn.sanity.io/files/rdg57gpl/production/b36c5841f407d9369eba22e14befa988c6e05568.jpg",
+      "monkey": "https://cdn.sanity.io/files/rdg57gpl/production/9e15c1b5a3cda4907b0d44d4bad25f55f3dcdaa1.jpg",
+      "nina": "https://cdn.sanity.io/files/rdg57gpl/production/a957b7d7325a71c4d2302ce49fca4fa1f610482f.jpg",
+      "phones": "https://cdn.sanity.io/files/rdg57gpl/production/bd39ccf5ae76694fa30ae7d09b126acdfb111dab.jpg",
+      "photo": "https://cdn.sanity.io/files/rdg57gpl/production/20bcb04247ea0f194811fa686aa23855fa3cc7a6.jpg",
+      "hike": "https://cdn.sanity.io/files/rdg57gpl/production/285b33179ce743e11496a4d6293fa0e3c35fc883.jpg",
+      "fest": "https://cdn.sanity.io/files/rdg57gpl/production/fb5878a71944a6db4d71312f8465a8bbd6951ec4.jpg",
+      "love": "https://cdn.sanity.io/files/rdg57gpl/production/baccc161b4f388967eed1959a6c2dbd333820878.jpg"
+    }
+  }
+}
