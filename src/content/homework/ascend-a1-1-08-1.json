@@ -1,0 +1,379 @@
+{
+  "id": "ascend-a1-1-08-1",
+  "version": 1,
+  "title": "1 · What are they wearing?",
+  "topic": "Speexify Ascend · A1.1 · Unit 8 · Clothes and style",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-08-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Clothes",
+      "title": "What is it?",
+      "picture": "dress",
+      "options": [
+        "a green dress",
+        "a dress green",
+        "a green skirt"
+      ],
+      "solution": "a green dress",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A green dress"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Clothes",
+      "title": "What do you hear?",
+      "picture": "skirt",
+      "options": [
+        "shirt",
+        "skirt",
+        "shorts"
+      ],
+      "solution": "skirt",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A pink skirt",
+      "sound": "wSkirt"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Clothes",
+      "title": "What do you hear?",
+      "picture": "hat",
+      "options": [
+        "a black hat",
+        "a black cap",
+        "a black jacket"
+      ],
+      "solution": "a black hat",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A black hat and a white jacket",
+      "sound": "kBlack"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Clothes",
+      "title": "What is he wearing?",
+      "picture": "leo",
+      "options": [
+        "a yellow jacket and a hat",
+        "a red coat and a cap",
+        "a blue suit and shorts"
+      ],
+      "solution": "a yellow jacket and a hat",
+      "instructions": "Look at the picture. Choose and say a full sentence.",
+      "pictureAlt": "A man in a yellow jacket"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Usually or today?",
+      "title": "Which is right?",
+      "picture": "red",
+      "options": [
+        "She's wearing a red jacket today.",
+        "She wears a red jacket right now.",
+        "She wearing a red jacket today."
+      ],
+      "solution": "She's wearing a red jacket today.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A woman in a red jacket"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Usually or today?",
+      "title": "What does he usually wear?",
+      "picture": "jt",
+      "options": [
+        "Jeans",
+        "A suit",
+        "A T-shirt"
+      ],
+      "solution": "A suit",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Blue jeans and a T-shirt",
+      "sound": "suit"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Usually or today?",
+      "title": "Where is he working today?",
+      "picture": "suit",
+      "options": [
+        "In an office",
+        "In a hotel",
+        "At home"
+      ],
+      "solution": "In a hotel",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A black suit",
+      "sound": "office"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Nia",
+      "title": "What is hard?",
+      "picture": "rack",
+      "options": [
+        "She stands up all day.",
+        "She works at night.",
+        "The people are not nice."
+      ],
+      "solution": "She stands up all day.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Clothes in a store",
+      "sound": "stand"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Nia",
+      "title": "Where are her clothes from?",
+      "picture": "rack",
+      "options": [
+        "From her mother",
+        "From the store",
+        "From the internet"
+      ],
+      "solution": "From the store",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Clothes in a store",
+      "sound": "from"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the store",
+      "title": "What size is it?",
+      "picture": "shirt",
+      "options": [
+        "Small",
+        "Medium",
+        "Large"
+      ],
+      "solution": "Small",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A white shirt",
+      "sound": "small"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the store",
+      "title": "Is she buying the shoes today?",
+      "picture": "sneak",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "solution": "No",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Red sneakers",
+      "sound": "thinkIt"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the store",
+      "title": "You like the jeans. What do you ask?",
+      "picture": "jt",
+      "options": [
+        "Can I try it on?",
+        "Can I try them on?",
+        "Can I try on it?"
+      ],
+      "solution": "Can I try them on?",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Blue jeans and a T-shirt"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the store",
+      "title": "What is the problem?",
+      "picture": "sweater",
+      "options": [
+        "It's too big.",
+        "It's too small.",
+        "It's too expensive."
+      ],
+      "solution": "It's too small.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A red sweater",
+      "sound": "tooSmall"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about size",
+      "picture": "shirt",
+      "solution": "Do you have it in large?",
+      "options": [
+        "have",
+        "Do",
+        "in",
+        "you",
+        "large?",
+        "it"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A white shirt"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Not today",
+      "picture": "coat",
+      "solution": "She isn't wearing a coat today.",
+      "options": [
+        "wearing",
+        "She",
+        "coat",
+        "isn't",
+        "today.",
+        "a"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A brown coat"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about work",
+      "picture": "suit",
+      "solution": "What do you wear at work?",
+      "options": [
+        "wear",
+        "What",
+        "work?",
+        "do",
+        "at",
+        "you"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A black suit"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Me, today",
+      "instructions": "What are you wearing? Say three things with colors.",
+      "picture": "pink",
+      "example": "I'm wearing a gray T-shirt, black jeans and my old white sneakers.",
+      "selfCheck": "Color first?",
+      "pictureAlt": "A woman with a blue jacket near a pink wall"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "wSkirt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0d8d68b7b5a43db7426b2fd6b0bdc1026728afaf.mp3",
+        "from": 41.63,
+        "to": 42.63
+      },
+      "kBlack": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/65179e46ea62b156fd24270d1fee7e10dea95ee1.mp3",
+        "from": 18.63,
+        "to": 20.25
+      },
+      "suit": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8ca87aa8da3d94d061c6082822688eed894c0deb.mp3",
+        "from": 10.23,
+        "to": 15.81
+      },
+      "office": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8ca87aa8da3d94d061c6082822688eed894c0deb.mp3",
+        "from": 2.91,
+        "to": 8.41
+      },
+      "stand": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92a97f080cd096a48048ceb5a51949c5ba84c342.mp3",
+        "from": 56.67,
+        "to": 61.69
+      },
+      "from": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92a97f080cd096a48048ceb5a51949c5ba84c342.mp3",
+        "from": 77.77,
+        "to": 80.03
+      },
+      "small": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bfad771693c4379e10579ad5ed6b389b7ed207fb.mp3",
+        "from": 9.82,
+        "to": 12.02
+      },
+      "thinkIt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f441d66120ab2ea8e054e2ed7b0231fda513bace.mp3",
+        "from": 122.27,
+        "to": 124.27
+      },
+      "tooSmall": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f441d66120ab2ea8e054e2ed7b0231fda513bace.mp3",
+        "from": 30.47,
+        "to": 33.27
+      }
+    },
+    "pictures": {
+      "dress": "https://cdn.sanity.io/files/rdg57gpl/production/b8913f02046032dcbfc9c05623861bb444ec8a5b.jpg",
+      "skirt": "https://cdn.sanity.io/files/rdg57gpl/production/13643b003afc0000a544018b8f4c7d0f6b4aa9b4.jpg",
+      "hat": "https://cdn.sanity.io/files/rdg57gpl/production/01d40fd1cc37c5d514c11edcc1f126c7b1cef9f3.jpg",
+      "leo": "https://cdn.sanity.io/files/rdg57gpl/production/a5c84c2cec05b70ec110acf15fb2216ccab59e9f.jpg",
+      "red": "https://cdn.sanity.io/files/rdg57gpl/production/918d81374b34246e06fa92818c4a968149a58794.jpg",
+      "jt": "https://cdn.sanity.io/files/rdg57gpl/production/bbc9e5a2b973d23034b5a74eb4ccd4cdffcd5f21.jpg",
+      "suit": "https://cdn.sanity.io/files/rdg57gpl/production/e2110660ec4895894d0d94ee5b8cd34ca8328503.jpg",
+      "rack": "https://cdn.sanity.io/files/rdg57gpl/production/7665f9a9ba368a5b4c296b2aee6453a61b49e66d.jpg",
+      "shirt": "https://cdn.sanity.io/files/rdg57gpl/production/c793f69504ec25114465a160ce4bf71a10299103.jpg",
+      "sneak": "https://cdn.sanity.io/files/rdg57gpl/production/80254de31d25034739e1b601dbd6dc89b5713d86.jpg",
+      "sweater": "https://cdn.sanity.io/files/rdg57gpl/production/d61e7535ffc7737b90aa3531b5d67809a34b46e4.jpg",
+      "coat": "https://cdn.sanity.io/files/rdg57gpl/production/05bb22b94e58ad7e72fc70b2e36fe606d53f8093.jpg",
+      "pink": "https://cdn.sanity.io/files/rdg57gpl/production/e508f3c2ea5c8d04bddc3b003f582b067ced8b93.jpg"
+    }
+  }
+}

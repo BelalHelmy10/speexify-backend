@@ -1,0 +1,299 @@
+{
+  "id": "ascend-a1-1-08-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 8 · Clothes and style",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-08-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The er sound",
+      "title": "shirt",
+      "instructions": "Listen and say it: bird, shirt, skirt.",
+      "picture": "shirt",
+      "example": "shirt",
+      "selfCheck": "Is it different from “short”?",
+      "pictureAlt": "A white shirt",
+      "sound": "eShirt",
+      "modelSound": "eShirt",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The er sound",
+      "title": "work",
+      "instructions": "Listen and say it. It is not “walk”!",
+      "picture": "suit",
+      "example": "work",
+      "selfCheck": "Is it different from “walk”?",
+      "pictureAlt": "A black suit",
+      "sound": "eWork",
+      "modelSound": "eWork",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Usually, today",
+      "title": "A suit",
+      "instructions": "Listen. Say it in one breath!",
+      "picture": "jt",
+      "example": "He usually wears a suit, but today he's wearing jeans and a T-shirt.",
+      "selfCheck": "wears … he’s wearing?",
+      "pictureAlt": "Blue jeans and a T-shirt",
+      "sound": "suit",
+      "modelSound": "suit",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Usually, today",
+      "title": "At home",
+      "instructions": "Listen and say it. Then say it about you.",
+      "picture": "jt",
+      "example": "Today I'm working at home. I'm wearing jeans.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Blue jeans and a T-shirt",
+      "sound": "iNow",
+      "modelSound": "iNow",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "In the store",
+      "title": "What size?",
+      "instructions": "Listen and say it.",
+      "picture": "shirt",
+      "example": "What size is this shirt?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A white shirt",
+      "sound": "size",
+      "modelSound": "size",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "In the store",
+      "title": "Try it on",
+      "instructions": "Listen: try_it_on. One word!",
+      "picture": "coat",
+      "example": "Where can I try it on?",
+      "selfCheck": "try_it_on: did you join it?",
+      "pictureAlt": "A brown coat",
+      "sound": "tryIt",
+      "modelSound": "tryIt",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "In the store",
+      "title": "In large?",
+      "instructions": "Listen and say it. Your voice goes up.",
+      "picture": "sweater",
+      "example": "Do you have it in large?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red sweater",
+      "sound": "large",
+      "modelSound": "large",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "In the store",
+      "title": "These shoes",
+      "instructions": "Listen and say it. Then ask about jeans.",
+      "picture": "sneak",
+      "example": "Can I try on these athletic shoes?",
+      "selfCheck": "Is it “theeeese”, long?",
+      "pictureAlt": "Red sneakers",
+      "sound": "tryOn",
+      "modelSound": "tryOn",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Say no",
+      "title": "Just looking",
+      "instructions": "Listen. Say it with a small smile.",
+      "picture": "rack",
+      "example": "No, thanks. I'm just looking.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Clothes in a store",
+      "sound": "looking",
+      "modelSound": "looking",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Say no",
+      "title": "Think about it",
+      "instructions": "Listen: think_about_it.",
+      "picture": "sneak",
+      "example": "I need to think about it.",
+      "selfCheck": "Tongue out for “think”?",
+      "pictureAlt": "Red sneakers",
+      "sound": "thinkIt",
+      "modelSound": "thinkIt",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Say no",
+      "title": "It isn’t right",
+      "instructions": "Listen and say it.",
+      "picture": "sweater",
+      "example": "No, it isn't right. Thanks anyway.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red sweater",
+      "sound": "notRight",
+      "modelSound": "notRight",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Nia",
+      "title": "I love it",
+      "instructions": "Listen. Say it about your work or your class.",
+      "picture": "rack",
+      "example": "Yes, I love it. The people are really nice to me.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Clothes in a store",
+      "sound": "love",
+      "modelSound": "love",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Nia",
+      "title": "At work",
+      "instructions": "Listen and say it. Then answer.",
+      "picture": "suit",
+      "example": "What do you wear at work?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A black suit",
+      "sound": "wearQ",
+      "modelSound": "wearQ",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "eShirt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6638cdbee46a0d38a16b4e73080ecdaa4e50f4ec.mp3",
+        "from": 6.03,
+        "to": 7.01
+      },
+      "eWork": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6638cdbee46a0d38a16b4e73080ecdaa4e50f4ec.mp3",
+        "from": 17.51,
+        "to": 18.49
+      },
+      "suit": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8ca87aa8da3d94d061c6082822688eed894c0deb.mp3",
+        "from": 10.23,
+        "to": 15.81
+      },
+      "iNow": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/93af825a93bd35b3d542e0b48cbef2d17730865d.mp3",
+        "from": 12.59,
+        "to": 17.17
+      },
+      "size": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bfad771693c4379e10579ad5ed6b389b7ed207fb.mp3",
+        "from": 6.37,
+        "to": 8.57
+      },
+      "tryIt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bfad771693c4379e10579ad5ed6b389b7ed207fb.mp3",
+        "from": 18.97,
+        "to": 20.97
+      },
+      "large": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f441d66120ab2ea8e054e2ed7b0231fda513bace.mp3",
+        "from": 33.57,
+        "to": 35.57
+      },
+      "tryOn": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f441d66120ab2ea8e054e2ed7b0231fda513bace.mp3",
+        "from": 98.77,
+        "to": 101.17
+      },
+      "looking": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f441d66120ab2ea8e054e2ed7b0231fda513bace.mp3",
+        "from": 137.67,
+        "to": 140.07
+      },
+      "thinkIt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f441d66120ab2ea8e054e2ed7b0231fda513bace.mp3",
+        "from": 122.27,
+        "to": 124.27
+      },
+      "notRight": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f441d66120ab2ea8e054e2ed7b0231fda513bace.mp3",
+        "from": 41.07,
+        "to": 44.17
+      },
+      "love": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92a97f080cd096a48048ceb5a51949c5ba84c342.mp3",
+        "from": 44.87,
+        "to": 48.91
+      },
+      "wearQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92a97f080cd096a48048ceb5a51949c5ba84c342.mp3",
+        "from": 75.83,
+        "to": 77.59
+      }
+    },
+    "pictures": {
+      "shirt": "https://cdn.sanity.io/files/rdg57gpl/production/c793f69504ec25114465a160ce4bf71a10299103.jpg",
+      "suit": "https://cdn.sanity.io/files/rdg57gpl/production/e2110660ec4895894d0d94ee5b8cd34ca8328503.jpg",
+      "jt": "https://cdn.sanity.io/files/rdg57gpl/production/bbc9e5a2b973d23034b5a74eb4ccd4cdffcd5f21.jpg",
+      "coat": "https://cdn.sanity.io/files/rdg57gpl/production/05bb22b94e58ad7e72fc70b2e36fe606d53f8093.jpg",
+      "sweater": "https://cdn.sanity.io/files/rdg57gpl/production/d61e7535ffc7737b90aa3531b5d67809a34b46e4.jpg",
+      "sneak": "https://cdn.sanity.io/files/rdg57gpl/production/80254de31d25034739e1b601dbd6dc89b5713d86.jpg",
+      "rack": "https://cdn.sanity.io/files/rdg57gpl/production/7665f9a9ba368a5b4c296b2aee6453a61b49e66d.jpg"
+    }
+  }
+}
