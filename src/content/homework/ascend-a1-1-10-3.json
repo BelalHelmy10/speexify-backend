@@ -1,0 +1,163 @@
+{
+  "id": "ascend-a1-1-10-3",
+  "version": 1,
+  "title": "3 · My stories",
+  "topic": "Speexify Ascend · A1.1 · Unit 10 · Last weekend",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-10-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Weekend",
+      "title": "Answer a friend",
+      "instructions": "Listen to the question. Answer it! Say three things.",
+      "picture": "bench",
+      "example": "It was great, thanks! On Friday, I stayed at home and cooked. On Saturday, I visited my sister. We walked in the park and talked for hours. And you?",
+      "selfCheck": "Three things and a question?",
+      "pictureAlt": "Two people and a dog on a bench",
+      "sound": "howWk"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Weekend",
+      "title": "A terrible weekend",
+      "instructions": "Everything was bad! It rained, you waited, you missed the bus … Tell us!",
+      "picture": "rain",
+      "example": "It was terrible! It rained all weekend. I wanted to play tennis, but we stayed at home. On Sunday, I missed the bus and I walked for an hour. And my phone died!",
+      "selfCheck": "Do people feel sorry for you?",
+      "pictureAlt": "Rain"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "When?",
+      "title": "A long time ago",
+      "instructions": "Say when: your last trip, your last movie, your last big meal with friends.",
+      "picture": "van",
+      "example": "I traveled to Aswan two months ago. I watched a movie last night, but I didn't like it. And I cooked for my friends last week.",
+      "selfCheck": "ago, last?",
+      "pictureAlt": "An old yellow van in the forest"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tell it again",
+      "title": "The big move",
+      "instructions": "Tell the story of the family from London. What did they do before the trip?",
+      "picture": "cases",
+      "example": "They always wanted to live abroad. They rented a house near the university and booked their flights. They invited their friends to a restaurant. Then they packed seven suitcases!",
+      "selfCheck": "Four -ed verbs?",
+      "pictureAlt": "Many old suitcases",
+      "sound": "m1"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My life",
+      "title": "My first day",
+      "instructions": "Talk about your first day in a school or a job. When did you start? Who helped you? Did you like it?",
+      "picture": "horn",
+      "example": "I started my job five years ago. On the first day, I arrived very early, and nobody was there! A woman from the second floor helped me. I liked her. Now she's my best friend.",
+      "selfCheck": "When, who, how?",
+      "pictureAlt": "A man plays the trumpet"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My life",
+      "title": "I missed it",
+      "instructions": "You were in a new place. What did you miss? What did you love?",
+      "picture": "lake",
+      "example": "I lived in Riyadh for two years. I missed my mother's food and the noise of Cairo! But I loved my work, and the people were very kind.",
+      "selfCheck": "missed, loved?",
+      "pictureAlt": "A family near a lake"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Life in a day",
+      "title": "My favorite person",
+      "instructions": "Listen again. Tell the story of this person. Then say what happened next!",
+      "picture": "baby",
+      "example": "A student went home after three years. His father opened the door and started to cry. They talked all night and laughed a lot. His mother cooked his favorite dinner!",
+      "selfCheck": "Did you add a new end?",
+      "pictureAlt": "A baby looks at you",
+      "sound": "home15"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Ask a star",
+      "instructions": "You meet a famous person on Monday morning. Ask five questions about the weekend.",
+      "picture": "fest",
+      "example": "Did you have a good weekend? Where did you go? Who did you go with? Did you sing? Did you sleep at all?",
+      "selfCheck": "did + verb, no -ed?",
+      "pictureAlt": "People sit on the grass at a music festival"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My one-minute movie",
+      "instructions": "Take six photos this week. Then tell the story of your week, one sentence for each photo.",
+      "picture": "tents",
+      "example": "On Sunday, I started a new book. On Monday, it rained and I waited an hour for a taxi. On Tuesday, I cooked fish. On Wednesday, I played football. On Thursday, I didn't do anything! And last night, we watched the stars.",
+      "selfCheck": "Six photos, six sentences?",
+      "pictureAlt": "Tents in a forest at night"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "howWk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b0b6eed85020ec3057ad7790f8d64b7c25cc208e.mp3",
+        "from": 9.87,
+        "to": 11.37
+      },
+      "m1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8b80d5029959628933f114b8d1cd2db2dbf9a9ab.mp3",
+        "from": 4.27,
+        "to": 6.77
+      },
+      "home15": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c7bcf9a6590d28b202157534f94ae4c5bcde2712.mp3",
+        "from": 101.73,
+        "to": 109.55
+      }
+    },
+    "pictures": {
+      "bench": "https://cdn.sanity.io/files/rdg57gpl/production/a1730d2863ddd3cc2ee00f77740772ba388bae74.jpg",
+      "rain": "https://cdn.sanity.io/files/rdg57gpl/production/0061440b11a052b9f1636a837a062a6f28625323.jpg",
+      "van": "https://cdn.sanity.io/files/rdg57gpl/production/bf11356266ac07da288fb8456661326e2e9647a1.jpg",
+      "cases": "https://cdn.sanity.io/files/rdg57gpl/production/e03be005c1cddd8cca1bddf15b180ed98fc6d3e6.jpg",
+      "horn": "https://cdn.sanity.io/files/rdg57gpl/production/0d6ab6f99ab6729b7e7dfd83b540b6289560526b.jpg",
+      "lake": "https://cdn.sanity.io/files/rdg57gpl/production/fc787917f8df4348f761d5f7a254734e5cb8f3a9.jpg",
+      "baby": "https://cdn.sanity.io/files/rdg57gpl/production/6c4cd3f4f42de93e9f91e28d36ab9a06f5ee0fa9.jpg",
+      "fest": "https://cdn.sanity.io/files/rdg57gpl/production/fb5878a71944a6db4d71312f8465a8bbd6951ec4.jpg",
+      "tents": "https://cdn.sanity.io/files/rdg57gpl/production/880437872e64b40e37c83a11e3b0b78476ae33bf.jpg"
+    }
+  }
+}

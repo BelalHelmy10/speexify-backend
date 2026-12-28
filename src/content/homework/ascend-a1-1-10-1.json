@@ -1,0 +1,416 @@
+{
+  "id": "ascend-a1-1-10-1",
+  "version": 1,
+  "title": "1 · Yesterday’s verbs",
+  "topic": "Speexify Ascend · A1.1 · Unit 10 · Last weekend",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-10-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "-ed",
+      "title": "Which sound?",
+      "picture": "pan",
+      "options": [
+        "d (played)",
+        "t (cooked)",
+        "id (started)"
+      ],
+      "solution": "t (cooked)",
+      "instructions": "Listen to “worked”. Which sound is at the end?",
+      "pictureAlt": "Food in a pan on a fire",
+      "sound": "worked"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "-ed",
+      "title": "Which sound?",
+      "picture": "van",
+      "options": [
+        "d (played)",
+        "t (cooked)",
+        "id (started)"
+      ],
+      "solution": "id (started)",
+      "instructions": "Listen to “painted”. Which sound is at the end?",
+      "pictureAlt": "An old yellow van in the forest",
+      "sound": "painted"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "-ed",
+      "title": "Which sound?",
+      "picture": "cases",
+      "options": [
+        "d (played)",
+        "t (cooked)",
+        "id (started)"
+      ],
+      "solution": "d (played)",
+      "instructions": "Listen to “traveled”. Which sound is at the end?",
+      "pictureAlt": "Many old suitcases",
+      "sound": "traveled"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "yes or no?",
+      "title": "What did you hear?",
+      "picture": "tv",
+      "options": [
+        "She liked the movie.",
+        "She didn't like the movie."
+      ],
+      "solution": "She didn't like the movie.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A TV",
+      "sound": "nLike"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "yes or no?",
+      "title": "What did you hear?",
+      "picture": "rain",
+      "options": [
+        "It rained yesterday.",
+        "It didn't rain yesterday."
+      ],
+      "solution": "It rained yesterday.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Rain",
+      "sound": "pRain"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "didn’t",
+      "title": "Which is right?",
+      "picture": "coffee",
+      "options": [
+        "He didn't wanted a coffee.",
+        "He didn't want a coffee.",
+        "He not wanted a coffee."
+      ],
+      "solution": "He didn't want a coffee.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A coffee"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Did you …?",
+      "title": "What is the answer?",
+      "picture": "walk",
+      "options": [
+        "Yes, she did.",
+        "Yes, she walked to.",
+        "Yes, she was."
+      ],
+      "solution": "Yes, she did.",
+      "instructions": "Listen to the question. Choose the answer.",
+      "pictureAlt": "Two people walk near the sea",
+      "sound": "qWalk"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The big move",
+      "title": "What did they do?",
+      "picture": "cases",
+      "options": [
+        "They packed seven suitcases.",
+        "They lost seven suitcases.",
+        "They bought two suitcases."
+      ],
+      "solution": "They packed seven suitcases.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Many old suitcases",
+      "sound": "m4"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The big move",
+      "title": "How were they?",
+      "picture": "plane",
+      "options": [
+        "Happy",
+        "Very tired",
+        "Late"
+      ],
+      "solution": "Very tired",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A plane",
+      "sound": "m6"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The big move",
+      "title": "What was difficult?",
+      "picture": "brunch",
+      "options": [
+        "To find a school",
+        "To find good chocolate",
+        "To find a bus"
+      ],
+      "solution": "To find good chocolate",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Friends eat breakfast",
+      "sound": "choc"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Durham",
+      "title": "Did Sasha like the sign?",
+      "picture": "snake",
+      "options": [
+        "No, he hated it.",
+        "Yes, he loved it.",
+        "He didn't see it."
+      ],
+      "solution": "Yes, he loved it.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A yellow sign about snakes",
+      "sound": "snakes"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Durham",
+      "title": "What did they pick?",
+      "picture": "berry",
+      "options": [
+        "Flowers",
+        "Oranges",
+        "Blueberries"
+      ],
+      "solution": "Blueberries",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two hands with blueberries",
+      "sound": "berries"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Weekend",
+      "title": "What did Jane do on Saturday?",
+      "picture": "cat",
+      "options": [
+        "She worked.",
+        "She stayed in bed.",
+        "She walked a lot."
+      ],
+      "solution": "She stayed in bed.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A sleeping cat",
+      "sound": "stayBed"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "When?",
+      "title": "Which is a long time ago?",
+      "picture": "clock",
+      "options": [
+        "Last night",
+        "Three days ago",
+        "Last summer"
+      ],
+      "solution": "Last summer",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Time"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "A question",
+      "picture": "fest",
+      "solution": "What did you do last weekend?",
+      "options": [
+        "you",
+        "What",
+        "weekend?",
+        "did",
+        "last",
+        "do"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "People sit on the grass at a music festival"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Not yesterday!",
+      "picture": "bench",
+      "solution": "I didn't call my brother yesterday.",
+      "options": [
+        "my",
+        "I",
+        "yesterday.",
+        "didn't",
+        "brother",
+        "call"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Two people and a dog on a bench"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Three days",
+      "picture": "plane",
+      "solution": "We arrived in Paris three days ago.",
+      "options": [
+        "three",
+        "We",
+        "ago.",
+        "arrived",
+        "Paris",
+        "days",
+        "in"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A plane"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Yesterday, three things",
+      "instructions": "Say two things you did yesterday, and one thing you didn’t do.",
+      "picture": "pan",
+      "example": "Yesterday, I cooked chicken and I watched a movie. I didn't clean the kitchen!",
+      "selfCheck": "Two -ed verbs and one didn’t?",
+      "pictureAlt": "Food in a pan on a fire"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "worked": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c0f519d4fc9c2e32ce7340e26ed37bda0262f2bf.mp3",
+        "from": 38.21,
+        "to": 39.15
+      },
+      "painted": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c0f519d4fc9c2e32ce7340e26ed37bda0262f2bf.mp3",
+        "from": 20.25,
+        "to": 21.27
+      },
+      "traveled": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c0f519d4fc9c2e32ce7340e26ed37bda0262f2bf.mp3",
+        "from": 32.19,
+        "to": 33.23
+      },
+      "nLike": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a6aef9f773bf15cd96c177e8b7ff76f8a2f8e115.mp3",
+        "from": 27.91,
+        "to": 29.95
+      },
+      "pRain": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a6aef9f773bf15cd96c177e8b7ff76f8a2f8e115.mp3",
+        "from": 31.79,
+        "to": 33.49
+      },
+      "qWalk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a6aef9f773bf15cd96c177e8b7ff76f8a2f8e115.mp3",
+        "from": 61.17,
+        "to": 63.01
+      },
+      "m4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8b80d5029959628933f114b8d1cd2db2dbf9a9ab.mp3",
+        "from": 23.57,
+        "to": 26.31
+      },
+      "m6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8b80d5029959628933f114b8d1cd2db2dbf9a9ab.mp3",
+        "from": 40.17,
+        "to": 43.93
+      },
+      "choc": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/db03121436f8321917a9feb749eda9fb6c8c8a23.mp3",
+        "from": 10.87,
+        "to": 13.53
+      },
+      "snakes": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/24295b1fecea6f720e9de032bd9fce8af499c066.mp3",
+        "from": 47.93,
+        "to": 54.47
+      },
+      "berries": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/24295b1fecea6f720e9de032bd9fce8af499c066.mp3",
+        "from": 62.81,
+        "to": 74.39
+      },
+      "stayBed": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b0b6eed85020ec3057ad7790f8d64b7c25cc208e.mp3",
+        "from": 64.97,
+        "to": 68.27
+      }
+    },
+    "pictures": {
+      "pan": "https://cdn.sanity.io/files/rdg57gpl/production/b1b9703b06bc7c3ad2f81e849f26020f88e5764b.jpg",
+      "van": "https://cdn.sanity.io/files/rdg57gpl/production/bf11356266ac07da288fb8456661326e2e9647a1.jpg",
+      "cases": "https://cdn.sanity.io/files/rdg57gpl/production/e03be005c1cddd8cca1bddf15b180ed98fc6d3e6.jpg",
+      "tv": "https://cdn.sanity.io/files/rdg57gpl/production/b98de64db8d4405bcd6580c5c90247e50b8b715b.jpg",
+      "rain": "https://cdn.sanity.io/files/rdg57gpl/production/0061440b11a052b9f1636a837a062a6f28625323.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/1c34c40d19ac80f7c19c656dd047c9c7323189f3.jpg",
+      "walk": "https://cdn.sanity.io/files/rdg57gpl/production/8943949ee069b4c163ec8c09e61cbf49a224d4e6.jpg",
+      "plane": "https://cdn.sanity.io/files/rdg57gpl/production/23ccc40e07a48bc5f07bd5903d8b885cdd284793.jpg",
+      "brunch": "https://cdn.sanity.io/files/rdg57gpl/production/fedb4b0cabfa03a5c76a699d027f2d2e6a320c0d.jpg",
+      "snake": "https://cdn.sanity.io/files/rdg57gpl/production/ad7e09c9b3786c40762ddc708c0ec8398cc40f93.jpg",
+      "berry": "https://cdn.sanity.io/files/rdg57gpl/production/7cf415d4f7707abddc91f2c5281d2e26510845a3.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/f8b1fe03114fc86624103a76eb2d62e2d13fdba4.jpg",
+      "clock": "https://cdn.sanity.io/files/rdg57gpl/production/3db5a34406fec97f88492f8c1e915a676cabbd0c.jpg",
+      "fest": "https://cdn.sanity.io/files/rdg57gpl/production/fb5878a71944a6db4d71312f8465a8bbd6951ec4.jpg",
+      "bench": "https://cdn.sanity.io/files/rdg57gpl/production/a1730d2863ddd3cc2ee00f77740772ba388bae74.jpg"
+    }
+  }
+}
