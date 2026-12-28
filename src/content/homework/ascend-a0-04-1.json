@@ -1,0 +1,515 @@
+{
+  "id": "ascend-a0-04-1",
+  "version": 1,
+  "title": "1 · Catch the number",
+  "topic": "Speexify Ascend · A0 · Unit 04 · What's your number?",
+  "level": "A0",
+  "minutes": 18,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-04-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Teen or ty?",
+      "title": "Which bus?",
+      "picture": "bus",
+      "options": [
+        "13",
+        "30"
+      ],
+      "solution": "13",
+      "instructions": "Listen. Which number is it?",
+      "pictureAlt": "Two buses, 13 and 30",
+      "sound": "q1"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Teen or ty?",
+      "title": "Which door?",
+      "picture": "doors",
+      "options": [
+        "14",
+        "40",
+        "44"
+      ],
+      "solution": "40",
+      "instructions": "Listen. Which number is it?",
+      "pictureAlt": "Three doors on a street",
+      "sound": "q2"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Teen or ty?",
+      "title": "Which bus?",
+      "picture": "buses2",
+      "options": [
+        "18",
+        "80"
+      ],
+      "solution": "18",
+      "instructions": "Listen. Which number is it?",
+      "pictureAlt": "Two buses, 18 and 80",
+      "sound": "q6"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Teen or ty?",
+      "title": "Which number?",
+      "picture": "keypad",
+      "options": [
+        "15",
+        "50",
+        "55"
+      ],
+      "solution": "50",
+      "instructions": "Listen. Which number is it?",
+      "pictureAlt": "A phone keypad",
+      "sound": "q3"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Teen or ty?",
+      "title": "Which number?",
+      "picture": "keypad",
+      "options": [
+        "17",
+        "70",
+        "77"
+      ],
+      "solution": "70",
+      "instructions": "Listen. Which number is it?",
+      "pictureAlt": "A phone keypad",
+      "sound": "q5"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Big numbers",
+      "title": "Which door?",
+      "picture": "qdoor",
+      "options": [
+        "80",
+        "88",
+        "18"
+      ],
+      "solution": "88",
+      "instructions": "Listen. Which number is it?",
+      "pictureAlt": "A door with no number",
+      "sound": "n88"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Big numbers",
+      "title": "Which door?",
+      "picture": "qdoor",
+      "options": [
+        "12",
+        "20",
+        "11"
+      ],
+      "solution": "12",
+      "instructions": "Listen. Which number is it?",
+      "pictureAlt": "A door with no number",
+      "sound": "n12"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the city",
+      "title": "Which track?",
+      "picture": "train",
+      "options": [
+        "track 13",
+        "track 30"
+      ],
+      "solution": "track 30",
+      "instructions": "It is fast! Catch the number.",
+      "pictureAlt": "A train",
+      "sound": "train"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the city",
+      "title": "Which gate?",
+      "picture": "gate",
+      "options": [
+        "gate 16",
+        "gate 60"
+      ],
+      "solution": "gate 16",
+      "instructions": "It is fast! Catch the number.",
+      "pictureAlt": "An airport sign: Gate ?",
+      "sound": "gate"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the city",
+      "title": "How much?",
+      "picture": "pizza",
+      "options": [
+        "$17",
+        "$70"
+      ],
+      "solution": "$17",
+      "instructions": "It is fast! Catch the number.",
+      "pictureAlt": "A pizza",
+      "sound": "pizza"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Phone",
+      "title": "What's Paulo's number?",
+      "picture": "paulo",
+      "options": [
+        "593-555-2192",
+        "593-555-2129",
+        "593-555-9212"
+      ],
+      "solution": "593-555-2192",
+      "instructions": "Listen to the last numbers.",
+      "pictureAlt": "Paulo",
+      "sound": "paulo"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Phone",
+      "title": "What's Lisa's number?",
+      "picture": "lisa",
+      "options": [
+        "555-889-3425",
+        "555-889-3245",
+        "555-899-3245"
+      ],
+      "solution": "555-889-3245",
+      "instructions": "Listen to the numbers. Then choose.",
+      "pictureAlt": "Lisa with a phone",
+      "sound": "lisa"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "How old is Alex?",
+      "picture": "alex",
+      "options": [
+        "20",
+        "22",
+        "32"
+      ],
+      "solution": "22",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Alex, a young man",
+      "sound": "alex"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "How old is Mr. Lee?",
+      "picture": "martin",
+      "options": [
+        "29",
+        "39",
+        "49"
+      ],
+      "solution": "39",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Martin Lee",
+      "sound": "c3"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "What's the address?",
+      "picture": "door57",
+      "options": [
+        "57 Oak Street",
+        "75 Oak Street",
+        "57 Park Street"
+      ],
+      "solution": "57 Oak Street",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "The door of number 57",
+      "sound": "c2"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "How old is Micaela?",
+      "picture": "micaela",
+      "options": [
+        "12",
+        "20",
+        "22"
+      ],
+      "solution": "20",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Micaela, a student",
+      "sound": "micold"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "Where is Micaela's home?",
+      "picture": "micaela",
+      "options": [
+        "Florida 155",
+        "Florida 165",
+        "Florida 65"
+      ],
+      "solution": "Florida 165",
+      "instructions": "Florida is her street in Argentina. Listen. Which number?",
+      "pictureAlt": "Micaela, a student",
+      "sound": "micadd"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about age",
+      "picture": "cakeq",
+      "solution": "How old are you?",
+      "options": [
+        "are",
+        "How",
+        "you?",
+        "old"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A birthday cake with a question mark"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about Alex",
+      "picture": "alex",
+      "solution": "Where is he from?",
+      "options": [
+        "he",
+        "from?",
+        "Where",
+        "is"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Alex, a young man"
+    },
+    {
+      "id": "t20",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask for a number",
+      "picture": "call",
+      "solution": "What's your cell phone number?",
+      "options": [
+        "phone",
+        "your",
+        "number?",
+        "What's",
+        "cell"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A phone: New friend is calling"
+    },
+    {
+      "id": "t21",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your number",
+      "instructions": "Listen and answer. Say it slowly.",
+      "picture": "mycard",
+      "example": "It's 0-1-0, 5-5-5, 0-1-9-8.",
+      "selfCheck": "Did you stop between the groups?",
+      "pictureAlt": "A contact card: You",
+      "sound": "qphone"
+    },
+    {
+      "id": "t22",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your age",
+      "instructions": "Listen and answer.",
+      "picture": "mycard",
+      "example": "I'm 34.",
+      "selfCheck": "Did you say I'm, not I have?",
+      "pictureAlt": "A contact card: You",
+      "sound": "qold"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "q1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3bf902c60f32cbeb473be44c6b27cd3fa4561e27.mp3",
+        "from": 4.89,
+        "to": 6.05
+      },
+      "q2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3bf902c60f32cbeb473be44c6b27cd3fa4561e27.mp3",
+        "from": 9.65,
+        "to": 10.59
+      },
+      "q6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3bf902c60f32cbeb473be44c6b27cd3fa4561e27.mp3",
+        "from": 28.59,
+        "to": 29.81
+      },
+      "q3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3bf902c60f32cbeb473be44c6b27cd3fa4561e27.mp3",
+        "from": 14.31,
+        "to": 15.21
+      },
+      "q5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3bf902c60f32cbeb473be44c6b27cd3fa4561e27.mp3",
+        "from": 23.85,
+        "to": 24.93
+      },
+      "n88": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/38bc8b85acfd77c37e394cf3c8417671d5a620ae.mp3",
+        "from": 44.61,
+        "to": 45.63
+      },
+      "n12": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/60fa0cbb9ed002a804759b9d3ba69cdc4f3e2702.mp3",
+        "from": 12.05,
+        "to": 12.97
+      },
+      "train": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8229bd7c55ac0d8e3a36697117a839ec11e3899b.mp3",
+        "from": 4.82,
+        "to": 21.39
+      },
+      "gate": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8229bd7c55ac0d8e3a36697117a839ec11e3899b.mp3",
+        "from": 44.97,
+        "to": 58.11
+      },
+      "pizza": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8229bd7c55ac0d8e3a36697117a839ec11e3899b.mp3",
+        "from": 65.93,
+        "to": 72.67
+      },
+      "paulo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a33f86f64675425340577aa9f170e5df755bf087.mp3",
+        "from": 16.87,
+        "to": 27.87
+      },
+      "lisa": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2083d84e9cdea9cb654cc0ff6a82128ad76069b9.mp3",
+        "from": 34.77,
+        "to": 45.15
+      },
+      "alex": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fec154ab98110fe6ed66198429deb76c46d21a0f.mp3",
+        "from": 4.43,
+        "to": 18.29
+      },
+      "c3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e60d8f58ab27908884dd42d8d35979917ca2d03.mp3",
+        "from": 35.29,
+        "to": 44.43
+      },
+      "c2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e60d8f58ab27908884dd42d8d35979917ca2d03.mp3",
+        "from": 25.41,
+        "to": 31.71
+      },
+      "micold": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6f4e35ded3188c63dd72501ea91ccdcf43a8d5db.mp3",
+        "from": 67.27,
+        "to": 71.17
+      },
+      "micadd": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6f4e35ded3188c63dd72501ea91ccdcf43a8d5db.mp3",
+        "from": 77.87,
+        "to": 87.87
+      },
+      "qphone": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/39ea57b412d8ea9ae1bd17977ec5163685da8155.mp3",
+        "from": 50.03,
+        "to": 51.77
+      },
+      "qold": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/39ea57b412d8ea9ae1bd17977ec5163685da8155.mp3",
+        "from": 21.31,
+        "to": 22.83
+      }
+    },
+    "pictures": {
+      "bus": "https://cdn.sanity.io/files/rdg57gpl/production/a7d7e47723814e876f379aa770b5b3e0858e9910.jpg",
+      "doors": "https://cdn.sanity.io/files/rdg57gpl/production/320bc991f27c7b92f236fd483c718e4e42d459fb.jpg",
+      "buses2": "https://cdn.sanity.io/files/rdg57gpl/production/312af2903f7abc5bec33e92b4dddf19e3344e72d.jpg",
+      "keypad": "https://cdn.sanity.io/files/rdg57gpl/production/fb83b53e105a9fe94cddcfda0d0d59b0a4c81b57.jpg",
+      "qdoor": "https://cdn.sanity.io/files/rdg57gpl/production/0719a376582a7c5642389ded42e07e2e3d799568.jpg",
+      "train": "https://cdn.sanity.io/files/rdg57gpl/production/38789334fd02e7d9b0647f83d8cfe2ed98dd9714.jpg",
+      "gate": "https://cdn.sanity.io/files/rdg57gpl/production/37852d2630d4cae1e43d4e3566458e39569d6696.jpg",
+      "pizza": "https://cdn.sanity.io/files/rdg57gpl/production/e6c47d83a54f04adcb1a7f915a7ac179eb92f840.jpg",
+      "paulo": "https://cdn.sanity.io/files/rdg57gpl/production/71086393fa33265c66ee50ec999555af1e047e58.jpg",
+      "lisa": "https://cdn.sanity.io/files/rdg57gpl/production/c845ef4711edaba5d53bfeeeb9a3702435fc8517.jpg",
+      "alex": "https://cdn.sanity.io/files/rdg57gpl/production/3dbaa197485164cc29eb8bf525d4a2899676cc2f.jpg",
+      "martin": "https://cdn.sanity.io/files/rdg57gpl/production/742e86182896018a937fb9b4d7f89a2bdec0b749.jpg",
+      "door57": "https://cdn.sanity.io/files/rdg57gpl/production/c5371837aedfdd784b9cf27e6d55473cfe365022.jpg",
+      "micaela": "https://cdn.sanity.io/files/rdg57gpl/production/04e002042c262c40d70fead9882eeb93cdd1944f.jpg",
+      "cakeq": "https://cdn.sanity.io/files/rdg57gpl/production/9f321d7dbf1c165004c4a6b856b6c1e4a7d27a87.jpg",
+      "call": "https://cdn.sanity.io/files/rdg57gpl/production/5d740551d7a010079f0e8854d4fc7fa0a10d846e.jpg",
+      "mycard": "https://cdn.sanity.io/files/rdg57gpl/production/b18e4ef013d58e98c15592046f024812557a1c07.jpg"
+    }
+  }
+}

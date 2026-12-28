@@ -1,0 +1,386 @@
+{
+  "id": "ascend-a0-04-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 04 · What's your number?",
+  "level": "A0",
+  "minutes": 26,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-04-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Number music",
+      "title": "13 and 30",
+      "instructions": "Listen. Say it. The big part is TEEN.",
+      "picture": "bus",
+      "example": "thirTEEN",
+      "selfCheck": "Is TEEN long?",
+      "pictureAlt": "Two buses, 13 and 30",
+      "sound": "t13",
+      "modelSound": "t13",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Number music",
+      "title": "30",
+      "instructions": "Listen. Say it. The big part is THIR.",
+      "picture": "bus",
+      "example": "THIRty",
+      "selfCheck": "Is it short at the end?",
+      "pictureAlt": "Two buses, 13 and 30",
+      "sound": "t30",
+      "modelSound": "t30",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Number music",
+      "title": "18",
+      "instructions": "Listen and say it.",
+      "picture": "buses2",
+      "example": "eighTEEN",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two buses, 18 and 80",
+      "sound": "t18",
+      "modelSound": "t18",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Number music",
+      "title": "80",
+      "instructions": "Listen and say it.",
+      "picture": "buses2",
+      "example": "EIGHty",
+      "selfCheck": "Say 18, 80, 18, 80. Can people hear it?",
+      "pictureAlt": "Two buses, 18 and 80",
+      "sound": "t80",
+      "modelSound": "t80",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Number music",
+      "title": "99",
+      "instructions": "Listen and say it.",
+      "picture": "qdoor",
+      "example": "ninety-nine",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A door with no number",
+      "sound": "n99",
+      "modelSound": "n99",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Phone music",
+      "title": "A phone number",
+      "instructions": "Listen. Say it with the stops.",
+      "picture": "keypad",
+      "example": "2-1-2 … 5-5-5 … 0-3-7-5",
+      "selfCheck": "Did you say “oh” for 0?",
+      "pictureAlt": "A phone keypad",
+      "sound": "ph1",
+      "modelSound": "ph1",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Phone music",
+      "title": "A long number",
+      "instructions": "Listen. Say it with the stops.",
+      "picture": "keypad",
+      "example": "2-3-1 … 5-0-4 … 0-2-0-6",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A phone keypad",
+      "sound": "ph4",
+      "modelSound": "ph4",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Who's he?",
+      "instructions": "Listen. Say it. Point at a friend in a photo!",
+      "picture": "alex",
+      "example": "Who's he?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Alex, a young man",
+      "sound": "whohe",
+      "modelSound": "whohe",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "How old is he?",
+      "instructions": "Listen and say it.",
+      "picture": "alex",
+      "example": "How old is he?",
+      "selfCheck": "Is “old” strong?",
+      "pictureAlt": "Alex, a young man",
+      "sound": "old",
+      "modelSound": "old",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "When's the concert?",
+      "instructions": "Listen and say it.",
+      "picture": "call",
+      "example": "When's the concert?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A phone: New friend is calling",
+      "sound": "concert",
+      "modelSound": "concert",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Where are you from?",
+      "instructions": "Listen. Say it three times. Be fast!",
+      "picture": "pia",
+      "example": "Where are you from?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Pia, a young woman",
+      "sound": "where",
+      "modelSound": "where",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "I think …",
+      "instructions": "Listen and say it. Then change the number.",
+      "picture": "cake22",
+      "example": "He's 22, I think.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A birthday cake: 22",
+      "sound": "he22",
+      "modelSound": "he22",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "A birthday",
+      "instructions": "Listen and say it.",
+      "picture": "cake10",
+      "example": "She's 10.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A birthday cake: 10",
+      "sound": "she10",
+      "modelSound": "she10",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "My address",
+      "instructions": "Listen and say it. Then say your address.",
+      "picture": "door57",
+      "example": "It's 57 Oak Street.",
+      "selfCheck": "Number first, then the street?",
+      "pictureAlt": "The door of number 57",
+      "sound": "oak",
+      "modelSound": "oak",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "My email",
+      "instructions": "Listen and say it. Then say your email.",
+      "picture": "keypad",
+      "example": "It's james85 at gmail dot com.",
+      "selfCheck": "Did you say “at” and “dot”?",
+      "pictureAlt": "A phone keypad",
+      "sound": "james",
+      "modelSound": "james",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the bus stop",
+      "title": "That's my bus!",
+      "instructions": "Listen. You are late. Say it!",
+      "picture": "bus",
+      "example": "That's my bus! Bye!",
+      "selfCheck": "Is it fast and strong?",
+      "pictureAlt": "Two buses, 13 and 30",
+      "sound": "mybus",
+      "modelSound": "mybus",
+      "showModel": true
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the bus stop",
+      "title": "Your cell phone number",
+      "instructions": "Listen to Alex. Say it like him.",
+      "picture": "alex",
+      "example": "Uh, what's your cell phone number?",
+      "selfCheck": "Is it friendly?",
+      "pictureAlt": "Alex, a young man",
+      "sound": "cell",
+      "modelSound": "cell",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "t13": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/791c848a275d742d3d0ac2893eaccc3db88acc1c.mp3",
+        "from": 5.59,
+        "to": 6.97
+      },
+      "t30": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/791c848a275d742d3d0ac2893eaccc3db88acc1c.mp3",
+        "from": 10.41,
+        "to": 11.31
+      },
+      "t18": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/791c848a275d742d3d0ac2893eaccc3db88acc1c.mp3",
+        "from": 58.55,
+        "to": 59.85
+      },
+      "t80": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/791c848a275d742d3d0ac2893eaccc3db88acc1c.mp3",
+        "from": 63.19,
+        "to": 64.15
+      },
+      "n99": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/38bc8b85acfd77c37e394cf3c8417671d5a620ae.mp3",
+        "from": 50.31,
+        "to": 51.55
+      },
+      "ph1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0ffedf9b67cf0d2f3160461b6a2e05bcff0b4056.mp3",
+        "from": 3.15,
+        "to": 8.77
+      },
+      "ph4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8ddd033c8f7ba9921c3d0df8b82bc58d1a05ffa6.mp3",
+        "from": 21.39,
+        "to": 29.55
+      },
+      "whohe": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fec154ab98110fe6ed66198429deb76c46d21a0f.mp3",
+        "from": 4.43,
+        "to": 5.69
+      },
+      "old": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fec154ab98110fe6ed66198429deb76c46d21a0f.mp3",
+        "from": 12.37,
+        "to": 13.77
+      },
+      "concert": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/09f9c720049e31169500a2c75a244fc4345c25ab.mp3",
+        "from": 21.15,
+        "to": 22.71
+      },
+      "where": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/87c9160ede969895e8c5dd89baf5628f5dbc0fb5.mp3",
+        "from": 4.69,
+        "to": 6.31
+      },
+      "he22": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fec154ab98110fe6ed66198429deb76c46d21a0f.mp3",
+        "from": 14.25,
+        "to": 16.23
+      },
+      "she10": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/09f9c720049e31169500a2c75a244fc4345c25ab.mp3",
+        "from": 32.57,
+        "to": 34.01
+      },
+      "oak": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e60d8f58ab27908884dd42d8d35979917ca2d03.mp3",
+        "from": 28.85,
+        "to": 31.71
+      },
+      "james": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e60d8f58ab27908884dd42d8d35979917ca2d03.mp3",
+        "from": 54.37,
+        "to": 59.69
+      },
+      "mybus": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3daf81194000441c3f7186bbbfdfbaa979d5223d.mp3",
+        "from": 26.77,
+        "to": 28.17
+      },
+      "cell": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3daf81194000441c3f7186bbbfdfbaa979d5223d.mp3",
+        "from": 48.57,
+        "to": 50.97
+      }
+    },
+    "pictures": {
+      "bus": "https://cdn.sanity.io/files/rdg57gpl/production/a7d7e47723814e876f379aa770b5b3e0858e9910.jpg",
+      "buses2": "https://cdn.sanity.io/files/rdg57gpl/production/312af2903f7abc5bec33e92b4dddf19e3344e72d.jpg",
+      "qdoor": "https://cdn.sanity.io/files/rdg57gpl/production/0719a376582a7c5642389ded42e07e2e3d799568.jpg",
+      "keypad": "https://cdn.sanity.io/files/rdg57gpl/production/fb83b53e105a9fe94cddcfda0d0d59b0a4c81b57.jpg",
+      "alex": "https://cdn.sanity.io/files/rdg57gpl/production/3dbaa197485164cc29eb8bf525d4a2899676cc2f.jpg",
+      "call": "https://cdn.sanity.io/files/rdg57gpl/production/5d740551d7a010079f0e8854d4fc7fa0a10d846e.jpg",
+      "pia": "https://cdn.sanity.io/files/rdg57gpl/production/1742d71a3aa0ec18fa89e7a263154b783a419e65.jpg",
+      "cake22": "https://cdn.sanity.io/files/rdg57gpl/production/892eebdae55ca7f108e3061dc8fdb8544563b7fc.jpg",
+      "cake10": "https://cdn.sanity.io/files/rdg57gpl/production/9b36ebd430fbac8c33665b659ce0654b51e98ae2.jpg",
+      "door57": "https://cdn.sanity.io/files/rdg57gpl/production/c5371837aedfdd784b9cf27e6d55473cfe365022.jpg"
+    }
+  }
+}

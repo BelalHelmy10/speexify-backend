@@ -1,0 +1,264 @@
+{
+  "id": "ascend-a0-04-3",
+  "version": 1,
+  "title": "3 · New friends",
+  "topic": "Speexify Ascend · A0 · Unit 04 · What's your number?",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-04-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Who is it?",
+      "title": "Alex",
+      "instructions": "Tell a friend about Alex. Say three things.",
+      "picture": "alex",
+      "example": "This is Alex. He's from Mexico. He's 22, I think.",
+      "selfCheck": "Did you say three things?",
+      "pictureAlt": "Alex, a young man",
+      "sound": "alex"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Who is it?",
+      "title": "Jayna",
+      "instructions": "Listen. Then say three things about Jayna.",
+      "picture": "jayna",
+      "example": "This is Jayna. She's from California. She's 66.",
+      "selfCheck": "Did you say she, not he?",
+      "pictureAlt": "Jayna, on the phone",
+      "sound": "jayna"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How old?",
+      "title": "The girl",
+      "instructions": "Look and guess. How old is she?",
+      "picture": "girl",
+      "example": "I think she's 10.",
+      "selfCheck": "Did you say she's, not she has?",
+      "pictureAlt": "A girl in a kitchen",
+      "sound": "she"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How old?",
+      "title": "The man",
+      "instructions": "Look and guess. How old is he?",
+      "picture": "man70",
+      "example": "I think he's 70.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man with a white beard"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How old?",
+      "title": "The jacket",
+      "instructions": "Look at the number. How old?",
+      "picture": "jacket",
+      "example": "I think she's 19!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A person in a jacket with the number 19"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Read a card",
+      "title": "Ken",
+      "instructions": "Read the card aloud. Say the phone number and the address.",
+      "picture": "c-ken",
+      "example": "This is Ken Mori. His phone number is 6-0-8, 7-7-1-4. His address is 90 Park Street.",
+      "selfCheck": "Is it ninety, not nineteen?",
+      "pictureAlt": "A contact card: Ken Mori"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Read a card",
+      "title": "Sara",
+      "instructions": "Read the card aloud.",
+      "picture": "c-sara",
+      "example": "This is Sara Diaz. Her phone number is 5-5-5, 2-1-4, 0-1-9-3. Her address is 15 Oak Street.",
+      "selfCheck": "Is it fifteen, not fifty?",
+      "pictureAlt": "A contact card: Sara Diaz"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Read a card",
+      "title": "Sam",
+      "instructions": "Read the card aloud. Be careful with the email!",
+      "picture": "c-sam",
+      "example": "This is Sam Bell. He's 35. His email is sam13 at gmail dot com.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A contact card: Sam Bell"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Hello?",
+      "instructions": "A new friend is calling! Say hello and your name. Ask one question.",
+      "picture": "call",
+      "example": "Hello! This is Lina. Who's this?",
+      "selfCheck": "Is your voice friendly?",
+      "pictureAlt": "A phone: New friend is calling"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Your number, please",
+      "instructions": "Listen and answer.",
+      "picture": "call",
+      "example": "It's 0-1-0, 5-5-5, 0-1-9-8.",
+      "selfCheck": "Was it slow and clear?",
+      "pictureAlt": "A phone: New friend is calling",
+      "sound": "cellq"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Your address",
+      "instructions": "Listen and answer.",
+      "picture": "qdoor",
+      "example": "It's 24 Garden Street.",
+      "selfCheck": "Number first?",
+      "pictureAlt": "A door with no number",
+      "sound": "qaddr"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Your email",
+      "instructions": "Listen and answer.",
+      "picture": "keypad",
+      "example": "It's lina20 at gmail dot com.",
+      "selfCheck": "Did you say “at” and “dot”?",
+      "pictureAlt": "A phone keypad",
+      "sound": "qemail"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Fifteen or fifty?",
+      "instructions": "You did not hear well. Ask!",
+      "picture": "doors",
+      "example": "Sorry, is that fifteen or fifty?",
+      "selfCheck": "Can people hear 15 and 50?",
+      "pictureAlt": "Three doors on a street"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My party",
+      "instructions": "Call a friend. Say the day, your address and your number.",
+      "picture": "cakeq",
+      "example": "Hi, Sam! It's Lina. My party is on Friday. My address is 24 Garden Street. My number is 0-1-0, 5-5-5, 0-1-9-8. Bye!",
+      "selfCheck": "Did you say the day, the address and the number?",
+      "pictureAlt": "A birthday cake with a question mark"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Look around your house or street. Say five numbers you see.",
+      "picture": "buses2",
+      "example": "12, 45, 70, 18, 100!",
+      "selfCheck": "Did you say five numbers?",
+      "pictureAlt": "Two buses, 18 and 80"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "alex": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fec154ab98110fe6ed66198429deb76c46d21a0f.mp3",
+        "from": 4.43,
+        "to": 18.29
+      },
+      "jayna": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/80d8efd9a77a839ab5af3574db20a01bea77740a.mp3",
+        "from": 4.95,
+        "to": 60.27
+      },
+      "she": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/09f9c720049e31169500a2c75a244fc4345c25ab.mp3",
+        "from": 30.77,
+        "to": 32.17
+      },
+      "cellq": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/87c9160ede969895e8c5dd89baf5628f5dbc0fb5.mp3",
+        "from": 43.87,
+        "to": 45.99
+      },
+      "qaddr": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/39ea57b412d8ea9ae1bd17977ec5163685da8155.mp3",
+        "from": 32.33,
+        "to": 33.99
+      },
+      "qemail": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/39ea57b412d8ea9ae1bd17977ec5163685da8155.mp3",
+        "from": 43.89,
+        "to": 46.01
+      }
+    },
+    "pictures": {
+      "alex": "https://cdn.sanity.io/files/rdg57gpl/production/3dbaa197485164cc29eb8bf525d4a2899676cc2f.jpg",
+      "jayna": "https://cdn.sanity.io/files/rdg57gpl/production/414db2b512f91923a64488b5f160d21391397770.jpg",
+      "girl": "https://cdn.sanity.io/files/rdg57gpl/production/b65d93746808551406b01b0d379ea0c747aa4ff5.jpg",
+      "man70": "https://cdn.sanity.io/files/rdg57gpl/production/7797850d3415470c6e4da3723ba10c09bc3adbdc.jpg",
+      "jacket": "https://cdn.sanity.io/files/rdg57gpl/production/00014d6399d92fa565d5c994921138fd4b89fbbc.jpg",
+      "c-ken": "https://cdn.sanity.io/files/rdg57gpl/production/70b848d80b7886d130cb5f21a4beffa3acc41c1c.jpg",
+      "c-sara": "https://cdn.sanity.io/files/rdg57gpl/production/3473e27896adda36c18631930348be980dccb1b0.jpg",
+      "c-sam": "https://cdn.sanity.io/files/rdg57gpl/production/c8b6ec45aa8a4e31bb5184657494b1bf38f2646d.jpg",
+      "call": "https://cdn.sanity.io/files/rdg57gpl/production/5d740551d7a010079f0e8854d4fc7fa0a10d846e.jpg",
+      "qdoor": "https://cdn.sanity.io/files/rdg57gpl/production/0719a376582a7c5642389ded42e07e2e3d799568.jpg",
+      "keypad": "https://cdn.sanity.io/files/rdg57gpl/production/fb83b53e105a9fe94cddcfda0d0d59b0a4c81b57.jpg",
+      "doors": "https://cdn.sanity.io/files/rdg57gpl/production/320bc991f27c7b92f236fd483c718e4e42d459fb.jpg",
+      "cakeq": "https://cdn.sanity.io/files/rdg57gpl/production/9f321d7dbf1c165004c4a6b856b6c1e4a7d27a87.jpg",
+      "buses2": "https://cdn.sanity.io/files/rdg57gpl/production/312af2903f7abc5bec33e92b4dddf19e3344e72d.jpg"
+    }
+  }
+}
