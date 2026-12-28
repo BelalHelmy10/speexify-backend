@@ -1,0 +1,391 @@
+{
+  "id": "ascend-a1-1-09-1",
+  "version": 1,
+  "title": "1 · was or were?",
+  "topic": "Speexify Ascend · A1.1 · Unit 9 · Where were you?",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-09-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "at, in, on",
+      "title": "Where was she?",
+      "picture": "bed",
+      "options": [
+        "in bed",
+        "at bed",
+        "on the bed room"
+      ],
+      "solution": "in bed",
+      "instructions": "Look at the picture. Choose and say: She was …",
+      "pictureAlt": "A bed"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "at, in, on",
+      "title": "Which is right?",
+      "picture": "train",
+      "options": [
+        "I was in a train.",
+        "I was on a train.",
+        "I were on a train."
+      ],
+      "solution": "I was on a train.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A train"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "at, in, on",
+      "title": "Where was he?",
+      "picture": "corr",
+      "options": [
+        "in a meeting",
+        "in a restaurant",
+        "at work"
+      ],
+      "solution": "in a meeting",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A man in a dark street",
+      "sound": "inMeet"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "was, were",
+      "title": "yes or no?",
+      "picture": "hot",
+      "options": [
+        "It was hot.",
+        "It wasn't hot."
+      ],
+      "solution": "It wasn't hot.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hot face",
+      "sound": "n4"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "was, were",
+      "title": "yes or no?",
+      "picture": "record",
+      "options": [
+        "They were famous.",
+        "They weren't famous."
+      ],
+      "solution": "They were famous.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An old record player",
+      "sound": "y7"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "was, were",
+      "title": "Say it for yesterday",
+      "picture": "shop",
+      "options": [
+        "She was a teacher.",
+        "She were a teacher.",
+        "She is a teacher yesterday."
+      ],
+      "solution": "She was a teacher.",
+      "instructions": "Listen: it is about now. Choose the sentence about then.",
+      "pictureAlt": "A woman in a small colorful shop",
+      "sound": "q1"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "was, were",
+      "title": "What is the answer?",
+      "picture": "car",
+      "options": [
+        "Yes, they were.",
+        "Yes, they was.",
+        "Yes, they are."
+      ],
+      "solution": "Yes, they were.",
+      "instructions": "Listen to the question. Choose the answer.",
+      "pictureAlt": "An old red car",
+      "sound": "qMex"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Midnight 2000",
+      "title": "Where were they?",
+      "picture": "out",
+      "options": [
+        "At home",
+        "At a concert",
+        "On a beach"
+      ],
+      "solution": "At a concert",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A concert",
+      "sound": "mid2"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Midnight 2000",
+      "title": "How was the morning?",
+      "picture": "sea",
+      "options": [
+        "Noisy",
+        "Peaceful",
+        "Cold"
+      ],
+      "solution": "Peaceful",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A man in the sea at sunrise",
+      "sound": "morning"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Midnight 2000",
+      "title": "Why was this person in the hospital?",
+      "picture": "hospital",
+      "options": [
+        "He was sick.",
+        "He was a doctor.",
+        "He was born that day."
+      ],
+      "solution": "He was born that day.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hospital",
+      "sound": "mid5"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The party",
+      "title": "How was the party?",
+      "picture": "thirty",
+      "options": [
+        "Amazing",
+        "Boring",
+        "Expensive"
+      ],
+      "solution": "Boring",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Balloons: the number thirty",
+      "sound": "boring"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The detective",
+      "title": "Was Jason alone?",
+      "picture": "det",
+      "options": [
+        "Yes, he was.",
+        "No, he wasn't."
+      ],
+      "solution": "No, he wasn't.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A detective",
+      "sound": "withF"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The detective",
+      "title": "Where was Walter at 5:00?",
+      "picture": "taxi",
+      "options": [
+        "In his taxi",
+        "At home",
+        "In a restaurant"
+      ],
+      "solution": "In his taxi",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A taxi",
+      "sound": "taxi"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about last night",
+      "picture": "night",
+      "solution": "Where were you last night?",
+      "options": [
+        "you",
+        "Where",
+        "night?",
+        "were",
+        "last"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A restaurant at night"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Not many people",
+      "picture": "thirty",
+      "solution": "There weren't any people at the party.",
+      "options": [
+        "any",
+        "There",
+        "at",
+        "party.",
+        "weren't",
+        "the",
+        "people"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Balloons: the number thirty"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about the food",
+      "picture": "night",
+      "solution": "How was the food on Friday?",
+      "options": [
+        "the",
+        "How",
+        "on",
+        "was",
+        "Friday?",
+        "food"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A restaurant at night"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "My yesterday",
+      "instructions": "Where were you yesterday at 9 a.m., at 3 p.m. and at 10 p.m.?",
+      "picture": "tv",
+      "example": "At nine, I was on the bus. At three, I was at work, in a long meeting. At ten, I was in bed!",
+      "selfCheck": "was + at, in, on?",
+      "pictureAlt": "An old TV"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "inMeet": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/673ac495b65a8c46ca02cb6d58ce54ddac72878c.mp3",
+        "from": 40.79,
+        "to": 42.39
+      },
+      "n4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 27.23,
+        "to": 29.47
+      },
+      "y7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 45.29,
+        "to": 47.65
+      },
+      "q1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a784377478adea010185f7386d383dfa92219c9f.mp3",
+        "from": 4.67,
+        "to": 6.11
+      },
+      "qMex": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 67.67,
+        "to": 70.07
+      },
+      "mid2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0aca26b073fc98c37126d3f203e804583df122bb.mp3",
+        "from": 28.25,
+        "to": 36.57
+      },
+      "morning": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0aca26b073fc98c37126d3f203e804583df122bb.mp3",
+        "from": 75.03,
+        "to": 78.09
+      },
+      "mid5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0aca26b073fc98c37126d3f203e804583df122bb.mp3",
+        "from": 84.45,
+        "to": 95.91
+      },
+      "boring": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/55ef5d3aa11e9aec2c4b4c10c5bc5867f7786741.mp3",
+        "from": 79.61,
+        "to": 81.09
+      },
+      "withF": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d51463014450b2a8bdaf1b513aef2d4bcc9e728a.mp3",
+        "from": 21.71,
+        "to": 26.69
+      },
+      "taxi": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e22a4dc7b302b5e92c2f547cb708174d50355761.mp3",
+        "from": 36.47,
+        "to": 41.57
+      }
+    },
+    "pictures": {
+      "bed": "https://cdn.sanity.io/files/rdg57gpl/production/f436c0f4370298b0bafdc6883883041257b13fc1.jpg",
+      "train": "https://cdn.sanity.io/files/rdg57gpl/production/98d4cad204f872ba8ef946c3605a7fe14b3289ce.jpg",
+      "corr": "https://cdn.sanity.io/files/rdg57gpl/production/df04caa26bcf55ea54b5af136a370fe87ba89201.jpg",
+      "hot": "https://cdn.sanity.io/files/rdg57gpl/production/45c10715c2c574528efaed0dd9dfa3fcdab4a7f0.jpg",
+      "record": "https://cdn.sanity.io/files/rdg57gpl/production/378bce62f7fd134e83789e6933c2f28b356395a6.jpg",
+      "shop": "https://cdn.sanity.io/files/rdg57gpl/production/46dfefd0bc330cdbbc978aedd40c2b17a8aff497.jpg",
+      "car": "https://cdn.sanity.io/files/rdg57gpl/production/8b8f4fdc10715197d74f6cd0cd361a0a8bedaa8f.jpg",
+      "out": "https://cdn.sanity.io/files/rdg57gpl/production/607ff74c8a27ce65492e03ea011ca44a15f52a38.jpg",
+      "sea": "https://cdn.sanity.io/files/rdg57gpl/production/9cab5eaebeffd4587e9009013a76a64f82269cf1.jpg",
+      "hospital": "https://cdn.sanity.io/files/rdg57gpl/production/4080eeabf23e788e699ca84f583758634610dcf2.jpg",
+      "thirty": "https://cdn.sanity.io/files/rdg57gpl/production/b14ec5fb7aac4a62ac67c3d85fb506d7dac5d559.jpg",
+      "det": "https://cdn.sanity.io/files/rdg57gpl/production/429f69f1cefbe7c758754f8add71889873e14113.jpg",
+      "taxi": "https://cdn.sanity.io/files/rdg57gpl/production/27c8982d3776217b47e7315ee39aad723dd0bd1d.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/a5745e2f2c785a376cb441ec8b951a2e72bab9f1.jpg",
+      "tv": "https://cdn.sanity.io/files/rdg57gpl/production/91a7dbfbf930020ffda049bff2c7b3cda270d1ec.jpg"
+    }
+  }
+}
