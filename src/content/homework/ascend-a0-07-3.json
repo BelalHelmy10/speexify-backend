@@ -1,0 +1,244 @@
+{
+  "id": "ascend-a0-07-3",
+  "version": 1,
+  "title": "3 · My photos",
+  "topic": "Speexify Ascend · A0 · Unit 07 · My family",
+  "level": "A0",
+  "minutes": 21,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-07-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "Leo’s family",
+      "instructions": "You are Leo. Say who four people are.",
+      "picture": "tree",
+      "example": "George is my grandfather. Rose is my grandmother. Sam is my father. Mia is my sister.",
+      "selfCheck": "Did you say four people?",
+      "pictureAlt": "Leo’s family tree"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "This family",
+      "instructions": "Look at the photo. Who are they? Say five things you see.",
+      "picture": "picnic",
+      "example": "A mother, a father, a daughter, a son and a dog.",
+      "selfCheck": "Did you say five?",
+      "pictureAlt": "A mother, a father, two children and a dog"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "Her name, his age",
+      "instructions": "Give this woman a name, an age and a country. Say it.",
+      "picture": "dina",
+      "example": "Her name's Dina. She's 28. She's from Egypt.",
+      "selfCheck": "Did you say her, not his?",
+      "pictureAlt": "A young woman with curly hair"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "And him?",
+      "instructions": "Give this man a name, an age and a country. Say it.",
+      "picture": "paulo",
+      "example": "His name's Ali. He's 30. He's from Turkey.",
+      "selfCheck": "Did you say his, not her?",
+      "pictureAlt": "A man with a beard"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The cat",
+      "instructions": "Give the cat a name. Say whose cat it is.",
+      "picture": "cat",
+      "example": "Its name is Coco. It's my sister's cat.",
+      "selfCheck": "Did you say sister's?",
+      "pictureAlt": "A cat",
+      "modelSound": "itsname"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The babysitter",
+      "title": "You are Emma",
+      "instructions": "Listen to Sarah. Answer her! What does your mother say?",
+      "picture": "sarah",
+      "example": "No! My mother says no pizza and no TV.",
+      "selfCheck": "Are you strong?",
+      "pictureAlt": "Sarah with a cat",
+      "sound": "pizza",
+      "modelSound": "says"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The babysitter",
+      "title": "You are the mother",
+      "instructions": "You come home. Say something to Sarah and the children.",
+      "picture": "kitchen",
+      "example": "Hi, Sarah! Hi, children! Is that pizza? Oh no!",
+      "selfCheck": "Is your voice big?",
+      "pictureAlt": "A mother, a father and a boy in a kitchen"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your party",
+      "title": "Are your children here?",
+      "instructions": "Listen and answer. It’s OK to make a story!",
+      "picture": "park",
+      "example": "Yes, they are. This is my son, Adam. And that's my daughter, Salma.",
+      "selfCheck": "Did you say this is and that is?",
+      "pictureAlt": "A mother, a father and a child run in a park",
+      "sound": "here"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your party",
+      "title": "Who’s that man?",
+      "instructions": "Listen and answer.",
+      "picture": "grandpa",
+      "example": "No, he's my grandfather. He's 75.",
+      "selfCheck": "Did you say who he is and his age?",
+      "pictureAlt": "A grandfather with a child",
+      "sound": "heshus"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your family",
+      "title": "One person",
+      "instructions": "Say five sentences about one person: who, name, age, from, job.",
+      "picture": "woman",
+      "example": "This is my sister. Her name's Mona. She's 26. She's from Cairo. She's a teacher.",
+      "selfCheck": "Did you say five sentences?",
+      "pictureAlt": "A woman with flowers"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your family",
+      "title": "Two people",
+      "instructions": "Now two people together. Start with “They’re my …”",
+      "picture": "grandpa",
+      "example": "They're my grandparents. Their names are Hassan and Samia. They're from Alexandria.",
+      "selfCheck": "Did you say their names?",
+      "pictureAlt": "A grandfather with a child"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Your family",
+      "title": "Your things",
+      "instructions": "Look around. Say whose things you see.",
+      "picture": "sofa",
+      "example": "This is my mother's bag. That's my brother's phone. These are my father's keys.",
+      "selfCheck": "Did you say the 's?",
+      "pictureAlt": "A family plays at home"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Your photo",
+      "instructions": "Take one photo from your phone. Talk for one minute!",
+      "picture": "lake",
+      "example": "This is my family at the lake. This is my wife, Nour. She's 30. This is our son. His name's Omar. He's two!",
+      "selfCheck": "Did you talk for one minute?",
+      "pictureAlt": "A man with a child on his shoulders and a woman"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Ask a friend about one photo: Who’s this? What’s his name? How old is he? Tell your coach.",
+      "picture": "friends",
+      "example": "This is Mariam's brother. His name's Karim. He's 19.",
+      "selfCheck": "Did you ask three questions?",
+      "pictureAlt": "Two friends"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "itsname": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92c866a87d3273b9b49ba6ac91d9c47860208fc4.mp3",
+        "from": 31.57,
+        "to": 33.37
+      },
+      "pizza": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cbced65ce724b99b1fb482fb77897a55fda602ef.mp3",
+        "from": 16.27,
+        "to": 20.47
+      },
+      "says": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cbced65ce724b99b1fb482fb77897a55fda602ef.mp3",
+        "from": 20.87,
+        "to": 25.27
+      },
+      "here": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e6160a7453bde6e1949ad7db193f558b8c379b8.mp3",
+        "from": 12.37,
+        "to": 13.97
+      },
+      "heshus": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e6160a7453bde6e1949ad7db193f558b8c379b8.mp3",
+        "from": 25.97,
+        "to": 28.97
+      }
+    },
+    "pictures": {
+      "tree": "https://cdn.sanity.io/files/rdg57gpl/production/bc21497d4edfcef530f3c306c67d32681bf7ed88.jpg",
+      "picnic": "https://cdn.sanity.io/files/rdg57gpl/production/870da446c5b7cc1434f664d46803c2b66d356b92.jpg",
+      "dina": "https://cdn.sanity.io/files/rdg57gpl/production/7db972d75226846cf7f98df898c2f891f7805c06.jpg",
+      "paulo": "https://cdn.sanity.io/files/rdg57gpl/production/5f306aff4bff3000067a0ae1997704577f5d947e.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/37b9845ff298998f7f5e3ffdcbeb8b117b0ea106.jpg",
+      "sarah": "https://cdn.sanity.io/files/rdg57gpl/production/a5624fcfda72bd49b9d00022b6899a413e0ebadd.jpg",
+      "kitchen": "https://cdn.sanity.io/files/rdg57gpl/production/c105ed02811e12b7b2a27adbb2115749c9222932.jpg",
+      "park": "https://cdn.sanity.io/files/rdg57gpl/production/85de6ae80b22bb89c33fc18b5779f8173a671616.jpg",
+      "grandpa": "https://cdn.sanity.io/files/rdg57gpl/production/d97ecd53cdbde54308fe9967bdb2a70bd1133747.jpg",
+      "woman": "https://cdn.sanity.io/files/rdg57gpl/production/130fc1c18d25c99e6099c37875bdb9b25abe4e21.jpg",
+      "sofa": "https://cdn.sanity.io/files/rdg57gpl/production/0e0aaf84d9e051948584b9a18e6aec0f3667019d.jpg",
+      "lake": "https://cdn.sanity.io/files/rdg57gpl/production/7def603f147e122f74ce419c1719b77935cff5c1.jpg",
+      "friends": "https://cdn.sanity.io/files/rdg57gpl/production/74b93ff86daf897e93ef6abf5305f6f890c7fe72.jpg"
+    }
+  }
+}

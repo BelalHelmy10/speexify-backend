@@ -1,0 +1,426 @@
+{
+  "id": "ascend-a0-07-1",
+  "version": 1,
+  "title": "1 · Who is who?",
+  "topic": "Speexify Ascend · A0 · Unit 07 · My family",
+  "level": "A0",
+  "minutes": 17,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-07-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Family words",
+      "title": "Who is Rose?",
+      "picture": "tree",
+      "options": [
+        "Leo's grandmother",
+        "Leo's sister",
+        "Leo's mother"
+      ],
+      "solution": "Leo's grandmother",
+      "instructions": "This is Leo's family. Look and choose.",
+      "pictureAlt": "Leo’s family tree"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Family words",
+      "title": "Who is Mia?",
+      "picture": "tree",
+      "options": [
+        "Leo's daughter",
+        "Leo's sister",
+        "Leo's wife"
+      ],
+      "solution": "Leo's sister",
+      "instructions": "This is Leo's family. Look and choose.",
+      "pictureAlt": "Leo’s family tree"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Family words",
+      "title": "Who is Sam?",
+      "picture": "tree",
+      "options": [
+        "Kate's father",
+        "Kate's son",
+        "Kate's husband"
+      ],
+      "solution": "Kate's husband",
+      "instructions": "This is Leo's family. Look and choose.",
+      "pictureAlt": "Leo’s family tree"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Family words",
+      "title": "What do you hear?",
+      "picture": "girl",
+      "options": [
+        "daughter",
+        "doctor",
+        "brother"
+      ],
+      "solution": "daughter",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A girl",
+      "sound": "daughter"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One and many",
+      "title": "What do you hear?",
+      "picture": "boys",
+      "options": [
+        "child",
+        "children"
+      ],
+      "solution": "children",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two happy boys",
+      "sound": "child2"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One and many",
+      "title": "What do you hear?",
+      "picture": "friends",
+      "options": [
+        "woman",
+        "women"
+      ],
+      "solution": "women",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two friends",
+      "sound": "wom2"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One and many",
+      "title": "What is right?",
+      "picture": "park",
+      "options": [
+        "three persons",
+        "three people",
+        "three peoples"
+      ],
+      "solution": "three people",
+      "instructions": "Look at the photo. Which is right? Say it.",
+      "pictureAlt": "A mother, a father and a child run in a park"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The Taylors",
+      "title": "What's the boy's name?",
+      "picture": "kitchen",
+      "options": [
+        "Oliver",
+        "Emma",
+        "Mark"
+      ],
+      "solution": "Oliver",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A mother, a father and a boy in a kitchen",
+      "sound": "hernames"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The Taylors",
+      "title": "Who is Mark?",
+      "picture": "kitchen",
+      "options": [
+        "a brother",
+        "a son",
+        "a husband"
+      ],
+      "solution": "a husband",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A mother, a father and a boy in a kitchen",
+      "sound": "hub"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The Taylors",
+      "title": "Emma's mother says …",
+      "picture": "sarah",
+      "options": [
+        "pizza and TV",
+        "no pizza and no TV",
+        "pizza, but no TV"
+      ],
+      "solution": "no pizza and no TV",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Sarah with a cat",
+      "sound": "says"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The card",
+      "title": "Who is Paul?",
+      "picture": "card",
+      "options": [
+        "Carly's brother",
+        "Carly's father",
+        "Carly's son"
+      ],
+      "solution": "Carly's brother",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A birthday card for Carly",
+      "sound": "yesb"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The card",
+      "title": "Is John her husband?",
+      "picture": "card",
+      "options": [
+        "Yes, he is.",
+        "No, he's her boyfriend.",
+        "No, he's her brother."
+      ],
+      "solution": "No, he's her boyfriend.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A birthday card for Carly",
+      "sound": "nob"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "His or her",
+      "title": "Kate and … brother",
+      "picture": "woman",
+      "options": [
+        "his",
+        "her",
+        "their"
+      ],
+      "solution": "her",
+      "instructions": "Kate is a woman. Which word is right?",
+      "pictureAlt": "A woman with flowers"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "His or her",
+      "title": "Sam and … sister",
+      "picture": "sam",
+      "options": [
+        "his",
+        "her",
+        "its"
+      ],
+      "solution": "his",
+      "instructions": "Sam is a man. Which word is right?",
+      "pictureAlt": "A man in a red sweater"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The party",
+      "title": "How old is Liz's grandmother?",
+      "picture": "grandma",
+      "options": [
+        "68",
+        "86",
+        "80"
+      ],
+      "solution": "86",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A grandmother and a girl",
+      "sound": "gran"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about a woman",
+      "picture": "dina",
+      "solution": "What's her name?",
+      "options": [
+        "name?",
+        "What's",
+        "her"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A young woman with curly hair"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "The brother’s wife",
+      "picture": "dina",
+      "solution": "She's my brother's wife.",
+      "options": [
+        "brother's",
+        "She's",
+        "wife.",
+        "my"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A young woman with curly hair"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "The car",
+      "picture": "sam",
+      "solution": "This is my father's car.",
+      "options": [
+        "my",
+        "This",
+        "car.",
+        "father's",
+        "is"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A man in a red sweater"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Is he your brother?",
+      "instructions": "Look at the photo. Listen and answer: he is your friend.",
+      "picture": "paulo",
+      "example": "No, he isn't. He's my friend.",
+      "selfCheck": "Did you say his name too?",
+      "pictureAlt": "A man with a beard",
+      "sound": "paul"
+    },
+    {
+      "id": "t20",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your family",
+      "instructions": "Say four people in your family.",
+      "picture": "picnic",
+      "example": "My mother, my father, my sister and my grandmother.",
+      "selfCheck": "Did you say “my”?",
+      "pictureAlt": "A mother, a father, two children and a dog"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "daughter": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c880df22cb598259bf6c0875600060cc9d919019.mp3",
+        "from": 29.95,
+        "to": 30.85
+      },
+      "child2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7c6a10e7919ca7af41fd06a087e54aee17db7fcb.mp3",
+        "from": 7.63,
+        "to": 8.69
+      },
+      "wom2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7c6a10e7919ca7af41fd06a087e54aee17db7fcb.mp3",
+        "from": 16.41,
+        "to": 17.35
+      },
+      "hernames": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92c866a87d3273b9b49ba6ac91d9c47860208fc4.mp3",
+        "from": 24.17,
+        "to": 28.07
+      },
+      "hub": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92c866a87d3273b9b49ba6ac91d9c47860208fc4.mp3",
+        "from": 12.87,
+        "to": 16.17
+      },
+      "says": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cbced65ce724b99b1fb482fb77897a55fda602ef.mp3",
+        "from": 20.87,
+        "to": 25.27
+      },
+      "yesb": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3621d1a9efdd52464dad5ed691567beb4656d900.mp3",
+        "from": 17.67,
+        "to": 19.83
+      },
+      "nob": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3621d1a9efdd52464dad5ed691567beb4656d900.mp3",
+        "from": 48.87,
+        "to": 50.77
+      },
+      "gran": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e6160a7453bde6e1949ad7db193f558b8c379b8.mp3",
+        "from": 41.77,
+        "to": 46.17
+      },
+      "paul": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3621d1a9efdd52464dad5ed691567beb4656d900.mp3",
+        "from": 14.87,
+        "to": 17.47
+      }
+    },
+    "pictures": {
+      "tree": "https://cdn.sanity.io/files/rdg57gpl/production/bc21497d4edfcef530f3c306c67d32681bf7ed88.jpg",
+      "girl": "https://cdn.sanity.io/files/rdg57gpl/production/c67134418f59531b4bed63f8d490269b32bb6106.jpg",
+      "boys": "https://cdn.sanity.io/files/rdg57gpl/production/1ce9b590187b7a3ff15cf6368ebcb03dc1b2fd58.jpg",
+      "friends": "https://cdn.sanity.io/files/rdg57gpl/production/74b93ff86daf897e93ef6abf5305f6f890c7fe72.jpg",
+      "park": "https://cdn.sanity.io/files/rdg57gpl/production/85de6ae80b22bb89c33fc18b5779f8173a671616.jpg",
+      "kitchen": "https://cdn.sanity.io/files/rdg57gpl/production/c105ed02811e12b7b2a27adbb2115749c9222932.jpg",
+      "sarah": "https://cdn.sanity.io/files/rdg57gpl/production/a5624fcfda72bd49b9d00022b6899a413e0ebadd.jpg",
+      "card": "https://cdn.sanity.io/files/rdg57gpl/production/6f85b3fc31e9ebfbae1ccd48d39eb6181faa53f4.jpg",
+      "woman": "https://cdn.sanity.io/files/rdg57gpl/production/130fc1c18d25c99e6099c37875bdb9b25abe4e21.jpg",
+      "sam": "https://cdn.sanity.io/files/rdg57gpl/production/a6370d77930fcdde976ad122f9823afe707b4215.jpg",
+      "grandma": "https://cdn.sanity.io/files/rdg57gpl/production/8041974c6d1691fba428c3f177ed73a4aa404b5e.jpg",
+      "dina": "https://cdn.sanity.io/files/rdg57gpl/production/7db972d75226846cf7f98df898c2f891f7805c06.jpg",
+      "paulo": "https://cdn.sanity.io/files/rdg57gpl/production/5f306aff4bff3000067a0ae1997704577f5d947e.jpg",
+      "picnic": "https://cdn.sanity.io/files/rdg57gpl/production/870da446c5b7cc1434f664d46803c2b66d356b92.jpg"
+    }
+  }
+}

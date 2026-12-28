@@ -1,0 +1,366 @@
+{
+  "id": "ascend-a0-07-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 07 · My family",
+  "level": "A0",
+  "minutes": 24,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-07-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "uh!",
+      "title": "mother",
+      "instructions": "Listen. The first part is “uh”. Say it.",
+      "picture": "momkids",
+      "example": "mother",
+      "selfCheck": "Is it short, like “up”?",
+      "pictureAlt": "A mother with two small children",
+      "sound": "sMot",
+      "modelSound": "sMot",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "uh!",
+      "title": "brother",
+      "instructions": "Listen and say it.",
+      "picture": "boys",
+      "example": "brother",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two happy boys",
+      "sound": "sBro",
+      "modelSound": "sBro",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "uh!",
+      "title": "husband",
+      "instructions": "Listen and say it.",
+      "picture": "sam",
+      "example": "husband",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man in a red sweater",
+      "sound": "sHus",
+      "modelSound": "sHus",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "uh!",
+      "title": "son",
+      "instructions": "Listen and say it. It sounds like “sun”.",
+      "picture": "boy",
+      "example": "son",
+      "selfCheck": "Say son, Sunday, son, Sunday.",
+      "pictureAlt": "A boy",
+      "sound": "sSon",
+      "modelSound": "sSon",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Family",
+      "title": "grandmother",
+      "instructions": "Listen. The first part is strong: GRANDmother.",
+      "picture": "grandma",
+      "example": "grandmother",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A grandmother and a girl",
+      "sound": "grandmother",
+      "modelSound": "grandmother",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Family",
+      "title": "daughter",
+      "instructions": "Listen. No sound for “gh”.",
+      "picture": "girl",
+      "example": "daughter",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A girl",
+      "sound": "daughter",
+      "modelSound": "daughter",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "One and many",
+      "title": "women",
+      "instructions": "Listen. It sounds like “wimin”.",
+      "picture": "friends",
+      "example": "women",
+      "selfCheck": "Say woman, women. Can people hear it?",
+      "pictureAlt": "Two friends",
+      "sound": "wom2",
+      "modelSound": "wom2",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My, your …",
+      "title": "His name",
+      "instructions": "Listen and say it. Then say it with a friend’s name.",
+      "picture": "paulo",
+      "example": "His name is Ming.",
+      "selfCheck": "Did you say the h?",
+      "pictureAlt": "A man with a beard",
+      "sound": "pHis",
+      "modelSound": "pHis",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My, your …",
+      "title": "Her name",
+      "instructions": "Listen and say it. Then say it with a friend’s name.",
+      "picture": "dina",
+      "example": "Her name is Satoko.",
+      "selfCheck": "Did you say the h?",
+      "pictureAlt": "A young woman with curly hair",
+      "sound": "pHer",
+      "modelSound": "pHer",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My, your …",
+      "title": "Their names",
+      "instructions": "Listen and say it.",
+      "picture": "boys",
+      "example": "What are their names?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two happy boys",
+      "sound": "names",
+      "modelSound": "names",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Jack's car",
+      "title": "'s",
+      "instructions": "Listen. Say the little s!",
+      "picture": "dina",
+      "example": "Ella is Ben's wife.",
+      "selfCheck": "Did you say Ben's?",
+      "pictureAlt": "A young woman with curly hair",
+      "sound": "ella",
+      "modelSound": "ella",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Jack's car",
+      "title": "Two times s",
+      "instructions": "Listen and say it.",
+      "picture": "kitchen",
+      "example": "This is my parents' house.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A mother, a father and a boy in a kitchen",
+      "sound": "house",
+      "modelSound": "house",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The party",
+      "title": "My husband",
+      "instructions": "Listen. Say it. Then change the person and the name.",
+      "picture": "sam",
+      "example": "This is my husband, Mark.",
+      "selfCheck": "Is it warm and friendly?",
+      "pictureAlt": "A man in a red sweater",
+      "sound": "hub",
+      "modelSound": "hub",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The party",
+      "title": "Not my husband!",
+      "instructions": "Listen and say it.",
+      "picture": "sam",
+      "example": "No, he's my brother, Marcus.",
+      "selfCheck": "Is “brother” strong?",
+      "pictureAlt": "A man in a red sweater",
+      "sound": "nobro",
+      "modelSound": "nobro",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The party",
+      "title": "My grandmother",
+      "instructions": "Listen. Say it with a smile.",
+      "picture": "grandma",
+      "example": "Oh, look! Here's my grandmother. She's 86.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A grandmother and a girl",
+      "sound": "gran",
+      "modelSound": "gran",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Sarah",
+      "title": "Pizza!",
+      "instructions": "Listen. You are Sarah. Say it.",
+      "picture": "sarah",
+      "example": "OK, let's order pizza and watch TV!",
+      "selfCheck": "Are you happy?",
+      "pictureAlt": "Sarah with a cat",
+      "sound": "pizza",
+      "modelSound": "pizza",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "sMot": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ed24f910d3c1e95ebc08602668801190aa11de81.mp3",
+        "from": 14.45,
+        "to": 15.43
+      },
+      "sBro": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ed24f910d3c1e95ebc08602668801190aa11de81.mp3",
+        "from": 17.25,
+        "to": 18.25
+      },
+      "sHus": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ed24f910d3c1e95ebc08602668801190aa11de81.mp3",
+        "from": 5.73,
+        "to": 6.79
+      },
+      "sSon": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ed24f910d3c1e95ebc08602668801190aa11de81.mp3",
+        "from": 11.59,
+        "to": 12.63
+      },
+      "grandmother": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c880df22cb598259bf6c0875600060cc9d919019.mp3",
+        "from": 43.81,
+        "to": 44.89
+      },
+      "daughter": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c880df22cb598259bf6c0875600060cc9d919019.mp3",
+        "from": 29.95,
+        "to": 30.85
+      },
+      "wom2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/7c6a10e7919ca7af41fd06a087e54aee17db7fcb.mp3",
+        "from": 16.41,
+        "to": 17.35
+      },
+      "pHis": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25f2bf7af1271f77acbf54730af5a670cef0efe0.mp3",
+        "from": 16.27,
+        "to": 18.01
+      },
+      "pHer": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25f2bf7af1271f77acbf54730af5a670cef0efe0.mp3",
+        "from": 21.87,
+        "to": 23.59
+      },
+      "names": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92c866a87d3273b9b49ba6ac91d9c47860208fc4.mp3",
+        "from": 22.27,
+        "to": 23.77
+      },
+      "ella": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/651df74f27f95bc4c6c090fc8ab430d152df1f9e.mp3",
+        "from": 6.65,
+        "to": 8.73
+      },
+      "house": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/651df74f27f95bc4c6c090fc8ab430d152df1f9e.mp3",
+        "from": 19.87,
+        "to": 22.09
+      },
+      "hub": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92c866a87d3273b9b49ba6ac91d9c47860208fc4.mp3",
+        "from": 12.87,
+        "to": 16.17
+      },
+      "nobro": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e6160a7453bde6e1949ad7db193f558b8c379b8.mp3",
+        "from": 30.07,
+        "to": 32.67
+      },
+      "gran": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3e6160a7453bde6e1949ad7db193f558b8c379b8.mp3",
+        "from": 41.77,
+        "to": 46.17
+      },
+      "pizza": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cbced65ce724b99b1fb482fb77897a55fda602ef.mp3",
+        "from": 16.27,
+        "to": 20.47
+      }
+    },
+    "pictures": {
+      "momkids": "https://cdn.sanity.io/files/rdg57gpl/production/887b2ba282cf58b76978a8d8a1abbb3aea3941cc.jpg",
+      "boys": "https://cdn.sanity.io/files/rdg57gpl/production/1ce9b590187b7a3ff15cf6368ebcb03dc1b2fd58.jpg",
+      "sam": "https://cdn.sanity.io/files/rdg57gpl/production/a6370d77930fcdde976ad122f9823afe707b4215.jpg",
+      "boy": "https://cdn.sanity.io/files/rdg57gpl/production/b95e6f3d9024dad8e9e85e10609d69ba58fccaf7.jpg",
+      "grandma": "https://cdn.sanity.io/files/rdg57gpl/production/8041974c6d1691fba428c3f177ed73a4aa404b5e.jpg",
+      "girl": "https://cdn.sanity.io/files/rdg57gpl/production/c67134418f59531b4bed63f8d490269b32bb6106.jpg",
+      "friends": "https://cdn.sanity.io/files/rdg57gpl/production/74b93ff86daf897e93ef6abf5305f6f890c7fe72.jpg",
+      "paulo": "https://cdn.sanity.io/files/rdg57gpl/production/5f306aff4bff3000067a0ae1997704577f5d947e.jpg",
+      "dina": "https://cdn.sanity.io/files/rdg57gpl/production/7db972d75226846cf7f98df898c2f891f7805c06.jpg",
+      "kitchen": "https://cdn.sanity.io/files/rdg57gpl/production/c105ed02811e12b7b2a27adbb2115749c9222932.jpg",
+      "sarah": "https://cdn.sanity.io/files/rdg57gpl/production/a5624fcfda72bd49b9d00022b6899a413e0ebadd.jpg"
+    }
+  }
+}
