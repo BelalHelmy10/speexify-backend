@@ -1,0 +1,224 @@
+{
+  "id": "ascend-a0-09-3",
+  "version": 1,
+  "title": "3 · My video tour",
+  "topic": "Speexify Ascend · A0 · Unit 09 · My home",
+  "level": "A0",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-09-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The dining area",
+      "instructions": "Say four things you see and where they are.",
+      "picture": "dining",
+      "example": "The table is next to the window. The laptop is on the table. The chairs are next to the table. The lamp is … up!",
+      "selfCheck": "Did you say where?",
+      "pictureAlt": "A table and two chairs next to a window"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The gray couch",
+      "instructions": "Say four things about this living room.",
+      "picture": "living",
+      "example": "The couch is gray. The picture is on the wall, behind the couch. The lamp is on the left. It's very clean.",
+      "selfCheck": "Did you say a color and a place?",
+      "pictureAlt": "A living room with a gray couch"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "Where is Milka?",
+      "instructions": "Milka is in six places today! Say three.",
+      "picture": "c5",
+      "example": "She's on the refrigerator. She's under the bed. She's behind the lamp.",
+      "selfCheck": "Did you say on, under and behind?",
+      "pictureAlt": "The cat is on the refrigerator"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "Which one?",
+      "instructions": "Do you prefer the red wall or the white room? Say why.",
+      "picture": "loft",
+      "example": "I prefer the red wall. It's old, but it's really cool. The white room is a little boring.",
+      "selfCheck": "Did you say why?",
+      "pictureAlt": "A living room with a red wall"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "A room to rent",
+      "instructions": "Call John. Say hello and ask three questions about the room.",
+      "picture": "study",
+      "example": "Hello, John! Is the room free? Is it big? How much is it?",
+      "selfCheck": "Did you ask three questions?",
+      "pictureAlt": "A bedroom with a desk and a black chair"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Say yes or no",
+      "instructions": "The room is $650. It is small and very old. What do you say?",
+      "picture": "study",
+      "example": "Hmm. It's very expensive and it's small. No, thanks. Bye!",
+      "selfCheck": "Was it nice?",
+      "pictureAlt": "A bedroom with a desk and a black chair"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "A friend is here",
+      "title": "Come in!",
+      "instructions": "Your friend is at the door. Say three things.",
+      "picture": "apt",
+      "example": "Hi, Mariam! Come in! Let's sit down.",
+      "selfCheck": "Is your voice warm?",
+      "pictureAlt": "A pink building with a red door",
+      "sound": "comein",
+      "modelSound": "sit"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "A friend is here",
+      "title": "Would you like …?",
+      "instructions": "Give your friend two drinks and something to eat.",
+      "picture": "coffee",
+      "example": "Would you like a coffee or a tea? I have cookies, too!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Three friends with coffees",
+      "sound": "wyl"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Buy it",
+      "title": "$300",
+      "instructions": "You have $300. Buy three things for your bedroom. Say the price of all three.",
+      "picture": "shop",
+      "example": "I'd like the bed, the desk and the rug. That's $290!",
+      "selfCheck": "Is the number right?",
+      "pictureAlt": "Furniture with prices"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Buy it",
+      "title": "It's both!",
+      "instructions": "Make a new thing from two things. Give it a name and a price!",
+      "picture": "both",
+      "example": "This is the Bookshower! It's a shower and a bookcase. It's only $400!",
+      "selfCheck": "Would you buy it?",
+      "pictureAlt": "A desk and a bed"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My home",
+      "title": "My number one room",
+      "instructions": "Talk about your number one room. Say five sentences.",
+      "picture": "pink",
+      "example": "My number one room is the living room. The couch is blue. The TV is on the wall. The rug is old, but it's beautiful. My cat is always there!",
+      "selfCheck": "Did you say five sentences?",
+      "pictureAlt": "A pink couch and two small tables"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My video tour",
+      "instructions": "Walk with your phone. Give a tour of three rooms!",
+      "picture": "tour",
+      "example": "Hi! Welcome to my home. First, this is the living room, with a big window. And this is the kitchen. My mother is in there now! And this is my bedroom.",
+      "selfCheck": "Did you show three rooms?",
+      "pictureAlt": "Alina's living room",
+      "sound": "welcome"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Ask a friend: Is your home big? How many rooms? What’s in your bedroom? Tell your coach.",
+      "picture": "white",
+      "example": "Karim's home is small, with three rooms. In his bedroom, he has a bed, a desk and four guitars!",
+      "selfCheck": "Did you ask three questions?",
+      "pictureAlt": "A white room with a lamp"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "comein": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a470b8e6d4886f6e9438f833707b84334650c2f1.mp3",
+        "from": 3.05,
+        "to": 4.01
+      },
+      "sit": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fcffabde1705b6e32d1ef36349ba76e175bc6a3.mp3",
+        "from": 15.05,
+        "to": 16.61
+      },
+      "wyl": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dbafa0a68347077c5f271a1c42233acdb17d6dd4.mp3",
+        "from": 3.67,
+        "to": 5.19
+      },
+      "welcome": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 10.17,
+        "to": 12.97
+      }
+    },
+    "pictures": {
+      "dining": "https://cdn.sanity.io/files/rdg57gpl/production/5471374969b251455190bab36bfbdbaab61b0d30.jpg",
+      "living": "https://cdn.sanity.io/files/rdg57gpl/production/5a00634e8bedc014a79cd69218412721446a76ad.jpg",
+      "c5": "https://cdn.sanity.io/files/rdg57gpl/production/b214fbf5bb163046a9c9e971c34973a5074b4174.jpg",
+      "loft": "https://cdn.sanity.io/files/rdg57gpl/production/39da77a3a3bb6acb4ef96e7a91d3adbf7f13cd2e.jpg",
+      "study": "https://cdn.sanity.io/files/rdg57gpl/production/1cedca1f628e3df7d0ca94d92c962df96cc02506.jpg",
+      "apt": "https://cdn.sanity.io/files/rdg57gpl/production/74a5d29c7815b3b03f7848ad6c8eccf85b31ecc2.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/dd37306185a5270fea2584bd64e8e16308331b79.jpg",
+      "shop": "https://cdn.sanity.io/files/rdg57gpl/production/875841f63d48f9391ace1867a40475a7061e4148.jpg",
+      "both": "https://cdn.sanity.io/files/rdg57gpl/production/b6b61fac203ef0d67f6b2fc541d7666d29fcfc1a.jpg",
+      "pink": "https://cdn.sanity.io/files/rdg57gpl/production/d36c66e064d91afdcdedc87ae69048bd65bc8105.jpg",
+      "tour": "https://cdn.sanity.io/files/rdg57gpl/production/f20a8aa65970a2a8852464d29cf517e008151a5e.jpg",
+      "white": "https://cdn.sanity.io/files/rdg57gpl/production/74c4698e84607ebc2f318b49bd30c3dbf00b3e8b.jpg"
+    }
+  }
+}

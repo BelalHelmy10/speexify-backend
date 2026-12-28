@@ -1,0 +1,409 @@
+{
+  "id": "ascend-a0-09-1",
+  "version": 1,
+  "title": "1 · Where is it?",
+  "topic": "Speexify Ascend · A0 · Unit 09 · My home",
+  "level": "A0",
+  "minutes": 16,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-09-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Rooms",
+      "title": "What do you hear?",
+      "picture": "kitchen",
+      "options": [
+        "kitchen",
+        "chicken",
+        "bathroom"
+      ],
+      "solution": "kitchen",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A big white kitchen",
+      "sound": "kitchen"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Rooms",
+      "title": "Which room?",
+      "picture": "bathroom",
+      "options": [
+        "the bedroom",
+        "the bathroom",
+        "the dining area"
+      ],
+      "solution": "the bathroom",
+      "instructions": "Look at the photo. Which room is it?",
+      "pictureAlt": "A bathroom sink"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Furniture",
+      "title": "What do you hear?",
+      "picture": "loft",
+      "options": [
+        "rug",
+        "lamp",
+        "bed"
+      ],
+      "solution": "rug",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A living room with a red wall",
+      "sound": "rug"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Furniture",
+      "title": "What do you hear?",
+      "picture": "lampdesk",
+      "options": [
+        "desk",
+        "disk",
+        "deck"
+      ],
+      "solution": "desk",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A lamp on a desk next to a window",
+      "sound": "desk"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Where?",
+      "title": "The cat",
+      "picture": "c1",
+      "options": [
+        "on the couch",
+        "in the couch",
+        "under the couch"
+      ],
+      "solution": "on the couch",
+      "instructions": "Where is the cat? Choose and say it.",
+      "pictureAlt": "The cat is on the couch"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Where?",
+      "title": "The cat",
+      "picture": "c2",
+      "options": [
+        "on the bed",
+        "under the bed",
+        "behind the bed"
+      ],
+      "solution": "under the bed",
+      "instructions": "Where is the cat? Choose and say it.",
+      "pictureAlt": "The cat is under the bed"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Where?",
+      "title": "The cat",
+      "picture": "c3",
+      "options": [
+        "next to the TV",
+        "on the TV",
+        "in the TV"
+      ],
+      "solution": "next to the TV",
+      "instructions": "Where is the cat? Choose and say it.",
+      "pictureAlt": "The cat is next to the TV"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Where?",
+      "title": "The cat",
+      "picture": "front",
+      "options": [
+        "behind the box",
+        "in the box",
+        "in front of the box"
+      ],
+      "solution": "in front of the box",
+      "instructions": "Where is the cat? Choose and say it.",
+      "pictureAlt": "A cat in front of a box"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Where?",
+      "title": "What do you hear?",
+      "picture": "behind",
+      "options": [
+        "between",
+        "behind",
+        "below"
+      ],
+      "solution": "behind",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cat behind a box",
+      "sound": "behind"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Alina",
+      "title": "Where is her home?",
+      "picture": "tour",
+      "options": [
+        "in a house",
+        "in an apartment"
+      ],
+      "solution": "in an apartment",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Alina's living room",
+      "sound": "live"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Alina",
+      "title": "What is on the wall?",
+      "picture": "living",
+      "options": [
+        "her mom's favorite picture",
+        "her brother's TV",
+        "a window"
+      ],
+      "solution": "her mom's favorite picture",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A living room with a gray couch",
+      "sound": "mom"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Alina",
+      "title": "Her bedroom has …",
+      "picture": "bedroom",
+      "options": [
+        "one window",
+        "two windows",
+        "two doors"
+      ],
+      "solution": "two windows",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A purple bedroom",
+      "sound": "t6"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Alina",
+      "title": "Where is T-Rex?",
+      "picture": "dog",
+      "options": [
+        "on Sergei's bed",
+        "under the bed",
+        "in the kitchen"
+      ],
+      "solution": "on Sergei's bed",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "T-Rex, a small dog",
+      "sound": "trex"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Welcome",
+      "picture": "small",
+      "solution": "Welcome to my new home!",
+      "options": [
+        "my",
+        "Welcome",
+        "home!",
+        "to",
+        "new"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A small white house"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "The lamp",
+      "picture": "lampdesk",
+      "solution": "The lamp is on the desk.",
+      "options": [
+        "is",
+        "The",
+        "desk.",
+        "lamp",
+        "the",
+        "on"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A lamp on a desk next to a window"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about keys",
+      "picture": "dining",
+      "solution": "Where are your keys?",
+      "options": [
+        "your",
+        "Where",
+        "keys?",
+        "are"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A table and two chairs next to a window"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "A friend is here",
+      "picture": "coffee",
+      "solution": "Come in! Would you like a coffee?",
+      "options": [
+        "Would",
+        "Come",
+        "coffee?",
+        "like",
+        "in!",
+        "you",
+        "a"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Three friends with coffees"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your phone and your bag",
+      "instructions": "Where is your phone? Where is your bag? Say it.",
+      "picture": "white",
+      "example": "My phone is on the table. My bag is under the chair.",
+      "selfCheck": "Did you say is on, is under?",
+      "pictureAlt": "A white room with a lamp"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your bedroom",
+      "instructions": "Say four things in your bedroom.",
+      "picture": "study",
+      "example": "A bed, a desk, a lamp and two pictures.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A bedroom with a desk and a black chair"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "kitchen": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92a4bf0f300494190649609df4766b002054c137.mp3",
+        "from": 21.03,
+        "to": 21.99
+      },
+      "rug": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2cef0e3bedf6b46ca8903ea47ae8d33bb3b399ad.mp3",
+        "from": 39.37,
+        "to": 40.31
+      },
+      "desk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2cef0e3bedf6b46ca8903ea47ae8d33bb3b399ad.mp3",
+        "from": 16.91,
+        "to": 17.95
+      },
+      "behind": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/29daf56d19b3b7dc52c91ef9763bd39cf855f8e7.mp3",
+        "from": 11.69,
+        "to": 12.93
+      },
+      "live": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 15.91,
+        "to": 18.73
+      },
+      "mom": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 22.83,
+        "to": 25.59
+      },
+      "t6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 50.19,
+        "to": 54.43
+      },
+      "trex": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 63.21,
+        "to": 66.21
+      }
+    },
+    "pictures": {
+      "kitchen": "https://cdn.sanity.io/files/rdg57gpl/production/08348158cd15e4319413b818784a29f4a68fd539.jpg",
+      "bathroom": "https://cdn.sanity.io/files/rdg57gpl/production/e95ba60fc0bc63249a7c6966c83f433fb3e09f4b.jpg",
+      "loft": "https://cdn.sanity.io/files/rdg57gpl/production/39da77a3a3bb6acb4ef96e7a91d3adbf7f13cd2e.jpg",
+      "lampdesk": "https://cdn.sanity.io/files/rdg57gpl/production/b514fc699e174b168dd256227675b707a5514184.jpg",
+      "c1": "https://cdn.sanity.io/files/rdg57gpl/production/3d1aca8721fee0c866455549d0c83a41917d708d.jpg",
+      "c2": "https://cdn.sanity.io/files/rdg57gpl/production/dbf9f8c6c4001e7107101fc79a3f36e474917e35.jpg",
+      "c3": "https://cdn.sanity.io/files/rdg57gpl/production/6f19f47003abd79a860b4b9155efb69964833983.jpg",
+      "front": "https://cdn.sanity.io/files/rdg57gpl/production/62242d8f3ee24cb3a3d66fd01ca9921c79e10621.jpg",
+      "behind": "https://cdn.sanity.io/files/rdg57gpl/production/e717a5444b889aae8694bca765158f7bfc39409f.jpg",
+      "tour": "https://cdn.sanity.io/files/rdg57gpl/production/f20a8aa65970a2a8852464d29cf517e008151a5e.jpg",
+      "living": "https://cdn.sanity.io/files/rdg57gpl/production/5a00634e8bedc014a79cd69218412721446a76ad.jpg",
+      "bedroom": "https://cdn.sanity.io/files/rdg57gpl/production/a708588aa3b17432c42d7196f0a77d33b9cd1b54.jpg",
+      "dog": "https://cdn.sanity.io/files/rdg57gpl/production/3dd6d6f8bc1098b2c8a3761d0716ea1524c4847e.jpg",
+      "small": "https://cdn.sanity.io/files/rdg57gpl/production/fc70b1201cb7b9e675afa89b0e534f0eb983e8b4.jpg",
+      "dining": "https://cdn.sanity.io/files/rdg57gpl/production/5471374969b251455190bab36bfbdbaab61b0d30.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/dd37306185a5270fea2584bd64e8e16308331b79.jpg",
+      "white": "https://cdn.sanity.io/files/rdg57gpl/production/74c4698e84607ebc2f318b49bd30c3dbf00b3e8b.jpg",
+      "study": "https://cdn.sanity.io/files/rdg57gpl/production/1cedca1f628e3df7d0ca94d92c962df96cc02506.jpg"
+    }
+  }
+}
