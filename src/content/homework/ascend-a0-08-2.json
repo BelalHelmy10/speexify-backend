@@ -1,0 +1,368 @@
+{
+  "id": "ascend-a0-08-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 08 · People and colors",
+  "level": "A0",
+  "minutes": 24,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-08-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Colors",
+      "title": "orange",
+      "instructions": "Listen. Say it fast, in two parts.",
+      "picture": "orange",
+      "example": "orange",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Orange paint",
+      "sound": "orange",
+      "modelSound": "orange",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Clothes",
+      "title": "A green jacket",
+      "instructions": "Listen and say it. Then change the color.",
+      "picture": "jacket",
+      "example": "a green jacket",
+      "selfCheck": "Is the color first?",
+      "pictureAlt": "green jacket",
+      "sound": "jacket",
+      "modelSound": "jacket",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Clothes",
+      "title": "Brown shoes",
+      "instructions": "Listen and say it. No “s” on brown!",
+      "picture": "shoes",
+      "example": "brown shoes",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "brown shoes",
+      "sound": "shoes",
+      "modelSound": "shoes",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Long words",
+      "title": "beautiful",
+      "instructions": "Listen. The first part is strong: BEAU-ti-ful.",
+      "picture": "macarons",
+      "example": "beautiful",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two yellow cakes and a pink one",
+      "sound": "beautiful",
+      "modelSound": "beautiful",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Long words",
+      "title": "expensive",
+      "instructions": "Listen. The middle is strong: ex-PEN-sive.",
+      "picture": "sports",
+      "example": "expensive",
+      "selfCheck": "Is PEN strong?",
+      "pictureAlt": "A white sports car",
+      "sound": "expensive",
+      "modelSound": "expensive",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Long words",
+      "title": "interesting",
+      "instructions": "Listen. Say it in three parts: IN-tres-ting.",
+      "picture": "oldt",
+      "example": "interesting",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man with a white beard",
+      "sound": "pInt",
+      "modelSound": "pInt",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "One word",
+      "title": "A big umbrella",
+      "instructions": "Listen. No stop! Say it like one word.",
+      "picture": "umbrella",
+      "example": "a big umbrella",
+      "selfCheck": "Did you stop? Try again with no stop.",
+      "pictureAlt": "A big umbrella",
+      "sound": "l1",
+      "modelSound": "l1",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "One word",
+      "title": "An old man",
+      "instructions": "Listen. No stop!",
+      "picture": "old",
+      "example": "an old man",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An old man with glasses",
+      "sound": "l4",
+      "modelSound": "l4",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "One word",
+      "title": "An orange coat",
+      "instructions": "Listen. No stop!",
+      "picture": "orange",
+      "example": "an orange coat",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Orange paint",
+      "sound": "l5",
+      "modelSound": "l5",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The mother",
+      "title": "Slow and ugly",
+      "instructions": "Listen. You do not like this car. Say it!",
+      "picture": "blue",
+      "example": "But it's very slow. And it's ugly.",
+      "selfCheck": "Can people hear that you do not like it?",
+      "pictureAlt": "A small blue car",
+      "sound": "slow2",
+      "modelSound": "slow2",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The mother",
+      "title": "I prefer …",
+      "instructions": "Listen and say it. Then change the color.",
+      "picture": "red",
+      "example": "I prefer this red car.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red sports car",
+      "sound": "prefer",
+      "modelSound": "prefer",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The mother",
+      "title": "It's my money!",
+      "instructions": "Listen. Be strong!",
+      "picture": "red",
+      "example": "Yes, but it's my money.",
+      "selfCheck": "Is “my” strong?",
+      "pictureAlt": "A red sports car",
+      "sound": "money",
+      "modelSound": "money",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The mother",
+      "title": "I love it!",
+      "instructions": "Listen. Say it with love!",
+      "picture": "red",
+      "example": "It's a beautiful car, and I love it!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red sports car",
+      "sound": "love",
+      "modelSound": "love",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How is it?",
+      "title": "Fantastic!",
+      "instructions": "Listen. Say it with a big smile.",
+      "picture": "hair",
+      "example": "Fantastic!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A happy woman with red hair",
+      "sound": "fant",
+      "modelSound": "fant",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How is it?",
+      "title": "Terrible!",
+      "instructions": "Listen. Say it with a sad face.",
+      "picture": "tired",
+      "example": "Terrible!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A tired face",
+      "sound": "terr",
+      "modelSound": "terr",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "People",
+      "title": "Really smart",
+      "instructions": "Listen and say it. Then say it about a friend.",
+      "picture": "smart",
+      "example": "She's really smart.",
+      "selfCheck": "Is “really” strong?",
+      "pictureAlt": "A woman in sunglasses",
+      "sound": "smart",
+      "modelSound": "smart",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "orange": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a68862630798e1e2344aa47a8bf470bc4c52963e.mp3",
+        "from": 31.73,
+        "to": 32.75
+      },
+      "jacket": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/65179e46ea62b156fd24270d1fee7e10dea95ee1.mp3",
+        "from": 13.27,
+        "to": 14.89
+      },
+      "shoes": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/65179e46ea62b156fd24270d1fee7e10dea95ee1.mp3",
+        "from": 7.41,
+        "to": 9.11
+      },
+      "beautiful": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2849a488c4311ec8d756a97b210311b60cd3afa8.mp3",
+        "from": 37.47,
+        "to": 38.55
+      },
+      "expensive": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2849a488c4311ec8d756a97b210311b60cd3afa8.mp3",
+        "from": 50.99,
+        "to": 52.27
+      },
+      "pInt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b58b94c81bd5f58da1163bddf96d8d9b5a665750.mp3",
+        "from": 31.39,
+        "to": 32.67
+      },
+      "l1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c13d0f71576589ed789edcfa81fc39fc08a6aeee.mp3",
+        "from": 3.31,
+        "to": 4.87
+      },
+      "l4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c13d0f71576589ed789edcfa81fc39fc08a6aeee.mp3",
+        "from": 13.21,
+        "to": 14.57
+      },
+      "l5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c13d0f71576589ed789edcfa81fc39fc08a6aeee.mp3",
+        "from": 16.49,
+        "to": 17.97
+      },
+      "slow2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 22.87,
+        "to": 26.37
+      },
+      "prefer": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 32.87,
+        "to": 36.07
+      },
+      "money": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 43.57,
+        "to": 45.57
+      },
+      "love": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 45.97,
+        "to": 49.47
+      },
+      "fant": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/995440cde12d80804d9f81c346352714de1cf321.mp3",
+        "from": 18.41,
+        "to": 19.65
+      },
+      "terr": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/995440cde12d80804d9f81c346352714de1cf321.mp3",
+        "from": 30.21,
+        "to": 31.19
+      },
+      "smart": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4ee95d33cb919c4d8e1e00d8e8cf1120eff516b7.mp3",
+        "from": 44.17,
+        "to": 45.57
+      }
+    },
+    "pictures": {
+      "orange": "https://cdn.sanity.io/files/rdg57gpl/production/c637d5dd3d195ec65c8e5ca64aa9ebec5456d150.jpg",
+      "jacket": "https://cdn.sanity.io/files/rdg57gpl/production/94059b2042b01f0f0616c3677b7cf1f5714fec55.jpg",
+      "shoes": "https://cdn.sanity.io/files/rdg57gpl/production/9c26ff96e28c7b0082fc3c605004c5b5d122d73f.jpg",
+      "macarons": "https://cdn.sanity.io/files/rdg57gpl/production/0245837b403eb759e93ba1835efc1c650e36ed7d.jpg",
+      "sports": "https://cdn.sanity.io/files/rdg57gpl/production/c3a3a408dd0ec5640e3905d3df4b5b7ebb0ebdc8.jpg",
+      "oldt": "https://cdn.sanity.io/files/rdg57gpl/production/be66677811d08e7bd0e38ca9c9a197861dab5bd2.jpg",
+      "umbrella": "https://cdn.sanity.io/files/rdg57gpl/production/dacd61d05b176a314b7c319ba225b0feacbc2c83.jpg",
+      "old": "https://cdn.sanity.io/files/rdg57gpl/production/2178cb20adda4d5c7b1cee2b75ccee569a42cbb2.jpg",
+      "blue": "https://cdn.sanity.io/files/rdg57gpl/production/2896b2c56ae68d64aff9408d63010f33f5f96902.jpg",
+      "red": "https://cdn.sanity.io/files/rdg57gpl/production/99fdb74ba5d17e3bfc65c51561096240881a183a.jpg",
+      "hair": "https://cdn.sanity.io/files/rdg57gpl/production/ec0fc97decdab49a6a00fa155da792fd68b557d7.jpg",
+      "tired": "https://cdn.sanity.io/files/rdg57gpl/production/6732a97b00df3a2eeccf6e5035446380ea14f759.jpg",
+      "smart": "https://cdn.sanity.io/files/rdg57gpl/production/2387d27501e41ee32ee732ab7a3b3227f5a0e39a.jpg"
+    }
+  }
+}
