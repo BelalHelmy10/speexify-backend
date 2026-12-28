@@ -1,0 +1,393 @@
+{
+  "id": "ascend-a1-1-06-1",
+  "version": 1,
+  "title": "1 · By bus or on foot?",
+  "topic": "Speexify Ascend · A1.1 · Unit 6 · Getting around",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-06-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Travel",
+      "title": "How do they travel?",
+      "picture": "ferry",
+      "options": [
+        "by ferry",
+        "by subway",
+        "on foot"
+      ],
+      "solution": "by ferry",
+      "instructions": "Look at the picture. Choose and say a full sentence.",
+      "pictureAlt": "A ferry on the blue sea"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Travel",
+      "title": "What do you hear?",
+      "picture": "sub",
+      "options": [
+        "Take the subway.",
+        "Take the taxi.",
+        "Take a shower."
+      ],
+      "solution": "Take the subway.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A person waits for the subway",
+      "sound": "tSub"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Travel",
+      "title": "Which is right?",
+      "picture": "bike",
+      "options": [
+        "I go to work by bike.",
+        "I go to work with bike.",
+        "I go to work on the bike way."
+      ],
+      "solution": "I go to work by bike.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A red bike"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Travel",
+      "title": "Where is he?",
+      "picture": "road",
+      "options": [
+        "He's on a car.",
+        "He's in a car.",
+        "He's at a car."
+      ],
+      "solution": "He's in a car.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A man in a car"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "São Paulo",
+      "title": "What is the best way downtown?",
+      "picture": "escal",
+      "options": [
+        "By bus",
+        "By bike",
+        "By subway"
+      ],
+      "solution": "By subway",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Long stairs in a station",
+      "sound": "best"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "São Paulo",
+      "title": "What is the problem in the mornings?",
+      "picture": "sub",
+      "options": [
+        "It's slow.",
+        "It's crowded.",
+        "It's expensive."
+      ],
+      "solution": "It's crowded.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A person waits for the subway",
+      "sound": "crowded"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "some, any",
+      "title": "Which is right?",
+      "picture": "money",
+      "options": [
+        "I don't have some money.",
+        "I don't have any money.",
+        "I have any money."
+      ],
+      "solution": "I don't have any money.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Money"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "some, any",
+      "title": "Does the machine have any money?",
+      "picture": "atm",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "solution": "No",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An ATM",
+      "sound": "noMoney"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "some, any",
+      "title": "You need water. Ask!",
+      "picture": "juice",
+      "options": [
+        "Do you have any water?",
+        "You have water?",
+        "Do you have a water some?"
+      ],
+      "solution": "Do you have any water?",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A juice"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The ticket",
+      "title": "How much is it?",
+      "picture": "ticket",
+      "options": [
+        "€20",
+        "€25",
+        "€29"
+      ],
+      "solution": "€29",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A bus ticket",
+      "sound": "e29"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The ticket",
+      "title": "What time is the next bus?",
+      "picture": "bus",
+      "options": [
+        "1:30",
+        "2:30",
+        "3:30"
+      ],
+      "solution": "2:30",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A red bus in London",
+      "sound": "at230"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The ticket",
+      "title": "Which gate is it?",
+      "picture": "night",
+      "options": [
+        "Gate 14",
+        "Gate 24",
+        "Gate 34"
+      ],
+      "solution": "Gate 24",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A bus at night",
+      "sound": "g24"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "San Francisco",
+      "title": "What is good about the bus?",
+      "picture": "sf",
+      "options": [
+        "It's fast.",
+        "It isn't expensive.",
+        "It's short."
+      ],
+      "solution": "It isn't expensive.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A street in San Francisco",
+      "sound": "notExp"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Nicely, please",
+      "title": "You want a receipt. What do you say?",
+      "picture": "cab",
+      "options": [
+        "Receipt!",
+        "Could I have a receipt, please?",
+        "I want receipt now."
+      ],
+      "solution": "Could I have a receipt, please?",
+      "instructions": "Choose and say it nicely.",
+      "pictureAlt": "Yellow taxis"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about the trip",
+      "picture": "ticket",
+      "solution": "What time does it arrive in Amsterdam?",
+      "options": [
+        "does",
+        "What",
+        "arrive",
+        "Amsterdam?",
+        "time",
+        "in",
+        "it"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A bus ticket"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask for a taxi",
+      "picture": "cab",
+      "solution": "Could you call me a taxi, please?",
+      "options": [
+        "call",
+        "Could",
+        "a",
+        "please?",
+        "you",
+        "taxi,",
+        "me"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Yellow taxis"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about batteries",
+      "picture": "news",
+      "solution": "Do you have any batteries?",
+      "options": [
+        "have",
+        "Do",
+        "batteries?",
+        "you",
+        "any"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A newspaper"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "My trip to work",
+      "instructions": "How do you go to work or school? Say three sentences.",
+      "picture": "window",
+      "example": "I usually go to work by subway. First, I walk to the station. It takes 40 minutes, and it is very crowded!",
+      "selfCheck": "by or on foot?",
+      "pictureAlt": "A woman looks out of a bus window"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "tSub": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/637a89e431077dbfce9d43b8b8bd64e985c3a638.mp3",
+        "from": 23.39,
+        "to": 24.89
+      },
+      "best": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/047a763d22a29e61c3d731b65535dc2230f83b91.mp3",
+        "from": 34.11,
+        "to": 37.17
+      },
+      "crowded": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/047a763d22a29e61c3d731b65535dc2230f83b91.mp3",
+        "from": 37.29,
+        "to": 39.75
+      },
+      "noMoney": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/889da5d24951766109224d42510942687d11c165.mp3",
+        "from": 54.57,
+        "to": 57.87
+      },
+      "e29": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 22.77,
+        "to": 24.17
+      },
+      "at230": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 26.77,
+        "to": 28.97
+      },
+      "g24": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 42.97,
+        "to": 44.67
+      },
+      "notExp": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f66141990772f60beb7adc8877ef5a718d9c38fd.mp3",
+        "from": 50.37,
+        "to": 52.97
+      }
+    },
+    "pictures": {
+      "ferry": "https://cdn.sanity.io/files/rdg57gpl/production/32b9536e43f845b6916340592acdce9d18d0b31d.jpg",
+      "sub": "https://cdn.sanity.io/files/rdg57gpl/production/35abb95e5ffe2262f94e60d0c1bc6e87a045b3fa.jpg",
+      "bike": "https://cdn.sanity.io/files/rdg57gpl/production/e058c69d1e8382d68ef9c171efd102aa0aced937.jpg",
+      "road": "https://cdn.sanity.io/files/rdg57gpl/production/c85da6ef7e070ccca73647bae4cea5576c18cc1f.jpg",
+      "escal": "https://cdn.sanity.io/files/rdg57gpl/production/27703b7c7c7aaf8d3882fecb6e75a7f236fe16df.jpg",
+      "money": "https://cdn.sanity.io/files/rdg57gpl/production/452241194430d9d76784c845e2db67caea94b338.jpg",
+      "atm": "https://cdn.sanity.io/files/rdg57gpl/production/1357ca003d7c8781b2f564c2182bed59ed391985.jpg",
+      "juice": "https://cdn.sanity.io/files/rdg57gpl/production/fd183ade834c5b058865b41c20d79da8dcd3759b.jpg",
+      "ticket": "https://cdn.sanity.io/files/rdg57gpl/production/42f68df2b13bdf5665526a84d62da9cd2612a0ef.jpg",
+      "bus": "https://cdn.sanity.io/files/rdg57gpl/production/bc2eb2a6f7eb4309030117072ac157f46668f358.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/1d6c6a76683200f28b4d38e3fcb06ed4ae00ef69.jpg",
+      "sf": "https://cdn.sanity.io/files/rdg57gpl/production/d1c5792d65d0b2d0bd47bce652948c32039a65a2.jpg",
+      "cab": "https://cdn.sanity.io/files/rdg57gpl/production/7ef4633542da6fd7ca64539929f1e82a4b08c079.jpg",
+      "news": "https://cdn.sanity.io/files/rdg57gpl/production/3f1f2e24c189fc1bef6c46746df2b9f5d4ea8c41.jpg",
+      "window": "https://cdn.sanity.io/files/rdg57gpl/production/d0e5a99e931e00ce2e92196fb4fc374c76a83766.jpg"
+    }
+  }
+}
