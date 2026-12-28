@@ -1,0 +1,151 @@
+{
+  "id": "ascend-a1-1-08-3",
+  "version": 1,
+  "title": "3 · My style",
+  "topic": "Speexify Ascend · A1.1 · Unit 8 · Clothes and style",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-08-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My style",
+      "title": "My favorite",
+      "instructions": "Talk about your favorite clothes. What, what color, from where, why?",
+      "picture": "straw",
+      "example": "My favorite is an old brown jacket. It's from my father. I usually wear it in winter. It isn't very beautiful, but I love it.",
+      "selfCheck": "What, color, where, why?",
+      "pictureAlt": "A woman with a yellow hat"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My style",
+      "title": "Work and home",
+      "instructions": "What do you usually wear at work or school? What do you wear at home?",
+      "picture": "suit",
+      "example": "At work, I usually wear a blue shirt and black pants. At home, I always wear old shorts and a big T-shirt. I never wear shoes in the house.",
+      "selfCheck": "usually, always, never?",
+      "pictureAlt": "A black suit"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "People",
+      "title": "Look at her",
+      "instructions": "Describe this woman. Who is she? What is she wearing? Where is she going?",
+      "picture": "red",
+      "example": "This is Lina. She's wearing a red jacket and black sunglasses. She usually wears dresses, but today she's going to a concert. I love her style!",
+      "selfCheck": "She’s wearing, she usually wears?",
+      "pictureAlt": "A woman in a red jacket"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "People",
+      "title": "My family now",
+      "instructions": "Think of two people in your family. What are they wearing right now, do you think? What do they never wear?",
+      "picture": "feet",
+      "example": "I think my brother is wearing his soccer shirt. He always wears it! My mother is wearing a long dress. She never wears jeans.",
+      "selfCheck": "Two people?",
+      "pictureAlt": "Two people with nice shoes"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "In the store",
+      "title": "Too big!",
+      "instructions": "You try on the coat. It is too big and very expensive. Talk to the salesperson.",
+      "picture": "coat",
+      "example": "Hmm, it's beautiful, but it's too big. Do you have it in medium? And how much is it? Ninety dollars? I'm sorry, I need to think about it.",
+      "selfCheck": "Size, price, and no?",
+      "pictureAlt": "A brown coat"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "In the store",
+      "title": "You work there",
+      "instructions": "Listen. A customer asks you. Help and sell something more!",
+      "picture": "shirt",
+      "example": "It's a large. What size do you need? A small? Here you are. The changing rooms are over there. And look, these black pants are great with it!",
+      "selfCheck": "Did you sell one more thing?",
+      "pictureAlt": "A white shirt",
+      "sound": "size"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Help!",
+      "title": "What do I wear?",
+      "instructions": "Your friend has a job interview tomorrow. Give four ideas: do and don’t.",
+      "picture": "hat",
+      "example": "Wear a white shirt and a dark jacket. Don't wear your old jeans! Clean your shoes. And don't wear a hat. Good luck!",
+      "selfCheck": "Two do, two don’t?",
+      "pictureAlt": "A black hat and a white jacket"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Clothes from my country",
+      "instructions": "Make a video for visitors: what do people wear in your country, every day and on big days?",
+      "picture": "trad",
+      "example": "In my country, a lot of people wear jeans and T-shirts, like everywhere. But in small villages, men usually wear a galabeya. It's long and very comfortable. At weddings, women wear beautiful long dresses with gold.",
+      "selfCheck": "Every day and big days?",
+      "pictureAlt": "A woman with a red hat with flowers"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "The fashion show",
+      "instructions": "Stand up! Present yourself or a friend on TV for 45 seconds.",
+      "picture": "leo",
+      "example": "Good evening! Here comes Karim from Alexandria! Tonight, he's wearing a yellow jacket and a blue hat. He usually wears a T-shirt, but this is a special night. Look at those shoes! Thank you, Karim!",
+      "selfCheck": "Did you sound like TV?",
+      "pictureAlt": "A man in a yellow jacket"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "size": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bfad771693c4379e10579ad5ed6b389b7ed207fb.mp3",
+        "from": 6.37,
+        "to": 8.57
+      }
+    },
+    "pictures": {
+      "straw": "https://cdn.sanity.io/files/rdg57gpl/production/4e1616bf3f078088a433ec2b6f47a3c9062ef0b8.jpg",
+      "suit": "https://cdn.sanity.io/files/rdg57gpl/production/e2110660ec4895894d0d94ee5b8cd34ca8328503.jpg",
+      "red": "https://cdn.sanity.io/files/rdg57gpl/production/918d81374b34246e06fa92818c4a968149a58794.jpg",
+      "feet": "https://cdn.sanity.io/files/rdg57gpl/production/53355d6f599b881b5fe3f1ca381ad9a807a57f12.jpg",
+      "coat": "https://cdn.sanity.io/files/rdg57gpl/production/05bb22b94e58ad7e72fc70b2e36fe606d53f8093.jpg",
+      "shirt": "https://cdn.sanity.io/files/rdg57gpl/production/c793f69504ec25114465a160ce4bf71a10299103.jpg",
+      "hat": "https://cdn.sanity.io/files/rdg57gpl/production/01d40fd1cc37c5d514c11edcc1f126c7b1cef9f3.jpg",
+      "trad": "https://cdn.sanity.io/files/rdg57gpl/production/616cebb9246b6c3f5d891e454f432d324bf8c4af.jpg",
+      "leo": "https://cdn.sanity.io/files/rdg57gpl/production/a5c84c2cec05b70ec110acf15fb2216ccab59e9f.jpg"
+    }
+  }
+}
