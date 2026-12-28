@@ -1,0 +1,408 @@
+{
+  "id": "ascend-a1-1-12-1",
+  "version": 1,
+  "title": "1 · All of A1.1",
+  "topic": "Speexify Ascend · A1.1 · Unit 12 · Review: My story",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-12-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "How often?",
+      "title": "Which is right?",
+      "picture": "gym",
+      "options": [
+        "I go usually to the gym.",
+        "I usually go to the gym.",
+        "Usually I to go gym."
+      ],
+      "solution": "I usually go to the gym.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A gym"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Can",
+      "title": "Which is right?",
+      "picture": "swim",
+      "options": [
+        "She can swim.",
+        "She can to swim.",
+        "She cans swim."
+      ],
+      "solution": "She can swim.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A swimmer"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "some, any",
+      "title": "Which is right?",
+      "picture": "milk",
+      "options": [
+        "We don't have some milk.",
+        "We don't have any milk.",
+        "We don't have no milk."
+      ],
+      "solution": "We don't have any milk.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A glass of milk"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Now",
+      "title": "What is the baby doing?",
+      "picture": "baby",
+      "options": [
+        "The baby smiles now.",
+        "The baby smiling.",
+        "The baby is smiling."
+      ],
+      "solution": "The baby is smiling.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A baby"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Strangers on a train",
+      "title": "What did the woman ask?",
+      "picture": "plat",
+      "options": [
+        "Can I sit here?",
+        "Can I help you?",
+        "Can I have a coffee?"
+      ],
+      "solution": "Can I sit here?",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A man waits near a moving train",
+      "sound": "sitQ"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Strangers on a train",
+      "title": "What did David tell her?",
+      "picture": "cup",
+      "options": [
+        "His age",
+        "His address",
+        "His phone number"
+      ],
+      "solution": "His address",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A coffee and a bag",
+      "sound": "address"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Strangers on a train",
+      "title": "Where were the tickets for?",
+      "picture": "hall",
+      "options": [
+        "A movie",
+        "A tennis game",
+        "A concert"
+      ],
+      "solution": "A concert",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A big concert hall",
+      "sound": "tickets"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Strangers on a train",
+      "title": "How was David?",
+      "picture": "phone",
+      "options": [
+        "Very happy",
+        "Very angry",
+        "Very tired"
+      ],
+      "solution": "Very angry",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A phone",
+      "sound": "angry"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Strangers on a train",
+      "title": "What was on the walls?",
+      "picture": "flat",
+      "options": [
+        "Pictures",
+        "A TV",
+        "Nothing"
+      ],
+      "solution": "Nothing",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An empty white room",
+      "sound": "noTV"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Two lives",
+      "title": "Where was Samia born?",
+      "picture": "home",
+      "options": [
+        "In a village",
+        "In a big city",
+        "In Italy"
+      ],
+      "solution": "In a village",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A house",
+      "sound": "bornS"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Two lives",
+      "title": "What did Lydia love?",
+      "picture": "ball",
+      "options": [
+        "School",
+        "Sports",
+        "Music"
+      ],
+      "solution": "Sports",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A basketball",
+      "sound": "hated"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Two lives",
+      "title": "How old was Lydia then?",
+      "picture": "station",
+      "options": [
+        "Five",
+        "Fifteen",
+        "Fifty"
+      ],
+      "solution": "Fifteen",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An old train station",
+      "sound": "movedI"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Fernanda",
+      "title": "What was her father’s job?",
+      "picture": "boys",
+      "options": [
+        "A teacher",
+        "A cleaner",
+        "A driver"
+      ],
+      "solution": "A teacher",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two boys, best friends",
+      "sound": "jobs"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Fernanda",
+      "title": "When did they get married?",
+      "picture": "ring",
+      "options": [
+        "In 1973",
+        "In 2000",
+        "In 2006"
+      ],
+      "solution": "In 2000",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A ring",
+      "sound": "married"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "A life question",
+      "picture": "station",
+      "solution": "When did you move to this city?",
+      "options": [
+        "move",
+        "When",
+        "this",
+        "did",
+        "city?",
+        "to",
+        "you"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "An old train station"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "What wasn’t there?",
+      "picture": "flat",
+      "solution": "There weren't any pictures on the walls.",
+      "options": [
+        "any",
+        "There",
+        "the",
+        "weren't",
+        "walls.",
+        "on",
+        "pictures"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "An empty white room"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "A new house",
+      "picture": "home",
+      "solution": "She bought her parents a new house.",
+      "options": [
+        "parents",
+        "She",
+        "new",
+        "bought",
+        "house.",
+        "a",
+        "her"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A house"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Me, in 45 seconds",
+      "instructions": "Where were you born? Where do you live now? What do you love doing?",
+      "picture": "flower",
+      "example": "I was born in Mansoura, but now I live in Cairo. I'm a designer. I usually work from home. I love cooking, and I can play the guitar a little!",
+      "selfCheck": "was, now, love + -ing, can?",
+      "pictureAlt": "A smiling woman"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "sitQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/db668db733f56880b7318fca01ecce43b2189747.mp3",
+        "from": 51.77,
+        "to": 54.27
+      },
+      "address": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/773ed8e691ada8fe6615d0c001e7efdd789ec967.mp3",
+        "from": 71.27,
+        "to": 73.07
+      },
+      "tickets": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2ad0212283b4bc48876e054b0c4aa84d9eea4331.mp3",
+        "from": 68.97,
+        "to": 74.65
+      },
+      "angry": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/af47aa429bc1f926f0de93e828a318b4d6806c17.mp3",
+        "from": 71.77,
+        "to": 73.57
+      },
+      "noTV": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f54389f1783f14c5053e692520c24e91539aef13.mp3",
+        "from": 30.13,
+        "to": 34.89
+      },
+      "bornS": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5fc962366d054d54e541896d8ea518310e57672b.mp3",
+        "from": 5.97,
+        "to": 12.27
+      },
+      "hated": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5fc962366d054d54e541896d8ea518310e57672b.mp3",
+        "from": 73.39,
+        "to": 77.11
+      },
+      "movedI": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5fc962366d054d54e541896d8ea518310e57672b.mp3",
+        "from": 85.23,
+        "to": 88.79
+      },
+      "jobs": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f768fbc18a28fb1865ca15e6cacbde0f08f5b7.mp3",
+        "from": 36.31,
+        "to": 41.13
+      },
+      "married": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f768fbc18a28fb1865ca15e6cacbde0f08f5b7.mp3",
+        "from": 76.17,
+        "to": 78.17
+      }
+    },
+    "pictures": {
+      "gym": "https://cdn.sanity.io/files/rdg57gpl/production/42421264f868d8ce3ec95bdfde6391f72bfba2df.jpg",
+      "swim": "https://cdn.sanity.io/files/rdg57gpl/production/5c65b7c38fb1dbcc5338cf60227047b7f50d7557.jpg",
+      "milk": "https://cdn.sanity.io/files/rdg57gpl/production/ec66dbac11a8c219b95ae9459d9c9a57082f8172.jpg",
+      "baby": "https://cdn.sanity.io/files/rdg57gpl/production/985620e7192a67445fd6952b61c11458c6efbe8a.jpg",
+      "plat": "https://cdn.sanity.io/files/rdg57gpl/production/afbe2e53f5ccecc9e90be58c0e6b81a6421f7225.jpg",
+      "cup": "https://cdn.sanity.io/files/rdg57gpl/production/9db402fc68fe45e95007b398b6774ddaa16bbd94.jpg",
+      "hall": "https://cdn.sanity.io/files/rdg57gpl/production/49bc699850d5e4bd4e388403377d5726dd1e7eea.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/50f795e9f1b37ce6cd8f94595ed0e5ae9c346001.jpg",
+      "flat": "https://cdn.sanity.io/files/rdg57gpl/production/0f9cab66a21877103ad3abab5fce032859e67517.jpg",
+      "home": "https://cdn.sanity.io/files/rdg57gpl/production/3f6b02e73560979ec30da75318286c31503f8099.jpg",
+      "ball": "https://cdn.sanity.io/files/rdg57gpl/production/39f2f8171376697d9c245847e141d1e8559d9ed8.jpg",
+      "station": "https://cdn.sanity.io/files/rdg57gpl/production/6f43fe80c085c30b385a41c2b26e9ff923d3fb4b.jpg",
+      "boys": "https://cdn.sanity.io/files/rdg57gpl/production/419fd9e17f04adeb4ed61f012337839b938f9109.jpg",
+      "ring": "https://cdn.sanity.io/files/rdg57gpl/production/53dc3ad9ba746e40bbbb8ac3255fc33d816c8efe.jpg",
+      "flower": "https://cdn.sanity.io/files/rdg57gpl/production/a1bae5145467eb6c56f2799fcc967ab83652a4d0.jpg"
+    }
+  }
+}

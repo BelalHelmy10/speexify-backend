@@ -1,0 +1,303 @@
+{
+  "id": "ascend-a1-1-12-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 12 · Review: My story",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-12-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Olivia",
+      "title": "Can I sit here?",
+      "instructions": "Listen. A sweet voice! Say it.",
+      "picture": "plat",
+      "example": "Excuse me, can I sit here?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A man waits near a moving train",
+      "sound": "sitQ",
+      "modelSound": "sitQ",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Olivia",
+      "title": "A cup of coffee",
+      "instructions": "Listen: a-cup-of-coffee. One long word.",
+      "picture": "cup",
+      "example": "Would you like a cup of coffee?",
+      "selfCheck": "Did you join “cup of”?",
+      "pictureAlt": "A coffee and a bag",
+      "sound": "coffeeQ",
+      "modelSound": "coffeeQ",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Olivia",
+      "title": "See you again",
+      "instructions": "Listen. REALLY is strong.",
+      "picture": "phone",
+      "example": "I really want to see you again.",
+      "selfCheck": "Is REALLY strong?",
+      "pictureAlt": "A phone",
+      "sound": "seeAgain",
+      "modelSound": "seeAgain",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "David",
+      "title": "I got the tickets",
+      "instructions": "Listen and say two sentences.",
+      "picture": "hall",
+      "example": "I got the tickets, and I waited in the bar. But Olivia didn't arrive.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A big concert hall",
+      "sound": "waitedB",
+      "modelSound": "waitedB",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "David",
+      "title": "Very angry",
+      "instructions": "Listen. You are David!",
+      "picture": "road",
+      "example": "I was very angry.",
+      "selfCheck": "Do you sound angry?",
+      "pictureAlt": "Fast cars at night",
+      "sound": "angry",
+      "modelSound": "angry",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "David",
+      "title": "I went home",
+      "instructions": "Listen: left, went. Say it.",
+      "picture": "road",
+      "example": "I left the concert hall and went home.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Fast cars at night",
+      "sound": "wentHome",
+      "modelSound": "wentHome",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "David",
+      "title": "No TV",
+      "instructions": "Listen. Say it slowly. You can’t believe it!",
+      "picture": "flat",
+      "example": "There was no TV, and there weren't any pictures on the walls.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An empty white room",
+      "sound": "noTV",
+      "modelSound": "noTV",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "David",
+      "title": "A nice smell",
+      "instructions": "Listen. Now David understands!",
+      "picture": "laptop",
+      "example": "My laptop wasn't there, but there was a nice smell.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A laptop",
+      "sound": "laptop",
+      "modelSound": "laptop",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Life stories",
+      "title": "Where were you born?",
+      "instructions": "Listen: where-were-you-born. Your voice goes down.",
+      "picture": "mic",
+      "example": "Where were you born?",
+      "selfCheck": "Did your voice go down?",
+      "pictureAlt": "A microphone",
+      "sound": "bornQ",
+      "modelSound": "bornQ",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Life stories",
+      "title": "A big family",
+      "instructions": "Listen and say it. Then change it for you.",
+      "picture": "boys",
+      "example": "I was the fourth child in a very big family.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two boys, best friends",
+      "sound": "fourth",
+      "modelSound": "fourth",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Life stories",
+      "title": "We moved",
+      "instructions": "Listen and say it.",
+      "picture": "station",
+      "example": "When she was 15, her family moved to Italy.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An old train station",
+      "sound": "movedI",
+      "modelSound": "movedI",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Life stories",
+      "title": "A company",
+      "instructions": "Listen and say the long sentence.",
+      "picture": "laptop",
+      "example": "Samia and Obi had some great ideas for apps, and together they started a company.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A laptop",
+      "sound": "company",
+      "modelSound": "company",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Life stories",
+      "title": "Great love",
+      "instructions": "Listen. Say it slowly, from the heart.",
+      "picture": "lake",
+      "example": "I can do no great things, only small things with great love.",
+      "selfCheck": "Is it slow and warm?",
+      "pictureAlt": "A man sits near a lake",
+      "sound": "words",
+      "modelSound": "words",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "sitQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/db668db733f56880b7318fca01ecce43b2189747.mp3",
+        "from": 51.77,
+        "to": 54.27
+      },
+      "coffeeQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/db668db733f56880b7318fca01ecce43b2189747.mp3",
+        "from": 105.87,
+        "to": 109.57
+      },
+      "seeAgain": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2ad0212283b4bc48876e054b0c4aa84d9eea4331.mp3",
+        "from": 58.37,
+        "to": 61.51
+      },
+      "waitedB": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/af47aa429bc1f926f0de93e828a318b4d6806c17.mp3",
+        "from": 23.07,
+        "to": 29.17
+      },
+      "angry": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/af47aa429bc1f926f0de93e828a318b4d6806c17.mp3",
+        "from": 71.77,
+        "to": 73.57
+      },
+      "wentHome": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/af47aa429bc1f926f0de93e828a318b4d6806c17.mp3",
+        "from": 73.67,
+        "to": 76.83
+      },
+      "noTV": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f54389f1783f14c5053e692520c24e91539aef13.mp3",
+        "from": 30.13,
+        "to": 34.89
+      },
+      "laptop": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f54389f1783f14c5053e692520c24e91539aef13.mp3",
+        "from": 38.25,
+        "to": 42.67
+      },
+      "bornQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f768fbc18a28fb1865ca15e6cacbde0f08f5b7.mp3",
+        "from": 19.72,
+        "to": 21.47
+      },
+      "fourth": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f768fbc18a28fb1865ca15e6cacbde0f08f5b7.mp3",
+        "from": 30.37,
+        "to": 34.19
+      },
+      "movedI": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5fc962366d054d54e541896d8ea518310e57672b.mp3",
+        "from": 85.23,
+        "to": 88.79
+      },
+      "company": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5fc962366d054d54e541896d8ea518310e57672b.mp3",
+        "from": 44.43,
+        "to": 49.67
+      },
+      "words": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f768fbc18a28fb1865ca15e6cacbde0f08f5b7.mp3",
+        "from": 85.47,
+        "to": 89.81
+      }
+    },
+    "pictures": {
+      "plat": "https://cdn.sanity.io/files/rdg57gpl/production/afbe2e53f5ccecc9e90be58c0e6b81a6421f7225.jpg",
+      "cup": "https://cdn.sanity.io/files/rdg57gpl/production/9db402fc68fe45e95007b398b6774ddaa16bbd94.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/50f795e9f1b37ce6cd8f94595ed0e5ae9c346001.jpg",
+      "hall": "https://cdn.sanity.io/files/rdg57gpl/production/49bc699850d5e4bd4e388403377d5726dd1e7eea.jpg",
+      "road": "https://cdn.sanity.io/files/rdg57gpl/production/c7fe03ea5bbb37881fc89b161d39a10bbfa95c6c.jpg",
+      "flat": "https://cdn.sanity.io/files/rdg57gpl/production/0f9cab66a21877103ad3abab5fce032859e67517.jpg",
+      "laptop": "https://cdn.sanity.io/files/rdg57gpl/production/b854e89b662b25d517e7d627bc67f169b8e49577.jpg",
+      "mic": "https://cdn.sanity.io/files/rdg57gpl/production/5fd545c4c6fc7deb35a58c96ce23ab2631ce1c48.jpg",
+      "boys": "https://cdn.sanity.io/files/rdg57gpl/production/419fd9e17f04adeb4ed61f012337839b938f9109.jpg",
+      "station": "https://cdn.sanity.io/files/rdg57gpl/production/6f43fe80c085c30b385a41c2b26e9ff923d3fb4b.jpg",
+      "lake": "https://cdn.sanity.io/files/rdg57gpl/production/81d55d765925501cf8e800fd7b04fcef86e678ac.jpg"
+    }
+  }
+}
