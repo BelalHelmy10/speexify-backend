@@ -1,0 +1,169 @@
+{
+  "id": "ascend-a1-1-11-3",
+  "version": 1,
+  "title": "3 · My way, my trip",
+  "topic": "Speexify Ascend · A1.1 · Unit 11 · Which way?",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-11-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Directions",
+      "title": "Come to my home",
+      "instructions": "A friend is at the station or the bus stop. Tell your friend the way to your home.",
+      "picture": "vw",
+      "example": "OK, you're at the station. Go straight and go past the big mosque. Turn right at the traffic lights. My building is on the left, next to a bakery. Call me when you're here!",
+      "selfCheck": "Is it easy to follow?",
+      "pictureAlt": "A white van on a small road"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Directions",
+      "title": "A tourist asks you",
+      "instructions": "Listen to the question. Now the tourist asks about a place in YOUR city. Answer!",
+      "picture": "atlas",
+      "example": "The Egyptian Museum? Yes, of course. Go straight on this street and cross the square. It's a big pink building, on the left. You can't miss it!",
+      "selfCheck": "Straight, left, right, and where?",
+      "pictureAlt": "A map and a camera",
+      "sound": "tellWay"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Directions",
+      "title": "Look at the map",
+      "instructions": "Look at the map. Say where three places are.",
+      "picture": "king",
+      "example": "The Chinese restaurant is between the bank and the gym. The bank is on King Street. The market is near the bank, on South Street.",
+      "selfCheck": "next to, between, across from?",
+      "pictureAlt": "A map of King Street: a bank, a Chinese restaurant and a gym"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Yesterday",
+      "title": "My morning",
+      "instructions": "Listen to the question. Tell us about your morning, from the bed to the door.",
+      "picture": "clock",
+      "example": "I got up at six. I had a quick shower and a coffee, but I didn't have breakfast. I got the children ready. We went out at seven thirty. We were late, of course!",
+      "selfCheck": "got, had, went?",
+      "pictureAlt": "An alarm clock",
+      "sound": "b1"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Yesterday",
+      "title": "You are Dylan",
+      "instructions": "Listen to Dad. What did you and Linda do? Give a good answer!",
+      "picture": "dog",
+      "example": "It was … science homework, sir! We did an experiment in the kitchen. We had some eggs and some milk. We got a small problem. Now we have a cake!",
+      "selfCheck": "Does Dad believe you?",
+      "pictureAlt": "A dog looks through a fence",
+      "sound": "exactly"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Trips",
+      "title": "My best trip",
+      "instructions": "Where did you go? Who did you go with? What did you do? What did you eat?",
+      "picture": "bridge",
+      "example": "Two years ago, I went to Siwa with my brother. We went by bus, and it was a long way! We had bread and dates every morning. We did nothing all day. It was perfect.",
+      "selfCheck": "Four answers?",
+      "pictureAlt": "A wooden bridge"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Trips",
+      "title": "A bad day",
+      "instructions": "Tell us about a trip with a problem. What did you do then?",
+      "picture": "alone",
+      "example": "Last summer, we went to Dahab by car. We got lost at night, and my phone had no battery! We asked a truck driver, and he said, “Follow me.” We got to the hotel at four in the morning.",
+      "selfCheck": "Problem, and then?",
+      "pictureAlt": "A man alone at night",
+      "sound": "passport"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Five questions for a friend",
+      "instructions": "Your friend is back from a trip. Ask five questions.",
+      "picture": "motel",
+      "example": "Where did you go? How did you go? What did you do there? Did you have good food? Did you get me a present?",
+      "selfCheck": "did you + go, have, get, do?",
+      "pictureAlt": "A yellow motel sign"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Walk and talk",
+      "instructions": "Go for a real walk. Talk to your phone: where do you turn? What do you see? Then tell your coach the way.",
+      "picture": "sign",
+      "example": "I'm at my front door. I turn left. Now I go past the school. There's a small park across from the bank. I turn right at the corner. And here's the best juice shop in the city!",
+      "selfCheck": "Can your coach follow you?",
+      "pictureAlt": "A road sign with two arrows in the desert"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "tellWay": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3c4e629dc28adb68948bd27a29c28e971dc60572.mp3",
+        "from": 30.77,
+        "to": 39.47
+      },
+      "b1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5acd2d1ad3961484b4882d3ba5eba5ebdcb7251.mp3",
+        "from": 3.13,
+        "to": 5.13
+      },
+      "exactly": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/53c15d09c9fd7d31610b59e45c1a2a373ad088e6.mp3",
+        "from": 20.57,
+        "to": 25.77
+      },
+      "passport": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/50aaaf803526bae5db35b2069acbc34038a018c8.mp3",
+        "from": 60.42,
+        "to": 64.21
+      }
+    },
+    "pictures": {
+      "vw": "https://cdn.sanity.io/files/rdg57gpl/production/803198fbeb09a71ab8e1a52727b17e5b5aca80cf.jpg",
+      "atlas": "https://cdn.sanity.io/files/rdg57gpl/production/6a03a8d414512851e4baf869de6a80208571a423.jpg",
+      "king": "https://cdn.sanity.io/files/rdg57gpl/production/28ac324ded52742f691dccb9d4da1437964af1df.jpg",
+      "clock": "https://cdn.sanity.io/files/rdg57gpl/production/b6743b13857814bb45b3ab917439e136da2f6015.jpg",
+      "dog": "https://cdn.sanity.io/files/rdg57gpl/production/2c59958d602d69042eabf99c339041fc649626be.jpg",
+      "bridge": "https://cdn.sanity.io/files/rdg57gpl/production/6dffa50b498956b118bda26f055a7ca1524ca426.jpg",
+      "alone": "https://cdn.sanity.io/files/rdg57gpl/production/7c163c16b11f21ebeea3922231b28757e5f10385.jpg",
+      "motel": "https://cdn.sanity.io/files/rdg57gpl/production/3a8f4bdf612e1397338d7f63e8d7dc0f013aeabc.jpg",
+      "sign": "https://cdn.sanity.io/files/rdg57gpl/production/e58a0cffb8dcba6deee47150ab7c999597a355e9.jpg"
+    }
+  }
+}

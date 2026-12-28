@@ -1,0 +1,406 @@
+{
+  "id": "ascend-a1-1-11-1",
+  "version": 1,
+  "title": "1 · Left, right, went, had",
+  "topic": "Speexify Ascend · A1.1 · Unit 11 · Which way?",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-11-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Directions",
+      "title": "What is it?",
+      "picture": "left",
+      "options": [
+        "Turn right",
+        "Turn left",
+        "Go straight"
+      ],
+      "solution": "Turn left",
+      "instructions": "Look at the arrow. Choose and say it.",
+      "pictureAlt": "An arrow to the left"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Directions",
+      "title": "What is it?",
+      "picture": "ahead",
+      "options": [
+        "Go straight",
+        "Turn left",
+        "On the corner"
+      ],
+      "solution": "Go straight",
+      "instructions": "Look at the arrow. Choose and say it.",
+      "pictureAlt": "An arrow straight up"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Directions",
+      "title": "What did you hear first?",
+      "picture": "comp",
+      "options": [
+        "Turn left",
+        "Go straight",
+        "Turn right"
+      ],
+      "solution": "Go straight",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hand with a compass",
+      "sound": "g3"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Directions",
+      "title": "How far?",
+      "picture": "sign",
+      "options": [
+        "One block",
+        "Two blocks",
+        "Three blocks"
+      ],
+      "solution": "Three blocks",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A road sign with two arrows in the desert",
+      "sound": "g4"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Places",
+      "title": "Where is the gym?",
+      "picture": "king",
+      "options": [
+        "Next to the bank",
+        "Next to the Chinese restaurant",
+        "Between two banks"
+      ],
+      "solution": "Next to the Chinese restaurant",
+      "instructions": "Look at the map. Choose and say it.",
+      "pictureAlt": "A map of King Street: a bank, a Chinese restaurant and a gym"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Places",
+      "title": "Where is the park?",
+      "picture": "wall",
+      "options": [
+        "Next to the gym",
+        "Behind the gym",
+        "Across from the gym"
+      ],
+      "solution": "Across from the gym",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A street sign and a traffic light",
+      "sound": "p4"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the car",
+      "title": "What does John say?",
+      "picture": "vw",
+      "options": [
+        "I'm a good driver.",
+        "I'm a bad driver.",
+        "I'm tired."
+      ],
+      "solution": "I'm a good driver.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A white van on a small road",
+      "sound": "worry"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In London",
+      "title": "Where do you turn left?",
+      "picture": "mill",
+      "options": [
+        "At the church",
+        "At the traffic lights",
+        "At the bridge"
+      ],
+      "solution": "At the traffic lights",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A bridge in London",
+      "sound": "route"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "went, had, got, did",
+      "title": "yes or no?",
+      "picture": "eggs",
+      "options": [
+        "She had eggs.",
+        "She didn't have eggs."
+      ],
+      "solution": "She didn't have eggs.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Eggs",
+      "sound": "nHad"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "went, had, got, did",
+      "title": "Which is right?",
+      "picture": "taxi",
+      "options": [
+        "I didn't got a taxi.",
+        "I didn't get a taxi.",
+        "I don't got a taxi."
+      ],
+      "solution": "I didn't get a taxi.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A taxi"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "went, had, got, did",
+      "title": "What is the answer?",
+      "picture": "beach",
+      "options": [
+        "We go to the beach.",
+        "We went to the beach.",
+        "We did go beach."
+      ],
+      "solution": "We went to the beach.",
+      "instructions": "Listen to the question. Choose the answer.",
+      "pictureAlt": "A beach",
+      "sound": "qSat"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Linda",
+      "title": "What did she do in the morning?",
+      "picture": "museum",
+      "options": [
+        "She went to a museum.",
+        "She did her homework.",
+        "She went shopping."
+      ],
+      "solution": "She went to a museum.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Big round stairs in a museum",
+      "sound": "museum"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Trips",
+      "title": "What did Ken lose?",
+      "picture": "atlas",
+      "options": [
+        "His phone",
+        "His passport",
+        "His bag"
+      ],
+      "solution": "His passport",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A map and a camera",
+      "sound": "passport"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Trips",
+      "title": "How was dinner on the train?",
+      "picture": "bridge",
+      "options": [
+        "Expensive",
+        "Very good",
+        "Free"
+      ],
+      "solution": "Expensive",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A wooden bridge",
+      "sound": "sandwich"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask nicely",
+      "picture": "bus",
+      "solution": "Could you say that again, please?",
+      "options": [
+        "say",
+        "Could",
+        "again,",
+        "you",
+        "please?",
+        "that"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A red London bus"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about Saturday",
+      "picture": "motel",
+      "solution": "Where did you go on Saturday?",
+      "options": [
+        "you",
+        "Where",
+        "on",
+        "did",
+        "Saturday?",
+        "go"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A yellow motel sign"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Say where it is",
+      "picture": "king",
+      "solution": "It's between the bank and a gym.",
+      "options": [
+        "bank",
+        "It's",
+        "a",
+        "between",
+        "gym.",
+        "and",
+        "the"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A map of King Street: a bank, a Chinese restaurant and a gym"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "From my door",
+      "instructions": "How do I get from your home to a café or a shop? Three steps, please!",
+      "picture": "comp",
+      "example": "Go out of the door and turn right. Go straight for two blocks. It's on the corner, next to the pharmacy. You can't miss it!",
+      "selfCheck": "Three clear steps?",
+      "pictureAlt": "A hand with a compass"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "g3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bc9cba3ab46d335095a236398eaa22a8a111c0de.mp3",
+        "from": 33.49,
+        "to": 37.93
+      },
+      "g4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bc9cba3ab46d335095a236398eaa22a8a111c0de.mp3",
+        "from": 45.09,
+        "to": 48.21
+      },
+      "p4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9e9736132a0f34f8459e96de4d528e2afb7d89d1.mp3",
+        "from": 55.73,
+        "to": 66.47
+      },
+      "worry": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/34ec41a2bdffa4ea3e9dbc32a6ac13810d6fa81d.mp3",
+        "from": 70.77,
+        "to": 73.77
+      },
+      "route": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3c4e629dc28adb68948bd27a29c28e971dc60572.mp3",
+        "from": 53.77,
+        "to": 64.37
+      },
+      "nHad": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/70be04f84b9cb4b2bd74f2397960dc2e0bd3b2e4.mp3",
+        "from": 20.83,
+        "to": 23.43
+      },
+      "qSat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/70be04f84b9cb4b2bd74f2397960dc2e0bd3b2e4.mp3",
+        "from": 70.81,
+        "to": 73.15
+      },
+      "museum": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ae32794325fb08f8eeed50e55566cdc6993c779b.mp3",
+        "from": 32.87,
+        "to": 40.07
+      },
+      "passport": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/50aaaf803526bae5db35b2069acbc34038a018c8.mp3",
+        "from": 60.42,
+        "to": 64.21
+      },
+      "sandwich": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/50aaaf803526bae5db35b2069acbc34038a018c8.mp3",
+        "from": 138.82,
+        "to": 142.67
+      }
+    },
+    "pictures": {
+      "left": "https://cdn.sanity.io/files/rdg57gpl/production/d4a7f49a4638ecd778108b3007690b1ebc44291d.jpg",
+      "ahead": "https://cdn.sanity.io/files/rdg57gpl/production/4acd9a2da65e93a1553bd4ba829a9e74bfab3eb4.jpg",
+      "comp": "https://cdn.sanity.io/files/rdg57gpl/production/3a8cb853d757a778f5f5439b02b7bdd67561fd9b.jpg",
+      "sign": "https://cdn.sanity.io/files/rdg57gpl/production/e58a0cffb8dcba6deee47150ab7c999597a355e9.jpg",
+      "king": "https://cdn.sanity.io/files/rdg57gpl/production/28ac324ded52742f691dccb9d4da1437964af1df.jpg",
+      "wall": "https://cdn.sanity.io/files/rdg57gpl/production/62408ed3f944c8090fa208be2287a8d49f9312bb.jpg",
+      "vw": "https://cdn.sanity.io/files/rdg57gpl/production/803198fbeb09a71ab8e1a52727b17e5b5aca80cf.jpg",
+      "mill": "https://cdn.sanity.io/files/rdg57gpl/production/3947430ff1e5467302a94242e09a5111e6942f38.jpg",
+      "eggs": "https://cdn.sanity.io/files/rdg57gpl/production/54506f123c0bf65086e1c531d3f474c13f838ed2.jpg",
+      "taxi": "https://cdn.sanity.io/files/rdg57gpl/production/27c8982d3776217b47e7315ee39aad723dd0bd1d.jpg",
+      "beach": "https://cdn.sanity.io/files/rdg57gpl/production/49fd11299492662dcf6fd1ee9c60f4671cccc895.jpg",
+      "museum": "https://cdn.sanity.io/files/rdg57gpl/production/cad8ab4dc210e491935c9f1ed303022810ffc261.jpg",
+      "atlas": "https://cdn.sanity.io/files/rdg57gpl/production/6a03a8d414512851e4baf869de6a80208571a423.jpg",
+      "bridge": "https://cdn.sanity.io/files/rdg57gpl/production/6dffa50b498956b118bda26f055a7ca1524ca426.jpg",
+      "bus": "https://cdn.sanity.io/files/rdg57gpl/production/3e64a32647364e8243f794f9c18360d68ab80925.jpg",
+      "motel": "https://cdn.sanity.io/files/rdg57gpl/production/3a8f4bdf612e1397338d7f63e8d7dc0f013aeabc.jpg"
+    }
+  }
+}
