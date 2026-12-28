@@ -1,0 +1,432 @@
+{
+  "id": "ascend-a0-05-1",
+  "version": 1,
+  "title": "1 · What is it?",
+  "topic": "Speexify Ascend · A0 · Unit 05 · My things",
+  "level": "A0",
+  "minutes": 16,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-05-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "a or an",
+      "title": "An umbrella",
+      "picture": "umbrella",
+      "options": [
+        "It's a umbrella.",
+        "It's an umbrella."
+      ],
+      "solution": "It's an umbrella.",
+      "instructions": "Look at the picture. Which is right? Say it.",
+      "pictureAlt": "An umbrella"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "a or an",
+      "title": "A key",
+      "picture": "key",
+      "options": [
+        "It's a key.",
+        "It's an key."
+      ],
+      "solution": "It's a key.",
+      "instructions": "Look at the picture. Which is right? Say it.",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "a or an",
+      "title": "An egg",
+      "picture": "egg",
+      "options": [
+        "It's an egg.",
+        "It's a egg."
+      ],
+      "solution": "It's an egg.",
+      "instructions": "Look at the picture. Which is right? Say it.",
+      "pictureAlt": "An egg"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One or many",
+      "title": "Watches",
+      "picture": "watches",
+      "options": [
+        "They're watchs.",
+        "They're watches.",
+        "It's watches."
+      ],
+      "solution": "They're watches.",
+      "instructions": "Look. Which is right? Say it.",
+      "pictureAlt": "Three watches"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One or many",
+      "title": "Glasses",
+      "picture": "glasses",
+      "options": [
+        "Where is my glasses?",
+        "Where are my glasses?"
+      ],
+      "solution": "Where are my glasses?",
+      "instructions": "Look. Which is right? Say it.",
+      "pictureAlt": "Glasses"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One or many",
+      "title": "What do you hear?",
+      "picture": "small",
+      "options": [
+        "It's a photo.",
+        "They're photos."
+      ],
+      "solution": "They're photos.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Small things: a phone, a key, a wallet, a watch, a pen and a card",
+      "sound": "m1"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One or many",
+      "title": "What do you hear?",
+      "picture": "small",
+      "options": [
+        "It's a passport.",
+        "They're passports."
+      ],
+      "solution": "It's a passport.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Small things: a phone, a key, a wallet, a watch, a pen and a card",
+      "sound": "o3"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Here or there",
+      "title": "What is right?",
+      "picture": "f-cat",
+      "options": [
+        "What's this?",
+        "What's that?",
+        "What are those?"
+      ],
+      "solution": "What's that?",
+      "instructions": "Look at the hand. The cat is there. Choose the question and say it.",
+      "pictureAlt": "A hand points at a cat, far away"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Here or there",
+      "title": "What is right?",
+      "picture": "n-keys",
+      "options": [
+        "What are these?",
+        "What are those?",
+        "What's this?"
+      ],
+      "solution": "What are these?",
+      "instructions": "Look at the hand. The keys are here. Choose the question and say it.",
+      "pictureAlt": "A hand points at three keys, near"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Here or there",
+      "title": "What do you hear?",
+      "picture": "f-cats",
+      "options": [
+        "What are these?",
+        "What are those?",
+        "What's that?"
+      ],
+      "solution": "What are those?",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hand points at three cats, far away",
+      "sound": "those"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Prices",
+      "title": "How much is the mug?",
+      "picture": "mug",
+      "options": [
+        "$9",
+        "$19",
+        "$90"
+      ],
+      "solution": "$9",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A mug with a price tag",
+      "sound": "h1"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Prices",
+      "title": "How much is the cap?",
+      "picture": "cap",
+      "options": [
+        "$20",
+        "$12",
+        "$2"
+      ],
+      "solution": "$12",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A cap with a price tag",
+      "sound": "h2"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Prices",
+      "title": "How much are the toys?",
+      "picture": "toys",
+      "options": [
+        "$50",
+        "$5",
+        "$15"
+      ],
+      "solution": "$15",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Three toy bears with a price tag",
+      "sound": "h3"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Prices",
+      "title": "The last price",
+      "picture": "lamps",
+      "options": [
+        "$75",
+        "$100",
+        "$150"
+      ],
+      "solution": "$100",
+      "instructions": "Listen to all of it. What is the last price?",
+      "pictureAlt": "Three lamps with a price tag",
+      "sound": "lamps"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the city",
+      "title": "Where are they?",
+      "picture": "phones",
+      "options": [
+        "on a plane",
+        "at a shop",
+        "at home"
+      ],
+      "solution": "on a plane",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Three phones",
+      "sound": "p2"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "In the city",
+      "title": "What is Mr. Smith's thing?",
+      "picture": "lost",
+      "options": [
+        "a key",
+        "a passport",
+        "a phone"
+      ],
+      "solution": "a passport",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A sign: Lost and found",
+      "sound": "p4"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "You lost your phone",
+      "picture": "phones",
+      "solution": "Where's my cell phone?",
+      "options": [
+        "cell",
+        "Where's",
+        "phone?",
+        "my"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Three phones"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask the price",
+      "picture": "toys",
+      "solution": "How much are these toys?",
+      "options": [
+        "these",
+        "much",
+        "toys?",
+        "How",
+        "are"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Three toy bears with a price tag"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about a bag",
+      "picture": "redbag",
+      "solution": "Excuse me, is this your bag?",
+      "options": [
+        "this",
+        "Excuse",
+        "bag?",
+        "me,",
+        "your",
+        "is"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A red bag on the ground"
+    },
+    {
+      "id": "t20",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your bag",
+      "instructions": "Listen and answer. Say three things.",
+      "picture": "bag",
+      "example": "I have a phone, two keys and a wallet.",
+      "selfCheck": "Did you say a, an, or many?",
+      "pictureAlt": "An open bag with a phone, a watch and sunglasses",
+      "sound": "inbag"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "m1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6fd765113c02299d62416d6d045581047ae602b3.mp3",
+        "from": 8.81,
+        "to": 10.39
+      },
+      "o3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6fd765113c02299d62416d6d045581047ae602b3.mp3",
+        "from": 23.29,
+        "to": 24.81
+      },
+      "those": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5483c7d60558f854caab23be30337e7ca315131b.mp3",
+        "from": 16.75,
+        "to": 18.19
+      },
+      "h1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5d816aad561036f285a1f83cfa574b2e18e0c5a.mp3",
+        "from": 4.75,
+        "to": 8.53
+      },
+      "h2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5d816aad561036f285a1f83cfa574b2e18e0c5a.mp3",
+        "from": 11.99,
+        "to": 15.97
+      },
+      "h3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5d816aad561036f285a1f83cfa574b2e18e0c5a.mp3",
+        "from": 19.51,
+        "to": 23.91
+      },
+      "lamps": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6383e21a294dd58a5e7419c77bf2e4fc2cecb2f2.mp3",
+        "from": 5.77,
+        "to": 37.07
+      },
+      "p2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e2d717b7d8d63e0e47bac137a484809ce471e794.mp3",
+        "from": 13.77,
+        "to": 20.47
+      },
+      "p4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e2d717b7d8d63e0e47bac137a484809ce471e794.mp3",
+        "from": 35.87,
+        "to": 47.17
+      },
+      "inbag": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e6e7900aaca4be5b379238a6be8022b3cd547a1b.mp3",
+        "from": 29.15,
+        "to": 30.59
+      }
+    },
+    "pictures": {
+      "umbrella": "https://cdn.sanity.io/files/rdg57gpl/production/7b45e8b31accc6866fd29f168a2449a2ca343825.jpg",
+      "key": "https://cdn.sanity.io/files/rdg57gpl/production/0f212701d46880d766a519dcfe7ab6bd9c17bd89.jpg",
+      "egg": "https://cdn.sanity.io/files/rdg57gpl/production/3168bb90b82eecda487c1f55a1b65a68674966af.jpg",
+      "watches": "https://cdn.sanity.io/files/rdg57gpl/production/fb5bfa2bd4f7ea89f3d9534867a00d76fda792cb.jpg",
+      "glasses": "https://cdn.sanity.io/files/rdg57gpl/production/278aab745307c67b77f9028e975e075a2a379c04.jpg",
+      "small": "https://cdn.sanity.io/files/rdg57gpl/production/ec0cab8d48717029ba8740d7eb1f588cef022647.jpg",
+      "f-cat": "https://cdn.sanity.io/files/rdg57gpl/production/939f679d8e92ff767e26aeea21e4df51bf6141cd.jpg",
+      "n-keys": "https://cdn.sanity.io/files/rdg57gpl/production/30366b8a3a59be60ac8ce38925f2e5686152f597.jpg",
+      "f-cats": "https://cdn.sanity.io/files/rdg57gpl/production/a9888c14fbc36abd5957ff5799ee14fabd276dfe.jpg",
+      "mug": "https://cdn.sanity.io/files/rdg57gpl/production/efe10108411efc43ddd8455aa9f184410fd2f388.jpg",
+      "cap": "https://cdn.sanity.io/files/rdg57gpl/production/f34b1e691893e035cf2439789488726bf7666fa4.jpg",
+      "toys": "https://cdn.sanity.io/files/rdg57gpl/production/692d129885b106bc2c42ff23cbb7e22194c52bb1.jpg",
+      "lamps": "https://cdn.sanity.io/files/rdg57gpl/production/a635823e10efd53a833f8ce77a2598f0745879e2.jpg",
+      "phones": "https://cdn.sanity.io/files/rdg57gpl/production/dbf56624a53416280b30137bdc4c2086fdf13b06.jpg",
+      "lost": "https://cdn.sanity.io/files/rdg57gpl/production/65d0b6ec6c22242f94ebedd0c366159d8c56351d.jpg",
+      "redbag": "https://cdn.sanity.io/files/rdg57gpl/production/f5313bbfb1933de3a2e301de8992c221a90774ca.jpg",
+      "bag": "https://cdn.sanity.io/files/rdg57gpl/production/0b832d065fb17adf60fa0265d9d9dfbb2ac33aee.jpg"
+    }
+  }
+}

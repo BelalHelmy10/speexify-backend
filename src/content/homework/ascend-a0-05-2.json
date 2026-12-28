@@ -1,0 +1,369 @@
+{
+  "id": "ascend-a0-05-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 05 · My things",
+  "level": "A0",
+  "minutes": 24,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-05-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "th",
+      "title": "this",
+      "instructions": "Listen. Put your tongue out a little. Say it.",
+      "picture": "n-key",
+      "example": "this",
+      "selfCheck": "Is it th, not z?",
+      "pictureAlt": "A hand points at a key, near",
+      "sound": "wThis",
+      "modelSound": "wThis",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "th",
+      "title": "these",
+      "instructions": "Listen and say it. It is long.",
+      "picture": "n-keys",
+      "example": "these",
+      "selfCheck": "Say this, these. Can people hear it?",
+      "pictureAlt": "A hand points at three keys, near",
+      "sound": "wThese",
+      "modelSound": "wThese",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "th",
+      "title": "that",
+      "instructions": "Listen and say it.",
+      "picture": "f-cat",
+      "example": "that",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A hand points at a cat, far away",
+      "sound": "wThat",
+      "modelSound": "wThat",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "th",
+      "title": "those",
+      "instructions": "Listen and say it.",
+      "picture": "f-cats",
+      "example": "those",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A hand points at three cats, far away",
+      "sound": "wThose",
+      "modelSound": "wThose",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The end of the word",
+      "title": "books",
+      "instructions": "Listen. Say it with sss.",
+      "picture": "books",
+      "example": "books",
+      "selfCheck": "Did you say the s?",
+      "pictureAlt": "Three books",
+      "sound": "sBooks",
+      "modelSound": "sBooks",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The end of the word",
+      "title": "keys",
+      "instructions": "Listen. Say it with zzz.",
+      "picture": "keys",
+      "example": "keys",
+      "selfCheck": "Is it like a bee?",
+      "pictureAlt": "Three keys",
+      "sound": "sKeys",
+      "modelSound": "sKeys",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The end of the word",
+      "title": "watches",
+      "instructions": "Listen. Clap two times: watch-es.",
+      "picture": "watches",
+      "example": "watches",
+      "selfCheck": "Two claps?",
+      "pictureAlt": "Three watches",
+      "sound": "sWatches",
+      "modelSound": "sWatches",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Oh no!",
+      "title": "Where's my cell phone?",
+      "instructions": "Listen. Say it with feeling!",
+      "picture": "phones",
+      "example": "Where's my cell phone?",
+      "selfCheck": "Are you a little sad?",
+      "pictureAlt": "Three phones",
+      "sound": "myphone",
+      "modelSound": "myphone",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Oh no!",
+      "title": "Where are my glasses?",
+      "instructions": "Listen. Say it with feeling!",
+      "picture": "glasses",
+      "example": "Where are my glasses?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Glasses",
+      "sound": "myglasses",
+      "modelSound": "myglasses",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "I think …",
+      "title": "An ID card",
+      "instructions": "Listen and say it.",
+      "picture": "id",
+      "example": "I think it's an ID card.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An ID card",
+      "sound": "thinkid",
+      "modelSound": "thinkid",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "I think …",
+      "title": "Keys",
+      "instructions": "Listen and say it. Then change the word.",
+      "picture": "keys",
+      "example": "I think they're keys.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Three keys",
+      "sound": "thinkkeys",
+      "modelSound": "thinkkeys",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the shop",
+      "title": "What are those?",
+      "instructions": "Listen. Say it with a smile.",
+      "picture": "chains",
+      "example": "Excuse me, what are those?",
+      "selfCheck": "Is it polite?",
+      "pictureAlt": "Three key chains with a price tag",
+      "sound": "s1",
+      "modelSound": "s1",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the shop",
+      "title": "How much?",
+      "instructions": "Listen and say it.",
+      "picture": "mug",
+      "example": "How much is this mug?",
+      "selfCheck": "Is “much” strong?",
+      "pictureAlt": "A mug with a price tag",
+      "sound": "q1",
+      "modelSound": "q1",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the shop",
+      "title": "How much are they?",
+      "instructions": "Listen and say it.",
+      "picture": "shirts",
+      "example": "How much are those T-shirts?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Three T-shirts with a price tag",
+      "sound": "q4",
+      "modelSound": "q4",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the market",
+      "title": "Can I have a look?",
+      "instructions": "Listen. Say it like one word.",
+      "picture": "lamps",
+      "example": "Can I have a look?",
+      "selfCheck": "Is it fast and friendly?",
+      "pictureAlt": "Three lamps with a price tag",
+      "sound": "look",
+      "modelSound": "look",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the market",
+      "title": "That's expensive!",
+      "instructions": "Listen. Say it with a big face!",
+      "picture": "lamps",
+      "example": "That's expensive!",
+      "selfCheck": "Is ex-PEN-sive strong in the middle?",
+      "pictureAlt": "Three lamps with a price tag",
+      "sound": "exp",
+      "modelSound": "exp",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "wThis": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f9aac7de42746309c89d2c6745ba396f5236757f.mp3",
+        "from": 5.95,
+        "to": 7.03
+      },
+      "wThese": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f9aac7de42746309c89d2c6745ba396f5236757f.mp3",
+        "from": 10.61,
+        "to": 11.79
+      },
+      "wThat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f9aac7de42746309c89d2c6745ba396f5236757f.mp3",
+        "from": 8.31,
+        "to": 9.33
+      },
+      "wThose": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f9aac7de42746309c89d2c6745ba396f5236757f.mp3",
+        "from": 13.05,
+        "to": 14.17
+      },
+      "sBooks": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4fe08dfab80dddf001a9d6d5ec0b99d56e298621.mp3",
+        "from": 20.55,
+        "to": 21.63
+      },
+      "sKeys": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4fe08dfab80dddf001a9d6d5ec0b99d56e298621.mp3",
+        "from": 11.61,
+        "to": 12.69
+      },
+      "sWatches": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4fe08dfab80dddf001a9d6d5ec0b99d56e298621.mp3",
+        "from": 34.41,
+        "to": 35.71
+      },
+      "myphone": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e6e7900aaca4be5b379238a6be8022b3cd547a1b.mp3",
+        "from": 6.03,
+        "to": 7.65
+      },
+      "myglasses": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e6e7900aaca4be5b379238a6be8022b3cd547a1b.mp3",
+        "from": 9.95,
+        "to": 11.71
+      },
+      "thinkid": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e6e7900aaca4be5b379238a6be8022b3cd547a1b.mp3",
+        "from": 20.05,
+        "to": 22.05
+      },
+      "thinkkeys": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e6e7900aaca4be5b379238a6be8022b3cd547a1b.mp3",
+        "from": 24.99,
+        "to": 26.81
+      },
+      "s1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/09e5cab56be128b6aa17566d472bcdbc756294e4.mp3",
+        "from": 4.17,
+        "to": 7.57
+      },
+      "q1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5d816aad561036f285a1f83cfa574b2e18e0c5a.mp3",
+        "from": 4.75,
+        "to": 6.51
+      },
+      "q4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5d816aad561036f285a1f83cfa574b2e18e0c5a.mp3",
+        "from": 27.59,
+        "to": 29.93
+      },
+      "look": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6383e21a294dd58a5e7419c77bf2e4fc2cecb2f2.mp3",
+        "from": 11.82,
+        "to": 12.97
+      },
+      "exp": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6383e21a294dd58a5e7419c77bf2e4fc2cecb2f2.mp3",
+        "from": 21.77,
+        "to": 23.27
+      }
+    },
+    "pictures": {
+      "n-key": "https://cdn.sanity.io/files/rdg57gpl/production/2f8c48a872014a4b6e35c33e296dee534ee05a15.jpg",
+      "n-keys": "https://cdn.sanity.io/files/rdg57gpl/production/30366b8a3a59be60ac8ce38925f2e5686152f597.jpg",
+      "f-cat": "https://cdn.sanity.io/files/rdg57gpl/production/939f679d8e92ff767e26aeea21e4df51bf6141cd.jpg",
+      "f-cats": "https://cdn.sanity.io/files/rdg57gpl/production/a9888c14fbc36abd5957ff5799ee14fabd276dfe.jpg",
+      "books": "https://cdn.sanity.io/files/rdg57gpl/production/546acadefd65df2c7674a59b0c681818cd0bc7a3.jpg",
+      "keys": "https://cdn.sanity.io/files/rdg57gpl/production/8f7079483b119b5123115f40fb661520150cf67b.jpg",
+      "watches": "https://cdn.sanity.io/files/rdg57gpl/production/fb5bfa2bd4f7ea89f3d9534867a00d76fda792cb.jpg",
+      "phones": "https://cdn.sanity.io/files/rdg57gpl/production/dbf56624a53416280b30137bdc4c2086fdf13b06.jpg",
+      "glasses": "https://cdn.sanity.io/files/rdg57gpl/production/278aab745307c67b77f9028e975e075a2a379c04.jpg",
+      "id": "https://cdn.sanity.io/files/rdg57gpl/production/04a7d2b24fa903f18ea259c9f491790be1793376.jpg",
+      "chains": "https://cdn.sanity.io/files/rdg57gpl/production/9787d0f657f498c50471689993b76c677b904622.jpg",
+      "mug": "https://cdn.sanity.io/files/rdg57gpl/production/efe10108411efc43ddd8455aa9f184410fd2f388.jpg",
+      "shirts": "https://cdn.sanity.io/files/rdg57gpl/production/af319e1b09127764627240b01872fb6f0f7e2886.jpg",
+      "lamps": "https://cdn.sanity.io/files/rdg57gpl/production/a635823e10efd53a833f8ce77a2598f0745879e2.jpg"
+    }
+  }
+}

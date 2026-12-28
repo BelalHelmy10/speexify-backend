@@ -1,0 +1,274 @@
+{
+  "id": "ascend-a0-05-3",
+  "version": 1,
+  "title": "3 · Lost and found",
+  "topic": "Speexify Ascend · A0 · Unit 05 · My things",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-05-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The desk",
+      "instructions": "Look for 20 seconds. Then close your eyes. Say five things.",
+      "picture": "desk",
+      "example": "A camera, a phone, a notebook, glasses and keys.",
+      "selfCheck": "Did you say five things?",
+      "pictureAlt": "A desk with a camera, glasses, a phone, a notebook, keys and a coffee"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The bag",
+      "instructions": "What's in this bag? Say three things.",
+      "picture": "bag",
+      "example": "A phone, a watch and sunglasses.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An open bag with a phone, a watch and sunglasses"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "Your room",
+      "instructions": "Point at three things near you and two things far away.",
+      "picture": "small",
+      "example": "This is my phone. This is a pen. These are my keys. That's a window. Those are books.",
+      "selfCheck": "Did you say this, these, that and those?",
+      "pictureAlt": "Small things: a phone, a key, a wallet, a watch, a pen and a card"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Lost!",
+      "title": "Your phone",
+      "instructions": "Oh no! Say it with feeling.",
+      "picture": "phones",
+      "example": "Oh no! Where's my cell phone?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Three phones",
+      "modelSound": "myphone"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Lost!",
+      "title": "Is this your cell phone?",
+      "instructions": "Listen. It is your phone! Answer.",
+      "picture": "phones",
+      "example": "Oh, yes, it is! Thank you very much!",
+      "selfCheck": "Are you happy now?",
+      "pictureAlt": "Three phones",
+      "sound": "yours",
+      "modelSound": "thanks"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Lost!",
+      "title": "Is this your bag?",
+      "instructions": "Listen. It is not your bag. Answer.",
+      "picture": "redbag",
+      "example": "No, it isn't. Sorry!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red bag on the ground",
+      "sound": "isbag"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The office",
+      "title": "You work here",
+      "instructions": "Say hello to the woman. Ask two questions.",
+      "picture": "lost",
+      "example": "Good morning! Can I help you? What is it?",
+      "selfCheck": "Is your voice friendly?",
+      "pictureAlt": "A sign: Lost and found"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The office",
+      "title": "Her umbrella",
+      "instructions": "You have it! Ask her.",
+      "picture": "woman",
+      "example": "Excuse me, is this your umbrella?",
+      "selfCheck": "Did you say your, not you?",
+      "pictureAlt": "A woman with an umbrella at a train station"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The office",
+      "title": "Many keys",
+      "instructions": "You have three keys. Ask a man.",
+      "picture": "keys",
+      "example": "Excuse me, are these your keys?",
+      "selfCheck": "Did you say are these?",
+      "pictureAlt": "Three keys"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The shop",
+      "title": "Buy a mug",
+      "instructions": "Ask the price. Then buy two.",
+      "picture": "mug",
+      "example": "Excuse me, how much is this mug? Two mugs, please.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A mug with a price tag",
+      "modelSound": "q1"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The shop",
+      "title": "Buy T-shirts",
+      "instructions": "They are far away. Ask the price.",
+      "picture": "shirts",
+      "example": "How much are those T-shirts?",
+      "selfCheck": "Did you say those?",
+      "pictureAlt": "Three T-shirts with a price tag",
+      "modelSound": "q4"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The shop",
+      "title": "Too much!",
+      "instructions": "The lamp is $200. Say something. Give a new price.",
+      "picture": "lamps",
+      "example": "Two hundred? That's expensive! Seventy-five dollars?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Three lamps with a price tag",
+      "sound": "price",
+      "modelSound": "exp"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The shop",
+      "title": "You sell!",
+      "instructions": "You have a shop. Say what you have and the prices.",
+      "picture": "shop",
+      "example": "Good morning! These caps are $15. This mug is $9. That's a map. It's $4.",
+      "selfCheck": "Did you say three prices?",
+      "pictureAlt": "Souvenirs: a cap, a mug, a map, a toy, a postcard and sunglasses"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My three things",
+      "instructions": "Show three things from your bag. Say what they are and spell one.",
+      "picture": "bag",
+      "example": "This is my wallet. These are my keys. This is an ID card. W-A-L-L-E-T.",
+      "selfCheck": "Did you spell one word?",
+      "pictureAlt": "An open bag with a phone, a watch and sunglasses"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Ask one person today: “What's in your bag?” Tell your coach.",
+      "picture": "small",
+      "example": "Mariam has a phone, a charger and three pens.",
+      "selfCheck": "Did you say three things?",
+      "pictureAlt": "Small things: a phone, a key, a wallet, a watch, a pen and a card"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "myphone": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e6e7900aaca4be5b379238a6be8022b3cd547a1b.mp3",
+        "from": 6.03,
+        "to": 7.65
+      },
+      "yours": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/45c65d492a8bb1a84fff9c427b57af894707a709.mp3",
+        "from": 4.17,
+        "to": 8.37
+      },
+      "thanks": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/45c65d492a8bb1a84fff9c427b57af894707a709.mp3",
+        "from": 11.77,
+        "to": 13.97
+      },
+      "isbag": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e2d717b7d8d63e0e47bac137a484809ce471e794.mp3",
+        "from": 24.83,
+        "to": 28.1
+      },
+      "q1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5d816aad561036f285a1f83cfa574b2e18e0c5a.mp3",
+        "from": 4.75,
+        "to": 6.51
+      },
+      "q4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c5d816aad561036f285a1f83cfa574b2e18e0c5a.mp3",
+        "from": 27.59,
+        "to": 29.93
+      },
+      "price": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6383e21a294dd58a5e7419c77bf2e4fc2cecb2f2.mp3",
+        "from": 19.03,
+        "to": 20.39
+      },
+      "exp": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6383e21a294dd58a5e7419c77bf2e4fc2cecb2f2.mp3",
+        "from": 21.77,
+        "to": 23.27
+      }
+    },
+    "pictures": {
+      "desk": "https://cdn.sanity.io/files/rdg57gpl/production/3112a55eafcccdb4378f45736a0f176f68359c69.jpg",
+      "bag": "https://cdn.sanity.io/files/rdg57gpl/production/0b832d065fb17adf60fa0265d9d9dfbb2ac33aee.jpg",
+      "small": "https://cdn.sanity.io/files/rdg57gpl/production/ec0cab8d48717029ba8740d7eb1f588cef022647.jpg",
+      "phones": "https://cdn.sanity.io/files/rdg57gpl/production/dbf56624a53416280b30137bdc4c2086fdf13b06.jpg",
+      "redbag": "https://cdn.sanity.io/files/rdg57gpl/production/f5313bbfb1933de3a2e301de8992c221a90774ca.jpg",
+      "lost": "https://cdn.sanity.io/files/rdg57gpl/production/65d0b6ec6c22242f94ebedd0c366159d8c56351d.jpg",
+      "woman": "https://cdn.sanity.io/files/rdg57gpl/production/4d26bf487043dad4701e3f22d6626842680c2658.jpg",
+      "keys": "https://cdn.sanity.io/files/rdg57gpl/production/8f7079483b119b5123115f40fb661520150cf67b.jpg",
+      "mug": "https://cdn.sanity.io/files/rdg57gpl/production/efe10108411efc43ddd8455aa9f184410fd2f388.jpg",
+      "shirts": "https://cdn.sanity.io/files/rdg57gpl/production/af319e1b09127764627240b01872fb6f0f7e2886.jpg",
+      "lamps": "https://cdn.sanity.io/files/rdg57gpl/production/a635823e10efd53a833f8ce77a2598f0745879e2.jpg",
+      "shop": "https://cdn.sanity.io/files/rdg57gpl/production/deafe05da4a2a47b5fab475232348ac3b181e204.jpg"
+    }
+  }
+}
