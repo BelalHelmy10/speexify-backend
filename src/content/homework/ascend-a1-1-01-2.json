@@ -1,0 +1,325 @@
+{
+  "id": "ascend-a1-1-01-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 1 · How often?",
+  "level": "A1",
+  "minutes": 21,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Every weekend",
+      "instructions": "Listen and say it. Then answer it!",
+      "picture": "dawn",
+      "example": "Do you do the same thing every weekend?",
+      "selfCheck": "Is “do you” small and fast?",
+      "pictureAlt": "A woman in the evening sun",
+      "sound": "qSame",
+      "modelSound": "qSame",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Real answers",
+      "title": "More or less",
+      "instructions": "Listen: more_or_less, one long word.",
+      "picture": "home",
+      "example": "Yeah, more or less.",
+      "selfCheck": "Did you join the words?",
+      "pictureAlt": "Feet, a hammock and a dog at home",
+      "sound": "more",
+      "modelSound": "more",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Real answers",
+      "title": "It depends",
+      "instructions": "Listen and say it. Then say on what: the weather, my job …",
+      "picture": "beach",
+      "example": "On Sunday, it depends.",
+      "selfCheck": "Can people hear the s in “depends”?",
+      "pictureAlt": "Colorful little houses on the beach",
+      "sound": "depends",
+      "modelSound": "depends",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Real answers",
+      "title": "Definitely!",
+      "instructions": "Listen. Say your favorite part of the weekend like this.",
+      "picture": "out",
+      "example": "Friday night, definitely!",
+      "selfCheck": "Is DEF strong?",
+      "pictureAlt": "A concert at night",
+      "sound": "friday",
+      "modelSound": "friday",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How often?",
+      "title": "Movies",
+      "instructions": "Listen and say it. Then change the number.",
+      "picture": "out",
+      "example": "I often go to the movies after work, about seven or eight times a month.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A concert at night",
+      "sound": "p2",
+      "modelSound": "p2",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How often?",
+      "title": "Never coffee",
+      "instructions": "Listen. Then say it about something you never have.",
+      "picture": "relax",
+      "example": "I never have coffee. I don't like it.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Someone relaxes near a river",
+      "sound": "p6",
+      "modelSound": "p6",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How often?",
+      "title": "Eight hours?",
+      "instructions": "Listen and say it. The voice goes up!",
+      "picture": "cat",
+      "example": "Do you usually sleep eight hours a day?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A sleepy cat",
+      "sound": "wSleep",
+      "modelSound": "wSleep",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Good friends",
+      "title": "And you?",
+      "instructions": "Listen and say it. Then ask about swimming.",
+      "picture": "run",
+      "example": "And what about you? Do you run?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man runs on the beach",
+      "sound": "andYou",
+      "modelSound": "andYou",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Good friends",
+      "title": "Me neither",
+      "instructions": "Listen and say it.",
+      "picture": "hike",
+      "example": "Me neither.",
+      "selfCheck": "Is your tongue between your teeth for “th”?",
+      "pictureAlt": "People hike in the mountains",
+      "sound": "neither",
+      "modelSound": "neither",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Good friends",
+      "title": "Come and play!",
+      "instructions": "Listen. Ask a friend to your game.",
+      "picture": "tennis",
+      "example": "Hey, we have a game on Thursday after work.",
+      "selfCheck": "Is it a happy voice?",
+      "pictureAlt": "A man plays tennis",
+      "sound": "game",
+      "modelSound": "game",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Good friends",
+      "title": "No way!",
+      "instructions": "Listen. Be very surprised!",
+      "picture": "swim",
+      "example": "No way!",
+      "selfCheck": "Are you really surprised?",
+      "pictureAlt": "A man in the sea",
+      "sound": "noWay",
+      "modelSound": "noWay",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The sound h",
+      "title": "Hardly ever",
+      "instructions": "Listen. Feel the air on your hand.",
+      "picture": "harry",
+      "example": "He hardly ever has breakfast.",
+      "selfCheck": "Can you feel warm air three times?",
+      "pictureAlt": "Harry, a man with long hair",
+      "sound": "h2",
+      "modelSound": "h2",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The sound h",
+      "title": "Half an hour",
+      "instructions": "Listen. Two h sounds, and one quiet h!",
+      "picture": "burger",
+      "example": "He usually has half an hour for lunch.",
+      "selfCheck": "Is the h in “hour” quiet?",
+      "pictureAlt": "A hamburger",
+      "sound": "h4",
+      "modelSound": "h4",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The sound h",
+      "title": "Not very healthy",
+      "instructions": "Listen and say it. Now say all about Harry!",
+      "picture": "harry",
+      "example": "Harry isn't very healthy.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Harry, a man with long hair",
+      "sound": "h6",
+      "modelSound": "h6",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "qSame": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 84.73,
+        "to": 87.63
+      },
+      "more": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 87.87,
+        "to": 89.99
+      },
+      "depends": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 28.49,
+        "to": 31.19
+      },
+      "friday": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 95.13,
+        "to": 97.67
+      },
+      "p2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f12f572fd7f9869df214ecd507d750a580719b23.mp3",
+        "from": 19.51,
+        "to": 25.05
+      },
+      "p6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f12f572fd7f9869df214ecd507d750a580719b23.mp3",
+        "from": 55.55,
+        "to": 58.69
+      },
+      "wSleep": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6a92bf908535e33f25cf621666c3bf38b964ee8d.mp3",
+        "from": 8.55,
+        "to": 11.85
+      },
+      "andYou": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/15395b4218ca5f59e6fd5a11fca6e00c7cf31572.mp3",
+        "from": 19.81,
+        "to": 22.43
+      },
+      "neither": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/15395b4218ca5f59e6fd5a11fca6e00c7cf31572.mp3",
+        "from": 34.07,
+        "to": 35.65
+      },
+      "game": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/15395b4218ca5f59e6fd5a11fca6e00c7cf31572.mp3",
+        "from": 42.63,
+        "to": 46.25
+      },
+      "noWay": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fb0c769ce427e934b0658c4d44c8b39c607bba18.mp3",
+        "from": 22.25,
+        "to": 23.47
+      },
+      "h2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/00312084f14f2e2d784adb1ea78a79f5e7c65bb3.mp3",
+        "from": 7.97,
+        "to": 10.37
+      },
+      "h4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/00312084f14f2e2d784adb1ea78a79f5e7c65bb3.mp3",
+        "from": 14.91,
+        "to": 17.95
+      },
+      "h6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/00312084f14f2e2d784adb1ea78a79f5e7c65bb3.mp3",
+        "from": 23.43,
+        "to": 25.43
+      }
+    },
+    "pictures": {
+      "dawn": "https://cdn.sanity.io/files/rdg57gpl/production/bbb1a16cd3eb2d16b499c0fd2ad6a243e3e3d253.jpg",
+      "home": "https://cdn.sanity.io/files/rdg57gpl/production/d7bc8c2c25052c4f02cb039ce113cf0ff81c9ddd.jpg",
+      "beach": "https://cdn.sanity.io/files/rdg57gpl/production/ca41a72eec25f8882256c1f8073e336b0f03a194.jpg",
+      "out": "https://cdn.sanity.io/files/rdg57gpl/production/607ff74c8a27ce65492e03ea011ca44a15f52a38.jpg",
+      "relax": "https://cdn.sanity.io/files/rdg57gpl/production/fdd46f87fd86f9dc32a71bc1caaa276a0f9d95a9.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/c15f25e1b3bdfc008008f7edf40d0261000aed47.jpg",
+      "run": "https://cdn.sanity.io/files/rdg57gpl/production/55938fc5b373fbcb6964c7281cca0bba161b1be2.jpg",
+      "hike": "https://cdn.sanity.io/files/rdg57gpl/production/17984da47be1a61ea525a549a0bd92c04eb4feee.jpg",
+      "tennis": "https://cdn.sanity.io/files/rdg57gpl/production/1dad3dd552f86815ccf982e89700ab5b08560cec.jpg",
+      "swim": "https://cdn.sanity.io/files/rdg57gpl/production/1c37fde393167274a60aaabdb72c59219cc0251c.jpg",
+      "harry": "https://cdn.sanity.io/files/rdg57gpl/production/c4c9e4156a5516d5541045f28c6f86fe28ee7e7c.jpg",
+      "burger": "https://cdn.sanity.io/files/rdg57gpl/production/7c95a0638b460499fa3aef4d91a1523e1c615cd1.jpg"
+    }
+  }
+}

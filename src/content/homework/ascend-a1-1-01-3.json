@@ -1,0 +1,203 @@
+{
+  "id": "ascend-a1-1-01-3",
+  "version": 1,
+  "title": "3 · My real week",
+  "topic": "Speexify Ascend · A1.1 · Unit 1 · How often?",
+  "level": "A1",
+  "minutes": 17,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My week",
+      "title": "My free time",
+      "instructions": "Talk for 40 seconds about your free time. Use usually, sometimes and hardly ever.",
+      "picture": "relax",
+      "example": "I usually finish work at five, so I have free time in the evening. I sometimes cook, and I often watch TV with my wife. I hardly ever go out on weekdays because I get up early.",
+      "selfCheck": "Did you use three “how often” words?",
+      "pictureAlt": "Someone relaxes near a river"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My week",
+      "title": "Friday night",
+      "instructions": "Listen and answer. Say two more things.",
+      "picture": "out",
+      "example": "Yes, I usually do! I go to a café with my friends. We sometimes play cards, and we always laugh a lot.",
+      "selfCheck": "Did you say two more things?",
+      "pictureAlt": "A concert at night",
+      "sound": "qGo"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My week",
+      "title": "The last evening of the weekend",
+      "instructions": "Listen and answer. Say why.",
+      "picture": "cat",
+      "example": "Yes, always! I do housework in the afternoon, and I have three children.",
+      "selfCheck": "Did you say why?",
+      "pictureAlt": "A sleepy cat",
+      "sound": "qTired"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How healthy?",
+      "title": "Tell the doctor",
+      "instructions": "The doctor asks: How often do you exercise? Do you sleep well? What do you eat? Answer!",
+      "picture": "ex",
+      "example": "I exercise about once a week. I usually sleep six hours. I eat fruit every day, but I often eat fast food, too. Sorry!",
+      "selfCheck": "Did you answer three questions?",
+      "pictureAlt": "A woman exercises on the beach"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How healthy?",
+      "title": "Help Harry",
+      "instructions": "Harry never has breakfast and he is always in a hurry. Ask him three questions with “How often”.",
+      "picture": "harry",
+      "example": "Harry, how often do you eat fruit? How often do you exercise? How often do you see your friends?",
+      "selfCheck": "Did you say How often do you …?",
+      "pictureAlt": "Harry, a man with long hair"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "My family",
+      "instructions": "Who in your family is always busy? Who is never late? Who hardly ever cooks? Talk about three people.",
+      "picture": "meetup",
+      "example": "My sister is always busy. My father is never late. He gets up at five every day! My brother hardly ever cooks. He usually orders pizza.",
+      "selfCheck": "he, she + s?",
+      "pictureAlt": "Two friends sit and talk"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "Amelia's weekend",
+      "instructions": "Tell a friend about Amelia’s weekend. Say four things.",
+      "picture": "sushi",
+      "example": "Amelia is a nurse. She always goes out on Friday night. She works on Saturday, and then she goes to the supermarket. On Sunday, she has lunch with her sister.",
+      "selfCheck": "Can people hear goes, works, has?",
+      "pictureAlt": "A plate of sushi",
+      "sound": "aGo"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Talk back",
+      "title": "You run, right?",
+      "instructions": "Listen to the question. Answer with one word, and then say more.",
+      "picture": "run",
+      "example": "Never! I don't like running. But I swim twice a week.",
+      "selfCheck": "One word first?",
+      "pictureAlt": "A man runs on the beach",
+      "sound": "qRun"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Talk back",
+      "title": "The game",
+      "instructions": "Listen. Say yes or no, and say why.",
+      "picture": "tennis",
+      "example": "Thursday? It depends. I usually finish work at seven. What time is the game?",
+      "selfCheck": "Did you say why, or ask a question?",
+      "pictureAlt": "A man plays tennis",
+      "sound": "game"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My week: 4 + 3",
+      "instructions": "You have a new job: 4 days of work, 3 free days. Describe your new week!",
+      "picture": "camel",
+      "example": "I work from Sunday to Wednesday. I get up at six and I finish at five. On Thursday, I always go to the beach. I meet my friends once a week, and I travel once a month!",
+      "selfCheck": "Did you say days and times?",
+      "pictureAlt": "People and camels in the evening"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A real survey",
+      "instructions": "Ask three people: How often do you exercise? How often do you call your mother? Then tell the results here.",
+      "picture": "c3",
+      "example": "Here are my results. Ali exercises every day. Mona calls her mother twice a day! Omar never exercises, but he calls his mother once a week.",
+      "selfCheck": "Did you say the s: exercises, calls?",
+      "pictureAlt": "Three days in a week"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "qGo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 3.01,
+        "to": 5.09
+      },
+      "qTired": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 74.11,
+        "to": 76.47
+      },
+      "aGo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 6.15,
+        "to": 10.55
+      },
+      "qRun": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/15395b4218ca5f59e6fd5a11fca6e00c7cf31572.mp3",
+        "from": 8.81,
+        "to": 11.33
+      },
+      "game": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/15395b4218ca5f59e6fd5a11fca6e00c7cf31572.mp3",
+        "from": 42.63,
+        "to": 46.25
+      }
+    },
+    "pictures": {
+      "relax": "https://cdn.sanity.io/files/rdg57gpl/production/fdd46f87fd86f9dc32a71bc1caaa276a0f9d95a9.jpg",
+      "out": "https://cdn.sanity.io/files/rdg57gpl/production/607ff74c8a27ce65492e03ea011ca44a15f52a38.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/c15f25e1b3bdfc008008f7edf40d0261000aed47.jpg",
+      "ex": "https://cdn.sanity.io/files/rdg57gpl/production/c0fa3a8333f3f86b50778d3dfc20364f2f985ded.jpg",
+      "harry": "https://cdn.sanity.io/files/rdg57gpl/production/c4c9e4156a5516d5541045f28c6f86fe28ee7e7c.jpg",
+      "meetup": "https://cdn.sanity.io/files/rdg57gpl/production/45f5f890dad7461ab140140508cfd8eaa33ce0b5.jpg",
+      "sushi": "https://cdn.sanity.io/files/rdg57gpl/production/c3ff8f00c79b4e73ae9bf94907f6153df5586d6c.jpg",
+      "run": "https://cdn.sanity.io/files/rdg57gpl/production/55938fc5b373fbcb6964c7281cca0bba161b1be2.jpg",
+      "tennis": "https://cdn.sanity.io/files/rdg57gpl/production/1dad3dd552f86815ccf982e89700ab5b08560cec.jpg",
+      "camel": "https://cdn.sanity.io/files/rdg57gpl/production/590d2eb6e179d737972f0dd1e28dfa44933d675d.jpg",
+      "c3": "https://cdn.sanity.io/files/rdg57gpl/production/8993749f2316502c26a9cf69b47c63cf44fc0c1d.jpg"
+    }
+  }
+}

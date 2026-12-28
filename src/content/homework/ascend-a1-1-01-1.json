@@ -1,0 +1,420 @@
+{
+  "id": "ascend-a1-1-01-1",
+  "version": 1,
+  "title": "1 · How often?",
+  "topic": "Speexify Ascend · A1.1 · Unit 1 · How often?",
+  "level": "A1",
+  "minutes": 15,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Free time",
+      "title": "What do they do?",
+      "picture": "hike",
+      "options": [
+        "They hike.",
+        "They swim.",
+        "They travel by train."
+      ],
+      "solution": "They hike.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "People hike in the mountains"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Free time",
+      "title": "Which is right?",
+      "picture": "piano",
+      "options": [
+        "play piano the",
+        "play the piano",
+        "play to the piano"
+      ],
+      "solution": "play the piano",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "Someone plays the piano"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Free time",
+      "title": "What do you hear?",
+      "picture": "home",
+      "options": [
+        "go home",
+        "stay at home",
+        "stay at the hotel"
+      ],
+      "solution": "stay at home",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Feet, a hammock and a dog at home",
+      "sound": "stay"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "How often?",
+      "title": "What do you hear?",
+      "picture": "b10",
+      "options": [
+        "hardly ever",
+        "happy ever",
+        "very hard"
+      ],
+      "solution": "hardly ever",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A very short bar",
+      "sound": "fHardly"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "How often?",
+      "title": "100% of the time",
+      "picture": "b100",
+      "options": [
+        "often",
+        "usually",
+        "always"
+      ],
+      "solution": "always",
+      "instructions": "Which word is 100%? Choose and say it in a sentence.",
+      "pictureAlt": "A full bar: one hundred percent"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "How often?",
+      "title": "How many times?",
+      "picture": "c2",
+      "options": [
+        "once a week",
+        "twice a week",
+        "three times a week"
+      ],
+      "solution": "twice a week",
+      "instructions": "Look at the calendar. Choose and say it.",
+      "pictureAlt": "Two days in a week"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "How often?",
+      "title": "How often does he go to the movies?",
+      "picture": "out",
+      "options": [
+        "7 or 8 times a week",
+        "7 or 8 times a month",
+        "7 or 8 times a year"
+      ],
+      "solution": "7 or 8 times a month",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A concert at night",
+      "sound": "p2"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "How often?",
+      "title": "How often does she go to the theater?",
+      "picture": "dawn",
+      "options": [
+        "Once or twice a year",
+        "Once or twice a month",
+        "Never"
+      ],
+      "solution": "Once or twice a year",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A woman in the evening sun",
+      "sound": "p5"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Amelia",
+      "title": "Where do Amelia and Ben eat on Friday?",
+      "picture": "sushi",
+      "options": [
+        "At home",
+        "In a sushi restaurant",
+        "At her sister's house"
+      ],
+      "solution": "In a sushi restaurant",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A plate of sushi",
+      "sound": "sushi"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Amelia",
+      "title": "How long does she work on Saturday?",
+      "picture": "cat",
+      "options": [
+        "6 hours",
+        "10 hours",
+        "12 hours"
+      ],
+      "solution": "12 hours",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A sleepy cat",
+      "sound": "amWork"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Amelia",
+      "title": "What's her favorite part of the weekend?",
+      "picture": "meetup",
+      "options": [
+        "Friday night",
+        "Saturday night",
+        "Sunday morning"
+      ],
+      "solution": "Friday night",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two friends sit and talk",
+      "sound": "friday"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Me too!",
+      "title": "What do you say? You are the same!",
+      "picture": "run",
+      "options": [
+        "Me too!",
+        "Me neither!",
+        "No way!"
+      ],
+      "solution": "Me neither!",
+      "instructions": "Listen. You are not good, too! Choose and say it.",
+      "pictureAlt": "A man runs on the beach",
+      "sound": "notGood"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Me too!",
+      "title": "What do you say? You are the same!",
+      "picture": "tennis",
+      "options": [
+        "Me too!",
+        "Me neither!",
+        "It depends."
+      ],
+      "solution": "Me too!",
+      "instructions": "Listen. You play with friends, too. Choose and say it.",
+      "pictureAlt": "A man plays tennis",
+      "sound": "withFr"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The right place",
+      "title": "Which is right?",
+      "picture": "travel",
+      "options": [
+        "He is late always.",
+        "He's always late.",
+        "Always he late."
+      ],
+      "solution": "He's always late.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A man at a train station"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Every evening",
+      "picture": "cat",
+      "solution": "I always watch TV in the evening.",
+      "options": [
+        "watch",
+        "I",
+        "the",
+        "always",
+        "evening.",
+        "TV",
+        "in"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A sleepy cat"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Not very often",
+      "picture": "travel",
+      "solution": "They are hardly ever late.",
+      "options": [
+        "hardly",
+        "They",
+        "late.",
+        "are",
+        "ever"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A man at a train station"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask the question",
+      "picture": "tennis",
+      "solution": "How often do you play tennis?",
+      "options": [
+        "you",
+        "How",
+        "tennis?",
+        "often",
+        "play",
+        "do"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A man plays tennis"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Twice!",
+      "picture": "c2",
+      "solution": "I have English classes twice a week.",
+      "options": [
+        "English",
+        "I",
+        "a",
+        "have",
+        "week.",
+        "classes",
+        "twice"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Two days in a week"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Free time and you",
+      "instructions": "Say three things you do in your free time. Say how often.",
+      "picture": "beach",
+      "example": "I play tennis twice a week. I usually meet friends on Friday. I hardly ever go to the beach!",
+      "selfCheck": "Did you say how often every time?",
+      "pictureAlt": "Colorful little houses on the beach"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "stay": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5cddf8490d809a201083fff022452179a05cb0e5.mp3",
+        "from": 30.05,
+        "to": 31.45
+      },
+      "fHardly": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/52873e91bc5e076b762a58a8e3df26861ce9290f.mp3",
+        "from": 20.27,
+        "to": 21.61
+      },
+      "p2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f12f572fd7f9869df214ecd507d750a580719b23.mp3",
+        "from": 19.51,
+        "to": 25.05
+      },
+      "p5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f12f572fd7f9869df214ecd507d750a580719b23.mp3",
+        "from": 47.47,
+        "to": 51.69
+      },
+      "sushi": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 12.27,
+        "to": 18.03
+      },
+      "amWork": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 37.17,
+        "to": 40.85
+      },
+      "friday": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d7daca18889f9bd0276e7ec6ddf10e47bd58f404.mp3",
+        "from": 95.13,
+        "to": 97.67
+      },
+      "notGood": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/15395b4218ca5f59e6fd5a11fca6e00c7cf31572.mp3",
+        "from": 31.67,
+        "to": 33.47
+      },
+      "withFr": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/15395b4218ca5f59e6fd5a11fca6e00c7cf31572.mp3",
+        "from": 39.67,
+        "to": 41.25
+      }
+    },
+    "pictures": {
+      "hike": "https://cdn.sanity.io/files/rdg57gpl/production/17984da47be1a61ea525a549a0bd92c04eb4feee.jpg",
+      "piano": "https://cdn.sanity.io/files/rdg57gpl/production/08edba7178fe2dbe26dd0b56101d8a13677b5d5f.jpg",
+      "home": "https://cdn.sanity.io/files/rdg57gpl/production/d7bc8c2c25052c4f02cb039ce113cf0ff81c9ddd.jpg",
+      "b10": "https://cdn.sanity.io/files/rdg57gpl/production/613073406165a4d24eedfb52afa1989b454aabc9.jpg",
+      "b100": "https://cdn.sanity.io/files/rdg57gpl/production/d4fb57ee197fff1eb1ac4310336b3775da003ee7.jpg",
+      "c2": "https://cdn.sanity.io/files/rdg57gpl/production/51494e3517f5ec6c31ccc764ce997d77b528adb5.jpg",
+      "out": "https://cdn.sanity.io/files/rdg57gpl/production/607ff74c8a27ce65492e03ea011ca44a15f52a38.jpg",
+      "dawn": "https://cdn.sanity.io/files/rdg57gpl/production/bbb1a16cd3eb2d16b499c0fd2ad6a243e3e3d253.jpg",
+      "sushi": "https://cdn.sanity.io/files/rdg57gpl/production/c3ff8f00c79b4e73ae9bf94907f6153df5586d6c.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/c15f25e1b3bdfc008008f7edf40d0261000aed47.jpg",
+      "meetup": "https://cdn.sanity.io/files/rdg57gpl/production/45f5f890dad7461ab140140508cfd8eaa33ce0b5.jpg",
+      "run": "https://cdn.sanity.io/files/rdg57gpl/production/55938fc5b373fbcb6964c7281cca0bba161b1be2.jpg",
+      "tennis": "https://cdn.sanity.io/files/rdg57gpl/production/1dad3dd552f86815ccf982e89700ab5b08560cec.jpg",
+      "travel": "https://cdn.sanity.io/files/rdg57gpl/production/62140ad82c27fd0666aca14c7824a6863cdcb448.jpg",
+      "beach": "https://cdn.sanity.io/files/rdg57gpl/production/ca41a72eec25f8882256c1f8073e336b0f03a194.jpg"
+    }
+  }
+}
