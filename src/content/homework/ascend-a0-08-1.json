@@ -1,0 +1,423 @@
+{
+  "id": "ascend-a0-08-1",
+  "version": 1,
+  "title": "1 · What color is it?",
+  "topic": "Speexify Ascend · A0 · Unit 08 · People and colors",
+  "level": "A0",
+  "minutes": 15,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-08-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Colors",
+      "title": "What do you hear?",
+      "picture": "wall",
+      "options": [
+        "green",
+        "gray",
+        "red"
+      ],
+      "solution": "gray",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A wall with many colors",
+      "sound": "gray"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Colors",
+      "title": "What do you hear?",
+      "picture": "wall",
+      "options": [
+        "white",
+        "yellow",
+        "black"
+      ],
+      "solution": "white",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A wall with many colors",
+      "sound": "white"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Colors",
+      "title": "His jacket is …",
+      "picture": "yman",
+      "options": [
+        "yellow",
+        "blue",
+        "red"
+      ],
+      "solution": "yellow",
+      "instructions": "Look at the photo. Which is right? Say it.",
+      "pictureAlt": "A man in a yellow jacket and a blue hat"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Colors",
+      "title": "Which is right?",
+      "picture": "shoes",
+      "options": [
+        "browns shoes",
+        "brown shoes",
+        "shoes brown"
+      ],
+      "solution": "brown shoes",
+      "instructions": "Look at the photo. Which is right? Say it.",
+      "pictureAlt": "brown shoes"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Colors",
+      "title": "Which is right?",
+      "picture": "jacket",
+      "options": [
+        "a jacket green",
+        "a green jacket"
+      ],
+      "solution": "a green jacket",
+      "instructions": "Look at the photo. Which is right? Say it.",
+      "pictureAlt": "green jacket"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Opposites",
+      "title": "The opposite of …",
+      "picture": "red",
+      "options": [
+        "fast",
+        "new",
+        "long"
+      ],
+      "solution": "fast",
+      "instructions": "Listen to the word. What is the opposite?",
+      "pictureAlt": "A red sports car",
+      "sound": "slow"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Opposites",
+      "title": "The opposite of …",
+      "picture": "sports",
+      "options": [
+        "easy",
+        "expensive",
+        "ugly"
+      ],
+      "solution": "expensive",
+      "instructions": "Listen to the word. What is the opposite?",
+      "pictureAlt": "A white sports car",
+      "sound": "cheap"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Opposites",
+      "title": "The opposite of …",
+      "picture": "shirt",
+      "options": [
+        "clean",
+        "short",
+        "old"
+      ],
+      "solution": "clean",
+      "instructions": "Listen to the word. What is the opposite?",
+      "pictureAlt": "white shirt",
+      "sound": "dirty"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The perfect car",
+      "title": "The blue car is …",
+      "picture": "blue",
+      "options": [
+        "fast and beautiful",
+        "slow and ugly",
+        "big and expensive"
+      ],
+      "solution": "slow and ugly",
+      "instructions": "Listen to the mother. Then choose.",
+      "pictureAlt": "A small blue car",
+      "sound": "slow2"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The perfect car",
+      "title": "What does she prefer?",
+      "picture": "red",
+      "options": [
+        "the red car",
+        "the blue car"
+      ],
+      "solution": "the red car",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A red sports car",
+      "sound": "prefer"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "One and many",
+      "title": "What do you hear?",
+      "picture": "houses",
+      "options": [
+        "a small child",
+        "small children"
+      ],
+      "solution": "small children",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Old houses in many colors",
+      "sound": "m9"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "What is Joshua like?",
+      "picture": "young",
+      "options": [
+        "really funny",
+        "really shy",
+        "really smart"
+      ],
+      "solution": "really funny",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A happy young man",
+      "sound": "funny"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "People",
+      "title": "What is Guy like?",
+      "picture": "cool",
+      "options": [
+        "boring and old",
+        "cool, but shy",
+        "tall and funny"
+      ],
+      "solution": "cool, but shy",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A man sings with a guitar",
+      "sound": "cool"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "How are you?",
+      "title": "Which is right?",
+      "picture": "hungry",
+      "options": [
+        "I have hungry.",
+        "I'm hungry.",
+        "I am a hungry."
+      ],
+      "solution": "I'm hungry.",
+      "instructions": "Look at the face. Which is right? Say it.",
+      "pictureAlt": "A hungry face"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "On the street",
+      "title": "His car is …",
+      "picture": "houses",
+      "options": [
+        "white",
+        "black",
+        "green"
+      ],
+      "solution": "white",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Old houses in many colors",
+      "sound": "sCar"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Talk about a car",
+      "picture": "yellowcar",
+      "solution": "It's a very old car.",
+      "options": [
+        "old",
+        "a",
+        "It's",
+        "car.",
+        "very"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "An old yellow car"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about a color",
+      "picture": "pink",
+      "solution": "What color is your jacket?",
+      "options": [
+        "is",
+        "What",
+        "jacket?",
+        "color",
+        "your"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A woman in a blue jacket and a pink wall"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Talk about a friend",
+      "picture": "shy",
+      "solution": "She's shy but very smart.",
+      "options": [
+        "but",
+        "She's",
+        "smart.",
+        "shy",
+        "very"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A woman with her hands on her face"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your colors",
+      "instructions": "Look at your clothes. Say three things and the colors.",
+      "picture": "colors",
+      "example": "My shirt is blue. My jeans are black. My shoes are white.",
+      "selfCheck": "Did you say is for one and are for many?",
+      "pictureAlt": "Six drops of paint"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "gray": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a68862630798e1e2344aa47a8bf470bc4c52963e.mp3",
+        "from": 27.09,
+        "to": 28.01
+      },
+      "white": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a68862630798e1e2344aa47a8bf470bc4c52963e.mp3",
+        "from": 45.51,
+        "to": 46.39
+      },
+      "slow": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2849a488c4311ec8d756a97b210311b60cd3afa8.mp3",
+        "from": 32.73,
+        "to": 33.75
+      },
+      "cheap": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2849a488c4311ec8d756a97b210311b60cd3afa8.mp3",
+        "from": 46.65,
+        "to": 47.49
+      },
+      "dirty": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2849a488c4311ec8d756a97b210311b60cd3afa8.mp3",
+        "from": 70.27,
+        "to": 71.21
+      },
+      "slow2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 22.87,
+        "to": 26.37
+      },
+      "prefer": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 32.87,
+        "to": 36.07
+      },
+      "m9": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/849f5ab9b9ed8b8000cefbe45eaf33148b3cd5f5.mp3",
+        "from": 85.89,
+        "to": 87.55
+      },
+      "funny": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4ee95d33cb919c4d8e1e00d8e8cf1120eff516b7.mp3",
+        "from": 35.67,
+        "to": 37.27
+      },
+      "cool": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/4ee95d33cb919c4d8e1e00d8e8cf1120eff516b7.mp3",
+        "from": 54.87,
+        "to": 58.67
+      },
+      "sCar": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/81c8d16f7512074aca73313af538fd58dbd766cc.mp3",
+        "from": 59.27,
+        "to": 68.57
+      }
+    },
+    "pictures": {
+      "wall": "https://cdn.sanity.io/files/rdg57gpl/production/a33af5cdacb42292f56b1b87406b1e0e142ca3a4.jpg",
+      "yman": "https://cdn.sanity.io/files/rdg57gpl/production/c575a78308ae4aa9c611237669f22bd972cc1d70.jpg",
+      "shoes": "https://cdn.sanity.io/files/rdg57gpl/production/9c26ff96e28c7b0082fc3c605004c5b5d122d73f.jpg",
+      "jacket": "https://cdn.sanity.io/files/rdg57gpl/production/94059b2042b01f0f0616c3677b7cf1f5714fec55.jpg",
+      "red": "https://cdn.sanity.io/files/rdg57gpl/production/99fdb74ba5d17e3bfc65c51561096240881a183a.jpg",
+      "sports": "https://cdn.sanity.io/files/rdg57gpl/production/c3a3a408dd0ec5640e3905d3df4b5b7ebb0ebdc8.jpg",
+      "shirt": "https://cdn.sanity.io/files/rdg57gpl/production/b7042e41222ed8a8834884ec043481f1b9a90e83.jpg",
+      "blue": "https://cdn.sanity.io/files/rdg57gpl/production/2896b2c56ae68d64aff9408d63010f33f5f96902.jpg",
+      "houses": "https://cdn.sanity.io/files/rdg57gpl/production/3ac854e6cb5b765ad542e0efc9b23af85e7e6172.jpg",
+      "young": "https://cdn.sanity.io/files/rdg57gpl/production/27070090889831c042afaa726c0a0dc4a372b909.jpg",
+      "cool": "https://cdn.sanity.io/files/rdg57gpl/production/a990a714417df603a595b72561282321dc1743a1.jpg",
+      "hungry": "https://cdn.sanity.io/files/rdg57gpl/production/4dc6a9f03ebf83bb0464ae097f889191ad6d5499.jpg",
+      "yellowcar": "https://cdn.sanity.io/files/rdg57gpl/production/95cc803ebf0ad78d229e7f4eaad81f9f26289e87.jpg",
+      "pink": "https://cdn.sanity.io/files/rdg57gpl/production/156dffafa1a7c6bd470e15143e1c91004276fedd.jpg",
+      "shy": "https://cdn.sanity.io/files/rdg57gpl/production/74346e2f32f75670cdbbd0edc80ba6d314a65916.jpg",
+      "colors": "https://cdn.sanity.io/files/rdg57gpl/production/a862d67930b3b862cf13df78726d5745caa55132.jpg"
+    }
+  }
+}

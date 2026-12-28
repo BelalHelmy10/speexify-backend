@@ -1,0 +1,245 @@
+{
+  "id": "ascend-a0-08-3",
+  "version": 1,
+  "title": "3 · Who are they?",
+  "topic": "Speexify Ascend · A0 · Unit 08 · People and colors",
+  "level": "A0",
+  "minutes": 21,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-08-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The man in yellow",
+      "instructions": "Say four things about him: clothes, colors, what is he like?",
+      "picture": "yman",
+      "example": "His jacket is yellow. His hat is blue and red. His shirt is blue. He's very cool!",
+      "selfCheck": "Did you say his, not her?",
+      "pictureAlt": "A man in a yellow jacket and a blue hat"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The pink wall",
+      "instructions": "Say four things about her.",
+      "picture": "pink",
+      "example": "Her jacket is blue. Her jeans are black. The wall is pink. I think she's funny.",
+      "selfCheck": "Did you say her, not his?",
+      "pictureAlt": "A woman in a blue jacket and a pink wall"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "The old man",
+      "instructions": "Give him a name and an age. What is he like?",
+      "picture": "old",
+      "example": "This is Henry. He's 80. He's old, but he's very funny. His glasses are big.",
+      "selfCheck": "Did you use “but”?",
+      "pictureAlt": "An old man with glasses"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Look",
+      "title": "Red jacket",
+      "instructions": "You are at the airport. Tell the driver about this woman.",
+      "picture": "redj",
+      "example": "Her jacket is red. Her hair is black and short. Her sunglasses are green.",
+      "selfCheck": "Can the driver find her?",
+      "pictureAlt": "A woman in a red jacket and sunglasses"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Cars",
+      "title": "The yellow car",
+      "instructions": "Say four things about this car.",
+      "picture": "yellowcar",
+      "example": "It's an old car. It's yellow. It's long and beautiful. It isn't cheap!",
+      "selfCheck": "Did you say four things?",
+      "pictureAlt": "An old yellow car"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Cars",
+      "title": "Red or white?",
+      "instructions": "Which car do you prefer: the small red car or the white sports car? Say why.",
+      "picture": "redcar",
+      "example": "I prefer the small red car. It's cheap and it's easy to park.",
+      "selfCheck": "Did you say why?",
+      "pictureAlt": "A small red car"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Cars",
+      "title": "Your mother and the red car",
+      "instructions": "You are the son. Say no to the red car! Give two reasons.",
+      "picture": "red",
+      "example": "No, Mom! It's very fast. And it's very expensive!",
+      "selfCheck": "Did you say very two times?",
+      "pictureAlt": "A red sports car",
+      "sound": "love",
+      "modelSound": "sport"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How are you?",
+      "title": "How are you today?",
+      "instructions": "Say how you are now. Say what you would like.",
+      "picture": "feels",
+      "example": "I'm a little tired and I'm very thirsty. I'd like some water.",
+      "selfCheck": "Did you say I'm, not I have?",
+      "pictureAlt": "Six faces"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How are you?",
+      "title": "Your friend is hungry",
+      "instructions": "Listen. Your friend is hungry. Help!",
+      "picture": "hungry",
+      "example": "Me too! Would you like a sandwich? Let's go to a café.",
+      "selfCheck": "Was it friendly?",
+      "pictureAlt": "A hungry face",
+      "sound": "hungry"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Real people",
+      "title": "A big or a small family?",
+      "instructions": "Listen and answer.",
+      "picture": "houses",
+      "example": "I'm from a big family. I have my mom, my dad, three brothers and a sister.",
+      "selfCheck": "Did you say big or small?",
+      "pictureAlt": "Old houses in many colors",
+      "sound": "sFam"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Real people",
+      "title": "Your car",
+      "instructions": "Listen and answer. No car? Talk about a friend’s car.",
+      "picture": "greencar",
+      "example": "I have a small gray car. It's old, but it's really good.",
+      "selfCheck": "Is the color before “car”?",
+      "pictureAlt": "A big old green car",
+      "sound": "descr"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My best friend",
+      "instructions": "Talk about your best friend for one minute: name, age, what is he or she like, clothes.",
+      "picture": "happy",
+      "example": "My best friend is Salma. She's 25. She's tall and very funny. She isn't shy! Her hair is long and brown.",
+      "selfCheck": "Did you talk for one minute?",
+      "pictureAlt": "A happy woman in a hat"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Find me!",
+      "instructions": "You are at a big station. Call your friend. Say how to find you.",
+      "picture": "suit",
+      "example": "Hi! I'm here. My jacket is black and my bag is red. I'm next to the café!",
+      "selfCheck": "Can your friend find you?",
+      "pictureAlt": "A man in a black jacket on the phone"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Look out of your window. Say five things with colors.",
+      "picture": "wall",
+      "example": "A white car, a green tree, two black cats, a red bag and a blue door.",
+      "selfCheck": "Did you say five colors?",
+      "pictureAlt": "A wall with many colors"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "love": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 45.97,
+        "to": 49.47
+      },
+      "sport": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3803a531bbaba093ab115d134c8b29feb72023a1.mp3",
+        "from": 36.77,
+        "to": 40.97
+      },
+      "hungry": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c7451e3d067b7a77370bc737058e1350ed3ee476.mp3",
+        "from": 12.31,
+        "to": 13.75
+      },
+      "sFam": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/81c8d16f7512074aca73313af538fd58dbd766cc.mp3",
+        "from": 29.57,
+        "to": 39.27
+      },
+      "descr": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/81c8d16f7512074aca73313af538fd58dbd766cc.mp3",
+        "from": 62.67,
+        "to": 64.67
+      }
+    },
+    "pictures": {
+      "yman": "https://cdn.sanity.io/files/rdg57gpl/production/c575a78308ae4aa9c611237669f22bd972cc1d70.jpg",
+      "pink": "https://cdn.sanity.io/files/rdg57gpl/production/156dffafa1a7c6bd470e15143e1c91004276fedd.jpg",
+      "old": "https://cdn.sanity.io/files/rdg57gpl/production/2178cb20adda4d5c7b1cee2b75ccee569a42cbb2.jpg",
+      "redj": "https://cdn.sanity.io/files/rdg57gpl/production/918d81374b34246e06fa92818c4a968149a58794.jpg",
+      "yellowcar": "https://cdn.sanity.io/files/rdg57gpl/production/95cc803ebf0ad78d229e7f4eaad81f9f26289e87.jpg",
+      "redcar": "https://cdn.sanity.io/files/rdg57gpl/production/95e61880b6aebc463eafad658a6b59fff5dd2ca8.jpg",
+      "red": "https://cdn.sanity.io/files/rdg57gpl/production/99fdb74ba5d17e3bfc65c51561096240881a183a.jpg",
+      "feels": "https://cdn.sanity.io/files/rdg57gpl/production/01c4ace3cd3af54e2baea6ceef56a3dcc0597df7.jpg",
+      "hungry": "https://cdn.sanity.io/files/rdg57gpl/production/4dc6a9f03ebf83bb0464ae097f889191ad6d5499.jpg",
+      "houses": "https://cdn.sanity.io/files/rdg57gpl/production/3ac854e6cb5b765ad542e0efc9b23af85e7e6172.jpg",
+      "greencar": "https://cdn.sanity.io/files/rdg57gpl/production/276db0266a73a0c2061975edf303765a7a6da2b7.jpg",
+      "happy": "https://cdn.sanity.io/files/rdg57gpl/production/ad5cd9aa5e8cab836b435fe462d4bf5bddeb7465.jpg",
+      "suit": "https://cdn.sanity.io/files/rdg57gpl/production/2432dda7c8d93884e5f5701141a3fc0476c1373d.jpg",
+      "wall": "https://cdn.sanity.io/files/rdg57gpl/production/a33af5cdacb42292f56b1b87406b1e0e142ca3a4.jpg"
+    }
+  }
+}
