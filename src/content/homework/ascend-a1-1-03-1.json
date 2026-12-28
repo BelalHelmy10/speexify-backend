@@ -1,0 +1,401 @@
+{
+  "id": "ascend-a1-1-03-1",
+  "version": 1,
+  "title": "1 · Ideas and dates",
+  "topic": "Speexify Ascend · A1.1 · Unit 3 · Let's go out",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-03-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Ideas",
+      "title": "What is the idea?",
+      "picture": "museum",
+      "options": [
+        "Go to an exhibition",
+        "Go to a restaurant",
+        "Go to the beach"
+      ],
+      "solution": "Go to an exhibition",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A colorful museum wall",
+      "sound": "exhib"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Ideas",
+      "title": "Which is right?",
+      "picture": "seats",
+      "options": [
+        "How about go to the movies?",
+        "How about going to the movies?",
+        "How about to go the movies?"
+      ],
+      "solution": "How about going to the movies?",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "Seats in a movie theater"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Ideas",
+      "title": "Which is right?",
+      "picture": "skate",
+      "options": [
+        "Let's go to the park.",
+        "Let's going to the park.",
+        "Let's to go the park."
+      ],
+      "solution": "Let's go to the park.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A skate park with a lot of people"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "Does she want to do it?",
+      "picture": "disco",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "solution": "No",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "People dance in green light",
+      "sound": "noFeel"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "Does he like the idea?",
+      "picture": "madrid",
+      "options": [
+        "Yes",
+        "No"
+      ],
+      "solution": "Yes",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A big city at night",
+      "sound": "interesting"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Yes or no?",
+      "title": "Your friend is sick. What do you say?",
+      "picture": "phone",
+      "options": [
+        "That's too bad.",
+        "Good idea.",
+        "Sounds good."
+      ],
+      "solution": "That's too bad.",
+      "instructions": "Choose and say it.",
+      "pictureAlt": "A telephone"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Dates",
+      "title": "What date do you hear?",
+      "picture": "blank",
+      "options": [
+        "August 12th",
+        "August 20th",
+        "August 22nd"
+      ],
+      "solution": "August 20th",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A calendar page: ? ?",
+      "sound": "e8"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Dates",
+      "title": "What date do you hear?",
+      "picture": "blank",
+      "options": [
+        "October 3rd",
+        "October 23rd",
+        "October 21st"
+      ],
+      "solution": "October 23rd",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A calendar page: ? ?",
+      "sound": "e10"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Dates",
+      "title": "What date is it?",
+      "picture": "jun2",
+      "options": [
+        "June two",
+        "June second",
+        "June twice"
+      ],
+      "solution": "June second",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A calendar page: JUNE 2"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Dates",
+      "title": "What do you hear?",
+      "picture": "blank",
+      "options": [
+        "30th",
+        "13th",
+        "3rd"
+      ],
+      "solution": "13th",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A calendar page: ? ?",
+      "sound": "n13"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Him, her, them",
+      "title": "I don’t like dogs.",
+      "picture": "dog",
+      "options": [
+        "I don't like it.",
+        "I don't like them.",
+        "I don't like him."
+      ],
+      "solution": "I don't like them.",
+      "instructions": "Listen. Say it with a short word.",
+      "pictureAlt": "A dog",
+      "sound": "o2"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Him, her, them",
+      "title": "Speak to your mother.",
+      "picture": "phone",
+      "options": [
+        "Speak to him.",
+        "Speak to she.",
+        "Speak to her."
+      ],
+      "solution": "Speak to her.",
+      "instructions": "Listen. Say it with a short word.",
+      "pictureAlt": "A telephone",
+      "sound": "o7"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The boss",
+      "title": "What is the order?",
+      "picture": "late",
+      "options": [
+        "Don't be late.",
+        "Don't be loud.",
+        "Don't be sad."
+      ],
+      "solution": "Don't be late.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An alarm clock",
+      "sound": "noLate"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "On the phone",
+      "title": "What is the answer?",
+      "picture": "phone",
+      "options": [
+        "Six is good.",
+        "I'm good, thanks.",
+        "It's six o'clock now."
+      ],
+      "solution": "Six is good.",
+      "instructions": "Listen to the question. Choose the answer.",
+      "pictureAlt": "A telephone",
+      "sound": "goodFor"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Go out tonight",
+      "picture": "madrid",
+      "solution": "Why don't we go out tonight?",
+      "options": [
+        "we",
+        "Why",
+        "tonight?",
+        "don't",
+        "out",
+        "go"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A big city at night"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about the movie",
+      "picture": "popcorn",
+      "solution": "What time does the movie start?",
+      "options": [
+        "the",
+        "What",
+        "start?",
+        "time",
+        "movie",
+        "does"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Someone eats popcorn on the floor"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Give an idea",
+      "picture": "popcorn",
+      "solution": "Do you want to see a movie?",
+      "options": [
+        "want",
+        "Do",
+        "a",
+        "you",
+        "movie?",
+        "to",
+        "see"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "Someone eats popcorn on the floor"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Three ideas",
+      "instructions": "Give a friend three ideas for Friday evening. Use three different ways.",
+      "picture": "fair",
+      "example": "Let's go to the night market! Or how about watching a movie at my house? Or why don't we call Sara and go for a walk?",
+      "selfCheck": "Three different ways?",
+      "pictureAlt": "People at an evening market"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "exhib": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1c83e557f896c0692854d4d84aa1cb3cc37d56cb.mp3",
+        "from": 7.43,
+        "to": 9.49
+      },
+      "noFeel": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6ba90d6f310197975852131a51ba8f2997c7ff61.mp3",
+        "from": 50.29,
+        "to": 53.03
+      },
+      "interesting": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6ba90d6f310197975852131a51ba8f2997c7ff61.mp3",
+        "from": 99.37,
+        "to": 103.47
+      },
+      "e8": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/325a281f38f4912362e425ea9cc96247e4453b4f.mp3",
+        "from": 30.51,
+        "to": 32.01
+      },
+      "e10": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/325a281f38f4912362e425ea9cc96247e4453b4f.mp3",
+        "from": 39.37,
+        "to": 41.43
+      },
+      "n13": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b6d62176e5649df95cba5959d86716fc5938eb8a.mp3",
+        "from": 41.07,
+        "to": 42.21
+      },
+      "o2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cafbbe480ccf0671932f62d4e8d556cc8975cf48.mp3",
+        "from": 14.29,
+        "to": 16.29
+      },
+      "o7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cafbbe480ccf0671932f62d4e8d556cc8975cf48.mp3",
+        "from": 62.29,
+        "to": 64.11
+      },
+      "noLate": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/11c139248f1661ffd1c6e436d340434a184420dd.mp3",
+        "from": 18.87,
+        "to": 20.33
+      },
+      "goodFor": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a62f2f83dbafbf2254f20f64b58d0318c5b558e6.mp3",
+        "from": 43.35,
+        "to": 45.23
+      }
+    },
+    "pictures": {
+      "museum": "https://cdn.sanity.io/files/rdg57gpl/production/dac34ac1f16e65fd0f5cc8fb43ecc6cebdafc493.jpg",
+      "seats": "https://cdn.sanity.io/files/rdg57gpl/production/5863807414fcf61cc6dc62fdb16d4e666ce50e61.jpg",
+      "skate": "https://cdn.sanity.io/files/rdg57gpl/production/b3f5e64f1330d3ab51b775a78812794065eb42eb.jpg",
+      "disco": "https://cdn.sanity.io/files/rdg57gpl/production/d8ee68b9bbeb3e9e8a6ad3e6be1afc4a4ced9aca.jpg",
+      "madrid": "https://cdn.sanity.io/files/rdg57gpl/production/5c3c7b8fba1f1d997c974ab82e644839f53acc48.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/986ae4ff5692165ebb4d7a9e1ca5c92961de66b1.jpg",
+      "blank": "https://cdn.sanity.io/files/rdg57gpl/production/f1a85c12d0e5205df5ed358cb23627ac093bd0b5.jpg",
+      "jun2": "https://cdn.sanity.io/files/rdg57gpl/production/7249b6fa852bb3fec44601d64a11246bffbc2a91.jpg",
+      "dog": "https://cdn.sanity.io/files/rdg57gpl/production/2a2c7a9aa1927781aae393bd4d54c656f7fca5d3.jpg",
+      "late": "https://cdn.sanity.io/files/rdg57gpl/production/b6743b13857814bb45b3ab917439e136da2f6015.jpg",
+      "popcorn": "https://cdn.sanity.io/files/rdg57gpl/production/2903030b9380b5ca23f81adabf51f157f0eaa168.jpg",
+      "fair": "https://cdn.sanity.io/files/rdg57gpl/production/94d2a1ff8c20a322a93c2cdd59740bd026fad756.jpg"
+    }
+  }
+}

@@ -1,0 +1,327 @@
+{
+  "id": "ascend-a1-1-03-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 3 · Let's go out",
+  "level": "A1",
+  "minutes": 21,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-03-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Ideas",
+      "title": "Out tonight",
+      "instructions": "Listen and say it. Use your friend’s name.",
+      "picture": "lemon",
+      "example": "So, Jonathan, why don't we go out tonight?",
+      "selfCheck": "Is why_don’t_we one long word?",
+      "pictureAlt": "Cold drinks on a restaurant table",
+      "sound": "out",
+      "modelSound": "out",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Ideas",
+      "title": "Movies",
+      "instructions": "Listen and say it. Then change “the movies”.",
+      "picture": "seats",
+      "example": "How about going to the movies?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Seats in a movie theater",
+      "sound": "movies",
+      "modelSound": "movies",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Ideas",
+      "title": "Something new",
+      "instructions": "Listen. Be excited!",
+      "picture": "skate",
+      "example": "Let's do something new this weekend.",
+      "selfCheck": "Can people hear that you are excited?",
+      "pictureAlt": "A skate park with a lot of people",
+      "sound": "new",
+      "modelSound": "new",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Yes and no",
+      "title": "Sounds good",
+      "instructions": "Listen and say it.",
+      "picture": "juice",
+      "example": "Sounds good.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Orange juice and food",
+      "sound": "sounds",
+      "modelSound": "sounds",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Yes and no",
+      "title": "I’d like to go",
+      "instructions": "Listen and say it.",
+      "picture": "museum",
+      "example": "That sounds interesting. I'd like to go. Let's do that.",
+      "selfCheck": "I’d_like: is the d small?",
+      "pictureAlt": "A colorful museum wall",
+      "sound": "interesting",
+      "modelSound": "interesting",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Yes and no",
+      "title": "Not today",
+      "instructions": "Listen. Say no, but nicely.",
+      "picture": "disco",
+      "example": "No, I don't feel like doing that.",
+      "selfCheck": "Are you nice?",
+      "pictureAlt": "People dance in green light",
+      "sound": "noFeel",
+      "modelSound": "noFeel",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Are you free?",
+      "instructions": "Listen and say it. Your voice goes up.",
+      "picture": "phone",
+      "example": "Are you free tonight?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A telephone",
+      "sound": "free",
+      "modelSound": "free",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "What time?",
+      "instructions": "Listen and say it. Then ask about a class.",
+      "picture": "popcorn",
+      "example": "What time does it start?",
+      "selfCheck": "Is “does it” small and fast?",
+      "pictureAlt": "Someone eats popcorn on the floor",
+      "sound": "start",
+      "modelSound": "start",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Good for you?",
+      "instructions": "Listen and say it.",
+      "picture": "late",
+      "example": "What time's good for you?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An alarm clock",
+      "sound": "goodFor",
+      "modelSound": "goodFor",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "See you there",
+      "instructions": "Listen and say it with a smile.",
+      "picture": "madrid",
+      "example": "Great. See you there.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A big city at night",
+      "sound": "seeThere",
+      "modelSound": "seeThere",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Dates",
+      "title": "August 20th",
+      "instructions": "Listen and say it. Then say your birthday.",
+      "picture": "aug20",
+      "example": "August twentieth.",
+      "selfCheck": "Three claps: twen-ti-eth?",
+      "pictureAlt": "A calendar page: AUGUST 20",
+      "sound": "e8",
+      "modelSound": "e8",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Dates",
+      "title": "October 23rd",
+      "instructions": "Listen and say it. Then say the date today.",
+      "picture": "oct23",
+      "example": "October twenty-third.",
+      "selfCheck": "Is your tongue out for “th”?",
+      "pictureAlt": "A calendar page: OCTOBER 23",
+      "sound": "e10",
+      "modelSound": "e10",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Dates",
+      "title": "December 31st",
+      "instructions": "Listen and say it. What do you do on this day?",
+      "picture": "dec31",
+      "example": "December thirty-first.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A calendar page: DECEMBER 31",
+      "sound": "e12",
+      "modelSound": "e12",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Him, her, them",
+      "title": "Wait for him",
+      "instructions": "Listen: wait_for_him. The h is very small.",
+      "picture": "street",
+      "example": "Wait for him.",
+      "selfCheck": "Is it one long word?",
+      "pictureAlt": "A man looks at a shop window at night",
+      "sound": "a4",
+      "modelSound": "a4",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "out": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fe6ac7430cb9f8664270617aee11dc8e3e40977f.mp3",
+        "from": 10.21,
+        "to": 13.37
+      },
+      "movies": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a62f2f83dbafbf2254f20f64b58d0318c5b558e6.mp3",
+        "from": 19.19,
+        "to": 21.69
+      },
+      "new": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6ba90d6f310197975852131a51ba8f2997c7ff61.mp3",
+        "from": 8.27,
+        "to": 10.61
+      },
+      "sounds": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/48db261a5b661c15cf99b93eb76f5e5d4c724d80.mp3",
+        "from": 44.07,
+        "to": 45.27
+      },
+      "interesting": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6ba90d6f310197975852131a51ba8f2997c7ff61.mp3",
+        "from": 99.37,
+        "to": 103.47
+      },
+      "noFeel": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/6ba90d6f310197975852131a51ba8f2997c7ff61.mp3",
+        "from": 50.29,
+        "to": 53.03
+      },
+      "free": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a62f2f83dbafbf2254f20f64b58d0318c5b558e6.mp3",
+        "from": 7.79,
+        "to": 9.37
+      },
+      "start": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a62f2f83dbafbf2254f20f64b58d0318c5b558e6.mp3",
+        "from": 31.03,
+        "to": 32.69
+      },
+      "goodFor": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a62f2f83dbafbf2254f20f64b58d0318c5b558e6.mp3",
+        "from": 43.35,
+        "to": 45.23
+      },
+      "seeThere": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/48db261a5b661c15cf99b93eb76f5e5d4c724d80.mp3",
+        "from": 69.83,
+        "to": 71.47
+      },
+      "e8": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/325a281f38f4912362e425ea9cc96247e4453b4f.mp3",
+        "from": 30.51,
+        "to": 32.01
+      },
+      "e10": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/325a281f38f4912362e425ea9cc96247e4453b4f.mp3",
+        "from": 39.37,
+        "to": 41.43
+      },
+      "e12": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/325a281f38f4912362e425ea9cc96247e4453b4f.mp3",
+        "from": 48.29,
+        "to": 50.39
+      },
+      "a4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cafbbe480ccf0671932f62d4e8d556cc8975cf48.mp3",
+        "from": 38.51,
+        "to": 39.99
+      }
+    },
+    "pictures": {
+      "lemon": "https://cdn.sanity.io/files/rdg57gpl/production/1cbe03c2dc7eb00a0a84a06347c712cca10e28a4.jpg",
+      "seats": "https://cdn.sanity.io/files/rdg57gpl/production/5863807414fcf61cc6dc62fdb16d4e666ce50e61.jpg",
+      "skate": "https://cdn.sanity.io/files/rdg57gpl/production/b3f5e64f1330d3ab51b775a78812794065eb42eb.jpg",
+      "juice": "https://cdn.sanity.io/files/rdg57gpl/production/613ed6cc56e00bde7f48b2836e37d7a89ef3af63.jpg",
+      "museum": "https://cdn.sanity.io/files/rdg57gpl/production/dac34ac1f16e65fd0f5cc8fb43ecc6cebdafc493.jpg",
+      "disco": "https://cdn.sanity.io/files/rdg57gpl/production/d8ee68b9bbeb3e9e8a6ad3e6be1afc4a4ced9aca.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/986ae4ff5692165ebb4d7a9e1ca5c92961de66b1.jpg",
+      "popcorn": "https://cdn.sanity.io/files/rdg57gpl/production/2903030b9380b5ca23f81adabf51f157f0eaa168.jpg",
+      "late": "https://cdn.sanity.io/files/rdg57gpl/production/b6743b13857814bb45b3ab917439e136da2f6015.jpg",
+      "madrid": "https://cdn.sanity.io/files/rdg57gpl/production/5c3c7b8fba1f1d997c974ab82e644839f53acc48.jpg",
+      "aug20": "https://cdn.sanity.io/files/rdg57gpl/production/58fda6dd5985600bea9269df68eed0988c0d53f3.jpg",
+      "oct23": "https://cdn.sanity.io/files/rdg57gpl/production/96e45b7042ebe7d36ddbbb34aa728657ec06bdd2.jpg",
+      "dec31": "https://cdn.sanity.io/files/rdg57gpl/production/67bb97cc23eb682f508fa93b3766cd2553001f88.jpg",
+      "street": "https://cdn.sanity.io/files/rdg57gpl/production/4c6ae73825a04ca27d7dc901610b9f142e3d96c8.jpg"
+    }
+  }
+}
