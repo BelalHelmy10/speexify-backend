@@ -1,0 +1,423 @@
+{
+  "id": "ascend-a0-11-1",
+  "version": 1,
+  "title": "1 · What time? What job?",
+  "topic": "Speexify Ascend · A0 · Unit 11 · My day",
+  "level": "A0",
+  "minutes": 15,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-11-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The time",
+      "title": "What time is it?",
+      "picture": "c315",
+      "options": [
+        "a quarter after three",
+        "a quarter to three",
+        "three o’clock"
+      ],
+      "solution": "a quarter after three",
+      "instructions": "Look and listen. Choose the time and say it.",
+      "pictureAlt": "A clock: 3:15",
+      "sound": "h15"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The time",
+      "title": "What time is it?",
+      "picture": "c340",
+      "options": [
+        "twenty after four",
+        "twenty to four",
+        "twenty to three"
+      ],
+      "solution": "twenty to four",
+      "instructions": "Look at the clock. Choose and say it.",
+      "pictureAlt": "A clock: 3:40"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The time",
+      "title": "What do you hear?",
+      "picture": "oldclock",
+      "options": [
+        "5:04",
+        "3:55",
+        "4:05"
+      ],
+      "solution": "3:55",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "An old alarm clock",
+      "sound": "h55"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The time",
+      "title": "What time is it?",
+      "picture": "watch",
+      "options": [
+        "7:45",
+        "7:47",
+        "8:15"
+      ],
+      "solution": "7:45",
+      "instructions": "He is at the train station. What time is it now?",
+      "pictureAlt": "A man looks at his watch",
+      "sound": "late2"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Jobs",
+      "title": "What does he do?",
+      "picture": "factory",
+      "options": [
+        "He's a waiter.",
+        "He's a factory worker.",
+        "He's a doctor."
+      ],
+      "solution": "He's a factory worker.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A factory worker"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Jobs",
+      "title": "What do you hear?",
+      "picture": "jobs",
+      "options": [
+        "a journalist",
+        "a receptionist",
+        "a waitress"
+      ],
+      "solution": "a journalist",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Six people with different jobs",
+      "sound": "journalist"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Jobs",
+      "title": "She works …",
+      "picture": "nurse",
+      "options": [
+        "in a hospital",
+        "in a factory",
+        "on the street"
+      ],
+      "solution": "in a hospital",
+      "instructions": "Where does a nurse work? Choose and say it.",
+      "pictureAlt": "A nurse"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "He and she",
+      "title": "My brother …",
+      "picture": "teacher",
+      "options": [
+        "teach English.",
+        "teaches English.",
+        "is teach English."
+      ],
+      "solution": "teaches English.",
+      "instructions": "Which is right? Choose and say the full sentence.",
+      "pictureAlt": "A teacher"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "He and she",
+      "title": "… she drink coffee?",
+      "picture": "journalist",
+      "options": [
+        "Do",
+        "Is",
+        "Does"
+      ],
+      "solution": "Does",
+      "instructions": "Which word is right? Choose and say the question.",
+      "pictureAlt": "A journalist"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "He and she",
+      "title": "What do you hear?",
+      "picture": "waiter",
+      "options": [
+        "She eats meat.",
+        "She doesn't eat meat."
+      ],
+      "solution": "She doesn't eat meat.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A waiter",
+      "sound": "r7"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The party",
+      "title": "What does Matt do?",
+      "picture": "matt",
+      "options": [
+        "He teaches Spanish.",
+        "He speaks Spanish at work.",
+        "He studies Spanish."
+      ],
+      "solution": "He teaches Spanish.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A happy man",
+      "sound": "teach"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "The party",
+      "title": "Matt is married to …",
+      "picture": "friends",
+      "options": [
+        "Anna",
+        "Laura",
+        "Sarah"
+      ],
+      "solution": "Laura",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Two friends laugh",
+      "sound": "married"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Hannah",
+      "title": "What time do they leave the house?",
+      "picture": "hannah",
+      "options": [
+        "7:20",
+        "8:00",
+        "8:20"
+      ],
+      "solution": "8:20",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "Hannah in her car",
+      "sound": "hLeave"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Hannah",
+      "title": "Why does she like mornings?",
+      "picture": "sun",
+      "options": [
+        "She loves her job.",
+        "She loves her bed.",
+        "She loves coffee."
+      ],
+      "solution": "She loves her job.",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "The sun in the morning",
+      "sound": "hWhy"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Lisa",
+      "title": "What time does Lisa get up?",
+      "picture": "alarm",
+      "options": [
+        "6:45",
+        "7:15",
+        "7:45"
+      ],
+      "solution": "6:45",
+      "instructions": "Listen. Then choose.",
+      "pictureAlt": "A hand with an alarm clock",
+      "sound": "L8"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about a job",
+      "picture": "taxi",
+      "solution": "What does your brother do?",
+      "options": [
+        "your",
+        "What",
+        "do?",
+        "does",
+        "brother"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A taxi driver"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Ask about bed",
+      "picture": "night",
+      "solution": "What time do you go to bed?",
+      "options": [
+        "you",
+        "What",
+        "bed?",
+        "time",
+        "to",
+        "do",
+        "go"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A city in the evening"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Always",
+      "picture": "alarm",
+      "solution": "She always gets up at seven.",
+      "options": [
+        "gets",
+        "She",
+        "seven.",
+        "always",
+        "at",
+        "up"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A hand with an alarm clock"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Your job or school",
+      "instructions": "What do you do? Where do you work or study? Say two sentences.",
+      "picture": "jobs",
+      "example": "I'm a teacher. I work in a big school.",
+      "selfCheck": "Did you say “a”?",
+      "pictureAlt": "Six people with different jobs"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "h15": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aaf9a40a0dcf1f3cbba595c6616fb05ca1e56f81.mp3",
+        "from": 23.65,
+        "to": 25.79
+      },
+      "h55": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aaf9a40a0dcf1f3cbba595c6616fb05ca1e56f81.mp3",
+        "from": 75.09,
+        "to": 76.99
+      },
+      "late2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bbed387917b0e524c5cb0f9e82f3a8e6a71e3bf7.mp3",
+        "from": 25.37,
+        "to": 41.27
+      },
+      "journalist": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/c920abefe8ae6e7c65274de36a0a38b1d3bd5ef9.mp3",
+        "from": 27.19,
+        "to": 28.37
+      },
+      "r7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/31a1fc7d09a8cf535bc0e8d69aaf0ae7bef49ea1.mp3",
+        "from": 84.69,
+        "to": 86.87
+      },
+      "teach": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f044b1850f67ce76140905f7b42051e8139ede.mp3",
+        "from": 38.07,
+        "to": 40.97
+      },
+      "married": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f044b1850f67ce76140905f7b42051e8139ede.mp3",
+        "from": 48.27,
+        "to": 50.87
+      },
+      "hLeave": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/511a6d154931a1e3e7be52759eee8105d65ebd21.mp3",
+        "from": 64.77,
+        "to": 71.37
+      },
+      "hWhy": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/511a6d154931a1e3e7be52759eee8105d65ebd21.mp3",
+        "from": 81.87,
+        "to": 85.87
+      },
+      "L8": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5fe7f5203c756de7f376f83d72fb001bdad09e46.mp3",
+        "from": 29.59,
+        "to": 32.07
+      }
+    },
+    "pictures": {
+      "c315": "https://cdn.sanity.io/files/rdg57gpl/production/583cd3ea99301293bfa5f937746a4fe01fa3c3a8.jpg",
+      "c340": "https://cdn.sanity.io/files/rdg57gpl/production/916d2e4b91653785e05d722b7f9c6bd6e28894ac.jpg",
+      "oldclock": "https://cdn.sanity.io/files/rdg57gpl/production/6c5329ca98f69465ac5cab924636296b779ab5a0.jpg",
+      "watch": "https://cdn.sanity.io/files/rdg57gpl/production/7db2813906885c43f651eb23d568a75083e3097e.jpg",
+      "factory": "https://cdn.sanity.io/files/rdg57gpl/production/a21bc4cc3061fbcccf27d9e274365a14bc3363e4.jpg",
+      "jobs": "https://cdn.sanity.io/files/rdg57gpl/production/86b07485926358bf2b985ce80dc9227d260df7fb.jpg",
+      "nurse": "https://cdn.sanity.io/files/rdg57gpl/production/52511476c346bf399db227a28b3b93f08636cfcb.jpg",
+      "teacher": "https://cdn.sanity.io/files/rdg57gpl/production/38dccad4ae5990dc73254205e09e05710381d838.jpg",
+      "journalist": "https://cdn.sanity.io/files/rdg57gpl/production/440f618cdadbaa7449690b3dc77e2be3a79ff1e8.jpg",
+      "waiter": "https://cdn.sanity.io/files/rdg57gpl/production/276150cf5251c9cbdc5394f72b094c76c4fea8d3.jpg",
+      "matt": "https://cdn.sanity.io/files/rdg57gpl/production/7316ae887348024a19b7d47bbd5ec0bd0fb42932.jpg",
+      "friends": "https://cdn.sanity.io/files/rdg57gpl/production/74b93ff86daf897e93ef6abf5305f6f890c7fe72.jpg",
+      "hannah": "https://cdn.sanity.io/files/rdg57gpl/production/ad1f5ec270ba0a5de62f3e7c636d4b48e4d33db4.jpg",
+      "sun": "https://cdn.sanity.io/files/rdg57gpl/production/d35744557229789002ab2bcbcfcd87abecffc3e6.jpg",
+      "alarm": "https://cdn.sanity.io/files/rdg57gpl/production/cd8eac6c9ba3b273e212e4b0cb27d93f49a5b048.jpg",
+      "taxi": "https://cdn.sanity.io/files/rdg57gpl/production/95a88d258b3c1b9aeb6578277711499c67f35e68.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/8d11fb0978bbe9a54eb1ee697e6f9e1b7c94b4bb.jpg"
+    }
+  }
+}

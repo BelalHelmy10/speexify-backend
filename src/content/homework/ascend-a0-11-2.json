@@ -1,0 +1,347 @@
+{
+  "id": "ascend-a0-11-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 11 · My day",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-11-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The time",
+      "title": "Quarter to",
+      "instructions": "Listen and say it.",
+      "picture": "c745",
+      "example": "It's a quarter to four.",
+      "selfCheck": "Is “quarter” clear?",
+      "pictureAlt": "A clock: 7:45",
+      "sound": "h45",
+      "modelSound": "h45",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The time",
+      "title": "Three thirty",
+      "instructions": "Listen and say it. Then say your time now.",
+      "picture": "c330",
+      "example": "It's three thirty.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A clock: 3:30",
+      "sound": "h30",
+      "modelSound": "h30",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The time",
+      "title": "Excuse me …",
+      "instructions": "Listen. Ask a person on the street.",
+      "picture": "watch",
+      "example": "Excuse me, what time is it?",
+      "selfCheck": "Is it polite?",
+      "pictureAlt": "A man looks at his watch",
+      "sound": "whattime",
+      "modelSound": "whattime",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The little s",
+      "title": "works",
+      "instructions": "Listen. Say the s!",
+      "picture": "factory",
+      "example": "He works.",
+      "selfCheck": "Can people hear the s?",
+      "pictureAlt": "A factory worker",
+      "sound": "heW",
+      "modelSound": "heW",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The little s",
+      "title": "watches",
+      "instructions": "Listen. Two claps: watch-es.",
+      "picture": "recep",
+      "example": "watches",
+      "selfCheck": "Two claps?",
+      "pictureAlt": "A receptionist",
+      "sound": "zWatch",
+      "modelSound": "zWatch",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The little s",
+      "title": "She finishes …",
+      "instructions": "Listen and say it.",
+      "picture": "sales",
+      "example": "She finishes work at 8 o'clock.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A salesperson",
+      "sound": "r2",
+      "modelSound": "r2",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The little s",
+      "title": "He doesn't",
+      "instructions": "Listen. No s on “work” now!",
+      "picture": "waiter",
+      "example": "He doesn't work.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A waiter",
+      "sound": "heNot",
+      "modelSound": "heNot",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Long questions",
+      "title": "Lunch",
+      "instructions": "Listen. Say it like one long word.",
+      "picture": "chef",
+      "example": "What time do you usually have lunch?",
+      "selfCheck": "Is “do you” small?",
+      "pictureAlt": "A chef in a kitchen",
+      "sound": "qLunch",
+      "modelSound": "qLunch",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Long questions",
+      "title": "Bed",
+      "instructions": "Listen and say it. Then change “go to bed”.",
+      "picture": "night",
+      "example": "What time do you usually go to bed?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A city in the evening",
+      "sound": "qBed",
+      "modelSound": "qBed",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Long questions",
+      "title": "Your job",
+      "instructions": "Listen and say it.",
+      "picture": "police",
+      "example": "What does he do?",
+      "selfCheck": "Is it fast? “Whadduzzy do?”",
+      "pictureAlt": "A police officer",
+      "sound": "jq1",
+      "modelSound": "jq1",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The party",
+      "title": "A journalist",
+      "instructions": "Listen and say it.",
+      "picture": "journalist",
+      "example": "She's a journalist. She works for a newspaper.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A journalist",
+      "sound": "journ",
+      "modelSound": "journ",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The party",
+      "title": "Nice shoes!",
+      "instructions": "Listen. Say something nice, like Sarah!",
+      "picture": "friends",
+      "example": "Wow, I love your shoes! They're beautiful.",
+      "selfCheck": "Are you really happy?",
+      "pictureAlt": "Two friends laugh",
+      "sound": "shoes",
+      "modelSound": "shoes",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How often?",
+      "title": "Always",
+      "instructions": "Listen and say it.",
+      "picture": "cat",
+      "example": "Yes, I always feel tired.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cat sleeps",
+      "sound": "hAlways",
+      "modelSound": "hAlways",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How often?",
+      "title": "Usually",
+      "instructions": "Listen. It starts like “you”: YOU-zhually.",
+      "picture": "factory",
+      "example": "They usually finish work at 5 o'clock.",
+      "selfCheck": "Does it start like “you”?",
+      "pictureAlt": "A factory worker",
+      "sound": "fUsually",
+      "modelSound": "fUsually",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How often?",
+      "title": "Never",
+      "instructions": "Listen and say it. Then say it about you.",
+      "picture": "waiter",
+      "example": "He never eats meat.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A waiter",
+      "sound": "fNever",
+      "modelSound": "fNever",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "h45": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aaf9a40a0dcf1f3cbba595c6616fb05ca1e56f81.mp3",
+        "from": 62.79,
+        "to": 64.75
+      },
+      "h30": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aaf9a40a0dcf1f3cbba595c6616fb05ca1e56f81.mp3",
+        "from": 44.59,
+        "to": 46.13
+      },
+      "whattime": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bbed387917b0e524c5cb0f9e82f3a8e6a71e3bf7.mp3",
+        "from": 25.47,
+        "to": 28.17
+      },
+      "heW": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/10c57b5400a268e1e3af2d1745a9e20a91acb9d9.mp3",
+        "from": 3.23,
+        "to": 4.43
+      },
+      "zWatch": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e3521a91893d0866b7517bb75c28db033c031562.mp3",
+        "from": 20.47,
+        "to": 21.63
+      },
+      "r2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/31a1fc7d09a8cf535bc0e8d69aaf0ae7bef49ea1.mp3",
+        "from": 23.85,
+        "to": 26.75
+      },
+      "heNot": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/10c57b5400a268e1e3af2d1745a9e20a91acb9d9.mp3",
+        "from": 5.75,
+        "to": 7.29
+      },
+      "qLunch": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3b445f7169e84e0ac206d261b561603ef5ffcada.mp3",
+        "from": 3.17,
+        "to": 6.09
+      },
+      "qBed": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3b445f7169e84e0ac206d261b561603ef5ffcada.mp3",
+        "from": 15.17,
+        "to": 17.97
+      },
+      "jq1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f43a50daaf197cb9f3e06b6822a126f42b2cc0e9.mp3",
+        "from": 2.85,
+        "to": 4.23
+      },
+      "journ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f044b1850f67ce76140905f7b42051e8139ede.mp3",
+        "from": 20.17,
+        "to": 23.37
+      },
+      "shoes": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f044b1850f67ce76140905f7b42051e8139ede.mp3",
+        "from": 70.67,
+        "to": 73.87
+      },
+      "hAlways": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/511a6d154931a1e3e7be52759eee8105d65ebd21.mp3",
+        "from": 31.27,
+        "to": 33.67
+      },
+      "fUsually": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2a98633ce39b281e5d8367f97e9359e9416ae336.mp3",
+        "from": 7.17,
+        "to": 10.41
+      },
+      "fNever": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2a98633ce39b281e5d8367f97e9359e9416ae336.mp3",
+        "from": 17.25,
+        "to": 19.19
+      }
+    },
+    "pictures": {
+      "c745": "https://cdn.sanity.io/files/rdg57gpl/production/55baac8d7e15e9dbc84b78a3b9047ec8d70e2966.jpg",
+      "c330": "https://cdn.sanity.io/files/rdg57gpl/production/a5d3b70b3971cd89e167efd1d5a8cbf968925660.jpg",
+      "watch": "https://cdn.sanity.io/files/rdg57gpl/production/7db2813906885c43f651eb23d568a75083e3097e.jpg",
+      "factory": "https://cdn.sanity.io/files/rdg57gpl/production/a21bc4cc3061fbcccf27d9e274365a14bc3363e4.jpg",
+      "recep": "https://cdn.sanity.io/files/rdg57gpl/production/2eb43d6438a6064fcee5c237b9988a744f45dd4a.jpg",
+      "sales": "https://cdn.sanity.io/files/rdg57gpl/production/3026eba238960c361c5a64d7a0d5d9f197ae8cf4.jpg",
+      "waiter": "https://cdn.sanity.io/files/rdg57gpl/production/276150cf5251c9cbdc5394f72b094c76c4fea8d3.jpg",
+      "chef": "https://cdn.sanity.io/files/rdg57gpl/production/0de2d2f22b80b1a0840bb966386ed5db50831ea8.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/8d11fb0978bbe9a54eb1ee697e6f9e1b7c94b4bb.jpg",
+      "police": "https://cdn.sanity.io/files/rdg57gpl/production/4661e7aa62a563703e7bbd47bb2c100dbbbf4ca5.jpg",
+      "journalist": "https://cdn.sanity.io/files/rdg57gpl/production/440f618cdadbaa7449690b3dc77e2be3a79ff1e8.jpg",
+      "friends": "https://cdn.sanity.io/files/rdg57gpl/production/74b93ff86daf897e93ef6abf5305f6f890c7fe72.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/732ccf1ad10cd50814af4d07ee48e609f1002ed9.jpg"
+    }
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "id": "ascend-a0-11-3",
+  "version": 1,
+  "title": "3 · Two days",
+  "topic": "Speexify Ascend · A0 · Unit 11 · My day",
+  "level": "A0",
+  "minutes": 18,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-11-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My day",
+      "title": "My morning",
+      "instructions": "Say five things you do in the morning. Say the times.",
+      "picture": "sun",
+      "example": "I get up at six thirty. I take a shower. I have breakfast at seven. I go to work at quarter to eight. I have a coffee at nine.",
+      "selfCheck": "Did you say at + time?",
+      "pictureAlt": "The sun in the morning"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My day",
+      "title": "Dinner time",
+      "instructions": "Listen and answer. Say one more thing.",
+      "picture": "pan",
+      "example": "At about nine o'clock. I usually make dinner with my wife.",
+      "selfCheck": "Did you say one more thing?",
+      "pictureAlt": "Someone makes dinner",
+      "sound": "qDinner"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My day",
+      "title": "Always and never",
+      "instructions": "Say one thing you always do, one thing you sometimes do, one thing you never do.",
+      "picture": "man",
+      "example": "I always drink water in the morning. I sometimes go to the gym. I never watch TV at night.",
+      "selfCheck": "Three sentences?",
+      "pictureAlt": "A man looks at the morning sun"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Late!",
+      "title": "You are late",
+      "instructions": "It is 9:30. Your class is at 9:00. Say sorry!",
+      "picture": "watch",
+      "example": "Hello! I'm really sorry I'm late. The traffic is terrible!",
+      "selfCheck": "Did you say why?",
+      "pictureAlt": "A man looks at his watch",
+      "sound": "late"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "The chef",
+      "instructions": "Look at him. Say his name, his job, and three things he does every day.",
+      "picture": "chef",
+      "example": "This is Sam. He's a chef. He works in a restaurant. He gets up at ten. He goes home at midnight.",
+      "selfCheck": "Can people hear works, gets, goes?",
+      "pictureAlt": "A chef in a kitchen"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "The driver",
+      "instructions": "Say four things about his day.",
+      "picture": "driver",
+      "example": "He drives a taxi. He starts work at six. He has lunch in his car. He doesn't like traffic!",
+      "selfCheck": "Did you say one thing with doesn’t?",
+      "pictureAlt": "A man drives a car"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Other people",
+      "title": "Hannah and Kit",
+      "instructions": "Tell a friend about Hannah. Say four things.",
+      "picture": "kit",
+      "example": "Hannah has a son. He's three. She gets up at seven. She always feels tired, but she loves mornings!",
+      "selfCheck": "Did you say she gets, she feels?",
+      "pictureAlt": "A small child sleeps",
+      "sound": "mama"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Ask!",
+      "title": "A new friend",
+      "instructions": "You meet a nurse. Ask four questions about her day.",
+      "picture": "nurse",
+      "example": "What time do you get up? Do you work at night? Do you like your job? What time do you go to bed?",
+      "selfCheck": "Did you ask four questions?",
+      "pictureAlt": "A nurse"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Ask!",
+      "title": "About her brother",
+      "instructions": "Now ask about her brother. Three questions.",
+      "picture": "police",
+      "example": "What does your brother do? Where does he work? Does he like his job?",
+      "selfCheck": "Did you say does?",
+      "pictureAlt": "A police officer",
+      "modelSound": "where"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Two days",
+      "instructions": "Your day and a night nurse’s day. Say four things that are different.",
+      "picture": "night",
+      "example": "I get up at seven, but she gets up at four in the afternoon. I work in the day, but she works at night. I have breakfast at home. She has breakfast in the hospital.",
+      "selfCheck": "Did you use “but”?",
+      "pictureAlt": "A city in the evening"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A person I love",
+      "instructions": "Talk for one minute about the day of a person you love.",
+      "picture": "helen",
+      "example": "My grandmother gets up at five! She has tea and bread. She usually calls me at ten. In the afternoon, she watches TV. She never goes to bed late.",
+      "selfCheck": "Did you say the little s every time?",
+      "pictureAlt": "A woman with white hair on the phone"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Ask one person: What time do you get up? Do you always have breakfast? Do you like mornings? Tell your coach.",
+      "picture": "alarm",
+      "example": "Karim gets up at eleven. He never has breakfast. He doesn't like mornings!",
+      "selfCheck": "Did you change I to he or she?",
+      "pictureAlt": "A hand with an alarm clock"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "qDinner": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3b445f7169e84e0ac206d261b561603ef5ffcada.mp3",
+        "from": 9.13,
+        "to": 11.81
+      },
+      "late": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bbed387917b0e524c5cb0f9e82f3a8e6a71e3bf7.mp3",
+        "from": 48.37,
+        "to": 53.17
+      },
+      "mama": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/511a6d154931a1e3e7be52759eee8105d65ebd21.mp3",
+        "from": 16.67,
+        "to": 21.77
+      },
+      "where": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f044b1850f67ce76140905f7b42051e8139ede.mp3",
+        "from": 41.17,
+        "to": 42.97
+      }
+    },
+    "pictures": {
+      "sun": "https://cdn.sanity.io/files/rdg57gpl/production/d35744557229789002ab2bcbcfcd87abecffc3e6.jpg",
+      "pan": "https://cdn.sanity.io/files/rdg57gpl/production/98472f4a7b5631d15311c70f28baee5c3d9916fd.jpg",
+      "man": "https://cdn.sanity.io/files/rdg57gpl/production/9b1e0437b9a0e707bc2e189dfc5c0133e710f146.jpg",
+      "watch": "https://cdn.sanity.io/files/rdg57gpl/production/7db2813906885c43f651eb23d568a75083e3097e.jpg",
+      "chef": "https://cdn.sanity.io/files/rdg57gpl/production/0de2d2f22b80b1a0840bb966386ed5db50831ea8.jpg",
+      "driver": "https://cdn.sanity.io/files/rdg57gpl/production/41e108221b55e545eb401a75c801f63371253b58.jpg",
+      "kit": "https://cdn.sanity.io/files/rdg57gpl/production/19387bf0148574bcbe90ddeb4c0b7efefb515557.jpg",
+      "nurse": "https://cdn.sanity.io/files/rdg57gpl/production/52511476c346bf399db227a28b3b93f08636cfcb.jpg",
+      "police": "https://cdn.sanity.io/files/rdg57gpl/production/4661e7aa62a563703e7bbd47bb2c100dbbbf4ca5.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/8d11fb0978bbe9a54eb1ee697e6f9e1b7c94b4bb.jpg",
+      "helen": "https://cdn.sanity.io/files/rdg57gpl/production/71b5694cc7f86889f3bc1e3d7271d234657260fa.jpg",
+      "alarm": "https://cdn.sanity.io/files/rdg57gpl/production/cd8eac6c9ba3b273e212e4b0cb27d93f49a5b048.jpg"
+    }
+  }
+}
