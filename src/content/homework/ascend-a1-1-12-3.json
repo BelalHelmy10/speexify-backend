@@ -1,0 +1,163 @@
+{
+  "id": "ascend-a1-1-12-3",
+  "version": 1,
+  "title": "3 · My story",
+  "topic": "Speexify Ascend · A1.1 · Unit 12 · Review: My story",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-12-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Review",
+      "title": "A normal week",
+      "instructions": "What do you usually do? What do you never do? How often do you see your friends?",
+      "picture": "gym",
+      "example": "I usually get up at six. I go to the gym twice a week, and I see my friends every Thursday. I never cook on Fridays. That's my husband's day!",
+      "selfCheck": "usually, twice a week, never?",
+      "pictureAlt": "A gym"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Review",
+      "title": "My street, right now",
+      "instructions": "Look out of the window. What is there? What are people doing? What are they wearing?",
+      "picture": "walkman",
+      "example": "There's a small shop across from my building. A man is sitting near the door. He's wearing a blue shirt and drinking tea. Two boys are playing football. It's a warm evening.",
+      "selfCheck": "There is, -ing, wearing?",
+      "pictureAlt": "A person with a backpack walks"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Strangers on a train",
+      "title": "The whole story",
+      "instructions": "Tell the story of David and Olivia in one minute. How does it end?",
+      "picture": "flat",
+      "example": "David was on a train. A woman sat down next to him. They had a coffee, and he told her his address. She had tickets for a concert, but she didn't come. He went home, and his flat was empty! There was only a nice smell.",
+      "selfCheck": "Five past verbs?",
+      "pictureAlt": "An empty white room",
+      "sound": "st5"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Strangers on a train",
+      "title": "Part six",
+      "instructions": "What happened next? Did the police find Olivia? You are the writer!",
+      "picture": "police",
+      "example": "The next day, David went to the station. He waited for three hours. Then he saw her on platform two, with a new man! He called the police. She smiled and said, “Would you like a cup of coffee?”",
+      "selfCheck": "Is it a good end?",
+      "pictureAlt": "A police car"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My story, part 1",
+      "title": "The beginning",
+      "instructions": "Listen to the question. Where and when were you born? What was your family like?",
+      "picture": "baby",
+      "example": "I was born in 1990, in a village near Minya. I was the second child of five. My father was a farmer, and my mother worked at home. We had a small house, two cows and a lot of love.",
+      "selfCheck": "was born in, was, had?",
+      "pictureAlt": "A baby",
+      "sound": "bornQ"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My story, part 2",
+      "title": "School days",
+      "instructions": "Listen to the question. What were you good at? What did you hate? Who was your best friend?",
+      "picture": "boys",
+      "example": "Yes, I did. I was good at Arabic, but I hated math. My best friend was Karim. We walked to school together every day. One day, we got lost, and my mother was so angry!",
+      "selfCheck": "One small story?",
+      "pictureAlt": "Two boys, best friends",
+      "sound": "schoolQ"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My story, part 3",
+      "title": "The change",
+      "instructions": "One day, your life changed. How old were you? What did you do? How was it at first?",
+      "picture": "station",
+      "example": "When I was 22, I moved to Alexandria for work. At first, it was difficult. I didn't know anybody, and I missed my family. But I met good people, and I started to love the sea.",
+      "selfCheck": "When I was …, at first …, but …?",
+      "pictureAlt": "An old train station"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My story, part 4",
+      "title": "Today",
+      "instructions": "What do you do now? What do you love? What are you learning these days?",
+      "picture": "lake",
+      "example": "Now I'm 35, and I work in a hotel. I'm married, and we have a little girl. I love walking by the sea in the morning. These days, I'm learning English, and I can tell my story!",
+      "selfCheck": "now, love + -ing, these days?",
+      "pictureAlt": "A man sits near a lake"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "The full story",
+      "instructions": "Put parts 1 to 4 together: two minutes, no paper! Play it for a friend or your family. Keep it. Listen again after A1.2.",
+      "picture": "mic",
+      "example": "Welcome to my story! I was born in a small village near Minya … When I was 22, I moved to Alexandria … Now I work in a hotel, and I love my life. Thank you for listening!",
+      "selfCheck": "Two minutes? You did it!",
+      "pictureAlt": "A microphone"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "st5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f54389f1783f14c5053e692520c24e91539aef13.mp3",
+        "from": 4.47,
+        "to": 47.07
+      },
+      "bornQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f768fbc18a28fb1865ca15e6cacbde0f08f5b7.mp3",
+        "from": 19.72,
+        "to": 21.47
+      },
+      "schoolQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/97f768fbc18a28fb1865ca15e6cacbde0f08f5b7.mp3",
+        "from": 41.17,
+        "to": 42.95
+      }
+    },
+    "pictures": {
+      "gym": "https://cdn.sanity.io/files/rdg57gpl/production/42421264f868d8ce3ec95bdfde6391f72bfba2df.jpg",
+      "walkman": "https://cdn.sanity.io/files/rdg57gpl/production/7c46462b0b4a915d64868e4ae447b1bf94b8afe3.jpg",
+      "flat": "https://cdn.sanity.io/files/rdg57gpl/production/0f9cab66a21877103ad3abab5fce032859e67517.jpg",
+      "police": "https://cdn.sanity.io/files/rdg57gpl/production/c34a12a6b2e04b373d704177c9ef764db0db6d4e.jpg",
+      "baby": "https://cdn.sanity.io/files/rdg57gpl/production/985620e7192a67445fd6952b61c11458c6efbe8a.jpg",
+      "boys": "https://cdn.sanity.io/files/rdg57gpl/production/419fd9e17f04adeb4ed61f012337839b938f9109.jpg",
+      "station": "https://cdn.sanity.io/files/rdg57gpl/production/6f43fe80c085c30b385a41c2b26e9ff923d3fb4b.jpg",
+      "lake": "https://cdn.sanity.io/files/rdg57gpl/production/81d55d765925501cf8e800fd7b04fcef86e678ac.jpg",
+      "mic": "https://cdn.sanity.io/files/rdg57gpl/production/5fd545c4c6fc7deb35a58c96ce23ab2631ce1c48.jpg"
+    }
+  }
+}
