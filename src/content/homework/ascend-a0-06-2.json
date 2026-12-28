@@ -1,0 +1,368 @@
+{
+  "id": "ascend-a0-06-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 06 · Café time",
+  "level": "A0",
+  "minutes": 24,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-06-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "K!",
+      "title": "Coffee or tea?",
+      "instructions": "Hold a paper in front of your mouth. Listen and say it.",
+      "picture": "cotea",
+      "example": "Coffee or tea?",
+      "selfCheck": "Does the paper move with K?",
+      "pictureAlt": "Coffee and tea",
+      "sound": "k1",
+      "modelSound": "k1",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "K!",
+      "title": "A big cup",
+      "instructions": "Listen and say it.",
+      "picture": "croissant",
+      "example": "This is a big cup.",
+      "selfCheck": "Does the paper move with “cup”?",
+      "pictureAlt": "A big cup of coffee with milk",
+      "sound": "k2",
+      "modelSound": "k2",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "K!",
+      "title": "A cookie, please",
+      "instructions": "Listen and say it.",
+      "picture": "cookies",
+      "example": "A cookie, please.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Chocolate cookies",
+      "sound": "k3",
+      "modelSound": "k3",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Short and nice",
+      "title": "Yes, please",
+      "instructions": "Listen. Say it with a smile.",
+      "picture": "coffee",
+      "example": "Yes, please.",
+      "selfCheck": "Can people hear your smile?",
+      "pictureAlt": "A cup of coffee",
+      "sound": "yes",
+      "modelSound": "yes",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Short and nice",
+      "title": "No, thanks",
+      "instructions": "Listen. Say it with a smile.",
+      "picture": "tea",
+      "example": "No, thanks.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cup of tea",
+      "sound": "no",
+      "modelSound": "no",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Order",
+      "title": "Can I have …?",
+      "instructions": "Listen. Say it. Then change the food.",
+      "picture": "toast",
+      "example": "Can I have a cheese sandwich, please?",
+      "selfCheck": "Does your voice go up?",
+      "pictureAlt": "A hot cheese sandwich",
+      "sound": "r2",
+      "modelSound": "r2",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Order",
+      "title": "And …",
+      "instructions": "Listen and say it.",
+      "picture": "burger",
+      "example": "And a Coke, please.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A burger",
+      "sound": "r4",
+      "modelSound": "r4",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Order",
+      "title": "I'd like …",
+      "instructions": "Listen. Say the small d: I’d.",
+      "picture": "tea",
+      "example": "I'd like a tea, please.",
+      "selfCheck": "Did you say I'd like, not I like?",
+      "pictureAlt": "A cup of tea",
+      "sound": "idlike",
+      "modelSound": "idlike",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Order",
+      "title": "This one",
+      "instructions": "Listen. Point at a cake and say it.",
+      "picture": "cake",
+      "example": "Can I have this one?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Chocolate cake",
+      "sound": "this",
+      "modelSound": "this",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Order",
+      "title": "How much?",
+      "instructions": "Listen and say it.",
+      "picture": "p-cake",
+      "example": "How much is that?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cake, with a price tag",
+      "sound": "hm",
+      "modelSound": "hm",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Ask",
+      "title": "I don’t understand",
+      "instructions": "Listen. Say it. It is OK to ask!",
+      "picture": "words",
+      "example": "Sorry, I don't understand. What's a biscuit?",
+      "selfCheck": "Was it slow and clear?",
+      "pictureAlt": "A cookie in the US, a biscuit in the UK",
+      "sound": "dont",
+      "modelSound": "dont",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Waiter",
+      "title": "Who's next?",
+      "instructions": "Listen. You are the waiter. Say it.",
+      "picture": "cafe",
+      "example": "Who's next?",
+      "selfCheck": "Is it loud and friendly?",
+      "pictureAlt": "A waiter and two people at a café",
+      "sound": "r1",
+      "modelSound": "r1",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Waiter",
+      "title": "Anything else?",
+      "instructions": "Listen and say it.",
+      "picture": "cafe",
+      "example": "Anything else?",
+      "selfCheck": "Does your voice go up?",
+      "pictureAlt": "A waiter and two people at a café",
+      "sound": "any",
+      "modelSound": "any",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Waiter",
+      "title": "Still or sparkling?",
+      "instructions": "Listen and say it.",
+      "picture": "water",
+      "example": "Still or sparkling?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A glass of water with lemon",
+      "sound": "still",
+      "modelSound": "still",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Waiter",
+      "title": "Would you like …?",
+      "instructions": "Listen. Say it. Then change the drink.",
+      "picture": "tea",
+      "example": "Would you like another tea?",
+      "selfCheck": "Did you say “would you” fast?",
+      "pictureAlt": "A cup of tea",
+      "sound": "another",
+      "modelSound": "another",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Waiter",
+      "title": "Have a nice day",
+      "instructions": "Listen and say it.",
+      "picture": "barista",
+      "example": "Have a nice day!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A worker makes a coffee with milk",
+      "sound": "jnice",
+      "modelSound": "jnice",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "k1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b4870894e69c3048c136ebc8eec7ef400ec21149.mp3",
+        "from": 11.83,
+        "to": 13.49
+      },
+      "k2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b4870894e69c3048c136ebc8eec7ef400ec21149.mp3",
+        "from": 17.11,
+        "to": 19.21
+      },
+      "k3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b4870894e69c3048c136ebc8eec7ef400ec21149.mp3",
+        "from": 22.93,
+        "to": 24.65
+      },
+      "yes": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dbafa0a68347077c5f271a1c42233acdb17d6dd4.mp3",
+        "from": 7.99,
+        "to": 9.29
+      },
+      "no": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dbafa0a68347077c5f271a1c42233acdb17d6dd4.mp3",
+        "from": 15.69,
+        "to": 16.79
+      },
+      "r2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9155649fd1f0cd2922416d53e8fcf240f6f98d2c.mp3",
+        "from": 6.35,
+        "to": 8.91
+      },
+      "r4": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9155649fd1f0cd2922416d53e8fcf240f6f98d2c.mp3",
+        "from": 14.53,
+        "to": 16.15
+      },
+      "idlike": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cd4c2342522aa9792b7a25234bf1904bfbf3326f.mp3",
+        "from": 24.39,
+        "to": 26.21
+      },
+      "this": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cd4c2342522aa9792b7a25234bf1904bfbf3326f.mp3",
+        "from": 13.97,
+        "to": 15.79
+      },
+      "hm": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d8dc38c382a7ad5097dddbb20b35644fe0b8a698.mp3",
+        "from": 80.67,
+        "to": 81.97
+      },
+      "dont": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/fe1efc5eda1079c050dabe19e3399c6985c6e709.mp3",
+        "from": 21.67,
+        "to": 26.27
+      },
+      "r1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9155649fd1f0cd2922416d53e8fcf240f6f98d2c.mp3",
+        "from": 3.45,
+        "to": 4.57
+      },
+      "any": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d8dc38c382a7ad5097dddbb20b35644fe0b8a698.mp3",
+        "from": 28.87,
+        "to": 30.17
+      },
+      "still": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d8dc38c382a7ad5097dddbb20b35644fe0b8a698.mp3",
+        "from": 75.07,
+        "to": 76.57
+      },
+      "another": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dbafa0a68347077c5f271a1c42233acdb17d6dd4.mp3",
+        "from": 11.07,
+        "to": 12.89
+      },
+      "jnice": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ef5934e0989c4e0ab03435f80bdac67e504415fa.mp3",
+        "from": 22.17,
+        "to": 24.47
+      }
+    },
+    "pictures": {
+      "cotea": "https://cdn.sanity.io/files/rdg57gpl/production/edaa23fe314e5bed8aef6b55fba77e9799275a70.jpg",
+      "croissant": "https://cdn.sanity.io/files/rdg57gpl/production/6c47943fbec7e974c5a8952290395851eb0d27c8.jpg",
+      "cookies": "https://cdn.sanity.io/files/rdg57gpl/production/f5c4589e8eeb073d08308e68a4c915fcde6b5dde.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/4a2a67ed88e54ed4005efb4c52a107e9e28e3bbb.jpg",
+      "tea": "https://cdn.sanity.io/files/rdg57gpl/production/2849c9d8b7b04eae67631b5e14d9a5f651fcd098.jpg",
+      "toast": "https://cdn.sanity.io/files/rdg57gpl/production/7ce54d47c511a9d68b88ddd4046e8b6e03e31b64.jpg",
+      "burger": "https://cdn.sanity.io/files/rdg57gpl/production/7c95a0638b460499fa3aef4d91a1523e1c615cd1.jpg",
+      "cake": "https://cdn.sanity.io/files/rdg57gpl/production/4c04ad2b116522ed5f5be34a90ee8f6197cb2d77.jpg",
+      "p-cake": "https://cdn.sanity.io/files/rdg57gpl/production/d1831ea0a8adbf9de0ae3975beeda8957c86f705.jpg",
+      "words": "https://cdn.sanity.io/files/rdg57gpl/production/e235024b782a0bcf3b4250632fc1c983bf114841.jpg",
+      "cafe": "https://cdn.sanity.io/files/rdg57gpl/production/f0d467caf985f05d97578bc1460ed77d6162553f.jpg",
+      "water": "https://cdn.sanity.io/files/rdg57gpl/production/5a63cc76329cbfb5e2b85d9e23c9de980361e276.jpg",
+      "barista": "https://cdn.sanity.io/files/rdg57gpl/production/f22799c8b4fe162f9b014a3ec11aa69f12f96726.jpg"
+    }
+  }
+}
