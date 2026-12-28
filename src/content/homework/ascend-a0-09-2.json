@@ -1,0 +1,348 @@
+{
+  "id": "ascend-a0-09-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 09 · My home",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-09-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Strong words",
+      "title": "bedroom",
+      "instructions": "Listen. The first part is strong: BED-room.",
+      "picture": "bedroom",
+      "example": "bedroom",
+      "selfCheck": "Is BED strong?",
+      "pictureAlt": "A purple bedroom",
+      "sound": "bedroom",
+      "modelSound": "bedroom",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Strong words",
+      "title": "bookcase",
+      "instructions": "Listen and say it: BOOK-case.",
+      "picture": "bookcase",
+      "example": "bookcase",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A bookcase",
+      "sound": "bookcase",
+      "modelSound": "bookcase",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Strong words",
+      "title": "refrigerator",
+      "instructions": "Listen. It is long! re-FRI-ge-ra-tor.",
+      "picture": "kitchen2",
+      "example": "refrigerator",
+      "selfCheck": "Say it three times. Is it easy now?",
+      "pictureAlt": "A white kitchen with a refrigerator",
+      "sound": "fridge",
+      "modelSound": "fridge",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Where?",
+      "title": "on the table",
+      "instructions": "Listen. Say it like one word.",
+      "picture": "dining",
+      "example": "on the table",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A table and two chairs next to a window",
+      "sound": "ontable",
+      "modelSound": "ontable",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Where?",
+      "title": "in front of",
+      "instructions": "Listen and say it.",
+      "picture": "front",
+      "example": "in front of",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cat in front of a box",
+      "sound": "front",
+      "modelSound": "front",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Where?",
+      "title": "next to",
+      "instructions": "Listen. No sound for the “t” in the middle!",
+      "picture": "next",
+      "example": "next to",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A cat next to a box",
+      "sound": "next",
+      "modelSound": "next",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The tour",
+      "title": "Welcome!",
+      "instructions": "Listen. Say it with a big smile.",
+      "picture": "small",
+      "example": "Hi! Welcome to my new home.",
+      "selfCheck": "Can people hear your smile?",
+      "pictureAlt": "A small white house",
+      "sound": "welcome",
+      "modelSound": "welcome",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The tour",
+      "title": "An apartment",
+      "instructions": "Listen and say it. Then say it for your home.",
+      "picture": "apt",
+      "example": "We live in an apartment, not a house.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A pink building with a red door",
+      "sound": "live",
+      "modelSound": "live",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The tour",
+      "title": "The living room",
+      "instructions": "Listen and say it.",
+      "picture": "tour",
+      "example": "First, this is the living room.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Alina's living room",
+      "sound": "t1",
+      "modelSound": "t1",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The tour",
+      "title": "The kitchen",
+      "instructions": "Listen. Point and say it.",
+      "picture": "kitchen",
+      "example": "And this is the kitchen, through the door.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A big white kitchen",
+      "sound": "t3",
+      "modelSound": "t3",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The tour",
+      "title": "My bedroom",
+      "instructions": "Listen and say it. Then change the number.",
+      "picture": "bedroom",
+      "example": "And this is my bedroom, with two windows.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A purple bedroom",
+      "sound": "t6",
+      "modelSound": "t6",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The tour",
+      "title": "The cat",
+      "instructions": "Listen and say it.",
+      "picture": "realcat",
+      "example": "Oh, this is Milka. She's our cat.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Milka, a cat",
+      "sound": "milka",
+      "modelSound": "milka",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "T-Rex",
+      "title": "Bad dog!",
+      "instructions": "Listen. Be strong!",
+      "picture": "dog",
+      "example": "Bad dog! On the floor! Now!",
+      "selfCheck": "Is T-Rex on the floor now?",
+      "pictureAlt": "T-Rex, a small dog",
+      "sound": "bad",
+      "modelSound": "bad",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Come in!",
+      "title": "Let's sit down",
+      "instructions": "Listen. Say it with a warm voice.",
+      "picture": "pink",
+      "example": "Let's sit down.",
+      "selfCheck": "Is it friendly?",
+      "pictureAlt": "A pink couch and two small tables",
+      "sound": "sit",
+      "modelSound": "sit",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Come in!",
+      "title": "Let's have a coffee",
+      "instructions": "Listen and say it.",
+      "picture": "coffee",
+      "example": "Let's have a coffee.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Three friends with coffees",
+      "sound": "coffee",
+      "modelSound": "coffee",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "bedroom": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/92a4bf0f300494190649609df4766b002054c137.mp3",
+        "from": 8.23,
+        "to": 9.29
+      },
+      "bookcase": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2cef0e3bedf6b46ca8903ea47ae8d33bb3b399ad.mp3",
+        "from": 19.67,
+        "to": 20.89
+      },
+      "fridge": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2cef0e3bedf6b46ca8903ea47ae8d33bb3b399ad.mp3",
+        "from": 28.01,
+        "to": 29.27
+      },
+      "ontable": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a470b8e6d4886f6e9438f833707b84334650c2f1.mp3",
+        "from": 12.49,
+        "to": 13.69
+      },
+      "front": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/29daf56d19b3b7dc52c91ef9763bd39cf855f8e7.mp3",
+        "from": 7.75,
+        "to": 9.19
+      },
+      "next": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/29daf56d19b3b7dc52c91ef9763bd39cf855f8e7.mp3",
+        "from": 16.65,
+        "to": 18.03
+      },
+      "welcome": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 10.17,
+        "to": 12.97
+      },
+      "live": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 15.91,
+        "to": 18.73
+      },
+      "t1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 20.13,
+        "to": 22.87
+      },
+      "t3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 33.71,
+        "to": 37.11
+      },
+      "t6": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 50.19,
+        "to": 54.43
+      },
+      "milka": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 54.57,
+        "to": 59.01
+      },
+      "bad": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ad6af9cae738885abf1b7e4feeb5cdce29d1f78e.mp3",
+        "from": 66.49,
+        "to": 69.43
+      },
+      "sit": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fcffabde1705b6e32d1ef36349ba76e175bc6a3.mp3",
+        "from": 15.05,
+        "to": 16.61
+      },
+      "coffee": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/2fcffabde1705b6e32d1ef36349ba76e175bc6a3.mp3",
+        "from": 22.63,
+        "to": 23.89
+      }
+    },
+    "pictures": {
+      "bedroom": "https://cdn.sanity.io/files/rdg57gpl/production/a708588aa3b17432c42d7196f0a77d33b9cd1b54.jpg",
+      "bookcase": "https://cdn.sanity.io/files/rdg57gpl/production/e9ae41b91c7d532a11ce098fc5c777c9b048af33.jpg",
+      "kitchen2": "https://cdn.sanity.io/files/rdg57gpl/production/71019f090b2e9a59247c58005abba954b7a9ef47.jpg",
+      "dining": "https://cdn.sanity.io/files/rdg57gpl/production/5471374969b251455190bab36bfbdbaab61b0d30.jpg",
+      "front": "https://cdn.sanity.io/files/rdg57gpl/production/62242d8f3ee24cb3a3d66fd01ca9921c79e10621.jpg",
+      "next": "https://cdn.sanity.io/files/rdg57gpl/production/ae96b1016bf086cd4e31563f35f5c56ee0f86895.jpg",
+      "small": "https://cdn.sanity.io/files/rdg57gpl/production/fc70b1201cb7b9e675afa89b0e534f0eb983e8b4.jpg",
+      "apt": "https://cdn.sanity.io/files/rdg57gpl/production/74a5d29c7815b3b03f7848ad6c8eccf85b31ecc2.jpg",
+      "tour": "https://cdn.sanity.io/files/rdg57gpl/production/f20a8aa65970a2a8852464d29cf517e008151a5e.jpg",
+      "kitchen": "https://cdn.sanity.io/files/rdg57gpl/production/08348158cd15e4319413b818784a29f4a68fd539.jpg",
+      "realcat": "https://cdn.sanity.io/files/rdg57gpl/production/d3613a7a2e0a68999f6a43dcb200fef9aa4ea3b5.jpg",
+      "dog": "https://cdn.sanity.io/files/rdg57gpl/production/3dd6d6f8bc1098b2c8a3761d0716ea1524c4847e.jpg",
+      "pink": "https://cdn.sanity.io/files/rdg57gpl/production/d36c66e064d91afdcdedc87ae69048bd65bc8105.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/dd37306185a5270fea2584bd64e8e16308331b79.jpg"
+    }
+  }
+}
