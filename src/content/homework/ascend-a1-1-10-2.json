@@ -1,0 +1,304 @@
+{
+  "id": "ascend-a1-1-10-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 10 · Last weekend",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-10-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "-ed: d",
+      "title": "I called a taxi",
+      "instructions": "Listen: call-da-taxi. Join the words!",
+      "picture": "taxi",
+      "example": "I called a taxi.",
+      "selfCheck": "Did you join “called a”?",
+      "pictureAlt": "A taxi",
+      "sound": "called",
+      "modelSound": "called",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "-ed: t",
+      "title": "We booked a hotel",
+      "instructions": "Listen: book-ta-hotel. Say it.",
+      "picture": "van",
+      "example": "We booked a hotel.",
+      "selfCheck": "Is it “bookt”, one beat?",
+      "pictureAlt": "An old yellow van in the forest",
+      "sound": "booked",
+      "modelSound": "booked",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "-ed: id",
+      "title": "He needed a passport",
+      "instructions": "Listen: need-id. Two beats here!",
+      "picture": "passport",
+      "example": "He needed a passport.",
+      "selfCheck": "Did you say need-id?",
+      "pictureAlt": "A passport",
+      "sound": "needed",
+      "modelSound": "needed",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "-ed: a story",
+      "title": "A long wait",
+      "instructions": "Listen to three sentences. Say all three.",
+      "picture": "passport",
+      "example": "He needed a passport. He wanted it fast. He waited a long time.",
+      "selfCheck": "Three times “id”?",
+      "pictureAlt": "A passport",
+      "sound": "passId",
+      "modelSound": "passId",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "didn’t",
+      "title": "No coffee",
+      "instructions": "Listen. DIDN’T is strong.",
+      "picture": "coffee",
+      "example": "He didn't want a coffee.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A coffee",
+      "sound": "nWant",
+      "modelSound": "nWant",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Did you …?",
+      "title": "TV",
+      "instructions": "Listen: did you = “dija”. Your voice goes up.",
+      "picture": "tv",
+      "example": "Did you watch TV yesterday?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A TV",
+      "sound": "qTV",
+      "modelSound": "qTV",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Did you …?",
+      "title": "A good weekend?",
+      "instructions": "Listen and say it with a big smile.",
+      "picture": "fest",
+      "example": "Did you have a good weekend?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "People sit on the grass at a music festival",
+      "sound": "goodWk",
+      "modelSound": "goodWk",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The big move",
+      "title": "Goodbye, friends",
+      "instructions": "Listen and say the long sentence.",
+      "picture": "brunch",
+      "example": "We invited our friends to a restaurant to say goodbye.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Friends eat breakfast",
+      "sound": "m3",
+      "modelSound": "m3",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The big move",
+      "title": "We missed them",
+      "instructions": "Listen and say it.",
+      "picture": "lake",
+      "example": "We missed our friends and family, and we didn't like the food.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A family near a lake",
+      "sound": "missed",
+      "modelSound": "missed",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Weekend",
+      "title": "Down by the sea",
+      "instructions": "Listen. It was REALLY beautiful!",
+      "picture": "walk",
+      "example": "Down by the sea. It was really beautiful.",
+      "selfCheck": "Is REALLY strong?",
+      "pictureAlt": "Two people walk near the sea",
+      "sound": "bySea",
+      "modelSound": "bySea",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Weekend",
+      "title": "Nothing much",
+      "instructions": "Listen. A small, quiet answer.",
+      "picture": "cat",
+      "example": "Nothing much on Saturday.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A sleeping cat",
+      "sound": "nothing",
+      "modelSound": "nothing",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Weekend",
+      "title": "That sounds nice",
+      "instructions": "Listen and say it. You are happy for your friend.",
+      "picture": "bench",
+      "example": "That sounds nice.",
+      "selfCheck": "Do you sound happy?",
+      "pictureAlt": "Two people and a dog on a bench",
+      "sound": "soundsN",
+      "modelSound": "soundsN",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Weekend",
+      "title": "Who with?",
+      "instructions": "Listen and ask.",
+      "picture": "tents",
+      "example": "Oh, who did you go with?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Tents in a forest at night",
+      "sound": "whoWith",
+      "modelSound": "whoWith",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "called": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aed2664888dbd5c1ed9b4bb73d06839e17bb6916.mp3",
+        "from": 6.55,
+        "to": 8.27
+      },
+      "booked": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aed2664888dbd5c1ed9b4bb73d06839e17bb6916.mp3",
+        "from": 22.23,
+        "to": 23.93
+      },
+      "needed": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aed2664888dbd5c1ed9b4bb73d06839e17bb6916.mp3",
+        "from": 29.07,
+        "to": 30.97
+      },
+      "passId": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/aed2664888dbd5c1ed9b4bb73d06839e17bb6916.mp3",
+        "from": 29.07,
+        "to": 35.51
+      },
+      "nWant": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a6aef9f773bf15cd96c177e8b7ff76f8a2f8e115.mp3",
+        "from": 21.57,
+        "to": 23.53
+      },
+      "qTV": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a6aef9f773bf15cd96c177e8b7ff76f8a2f8e115.mp3",
+        "from": 53.11,
+        "to": 55.31
+      },
+      "goodWk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b0b6eed85020ec3057ad7790f8d64b7c25cc208e.mp3",
+        "from": 56.47,
+        "to": 58.79
+      },
+      "m3": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/8b80d5029959628933f114b8d1cd2db2dbf9a9ab.mp3",
+        "from": 16.37,
+        "to": 19.93
+      },
+      "missed": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/db03121436f8321917a9feb749eda9fb6c8c8a23.mp3",
+        "from": 6.51,
+        "to": 10.41
+      },
+      "bySea": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b0b6eed85020ec3057ad7790f8d64b7c25cc208e.mp3",
+        "from": 23.67,
+        "to": 26.57
+      },
+      "nothing": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b0b6eed85020ec3057ad7790f8d64b7c25cc208e.mp3",
+        "from": 31.03,
+        "to": 32.57
+      },
+      "soundsN": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b0b6eed85020ec3057ad7790f8d64b7c25cc208e.mp3",
+        "from": 26.85,
+        "to": 28.47
+      },
+      "whoWith": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b0b6eed85020ec3057ad7790f8d64b7c25cc208e.mp3",
+        "from": 35.51,
+        "to": 37.37
+      }
+    },
+    "pictures": {
+      "taxi": "https://cdn.sanity.io/files/rdg57gpl/production/27c8982d3776217b47e7315ee39aad723dd0bd1d.jpg",
+      "van": "https://cdn.sanity.io/files/rdg57gpl/production/bf11356266ac07da288fb8456661326e2e9647a1.jpg",
+      "passport": "https://cdn.sanity.io/files/rdg57gpl/production/c99271bca0b34ac7b4bc679dd9555aaaf42e355d.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/1c34c40d19ac80f7c19c656dd047c9c7323189f3.jpg",
+      "tv": "https://cdn.sanity.io/files/rdg57gpl/production/b98de64db8d4405bcd6580c5c90247e50b8b715b.jpg",
+      "fest": "https://cdn.sanity.io/files/rdg57gpl/production/fb5878a71944a6db4d71312f8465a8bbd6951ec4.jpg",
+      "brunch": "https://cdn.sanity.io/files/rdg57gpl/production/fedb4b0cabfa03a5c76a699d027f2d2e6a320c0d.jpg",
+      "lake": "https://cdn.sanity.io/files/rdg57gpl/production/fc787917f8df4348f761d5f7a254734e5cb8f3a9.jpg",
+      "walk": "https://cdn.sanity.io/files/rdg57gpl/production/8943949ee069b4c163ec8c09e61cbf49a224d4e6.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/f8b1fe03114fc86624103a76eb2d62e2d13fdba4.jpg",
+      "bench": "https://cdn.sanity.io/files/rdg57gpl/production/a1730d2863ddd3cc2ee00f77740772ba388bae74.jpg",
+      "tents": "https://cdn.sanity.io/files/rdg57gpl/production/880437872e64b40e37c83a11e3b0b78476ae33bf.jpg"
+    }
+  }
+}
