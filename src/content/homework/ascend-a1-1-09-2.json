@@ -1,0 +1,303 @@
+{
+  "id": "ascend-a1-1-09-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 9 · Where were you?",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-09-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "was",
+      "title": "I was at home",
+      "instructions": "Listen: I w’z at home. “Was” is very small.",
+      "picture": "tv",
+      "example": "I was at home at eight o'clock.",
+      "selfCheck": "Is “was” small and fast?",
+      "pictureAlt": "An old TV",
+      "sound": "y1",
+      "modelSound": "y1",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "was",
+      "title": "I wasn’t",
+      "instructions": "Listen. Now WASN’T is strong!",
+      "picture": "booth",
+      "example": "I wasn't at home at eight o'clock.",
+      "selfCheck": "Is WASN’T strong?",
+      "pictureAlt": "A red telephone box",
+      "sound": "n1",
+      "modelSound": "n1",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "were",
+      "title": "We were in Seoul",
+      "instructions": "Listen and say it. Then change the city.",
+      "picture": "car",
+      "example": "We were in Seoul last month.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An old red car",
+      "sound": "y5",
+      "modelSound": "y5",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "were",
+      "title": "They weren’t",
+      "instructions": "Listen. Weren’t: like “bird”, one sound.",
+      "picture": "record",
+      "example": "They weren't famous in the sixties.",
+      "selfCheck": "One sound, not two?",
+      "pictureAlt": "An old record player",
+      "sound": "n7",
+      "modelSound": "n7",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "Were you late?",
+      "instructions": "Listen and say it. Your voice goes up.",
+      "picture": "train",
+      "example": "Were you late?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A train",
+      "sound": "qLate",
+      "modelSound": "qLate",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "How old were you?",
+      "instructions": "Listen and say it with a smile.",
+      "picture": "truck",
+      "example": "Cute! How old were you?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red toy truck",
+      "sound": "howOld",
+      "modelSound": "howOld",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Questions",
+      "title": "So where were you?",
+      "instructions": "Listen: where_were_you. One long word!",
+      "picture": "thirty",
+      "example": "So where were you?",
+      "selfCheck": "Did you join the words?",
+      "pictureAlt": "Balloons: the number thirty",
+      "sound": "soWhere",
+      "modelSound": "soWhere",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How was it?",
+      "title": "Alright",
+      "instructions": "Listen. Not good, not bad!",
+      "picture": "night",
+      "example": "It was alright.",
+      "selfCheck": "Does it sound “so-so”?",
+      "pictureAlt": "A restaurant at night",
+      "sound": "alright",
+      "modelSound": "alright",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How was it?",
+      "title": "Not a lot of people",
+      "instructions": "Listen and say it.",
+      "picture": "thirty",
+      "example": "There weren't a lot of people there.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Balloons: the number thirty",
+      "sound": "notMany",
+      "modelSound": "notMany",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "How was it?",
+      "title": "Happy, crazy!",
+      "instructions": "Listen. Say it like a wild party.",
+      "picture": "fire",
+      "example": "Everybody was happy, crazy!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Fireworks",
+      "sound": "crazy",
+      "modelSound": "crazy",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The detective",
+      "title": "Last night",
+      "instructions": "Listen. Say it slowly, with a low voice.",
+      "picture": "det",
+      "example": "Where were you at seven o'clock last night?",
+      "selfCheck": "Do you sound like a detective?",
+      "pictureAlt": "A detective",
+      "sound": "qNight",
+      "modelSound": "qNight",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The detective",
+      "title": "I remember now",
+      "instructions": "Listen. You are lying! Say it.",
+      "picture": "corr",
+      "example": "Oh, yes! I remember now.",
+      "selfCheck": "Can people hear that you are lying?",
+      "pictureAlt": "A man in a dark street",
+      "sound": "remember",
+      "modelSound": "remember",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The detective",
+      "title": "Who with?",
+      "instructions": "Listen and say it.",
+      "picture": "det",
+      "example": "You can't remember who you were with yesterday?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A detective",
+      "sound": "withWho",
+      "modelSound": "withWho",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "y1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 2.91,
+        "to": 5.21
+      },
+      "n1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 6.05,
+        "to": 8.67
+      },
+      "y5": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 31.23,
+        "to": 33.45
+      },
+      "n7": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 48.43,
+        "to": 51.09
+      },
+      "qLate": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/010d4a08e4df3f1d296bacc70831d1c696480427.mp3",
+        "from": 52.91,
+        "to": 54.07
+      },
+      "howOld": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/b62709df33a84e8bf68159ffe973253473fac6b5.mp3",
+        "from": 12.29,
+        "to": 14.85
+      },
+      "soWhere": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/55ef5d3aa11e9aec2c4b4c10c5bc5867f7786741.mp3",
+        "from": 84.29,
+        "to": 85.79
+      },
+      "alright": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/55ef5d3aa11e9aec2c4b4c10c5bc5867f7786741.mp3",
+        "from": 75.27,
+        "to": 76.57
+      },
+      "notMany": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/55ef5d3aa11e9aec2c4b4c10c5bc5867f7786741.mp3",
+        "from": 81.25,
+        "to": 82.95
+      },
+      "crazy": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0aca26b073fc98c37126d3f203e804583df122bb.mp3",
+        "from": 49.93,
+        "to": 52.77
+      },
+      "qNight": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d51463014450b2a8bdaf1b513aef2d4bcc9e728a.mp3",
+        "from": 3.03,
+        "to": 6.17
+      },
+      "remember": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d51463014450b2a8bdaf1b513aef2d4bcc9e728a.mp3",
+        "from": 14.29,
+        "to": 16.87
+      },
+      "withWho": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e22a4dc7b302b5e92c2f547cb708174d50355761.mp3",
+        "from": 77.87,
+        "to": 81.77
+      }
+    },
+    "pictures": {
+      "tv": "https://cdn.sanity.io/files/rdg57gpl/production/91a7dbfbf930020ffda049bff2c7b3cda270d1ec.jpg",
+      "booth": "https://cdn.sanity.io/files/rdg57gpl/production/e8dce9cc57ba31011f73520c4098fc0aaabaa982.jpg",
+      "car": "https://cdn.sanity.io/files/rdg57gpl/production/8b8f4fdc10715197d74f6cd0cd361a0a8bedaa8f.jpg",
+      "record": "https://cdn.sanity.io/files/rdg57gpl/production/378bce62f7fd134e83789e6933c2f28b356395a6.jpg",
+      "train": "https://cdn.sanity.io/files/rdg57gpl/production/98d4cad204f872ba8ef946c3605a7fe14b3289ce.jpg",
+      "truck": "https://cdn.sanity.io/files/rdg57gpl/production/0bca191fbfdcc60b6a1c64ae0e8d76b3dd085cbc.jpg",
+      "thirty": "https://cdn.sanity.io/files/rdg57gpl/production/b14ec5fb7aac4a62ac67c3d85fb506d7dac5d559.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/a5745e2f2c785a376cb441ec8b951a2e72bab9f1.jpg",
+      "fire": "https://cdn.sanity.io/files/rdg57gpl/production/e420e96e348a02bc8d2cf29f097453ab13872d56.jpg",
+      "det": "https://cdn.sanity.io/files/rdg57gpl/production/429f69f1cefbe7c758754f8add71889873e14113.jpg",
+      "corr": "https://cdn.sanity.io/files/rdg57gpl/production/df04caa26bcf55ea54b5af136a370fe87ba89201.jpg"
+    }
+  }
+}

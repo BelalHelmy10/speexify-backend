@@ -1,0 +1,157 @@
+{
+  "id": "ascend-a1-1-09-3",
+  "version": 1,
+  "title": "3 · When I was a child",
+  "topic": "Speexify Ascend · A1.1 · Unit 9 · Where were you?",
+  "level": "A1",
+  "minutes": 14,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-09-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Memories",
+      "title": "When I was ten",
+      "instructions": "What were you like? Were you quiet? Good at school? What was your favorite food?",
+      "picture": "hands",
+      "example": "When I was ten, I was very noisy! I was good at math, but I was terrible at sports. My favorite food was my grandmother's rice and milk.",
+      "selfCheck": "was, was, was?",
+      "pictureAlt": "A woman with dirty hands laughs"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Memories",
+      "title": "My first phone",
+      "instructions": "Talk about your first phone. How old were you? What color was it? Was it expensive?",
+      "picture": "dial",
+      "example": "I was sixteen. It was a small gray phone, and it wasn't expensive. There was one game on it: a snake! I was so happy.",
+      "selfCheck": "There was + how you were?",
+      "pictureAlt": "A very old telephone"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Memories",
+      "title": "The old house",
+      "instructions": "Talk about an old house in your family. Where was it? How many rooms were there? How was it?",
+      "picture": "shop",
+      "example": "My grandparents' house was in a small village. There were four rooms and a big kitchen. There was a lemon tree near the door. It was always cool in summer.",
+      "selfCheck": "There was, there were?",
+      "pictureAlt": "A woman in a small colorful shop"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Last week",
+      "title": "My weekend",
+      "instructions": "Where were you on Friday and Saturday? Who with? How was it?",
+      "picture": "car",
+      "example": "On Friday, I was at my parents' house. There were twelve people, and the food was amazing! On Saturday, I was at home. It was a little boring, but I was tired.",
+      "selfCheck": "Where, who with, how?",
+      "pictureAlt": "An old red car"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Last week",
+      "title": "You weren’t there!",
+      "instructions": "Listen. A friend asks you. Say where you were, and why.",
+      "picture": "thirty",
+      "example": "No, I wasn't. I'm sorry! I was at the hospital with my brother. He's fine now. How was the party?",
+      "selfCheck": "Did you ask back?",
+      "pictureAlt": "Balloons: the number thirty",
+      "sound": "wereP"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "A big night",
+      "title": "The night I remember",
+      "instructions": "Tell the story of a special night. When was it? Where were you? Who was there? How was it?",
+      "picture": "fire",
+      "example": "It was June 2018, and I was in Moscow with two friends. There were thousands of people in the street. It was the World Cup! The game was terrible for us, but the night was amazing.",
+      "selfCheck": "When, where, who, how?",
+      "pictureAlt": "Fireworks"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The detective",
+      "title": "My alibi",
+      "instructions": "The police call you: “Where were you at nine last night?” Say everything!",
+      "picture": "det",
+      "example": "I was at home, officer. I was in the kitchen with my husband. There was a movie on TV. It was boring! We were in bed at eleven. My cat was there, too. You can ask her!",
+      "selfCheck": "Do they believe you?",
+      "pictureAlt": "A detective",
+      "sound": "qNight"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The detective",
+      "title": "Who is lying?",
+      "instructions": "Jason says he was at a restaurant. His wife was at home alone. Walter says Jason’s wife was with them. What do you think?",
+      "picture": "corr",
+      "example": "I think Walter is lying! Jason's wife wasn't at the restaurant, because she was at home alone. Maybe Jason was in the bank!",
+      "selfCheck": "Did you say why?",
+      "pictureAlt": "A man in a dark street"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A real question",
+      "instructions": "Ask an older person in your family: Where were you when you were twenty? How was life? Tell your coach.",
+      "picture": "record",
+      "example": "My uncle was in Kuwait when he was twenty. He was a driver. There weren't any cell phones, so his letters were very important. Life was hard, but he was happy.",
+      "selfCheck": "was, were, wasn’t, weren’t?",
+      "pictureAlt": "An old record player"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "wereP": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/55ef5d3aa11e9aec2c4b4c10c5bc5867f7786741.mp3",
+        "from": 69.69,
+        "to": 72.93
+      },
+      "qNight": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/d51463014450b2a8bdaf1b513aef2d4bcc9e728a.mp3",
+        "from": 3.03,
+        "to": 6.17
+      }
+    },
+    "pictures": {
+      "hands": "https://cdn.sanity.io/files/rdg57gpl/production/62f2348dbf49195950946760dcb231aeff75f967.jpg",
+      "dial": "https://cdn.sanity.io/files/rdg57gpl/production/c7ab4fd4805a350fc9df634887e56f31e2a1019f.jpg",
+      "shop": "https://cdn.sanity.io/files/rdg57gpl/production/46dfefd0bc330cdbbc978aedd40c2b17a8aff497.jpg",
+      "car": "https://cdn.sanity.io/files/rdg57gpl/production/8b8f4fdc10715197d74f6cd0cd361a0a8bedaa8f.jpg",
+      "thirty": "https://cdn.sanity.io/files/rdg57gpl/production/b14ec5fb7aac4a62ac67c3d85fb506d7dac5d559.jpg",
+      "fire": "https://cdn.sanity.io/files/rdg57gpl/production/e420e96e348a02bc8d2cf29f097453ab13872d56.jpg",
+      "det": "https://cdn.sanity.io/files/rdg57gpl/production/429f69f1cefbe7c758754f8add71889873e14113.jpg",
+      "corr": "https://cdn.sanity.io/files/rdg57gpl/production/df04caa26bcf55ea54b5af136a370fe87ba89201.jpg",
+      "record": "https://cdn.sanity.io/files/rdg57gpl/production/378bce62f7fd134e83789e6933c2f28b356395a6.jpg"
+    }
+  }
+}
