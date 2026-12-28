@@ -1,0 +1,303 @@
+{
+  "id": "ascend-a1-1-11-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 11 · Which way?",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-11-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Directions",
+      "title": "Turn right, then right again",
+      "instructions": "Listen and say it. Show it with your hand!",
+      "picture": "right",
+      "example": "Turn right here, then turn right again.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An arrow to the right",
+      "sound": "g1",
+      "modelSound": "g1",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Directions",
+      "title": "One block",
+      "instructions": "Listen and say it.",
+      "picture": "left",
+      "example": "Go one block, then turn left.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "An arrow to the left",
+      "sound": "g2",
+      "modelSound": "g2",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Directions",
+      "title": "The long way",
+      "instructions": "Listen. Four steps! Say them all.",
+      "picture": "mill",
+      "example": "Go straight on, go past the church, then turn left at the traffic lights, and it's at the end of the street.",
+      "selfCheck": "Four steps?",
+      "pictureAlt": "A bridge in London",
+      "sound": "route",
+      "modelSound": "route",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Nice questions",
+      "title": "The City Hotel",
+      "instructions": "Listen. Your voice is soft and goes up.",
+      "picture": "motel",
+      "example": "Excuse me, is the City Hotel near here?",
+      "selfCheck": "Did your voice go up?",
+      "pictureAlt": "A yellow motel sign",
+      "sound": "hotelQ",
+      "modelSound": "hotelQ",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Nice questions",
+      "title": "Tell me the way",
+      "instructions": "Listen and say the long question.",
+      "picture": "mill",
+      "example": "Excuse me, can you tell me the way to the Tate Modern, please?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A bridge in London",
+      "sound": "tellWay",
+      "modelSound": "tellWay",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Nice questions",
+      "title": "Say that again",
+      "instructions": "Listen: could you = “cudja”.",
+      "picture": "bus",
+      "example": "Sorry. Could you say that again, please?",
+      "selfCheck": "Is it soft and nice?",
+      "pictureAlt": "A red London bus",
+      "sound": "again",
+      "modelSound": "again",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "I don’t live here",
+      "instructions": "Listen and say it.",
+      "picture": "wall",
+      "example": "Sorry, I don't live here.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A street sign and a traffic light",
+      "sound": "dontLive",
+      "modelSound": "dontLive",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Answers",
+      "title": "You can’t miss it",
+      "instructions": "Listen. CAN’T and MISS are strong.",
+      "picture": "museum",
+      "example": "You can't miss it.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Big round stairs in a museum",
+      "sound": "missIt",
+      "modelSound": "missIt",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "went, had, got, did",
+      "title": "I got up late",
+      "instructions": "Listen: got-up. One word!",
+      "picture": "clock",
+      "example": "I got up late yesterday.",
+      "selfCheck": "Did you join “got up”?",
+      "pictureAlt": "An alarm clock",
+      "sound": "pGot",
+      "modelSound": "pGot",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "went, had, got, did",
+      "title": "No yoga",
+      "instructions": "Listen and say it.",
+      "picture": "yoga",
+      "example": "We didn't do yoga yesterday.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Yoga",
+      "sound": "nYoga",
+      "modelSound": "nYoga",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Stories",
+      "title": "A museum and a cafe",
+      "instructions": "Listen to Linda. Say two sentences.",
+      "picture": "museum",
+      "example": "We went to the American Museum of Natural History in the morning. It was great.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Big round stairs in a museum",
+      "sound": "museum",
+      "modelSound": "museum",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Stories",
+      "title": "Our homework",
+      "instructions": "Listen to Dylan. He is VERY nervous. Copy him!",
+      "picture": "dog",
+      "example": "Well, uh, you see, Linda and I wanted to do our homework together.",
+      "selfCheck": "Do you sound nervous?",
+      "pictureAlt": "A dog looks through a fence",
+      "sound": "together",
+      "modelSound": "together",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Stories",
+      "title": "Sorry to hear that",
+      "instructions": "Listen. Your friend has a problem. Say it slowly.",
+      "picture": "alone",
+      "example": "Sorry to hear that.",
+      "selfCheck": "Do you sound sorry?",
+      "pictureAlt": "A man alone at night",
+      "sound": "sorryH",
+      "modelSound": "sorryH",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "g1": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bc9cba3ab46d335095a236398eaa22a8a111c0de.mp3",
+        "from": 12.67,
+        "to": 16.45
+      },
+      "g2": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/bc9cba3ab46d335095a236398eaa22a8a111c0de.mp3",
+        "from": 23.21,
+        "to": 26.39
+      },
+      "route": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3c4e629dc28adb68948bd27a29c28e971dc60572.mp3",
+        "from": 53.77,
+        "to": 64.37
+      },
+      "hotelQ": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/1674c622707c8db01ce265f4d2abd4191cfffd01.mp3",
+        "from": 10.01,
+        "to": 14.01
+      },
+      "tellWay": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3c4e629dc28adb68948bd27a29c28e971dc60572.mp3",
+        "from": 30.77,
+        "to": 39.47
+      },
+      "again": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3c4e629dc28adb68948bd27a29c28e971dc60572.mp3",
+        "from": 50.37,
+        "to": 53.27
+      },
+      "dontLive": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3c4e629dc28adb68948bd27a29c28e971dc60572.mp3",
+        "from": 9.37,
+        "to": 11.87
+      },
+      "missIt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/3c4e629dc28adb68948bd27a29c28e971dc60572.mp3",
+        "from": 64.77,
+        "to": 66.47
+      },
+      "pGot": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/70be04f84b9cb4b2bd74f2397960dc2e0bd3b2e4.mp3",
+        "from": 3.11,
+        "to": 5.39
+      },
+      "nYoga": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/70be04f84b9cb4b2bd74f2397960dc2e0bd3b2e4.mp3",
+        "from": 28.41,
+        "to": 30.97
+      },
+      "museum": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ae32794325fb08f8eeed50e55566cdc6993c779b.mp3",
+        "from": 32.87,
+        "to": 40.07
+      },
+      "together": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/53c15d09c9fd7d31610b59e45c1a2a373ad088e6.mp3",
+        "from": 14.23,
+        "to": 20.27
+      },
+      "sorryH": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/50aaaf803526bae5db35b2069acbc34038a018c8.mp3",
+        "from": 64.47,
+        "to": 66.35
+      }
+    },
+    "pictures": {
+      "right": "https://cdn.sanity.io/files/rdg57gpl/production/776c141a0469e7645ec037be9b258beeecd45b2f.jpg",
+      "left": "https://cdn.sanity.io/files/rdg57gpl/production/d4a7f49a4638ecd778108b3007690b1ebc44291d.jpg",
+      "mill": "https://cdn.sanity.io/files/rdg57gpl/production/3947430ff1e5467302a94242e09a5111e6942f38.jpg",
+      "motel": "https://cdn.sanity.io/files/rdg57gpl/production/3a8f4bdf612e1397338d7f63e8d7dc0f013aeabc.jpg",
+      "bus": "https://cdn.sanity.io/files/rdg57gpl/production/3e64a32647364e8243f794f9c18360d68ab80925.jpg",
+      "wall": "https://cdn.sanity.io/files/rdg57gpl/production/62408ed3f944c8090fa208be2287a8d49f9312bb.jpg",
+      "museum": "https://cdn.sanity.io/files/rdg57gpl/production/cad8ab4dc210e491935c9f1ed303022810ffc261.jpg",
+      "clock": "https://cdn.sanity.io/files/rdg57gpl/production/b6743b13857814bb45b3ab917439e136da2f6015.jpg",
+      "yoga": "https://cdn.sanity.io/files/rdg57gpl/production/e632201c7d9360da95b393dbf98c014fc56d6cf7.jpg",
+      "dog": "https://cdn.sanity.io/files/rdg57gpl/production/2c59958d602d69042eabf99c339041fc649626be.jpg",
+      "alone": "https://cdn.sanity.io/files/rdg57gpl/production/7c163c16b11f21ebeea3922231b28757e5f10385.jpg"
+    }
+  }
+}
