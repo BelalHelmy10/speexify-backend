@@ -1,0 +1,216 @@
+{
+  "id": "ascend-a0-10-3",
+  "version": 1,
+  "title": "3 · You and me",
+  "topic": "Speexify Ascend · A0 · Unit 10 · My life",
+  "level": "A0",
+  "minutes": 18,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-10-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My morning",
+      "title": "Your breakfast",
+      "instructions": "Where do you have breakfast? What do you eat and drink? Say four things.",
+      "picture": "yogurt",
+      "example": "I have breakfast at home. I eat bread and cheese. I drink tea. I don't have eggs.",
+      "selfCheck": "Did you say one thing with don’t?",
+      "pictureAlt": "Yogurt with fruit"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My morning",
+      "title": "You are Sakura",
+      "instructions": "You are from Japan. Say three things about your breakfast.",
+      "picture": "sakura",
+      "example": "I have breakfast with my family. We have rice and fish. We drink green tea.",
+      "selfCheck": "Did you say we?",
+      "pictureAlt": "Sakura from Japan",
+      "sound": "sakura"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My phone",
+      "title": "Yes or no?",
+      "instructions": "Say three things you do on your phone and two things you don’t do.",
+      "picture": "phone",
+      "example": "I call my family. I listen to music. I send messages. I don't play games. I don't post photos.",
+      "selfCheck": "Three yes, two no?",
+      "pictureAlt": "A phone"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My phone",
+      "title": "Do you post photos?",
+      "instructions": "Listen and answer. Then ask back!",
+      "picture": "phone",
+      "example": "Yes, I do. I post photos of food! How about you?",
+      "selfCheck": "Did you ask a question, too?",
+      "pictureAlt": "A phone",
+      "sound": "post",
+      "modelSound": "habout"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the driver",
+      "title": "Where to?",
+      "instructions": "A tourist is in your taxi. Say hello and ask three questions.",
+      "picture": "cab",
+      "example": "Hello! Where to? Are you a tourist? Where are you from? Do you like our city?",
+      "selfCheck": "Did you ask three questions?",
+      "pictureAlt": "Yellow taxis on a street"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "You are the driver",
+      "title": "Do you have children?",
+      "instructions": "Listen to the tourist. Answer. Then ask back.",
+      "picture": "taxi",
+      "example": "Yes, I do. I have a son and two daughters. And you?",
+      "selfCheck": "Did you ask back?",
+      "pictureAlt": "A taxi sign",
+      "sound": "kids",
+      "modelSound": "two"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the plane",
+      "title": "Bad food",
+      "instructions": "You have fish. You don’t like it. What do you say?",
+      "picture": "seats",
+      "example": "Excuse me. I'm sorry, but I don't like this fish. Can I have the pasta, please?",
+      "selfCheck": "Was it nice?",
+      "pictureAlt": "People on a plane"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the plane",
+      "title": "The person next to you",
+      "instructions": "Say hello to the person next to you. Say one thing about you and ask two questions.",
+      "picture": "window",
+      "example": "Hi! I'm Lina. I live in Cairo. Do you live in New York? Do you like it?",
+      "selfCheck": "Did you ask two questions?",
+      "pictureAlt": "A plane window"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My country",
+      "title": "What’s different?",
+      "instructions": "A tourist asks about your country. Say four things people do.",
+      "picture": "walk",
+      "example": "In my country, people live in apartments. We drink a lot of tea. We eat dinner very late. We don't walk to work.",
+      "selfCheck": "Did you say we and people?",
+      "pictureAlt": "Two people walk in a park"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My country",
+      "title": "Your best friend and you",
+      "instructions": "Say three things you both do. Start with “We …”.",
+      "picture": "orange",
+      "example": "We speak English together. We like old movies. We don't eat meat.",
+      "selfCheck": "Did you start with We?",
+      "pictureAlt": "A woman in an orange shirt in New York"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "My life in 60 seconds",
+      "instructions": "Talk about your life: home, work, food, phone, weekend. Don’t stop!",
+      "picture": "smile",
+      "example": "I live in Alexandria. I work in a school. I have a small car. I love coffee, but I don't drink tea. On Fridays, I have lunch with my family.",
+      "selfCheck": "Did you talk for 60 seconds?",
+      "pictureAlt": "A happy man in the street"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Real life",
+      "instructions": "Ask a friend five questions with “Do you …?” Find three things in common. Tell your coach.",
+      "picture": "music",
+      "example": "Salma and I like cats. We listen to old music. And we don't have breakfast!",
+      "selfCheck": "Did you find three things?",
+      "pictureAlt": "A woman listens to music"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "sakura": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e9e37a8bde2854ce8f4eca32568043144bb84d73.mp3",
+        "from": 59.27,
+        "to": 84.47
+      },
+      "post": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a4a6f63ac01c5e84d649998816180d80f838408.mp3",
+        "from": 25.23,
+        "to": 27.03
+      },
+      "habout": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/9a4a6f63ac01c5e84d649998816180d80f838408.mp3",
+        "from": 18.29,
+        "to": 19.57
+      },
+      "kids": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 49.17,
+        "to": 50.97
+      },
+      "two": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f4475fe689ab4303a9505fbe3e9aacee1e437ad0.mp3",
+        "from": 51.17,
+        "to": 52.77
+      }
+    },
+    "pictures": {
+      "yogurt": "https://cdn.sanity.io/files/rdg57gpl/production/7efc032eeaddd23a6af0a8fc3a9c91376dd49970.jpg",
+      "sakura": "https://cdn.sanity.io/files/rdg57gpl/production/a4565b35ec18252bf83e17b6fe4d8022a78eb140.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/5dbb551db29040a8ba47583f3ffbd744f9561e61.jpg",
+      "cab": "https://cdn.sanity.io/files/rdg57gpl/production/2e1e9c8dd7aeae21e32a32060ffd840de90f79af.jpg",
+      "taxi": "https://cdn.sanity.io/files/rdg57gpl/production/b263fb911be22b8d3fd76545eb7ae89eda49239a.jpg",
+      "seats": "https://cdn.sanity.io/files/rdg57gpl/production/2d35fe863cca3e0a421b638f9dad2fe0435ced07.jpg",
+      "window": "https://cdn.sanity.io/files/rdg57gpl/production/d4dd8a9183ce06d4286ce465822422829ceb60b6.jpg",
+      "walk": "https://cdn.sanity.io/files/rdg57gpl/production/2d26dd25e30836fb1a6b01a57f3992d477f434eb.jpg",
+      "orange": "https://cdn.sanity.io/files/rdg57gpl/production/b7336749d01fa590d67aed71ed466a6d6b5f3a7d.jpg",
+      "smile": "https://cdn.sanity.io/files/rdg57gpl/production/1433b1758723c4598e81a379c94a7adec1ac17ae.jpg",
+      "music": "https://cdn.sanity.io/files/rdg57gpl/production/c4cfb73ed9c5bfa1154724f780d3af367a9c79e9.jpg"
+    }
+  }
+}
