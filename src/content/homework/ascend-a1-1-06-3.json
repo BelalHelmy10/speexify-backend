@@ -1,0 +1,177 @@
+{
+  "id": "ascend-a1-1-06-3",
+  "version": 1,
+  "title": "3 · On the road",
+  "topic": "Speexify Ascend · A1.1 · Unit 6 · Getting around",
+  "level": "A1",
+  "minutes": 15,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-06-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Where are you?",
+      "instructions": "Your friend is waiting. Say where you are, why you are late, and when you can be there.",
+      "picture": "sub",
+      "example": "Hi! I'm really sorry. I'm on the subway now. There aren't any taxis today! I can be there at quarter past six.",
+      "selfCheck": "Where, why, when?",
+      "pictureAlt": "A person waits for the subway"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "On the phone",
+      "title": "Help a visitor",
+      "instructions": "A friend is at the airport in your city. What is the best way to your home? Say every step.",
+      "picture": "plane",
+      "example": "Welcome! The best way is by taxi, but it's a little expensive. You can take the bus to the main station, too. Then take the subway to my street. Call me, and I can meet you there!",
+      "selfCheck": "Did you say the best way?",
+      "pictureAlt": "A plane in the sky"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "You are the passenger",
+      "instructions": "Listen. Answer the question and ask two more.",
+      "picture": "train",
+      "example": "On Sunday evening, please. How much is it? And what time does the last train leave?",
+      "selfCheck": "Two questions?",
+      "pictureAlt": "A fast red train",
+      "sound": "back"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "You work at the station",
+      "instructions": "A passenger wants to go to Luxor. The train is at 3:00, $22, gate 1. Tell the passenger!",
+      "picture": "seats",
+      "example": "Hello! There's a train to Luxor at three o'clock. It's twenty-two dollars. The train leaves from gate one. Do you want a one-way or a round-trip ticket?",
+      "selfCheck": "Time, price, gate?",
+      "pictureAlt": "Red seats in an old train"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Problems",
+      "title": "My coffee",
+      "instructions": "Your coffee is cold and there isn’t any sugar. Talk to the waiter nicely.",
+      "picture": "coffee",
+      "example": "Excuse me. I'm sorry, but there's a problem with my coffee. It's cold. Could I have a new one, please? And do you have any sugar?",
+      "selfCheck": "Did you say Could I …?",
+      "pictureAlt": "A cup of coffee"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Problems",
+      "title": "No money!",
+      "instructions": "The ATM is broken and the taxi driver doesn’t take cards. What do you say?",
+      "picture": "atm",
+      "example": "I'm so sorry! There isn't any money in the machine. Do you take cards? No? Could you wait five minutes, please? There's a bank over there.",
+      "selfCheck": "Nice and clear?",
+      "pictureAlt": "An ATM"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My city",
+      "title": "Good and bad",
+      "instructions": "How do people travel in your city? What is good? What is bad?",
+      "picture": "tram",
+      "example": "A lot of people go by minibus. It's cheap, but it isn't very comfortable. The subway is fast. I don't drive downtown, because there aren't any places to park!",
+      "selfCheck": "Good and bad?",
+      "pictureAlt": "An old orange tram",
+      "sound": "hard"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "Plane or bus?",
+      "instructions": "You want to travel to another city with a friend. Choose the way and say three reasons.",
+      "picture": "night",
+      "example": "Let's take the night bus! It's cheap, we can sleep, and we don't need a hotel. The flight is only one hour, but the ticket is very expensive.",
+      "selfCheck": "Three reasons?",
+      "pictureAlt": "A bus at night",
+      "sound": "how"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A trip I love",
+      "instructions": "Talk about a trip you love: where, how, how long, what you see.",
+      "picture": "old",
+      "example": "I love the train to Aswan. It's a long trip, about thirteen hours. I always sit next to the window. There are green fields and small villages, and you can see the Nile!",
+      "selfCheck": "Where, how, how long, what?",
+      "pictureAlt": "People on an old train"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Mission",
+      "title": "A real question",
+      "instructions": "Ask two people: How do you get to work? What is the best way in your city? Tell your coach.",
+      "picture": "istanbul",
+      "example": "My cousin Dina goes to work on foot. She's lucky! My friend Emre lives in Istanbul. He takes the ferry every day, because it's beautiful.",
+      "selfCheck": "goes, takes: the s?",
+      "pictureAlt": "A red tram in Istanbul"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "back": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 14.97,
+        "to": 16.97
+      },
+      "hard": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/047a763d22a29e61c3d731b65535dc2230f83b91.mp3",
+        "from": 12.49,
+        "to": 15.22
+      },
+      "how": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/f66141990772f60beb7adc8877ef5a718d9c38fd.mp3",
+        "from": 20.17,
+        "to": 23.09
+      }
+    },
+    "pictures": {
+      "sub": "https://cdn.sanity.io/files/rdg57gpl/production/35abb95e5ffe2262f94e60d0c1bc6e87a045b3fa.jpg",
+      "plane": "https://cdn.sanity.io/files/rdg57gpl/production/f4548fbe7a5c3a2ea37a689beda53879ed7df751.jpg",
+      "train": "https://cdn.sanity.io/files/rdg57gpl/production/b18a86858145ef0e59331fb296d6b6f0cb2cd66f.jpg",
+      "seats": "https://cdn.sanity.io/files/rdg57gpl/production/46ef7309bdce55ebdf7b8e015edfb9a168e63187.jpg",
+      "coffee": "https://cdn.sanity.io/files/rdg57gpl/production/1c34c40d19ac80f7c19c656dd047c9c7323189f3.jpg",
+      "atm": "https://cdn.sanity.io/files/rdg57gpl/production/1357ca003d7c8781b2f564c2182bed59ed391985.jpg",
+      "tram": "https://cdn.sanity.io/files/rdg57gpl/production/4a402cde37959ee0a5876deee88e972760d38337.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/1d6c6a76683200f28b4d38e3fcb06ed4ae00ef69.jpg",
+      "old": "https://cdn.sanity.io/files/rdg57gpl/production/9fbfdc0642dd7e2f978f01e0dfb493db76fd06ff.jpg",
+      "istanbul": "https://cdn.sanity.io/files/rdg57gpl/production/3227e353c7813235389eaf349fb933a7b5969a09.jpg"
+    }
+  }
+}

@@ -1,0 +1,302 @@
+{
+  "id": "ascend-a1-1-06-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A1.1 · Unit 6 · Getting around",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-1-06-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "A ticket, please",
+      "instructions": "Listen and say it. Then change the city.",
+      "picture": "ticket",
+      "example": "A ticket to Amsterdam, please.",
+      "selfCheck": "Did you say please?",
+      "pictureAlt": "A bus ticket",
+      "sound": "tk",
+      "modelSound": "tk",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "One-way or round-trip?",
+      "instructions": "Listen. Up on “one-way”, down on “round-trip”.",
+      "picture": "train",
+      "example": "One-way or round-trip ticket?",
+      "selfCheck": "Up, then down?",
+      "pictureAlt": "A fast red train",
+      "sound": "oneway",
+      "modelSound": "oneway",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "The next bus",
+      "instructions": "Listen and say it.",
+      "picture": "night",
+      "example": "What time's the next bus?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A bus at night",
+      "sound": "next",
+      "modelSound": "next",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "Which gate?",
+      "instructions": "Listen and say it.",
+      "picture": "bus",
+      "example": "Which gate is it?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red bus in London",
+      "sound": "gate",
+      "modelSound": "gate",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "Sorry, how much?",
+      "instructions": "Listen. Say it when you don’t hear the price.",
+      "picture": "money",
+      "example": "Sorry, how much?",
+      "selfCheck": "Does your voice go up?",
+      "pictureAlt": "Money",
+      "sound": "much",
+      "modelSound": "much",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Tickets",
+      "title": "To Sydney",
+      "instructions": "Listen and say it. “Could I” is very polite.",
+      "picture": "seats",
+      "example": "Could I have a one-way trip to Sydney, please?",
+      "selfCheck": "Is the l in “could” quiet?",
+      "pictureAlt": "Red seats in an old train",
+      "sound": "could",
+      "modelSound": "could",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The taxi",
+      "title": "Call me a taxi",
+      "instructions": "Listen: could_you. Say it nicely.",
+      "picture": "cab",
+      "example": "Could you call me a taxi, please?",
+      "selfCheck": "could_you: one word?",
+      "pictureAlt": "Yellow taxis",
+      "sound": "call",
+      "modelSound": "call",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The taxi",
+      "title": "A receipt",
+      "instructions": "Listen: re-SEET. The p is quiet!",
+      "picture": "cab",
+      "example": "And could I have a receipt?",
+      "selfCheck": "Is the p quiet?",
+      "pictureAlt": "Yellow taxis",
+      "sound": "receipt",
+      "modelSound": "receipt",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "The taxi",
+      "title": "By card",
+      "instructions": "Listen and say it.",
+      "picture": "money",
+      "example": "Can I pay by credit card?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Money",
+      "sound": "card",
+      "modelSound": "card",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "some, any",
+      "title": "I have some money",
+      "instructions": "Listen and say it with a smile.",
+      "picture": "money",
+      "example": "Look, I have some money!",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Money",
+      "sound": "some",
+      "modelSound": "some",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "some, any",
+      "title": "Any other newspapers?",
+      "instructions": "Listen and say it. Then ask for a different size, color, room.",
+      "picture": "news",
+      "example": "Do you have any other newspapers in English?",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A newspaper",
+      "sound": "anyOther",
+      "modelSound": "anyOther",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My city",
+      "title": "Too many cars",
+      "instructions": "Listen. “Very, very slow!”",
+      "picture": "tram",
+      "example": "There are too many cars, and it's very, very slow.",
+      "selfCheck": "Is the second “very” stronger?",
+      "pictureAlt": "An old orange tram",
+      "sound": "slow",
+      "modelSound": "slow",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "My city",
+      "title": "Everywhere by bike",
+      "instructions": "Listen. Then say it about you.",
+      "picture": "bike",
+      "example": "In my town, I go everywhere by bike.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A red bike",
+      "sound": "byBike",
+      "modelSound": "byBike",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "tk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 5.39,
+        "to": 8.17
+      },
+      "oneway": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 8.47,
+        "to": 10.87
+      },
+      "next": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 24.37,
+        "to": 26.47
+      },
+      "gate": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 36.47,
+        "to": 38.37
+      },
+      "much": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/01418c7b4bcb9581dd44663959c98fe57c05176e.mp3",
+        "from": 20.97,
+        "to": 22.57
+      },
+      "could": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/cf97770ee325efe90e292a082ef11d0f6ff99f13.mp3",
+        "from": 62.82,
+        "to": 66.21
+      },
+      "call": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/798ee600e76edc9fb111d258efbd4266a3d50884.mp3",
+        "from": 3.83,
+        "to": 5.79
+      },
+      "receipt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/798ee600e76edc9fb111d258efbd4266a3d50884.mp3",
+        "from": 34.67,
+        "to": 36.45
+      },
+      "card": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/798ee600e76edc9fb111d258efbd4266a3d50884.mp3",
+        "from": 63.81,
+        "to": 66.61
+      },
+      "some": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/889da5d24951766109224d42510942687d11c165.mp3",
+        "from": 62.12,
+        "to": 63.97
+      },
+      "anyOther": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/889da5d24951766109224d42510942687d11c165.mp3",
+        "from": 33.82,
+        "to": 36.37
+      },
+      "slow": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/047a763d22a29e61c3d731b65535dc2230f83b91.mp3",
+        "from": 15.17,
+        "to": 18.49
+      },
+      "byBike": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/047a763d22a29e61c3d731b65535dc2230f83b91.mp3",
+        "from": 45.05,
+        "to": 47.91
+      }
+    },
+    "pictures": {
+      "ticket": "https://cdn.sanity.io/files/rdg57gpl/production/42f68df2b13bdf5665526a84d62da9cd2612a0ef.jpg",
+      "train": "https://cdn.sanity.io/files/rdg57gpl/production/b18a86858145ef0e59331fb296d6b6f0cb2cd66f.jpg",
+      "night": "https://cdn.sanity.io/files/rdg57gpl/production/1d6c6a76683200f28b4d38e3fcb06ed4ae00ef69.jpg",
+      "bus": "https://cdn.sanity.io/files/rdg57gpl/production/bc2eb2a6f7eb4309030117072ac157f46668f358.jpg",
+      "money": "https://cdn.sanity.io/files/rdg57gpl/production/452241194430d9d76784c845e2db67caea94b338.jpg",
+      "seats": "https://cdn.sanity.io/files/rdg57gpl/production/46ef7309bdce55ebdf7b8e015edfb9a168e63187.jpg",
+      "cab": "https://cdn.sanity.io/files/rdg57gpl/production/7ef4633542da6fd7ca64539929f1e82a4b08c079.jpg",
+      "news": "https://cdn.sanity.io/files/rdg57gpl/production/3f1f2e24c189fc1bef6c46746df2b9f5d4ea8c41.jpg",
+      "tram": "https://cdn.sanity.io/files/rdg57gpl/production/4a402cde37959ee0a5876deee88e972760d38337.jpg",
+      "bike": "https://cdn.sanity.io/files/rdg57gpl/production/e058c69d1e8382d68ef9c171efd102aa0aced937.jpg"
+    }
+  }
+}
