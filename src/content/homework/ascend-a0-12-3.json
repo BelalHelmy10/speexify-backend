@@ -1,0 +1,223 @@
+{
+  "id": "ascend-a0-12-3",
+  "version": 1,
+  "title": "3 · Keep talking",
+  "topic": "Speexify Ascend · A0 · Unit 12 · Party time",
+  "level": "A0",
+  "minutes": 18,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-12-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "1, 2, 3!",
+      "title": "Where are you from?",
+      "instructions": "Listen. Answer, add one thing, and ask a question.",
+      "picture": "brad",
+      "example": "I'm from Tanta, in Egypt. It isn't very big, but I like it! Where are you from?",
+      "selfCheck": "Did you do all three steps?",
+      "pictureAlt": "A man in a yellow jacket",
+      "sound": "bFrom"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "1, 2, 3!",
+      "title": "Coffee?",
+      "instructions": "Listen. Answer, add, ask.",
+      "picture": "wendy",
+      "example": "Yes, please! I love coffee. I have three cups a day! How about you?",
+      "selfCheck": "Did you ask a question?",
+      "pictureAlt": "A woman with green eyes",
+      "sound": "wyl"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "1, 2, 3!",
+      "title": "The music",
+      "instructions": "Listen. Answer, add, ask.",
+      "picture": "sax",
+      "example": "It's great! I listen to jazz in my car. Do you like it?",
+      "selfCheck": "Did you do all three steps?",
+      "pictureAlt": "People play music",
+      "sound": "music"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "1, 2, 3!",
+      "title": "Mornings",
+      "instructions": "Listen. Answer, add, ask.",
+      "picture": "dance",
+      "example": "No, I don't! I get up at eleven on Friday. What time do you get up?",
+      "selfCheck": "Did you ask a question?",
+      "pictureAlt": "A woman dances in the sun",
+      "sound": "bMorn"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Invitations",
+      "title": "Your party",
+      "instructions": "Invite a friend to your party. Say where, what day, what time, and what food.",
+      "picture": "table",
+      "example": "Hi, Sara! Would you like to come to a party at my house? It's on Thursday at nine o'clock. We have pizza and a big cake!",
+      "selfCheck": "Where, day, time, food?",
+      "pictureAlt": "Lots of food on a table"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Invitations",
+      "title": "Say no, nicely",
+      "instructions": "Listen. You can’t go. Say sorry and say why.",
+      "picture": "drinks",
+      "example": "Oh, I'm sorry, I can't! It's my sister's birthday on Saturday. Have a great party!",
+      "selfCheck": "Did you say why?",
+      "pictureAlt": "Red drinks on a table",
+      "sound": "inviteSat"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet people",
+      "title": "Ask Frank",
+      "instructions": "You meet Frank. He is 80! Ask him four questions.",
+      "picture": "frank",
+      "example": "Hello! Are you from around here? What do you do? Do you have children? What time do you get up?",
+      "selfCheck": "Did you ask four questions?",
+      "pictureAlt": "An old man with glasses"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet people",
+      "title": "Talk about Nico",
+      "instructions": "Look at Nico. Who is he? Say five things about him.",
+      "picture": "nico",
+      "example": "This is Nico. He's from Spain. He's a waiter, but he loves music. He plays the guitar at night. He's really cool!",
+      "selfCheck": "Did you say plays, loves?",
+      "pictureAlt": "A man with a guitar"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Meet people",
+      "title": "Tom’s home",
+      "instructions": "Tom has five cats! Say four things about his home.",
+      "picture": "tom",
+      "example": "Tom lives in a small house. He has five cats. He has a cat on the bed, a cat on the sofa and a cat in the kitchen!",
+      "selfCheck": "Did you say on, in?",
+      "pictureAlt": "A man in a red shirt"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Goodbye",
+      "title": "Oh no, it’s Doug!",
+      "instructions": "Doug talks and talks! Say goodbye nicely.",
+      "picture": "two",
+      "example": "Oh! Is that the time? I'm really sorry, I have a class at six. Nice to talk to you, Doug. Bye!",
+      "selfCheck": "Were you nice to Doug?",
+      "pictureAlt": "Two people with drinks",
+      "modelSound": "niceTalk"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "A0 finish",
+      "title": "All about me",
+      "instructions": "This is your A0 film! Talk about you for one minute: name, home, family, job, your day, things you like.",
+      "picture": "fire",
+      "example": "Hello! My name's Mona and I'm from Cairo. I live in a small apartment with my husband and my son. I'm a nurse. I get up at six. I love coffee, music and my cat. I don't like housework!",
+      "selfCheck": "One minute? You did it!",
+      "pictureAlt": "Fireworks at night"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "A0 finish",
+      "title": "Real life",
+      "instructions": "Talk to one new person this week. Ask three questions in English. Then tell your coach about this person.",
+      "picture": "choc",
+      "example": "His name is Marco. He's from Italy. He works in a hotel. He likes Egypt, but he doesn't like the traffic!",
+      "selfCheck": "Did you ask, listen and tell?",
+      "pictureAlt": "A chocolate birthday cake"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "bFrom": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/ac2e5859bb683a3418c895bd6fb42f34466b66e9.mp3",
+        "from": 3.45,
+        "to": 5.11
+      },
+      "wyl": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/dbafa0a68347077c5f271a1c42233acdb17d6dd4.mp3",
+        "from": 3.67,
+        "to": 5.19
+      },
+      "music": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/543cbf690bde9266406590589acd1b0aad4bd974.mp3",
+        "from": 7.71,
+        "to": 9.49
+      },
+      "bMorn": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/511a6d154931a1e3e7be52759eee8105d65ebd21.mp3",
+        "from": 76.47,
+        "to": 78
+      },
+      "inviteSat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e594ccd29c5876608782f736d3344b2a86cda358.mp3",
+        "from": 33.83,
+        "to": 37.03
+      },
+      "niceTalk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/543cbf690bde9266406590589acd1b0aad4bd974.mp3",
+        "from": 30.51,
+        "to": 32.05
+      }
+    },
+    "pictures": {
+      "brad": "https://cdn.sanity.io/files/rdg57gpl/production/f7bcdea1afe05df8f8c9ee819a45d8484f99b273.jpg",
+      "wendy": "https://cdn.sanity.io/files/rdg57gpl/production/dff0f6199919cfb39870678e99e552cb64c54b0f.jpg",
+      "sax": "https://cdn.sanity.io/files/rdg57gpl/production/e4d6c25919893f0c6de32f3177ce901d4e055d6d.jpg",
+      "dance": "https://cdn.sanity.io/files/rdg57gpl/production/4a12c4d405d8600c3b205cf2dae0d54c3308beba.jpg",
+      "table": "https://cdn.sanity.io/files/rdg57gpl/production/3aef44c671b8d51cb9063734754bd853223ccef0.jpg",
+      "drinks": "https://cdn.sanity.io/files/rdg57gpl/production/6d435db056b8c6db8fe92cc393ce2ace8880b125.jpg",
+      "frank": "https://cdn.sanity.io/files/rdg57gpl/production/f30046316470d81b3b7b45eb8b30b98f447acddc.jpg",
+      "nico": "https://cdn.sanity.io/files/rdg57gpl/production/d158721874a461735577b4a31a029714736f9af5.jpg",
+      "tom": "https://cdn.sanity.io/files/rdg57gpl/production/817fb9686a5bf37691e1142cb6adb84f9464b30b.jpg",
+      "two": "https://cdn.sanity.io/files/rdg57gpl/production/94db00ddd20b2c96e747fc18c2493b977ae17422.jpg",
+      "fire": "https://cdn.sanity.io/files/rdg57gpl/production/e420e96e348a02bc8d2cf29f097453ab13872d56.jpg",
+      "choc": "https://cdn.sanity.io/files/rdg57gpl/production/60aa465c5972deb9f4b42ebb7fd6fc76b8f6f097.jpg"
+    }
+  }
+}

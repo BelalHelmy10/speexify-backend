@@ -1,0 +1,349 @@
+{
+  "id": "ascend-a0-12-2",
+  "version": 1,
+  "title": "2 · Say it like them",
+  "topic": "Speexify Ascend · A0 · Unit 12 · Party time",
+  "level": "A0",
+  "minutes": 23,
+  "resourceIds": [
+    "resource-speexify-ascend-a0-12-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Invitations",
+      "title": "Come to my party!",
+      "instructions": "Listen and say it. Then change the day.",
+      "picture": "balloons",
+      "example": "Would you like to come to a party on Saturday?",
+      "selfCheck": "Is “would you” one word?",
+      "pictureAlt": "Balloons in the sky",
+      "sound": "inviteSat",
+      "modelSound": "inviteSat",
+      "showModel": true
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Invitations",
+      "title": "Yes!",
+      "instructions": "Listen. Be really happy!",
+      "picture": "dance",
+      "example": "Yes, I'd love to!",
+      "selfCheck": "Can people hear that you are happy?",
+      "pictureAlt": "A woman dances in the sun",
+      "sound": "loveTo",
+      "modelSound": "loveTo",
+      "showModel": true
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Invitations",
+      "title": "Sorry …",
+      "instructions": "Listen and say it. Then say why.",
+      "picture": "drinks",
+      "example": "Sorry, I can't. I'm busy on Saturday night.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Red drinks on a table",
+      "sound": "cant",
+      "modelSound": "cant",
+      "showModel": true
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "At the door",
+      "title": "Happy birthday!",
+      "instructions": "Listen and say it.",
+      "picture": "hb",
+      "example": "Happy birthday!",
+      "selfCheck": "Did your tongue touch your teeth in “birthday”?",
+      "pictureAlt": "A cake with candles: Happy birthday",
+      "sound": "hb",
+      "modelSound": "hb",
+      "showModel": true
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Names",
+      "title": "First or last?",
+      "instructions": "Listen and say it with your name.",
+      "picture": "fatima",
+      "example": "Is Fatima your last name or your first name?",
+      "selfCheck": "Voice up on “last”, down on “first”?",
+      "pictureAlt": "A woman with a black hat",
+      "sound": "lastFirst",
+      "modelSound": "lastFirst",
+      "showModel": true
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Names",
+      "title": "But …",
+      "instructions": "Listen. Then say it about you.",
+      "picture": "sue",
+      "example": "My father's from Egypt, but I'm English.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A woman laughs",
+      "sound": "egypt",
+      "modelSound": "egypt",
+      "showModel": true
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Food",
+      "title": "I’m hungry!",
+      "instructions": "Listen. Invite a friend to eat.",
+      "picture": "table",
+      "example": "Let's go and eat something.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Lots of food on a table",
+      "sound": "eat",
+      "modelSound": "eat",
+      "showModel": true
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Small talk",
+      "title": "The music",
+      "instructions": "Listen and say it. Then ask about the food.",
+      "picture": "sax",
+      "example": "What do you think of the music?",
+      "selfCheck": "Is “do you” small?",
+      "pictureAlt": "People play music",
+      "sound": "music",
+      "modelSound": "music",
+      "showModel": true
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Small talk",
+      "title": "Around here",
+      "instructions": "Listen: from_around_here. One long word!",
+      "picture": "teddy",
+      "example": "Are you from around here?",
+      "selfCheck": "Did you join the words?",
+      "pictureAlt": "A happy man",
+      "sound": "around",
+      "modelSound": "around",
+      "showModel": true
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Something nice",
+      "title": "A great place",
+      "instructions": "Listen and say it. Now say it about your home!",
+      "picture": "fire",
+      "example": "This is a great place.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Fireworks at night",
+      "sound": "place",
+      "modelSound": "place",
+      "showModel": true
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Something nice",
+      "title": "Your English!",
+      "instructions": "Listen and say it. Say it to yourself in the mirror!",
+      "picture": "brad",
+      "example": "Your English is very good.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A man in a yellow jacket",
+      "sound": "yourEng",
+      "modelSound": "yourEng",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "People",
+      "title": "My best friend",
+      "instructions": "Listen. Then say it about your friend.",
+      "picture": "sarah",
+      "example": "Sarah's a very good friend. My best friend, really.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "A woman with red hair",
+      "sound": "best",
+      "modelSound": "best",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Goodbye",
+      "title": "Is that the time?",
+      "instructions": "Listen. Look at your watch and say it!",
+      "picture": "firework",
+      "example": "Is that the time?",
+      "selfCheck": "Are you surprised?",
+      "pictureAlt": "Fireworks in a blue sky",
+      "sound": "thats",
+      "modelSound": "thats",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Goodbye",
+      "title": "I have a class",
+      "instructions": "Listen and say it. Then change “a class”.",
+      "picture": "two",
+      "example": "I'm sorry. I have a class at two.",
+      "selfCheck": "Did you say it clearly? Listen and check.",
+      "pictureAlt": "Two people with drinks",
+      "sound": "sorry",
+      "modelSound": "sorry",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Goodbye",
+      "title": "See you again",
+      "instructions": "Listen and say it.",
+      "picture": "ada",
+      "example": "I hope we meet again.",
+      "selfCheck": "Did you join “meet_again”?",
+      "pictureAlt": "A woman with sunglasses",
+      "sound": "hope",
+      "modelSound": "hope",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {
+      "inviteSat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e594ccd29c5876608782f736d3344b2a86cda358.mp3",
+        "from": 33.83,
+        "to": 37.03
+      },
+      "loveTo": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e594ccd29c5876608782f736d3344b2a86cda358.mp3",
+        "from": 12.15,
+        "to": 13.97
+      },
+      "cant": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/e594ccd29c5876608782f736d3344b2a86cda358.mp3",
+        "from": 40.85,
+        "to": 42.63
+      },
+      "hb": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/a56a1325d7c4490f3888860b6b4644f6634f225a.mp3",
+        "from": 24.37,
+        "to": 25.97
+      },
+      "lastFirst": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5a0a8d133ac9a7da4148a560e4f820d87c72aba7.mp3",
+        "from": 47.79,
+        "to": 50.33
+      },
+      "egypt": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5a0a8d133ac9a7da4148a560e4f820d87c72aba7.mp3",
+        "from": 55.35,
+        "to": 57.47
+      },
+      "eat": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5a0a8d133ac9a7da4148a560e4f820d87c72aba7.mp3",
+        "from": 70.13,
+        "to": 71.67
+      },
+      "music": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/543cbf690bde9266406590589acd1b0aad4bd974.mp3",
+        "from": 7.71,
+        "to": 9.49
+      },
+      "around": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/543cbf690bde9266406590589acd1b0aad4bd974.mp3",
+        "from": 15.35,
+        "to": 17.07
+      },
+      "place": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0b55988a92b8266f81931706d1849bab20b34bd8.mp3",
+        "from": 7.39,
+        "to": 8.97
+      },
+      "yourEng": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/5a0a8d133ac9a7da4148a560e4f820d87c72aba7.mp3",
+        "from": 84.55,
+        "to": 86.15
+      },
+      "best": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/89c008a12ee68ecc4088f61e8eab0a32b20e3406.mp3",
+        "from": 18.41,
+        "to": 21.71
+      },
+      "thats": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25a228a4aec10f4e4cc9ecb7f8cf09344c6669f0.mp3",
+        "from": 24.87,
+        "to": 26.47
+      },
+      "sorry": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/25a228a4aec10f4e4cc9ecb7f8cf09344c6669f0.mp3",
+        "from": 27.07,
+        "to": 29.57
+      },
+      "hope": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/0b55988a92b8266f81931706d1849bab20b34bd8.mp3",
+        "from": 22.41,
+        "to": 23.85
+      }
+    },
+    "pictures": {
+      "balloons": "https://cdn.sanity.io/files/rdg57gpl/production/28fbe2d516f17232cc49c5396732481b6c0bd181.jpg",
+      "dance": "https://cdn.sanity.io/files/rdg57gpl/production/4a12c4d405d8600c3b205cf2dae0d54c3308beba.jpg",
+      "drinks": "https://cdn.sanity.io/files/rdg57gpl/production/6d435db056b8c6db8fe92cc393ce2ace8880b125.jpg",
+      "hb": "https://cdn.sanity.io/files/rdg57gpl/production/5fcefd78a807e3103ded2574b1ef847fe287023c.jpg",
+      "fatima": "https://cdn.sanity.io/files/rdg57gpl/production/69f3f345e81a83e22dbf10382f1dfa75073f7a48.jpg",
+      "sue": "https://cdn.sanity.io/files/rdg57gpl/production/d4d1af213c51779f6fbefc31e949186c50827ceb.jpg",
+      "table": "https://cdn.sanity.io/files/rdg57gpl/production/3aef44c671b8d51cb9063734754bd853223ccef0.jpg",
+      "sax": "https://cdn.sanity.io/files/rdg57gpl/production/e4d6c25919893f0c6de32f3177ce901d4e055d6d.jpg",
+      "teddy": "https://cdn.sanity.io/files/rdg57gpl/production/18662f0da0715834cc3b9a48964094243fd416b0.jpg",
+      "fire": "https://cdn.sanity.io/files/rdg57gpl/production/e420e96e348a02bc8d2cf29f097453ab13872d56.jpg",
+      "brad": "https://cdn.sanity.io/files/rdg57gpl/production/f7bcdea1afe05df8f8c9ee819a45d8484f99b273.jpg",
+      "sarah": "https://cdn.sanity.io/files/rdg57gpl/production/81c77240b2590c9011f55fff192ebebb2a6db53c.jpg",
+      "firework": "https://cdn.sanity.io/files/rdg57gpl/production/61cddcb6d918d7cce7063e8c9d72a7e4d3565034.jpg",
+      "two": "https://cdn.sanity.io/files/rdg57gpl/production/94db00ddd20b2c96e747fc18c2493b977ae17422.jpg",
+      "ada": "https://cdn.sanity.io/files/rdg57gpl/production/8973a3518d525586a499386697e496705f30afb3.jpg"
+    }
+  }
+}
