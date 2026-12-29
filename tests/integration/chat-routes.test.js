@@ -368,6 +368,7 @@ test("the trainer's reply reaches the learner's phone and opens the conversation
   assert.equal(appPushes[0].title, "Mona Adel");
   assert.equal(appPushes[0].body, "Sure, Thursday works.");
   assert.deepEqual(appPushes[0].data, { path: `/messages/${conversationId}`, type: "chat_message", conversationId });
+  assert.equal(appPushes[0].badge, 1, "the number on the app's icon");
   assert.equal(appPushes[0].channelId, "messages");
   assert.equal(appPushes[0].collapseId, `chat-${conversationId}`);
   // Learners' emails carry both languages.

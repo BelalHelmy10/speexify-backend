@@ -657,6 +657,8 @@ export async function notifyNewMessage({ conversation, message, sessions = new M
   if (preferences.appChatNotices !== false) {
     tasks.push((async () => {
       const devices = await db.appPushToken.findMany({ where: { userId: recipient.id }, select: { id: true, token: true, channels: true } });
+      // The number on the app's icon, the same as on its Messages tab.
+      const badge = devices.length ? await unreadTotal(person, { db }) : 0;
       for (const device of devices) {
         try {
           await sendAppPush(device.token, {
@@ -665,6 +667,7 @@ export async function notifyNewMessage({ conversation, message, sessions = new M
             data: { path: `/messages/${conversation.id}`, type: "chat_message", conversationId: conversation.id },
             ttlSeconds: 3 * 24 * 3600,
             collapseId: `chat-${conversation.id}`,
+            badge,
             channelId: appChannel(device.channels),
           });
         } catch (error) {
