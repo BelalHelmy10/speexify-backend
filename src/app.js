@@ -73,6 +73,7 @@ import adminOverviewRoutes from "./routes/adminOverview.js";
 import adminAbsencesRoutes from "./routes/adminAbsences.js";
 import trialBookingRoutes from "./routes/trial-bookings.js";
 import homeworkRoutes from "./routes/homework.js";
+import lessonMakerRoutes from "./routes/lessonMaker.js";
 import lessonProgressRoutes from "./routes/lessonProgress.js";
 import placementReportRoutes from "./routes/placementReports.js";
 import {
@@ -299,6 +300,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/discounts", discountRoutes);
 app.use("/api/payments", paymentsRoutes);
 app.use("/api/pricing", pricingRoutes);
+app.use("/api", lessonMakerRoutes); // before admin: owns /admin/lesson-maker
 app.use("/api", homeworkRoutes); // before sessions: owns /sessions/:id/homework
 app.use("/api", lessonProgressRoutes); // before sessions: owns /sessions/:id/lesson-progress
 app.use("/api", placementReportRoutes);

@@ -20,6 +20,8 @@ const REPAIRS_AT_ONCE = 4;
 
 const newKey = () => randomBytes(5).toString("hex");
 const withKey = (slide) => ({ ...slide, key: newKey() });
+const DAY_MS = 24 * 60 * 60_000;
+const newestFirst = { createdAt: "desc" };
 const notFound = () => new LessonMakerError("NOT_FOUND", "This lesson isn’t here anymore.", 404);
 
 function monthStart(now = new Date()) {
@@ -30,9 +32,22 @@ export function monthlyLimit() {
   return Number.isFinite(value) && value > 0 ? value : 30;
 }
 
+/** How many lessons a teacher may start in 24 hours. Everyone shares one free AI allowance. */
+export function teacherDailyLimit() {
+  const value = Number(process.env.LESSON_MAKER_TEACHER_DAILY);
+  return Number.isInteger(value) && value > 0 ? value : 3;
+}
+
 const askModel = (options) => (MODELS[options.model].company === "google" ? askGemini : askClaude)(options);
 
-export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
+const noNews = { finished() {}, waiting() {}, decided() {} };
+
+/**
+ * Every call says who is asking: { id, admin }. Teachers work on their own
+ * lessons and can open, present and copy the ones shared with all teachers.
+ * `tell` sends the notices: finished, waiting for an admin, and decided.
+ */
+export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tell = noNews }) {
   const live = new Map(); // lesson id → the lesson being worked on
   const usedUp = new Map(); // free model → when it reported its daily limit
   const isUsedUp = (model) => Date.now() - (usedUp.get(model) || 0) < USED_UP_MS;
@@ -41,34 +56,61 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
   const statusOf = (row) => (isStale(row) ? "unfinished" : row.status);
 
   const publicSlide = (slide) => slide && { key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
-  function summary(row) {
+  const isMine = (row, who) => row.createdById === who.id;
+  const mayChange = (row, who) => who.admin || isMine(row, who);
+  const maySee = (row, who) => mayChange(row, who) || (row.sharing === "shared" && row.status === "ready");
+  const news = (what, ...args) => Promise.resolve()
+    .then(() => tell[what](...args))
+    .catch((err) => logger.error({ err, what }, "lesson maker notice failed"));
+
+  function summary(row, who) {
     return {
+      mine: isMine(row, who), canChange: mayChange(row, who), by: row.createdBy?.name || null,
+      inResources: row.inResources, sharing: row.sharing, taughtAt: row.taughtAt,
       id: row.id, title: row.title, level: row.level, group: row.group, status: statusOf(row), model: MODELS[row.model]?.name || row.model, free: Boolean(MODELS[row.model]?.free),
       costUsd: Number(row.costUsd), createdAt: row.createdAt, slideCount: row.slides.length, cover: publicSlide(row.slides.find(Boolean)) || null,
     };
   }
-  function full(row) {
+  function full(row, who) {
     const plan = row.plan;
+    const own = mayChange(row, who);
     return {
-      ...summary(row), request: row.request, minutes: row.minutes, error: isStale(row) ? "The server restarted before this was finished." : row.error,
+      // What a teacher wrote about their learner stays with them and the admins.
+      ...summary(row, who), request: own ? row.request : "", minutes: row.minutes, error: isStale(row) ? "The server restarted before this was finished." : row.error,
       about: plan?.about || "", targets: plan?.targets || [], numbers: practiceNumbers(plan),
       slides: row.slides.map(publicSlide),
       plan: (plan?.slides || []).map(({ title, task }) => ({ title, task })),
-      log: row.log, canUndo: row.history.length > 0,
+      log: own ? row.log : [], canUndo: own && row.history.length > 0,
     };
   }
 
-  async function find(id) {
-    const row = live.get(id)?.row || (await prisma.lessonDraft.findFirst({ where: { id, deletedAt: null } }));
-    if (!row) throw notFound();
+  const WITH_OWNER = { createdBy: { select: { name: true } } };
+  async function find(id, who) {
+    const row = live.get(id)?.row || (await prisma.lessonDraft.findFirst({ where: { id, deletedAt: null }, include: WITH_OWNER }));
+    if (!row || !maySee(row, who)) throw notFound();
     return row;
   }
+  async function findToChange(id, who) {
+    const row = await find(id, who);
+    if (!mayChange(row, who)) throw new LessonMakerError("NOT_YOURS", "Only the teacher who made this lesson can change it. Make a copy to change it.", 403);
+    return row;
+  }
+  // A lesson shared with everyone was checked by an admin as it was. When its
+  // teacher changes it, an admin looks again before others see it.
+  function changedBy(row, who) {
+    if (row.sharing !== "shared" || who.admin) return;
+    row.sharing = "waiting";
+    row.log.push(["", "Because you changed it, an admin checks it again before other teachers see it."]);
+    news("waiting", row);
+  }
+  const startedToday = (who) => prisma.lessonDraft.count({ where: { createdById: who.id, copyOfId: null, createdAt: { gte: new Date(Date.now() - DAY_MS) } } });
 
   async function spentThisMonth() {
     const { _sum } = await prisma.lessonDraft.aggregate({ _sum: { costUsd: true }, where: { createdAt: { gte: monthStart() } } });
     return Number(_sum.costUsd || 0);
   }
-  const offered = () => Object.keys(MODELS).filter(ready);
+  // Teachers use the free models only.
+  const offered = (who) => Object.keys(MODELS).filter((id) => ready(id) && (who.admin || MODELS[id].free));
   async function mayStart(model) {
     if (!ready(model)) throw new LessonMakerError("NO_KEY", `The key for ${MODELS[model]?.name || "this model"} isn’t set up yet.`, 503);
     if (live.size >= MAX_LESSONS_AT_ONCE) throw new LessonMakerError("BUSY", "Two lessons are being made already. Please wait for one to finish.", 429);
@@ -78,15 +120,15 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
   }
 
   /** Runs work on one lesson in the background, saving as it goes. One job at a time for each lesson. */
-  function start(row, status, work) {
+  function start(row, who, status, work) {
     if (live.has(row.id)) throw new LessonMakerError("WORKING", "This lesson is still being worked on.", 409);
     const ctl = new AbortController();
     row.status = status;
     row.error = null;
     let queue = Promise.resolve();
     const save = () => {
-      const { status, model, title, group, level, minutes, plan, slides, log, history, error, costUsd } = row;
-      const data = { status, model, title, group, level, minutes, slides, log, history, error, costUsd: Number(costUsd), ...(plan ? { plan } : {}), updatedAt: new Date() };
+      const { status, model, title, group, level, minutes, plan, slides, log, history, error, costUsd, sharing } = row;
+      const data = { sharing, status, model, title, group, level, minutes, slides, log, history, error, costUsd: Number(costUsd), ...(plan ? { plan } : {}), updatedAt: new Date() };
       queue = queue.then(() => prisma.lessonDraft.update({ where: { id: row.id }, data })).catch((err) => logger.error({ err, lessonId: row.id }, "lesson maker save failed"));
       return queue;
     };
@@ -127,9 +169,10 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
         if (row.status === "ready") row.error = null; // a failed change is explained in the messages
         await save();
         live.delete(row.id);
+        if (row.status === "ready" && status !== "changing") news("finished", row);
       }
     })();
-    return full(row);
+    return full(row, who);
   }
 
   async function makePlan({ row, ask: request, save }) {
@@ -196,38 +239,56 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
     if (live.has(row.id) || (WORKING.includes(row.status) && !isStale(row))) throw new LessonMakerError("WORKING", "This lesson is still being worked on.", 409);
     return row;
   }
-  const store = async (row) => full(await prisma.lessonDraft.update({ where: { id: row.id }, data: { slides: row.slides, history: row.history, log: row.log, status: row.status } }));
+  const update = async (row, data, who) => full(await prisma.lessonDraft.update({ where: { id: row.id }, data, include: WITH_OWNER }), who);
+  const store = (row, who) => update(row, { slides: row.slides, history: row.history, log: row.log, status: row.status, sharing: row.sharing }, who);
 
   return {
-    full,
     running: (id) => live.get(id)?.done,
-    async overview() {
-      const [rows, spentUsd] = await Promise.all([
-        prisma.lessonDraft.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 60 }),
-        spentThisMonth(),
+    async overview(who) {
+      const where = { deletedAt: null, ...(who.admin ? {} : { createdById: who.id }) };
+      const [rows, spentUsd, today] = await Promise.all([
+        prisma.lessonDraft.findMany({ where, orderBy: newestFirst, take: 60, include: WITH_OWNER }),
+        who.admin ? spentThisMonth() : 0,
+        who.admin ? 0 : startedToday(who),
       ]);
-      const models = offered();
-      return { ready: models.length > 0, models: models.map((id) => ({ id, name: MODELS[id].name, free: Boolean(MODELS[id].free) })), defaultModel: models[0] || null, spentUsd, limitUsd: monthlyLimit(), lessons: rows.map((r) => summary(live.get(r.id)?.row || r)) };
+      const models = offered(who);
+      return {
+        admin: who.admin, ready: models.length > 0, defaultModel: models[0] || null,
+        models: models.map((id) => ({ id, name: MODELS[id].name, free: Boolean(MODELS[id].free) })),
+        ...(who.admin ? { spentUsd, limitUsd: monthlyLimit() } : { leftToday: Math.max(0, teacherDailyLimit() - today), dailyLimit: teacherDailyLimit() }),
+        lessons: rows.map((r) => summary(live.get(r.id)?.row || r, who)),
+      };
     },
-    get: async (id) => full(await find(id)),
-    async create({ request, level, minutes, model: chosen }, userId) {
-      const model = chosen || offered()[0];
+    /** The lessons in Resources, under Made by coaches: shared ones, and the teacher's own saved ones. */
+    async library(who) {
+      const rows = await prisma.lessonDraft.findMany({
+        where: { deletedAt: null, status: "ready", OR: [{ sharing: "shared" }, { createdById: who.id, inResources: true }] },
+        orderBy: newestFirst, take: 300,
+        select: { id: true, title: true, group: true, level: true, sharing: true, createdById: true, plan: true, slides: true },
+      });
+      return rows.map((row) => ({ id: row.id, title: row.title, group: row.group, level: row.level, sharing: row.sharing, mine: isMine(row, who), about: row.plan?.about || "", slideCount: row.slides.length }));
+    },
+    get: async (id, who) => full(await find(id, who), who),
+    async create({ request, level, minutes, model: chosen }, who) {
+      const model = who.admin && chosen ? chosen : offered(who)[0];
+      if (!model) throw new LessonMakerError("NO_KEY", "The lesson maker isn’t ready yet. Please tell an admin.", 503);
+      if (!who.admin && (await startedToday(who)) >= teacherDailyLimit()) throw new LessonMakerError("DAILY_LIMIT", `You can make ${teacherDailyLimit()} new lessons a day. You can still change and teach the ones you have.`, 429);
       await mayStart(model);
-      const row = await prisma.lessonDraft.create({ data: { createdById: userId, request, level: level || null, minutes: minutes || null, model, status: "planning", slides: [], log: [], history: [] } });
-      return start(row, "planning", async (job) => { await makePlan(job); await makeSlides(job); });
+      const row = await prisma.lessonDraft.create({ data: { createdById: who.id, request, level: level || null, minutes: minutes || null, model, status: "planning", slides: [], log: [], history: [] }, include: WITH_OWNER });
+      return start(row, who, "planning", async (job) => { await makePlan(job); await makeSlides(job); });
     },
-    async finish(id) {
-      const row = idle(await find(id));
+    async finish(id, who) {
+      const row = idle(await findToChange(id, who));
       await mayStart(row.model);
-      return start(row, row.plan ? "making" : "planning", async (job) => { if (!row.plan) await makePlan(job); await makeSlides(job); });
+      return start(row, who, row.plan ? "making" : "planning", async (job) => { if (!row.plan) await makePlan(job); await makeSlides(job); });
     },
-    async change(id, { at, ask: words }) {
-      const row = idle(await find(id));
+    async change(id, { at, ask: words }, who) {
+      const row = idle(await findToChange(id, who));
       if (!row.slides.length || !row.slides.every(Boolean)) throw new LessonMakerError("UNFINISHED", "Finish the lesson first.", 409);
       await mayStart(row.model);
       const talk = row.log.slice(-6);
       row.log.push(["me", words]);
-      return start(row, "changing", async ({ ask: request }) => {
+      return start(row, who, "changing", async ({ ask: request }) => {
         let text;
         try {
           text = await request({ system: SLIDE_SYSTEM, context: lessonContext(row.request, row.plan), prompt: changePrompt(row, Math.min(at, row.slides.length - 1), words, talk), effort: "medium" });
@@ -241,19 +302,20 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
           row.slides = result.slides;
         }
         row.log.push(["", readReply(text) || (result ? "Done." : "I didn’t change anything.")]);
+        if (result) changedBy(row, who);
       });
     },
     /** The page measured the slides and some don't fit. Each slide is repaired once, several in one request. */
-    async repair(id, { slides }) {
-      const row = idle(await find(id));
+    async repair(id, { slides }, who) {
+      const row = idle(await findToChange(id, who));
       const broken = slides
         .map(({ key, problems }) => ({ n: row.slides.findIndex((s) => s?.key === key) + 1, problems }))
         .filter(({ n }) => n > 0 && !row.slides[n - 1].repaired)
         .slice(0, REPAIRS_AT_ONCE)
         .map((x) => ({ ...x, slide: row.slides[x.n - 1] }));
-      if (!broken.length) return full(row);
+      if (!broken.length) return full(row, who);
       await mayStart(row.model);
-      return start(row, "changing", async ({ ask: request }) => {
+      return start(row, who, "changing", async ({ ask: request }) => {
         for (const { n } of broken) row.slides[n - 1] = { ...row.slides[n - 1], repaired: true };
         const text = await request({ system: SLIDE_SYSTEM, context: lessonContext(row.request, row.plan), prompt: repairPrompt(broken), effort: "low" });
         for (const { n, slide, isNew } of readSlides(text)) {
@@ -261,33 +323,78 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
         }
       });
     },
-    async removeSlide(id, key) {
-      const row = idle(await find(id));
+    async removeSlide(id, key, who) {
+      const row = idle(await findToChange(id, who));
       const slides = row.slides.filter((s) => s?.key !== key);
       if (slides.length === row.slides.length || slides.length < 2) throw new LessonMakerError("SLIDE", "This slide can’t be removed.", 409);
       remember(row);
       row.slides = slides;
       row.log.push(["", "Slide removed. Undo brings it back."]);
-      return store(row);
+      changedBy(row, who);
+      return store(row, who);
     },
-    async undo(id) {
-      const row = idle(await find(id));
-      if (!row.history.length) return full(row);
+    async undo(id, who) {
+      const row = idle(await findToChange(id, who));
+      if (!row.history.length) return full(row, who);
       row.slides = row.history.at(-1);
       row.history = row.history.slice(0, -1);
       row.log.push(["", "Done. It’s back to how it was."]);
-      return store(row);
+      changedBy(row, who);
+      return store(row, who);
     },
-    async stop(id) {
+    /** Puts a finished lesson in Resources. For all teachers, an admin says yes first. */
+    async save(id, { forAll }, who) {
+      const row = idle(await findToChange(id, who));
+      if (statusOf(row) !== "ready") throw new LessonMakerError("UNFINISHED", "Finish the lesson first.", 409);
+      const sharing = !forAll ? "private" : who.admin || row.sharing === "shared" ? "shared" : "waiting";
+      const asks = sharing === "waiting" && row.sharing !== "waiting";
+      const lesson = await update(row, { inResources: true, sharing }, who);
+      if (asks) news("waiting", { ...row, sharing });
+      return lesson;
+    },
+    /** An admin says yes or no to a lesson that waits to be shared. */
+    async decide(id, { share }, who) {
+      if (!who.admin) throw new LessonMakerError("ADMIN", "Only an admin can do this.", 403);
+      const row = idle(await find(id, who));
+      if (row.sharing !== "waiting") throw new LessonMakerError("NOT_WAITING", "This lesson isn’t waiting anymore.", 409);
+      const lesson = await update(row, { sharing: share ? "shared" : "private" }, who);
+      news("decided", row, share);
+      return lesson;
+    },
+    /** A copy belongs to the person who makes it and changes nothing in the first lesson. */
+    async copy(id, who) {
+      const row = await find(id, who);
+      if (live.has(id) || statusOf(row) !== "ready") throw new LessonMakerError("UNFINISHED", "This lesson isn’t ready to copy yet.", 409);
+      const own = mayChange(row, who);
+      const copy = await prisma.lessonDraft.create({
+        data: {
+          createdById: who.id, copyOfId: row.id, status: "ready", model: offered(who)[0] || row.model,
+          request: own ? row.request : `A copy of the lesson “${row.title}”.`,
+          title: `${row.title} (copy)`.slice(0, 160), group: row.group, level: row.level, minutes: row.minutes,
+          ...(row.plan ? { plan: row.plan } : {}), slides: row.slides.map(withKey).map((s) => ({ ...s, repaired: true })),
+          log: [["", "This is your own copy. Tell me what to change, for example: “the same lesson for a pharmacist, B2”."]], history: [],
+        },
+        include: WITH_OWNER,
+      });
+      return full(copy, who);
+    },
+    /** The teacher started presenting. */
+    async taught(id, who) {
+      const row = await find(id, who);
+      if (isMine(row, who) && !live.has(id)) await prisma.lessonDraft.update({ where: { id }, data: { taughtAt: new Date() } });
+    },
+    async stop(id, who) {
+      await findToChange(id, who);
       live.get(id)?.ctl.abort();
       await live.get(id)?.done;
-      return full(await find(id));
+      return full(await find(id, who), who);
     },
-    async remove(id) {
+    async remove(id, who) {
+      await findToChange(id, who);
       live.get(id)?.ctl.abort();
       await live.get(id)?.done;
-      // Kept in the database without its content, so this month's cost stays right.
-      const { count } = await prisma.lessonDraft.updateMany({ where: { id, deletedAt: null }, data: { deletedAt: new Date(), request: "", title: "Deleted lesson", plan: Prisma.DbNull, slides: [], history: [], log: [] } });
+      // Kept in the database without its content, so this month's cost and today's limit stay right.
+      const { count } = await prisma.lessonDraft.updateMany({ where: { id, deletedAt: null }, data: { deletedAt: new Date(), request: "", title: "Deleted lesson", plan: Prisma.DbNull, slides: [], history: [], log: [], inResources: false, sharing: "private" } });
       if (!count) throw notFound();
     },
   };

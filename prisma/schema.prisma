@@ -1610,6 +1610,14 @@ model LessonDraft {
   history     Json      @default("[]")
   error       String?
   costUsd     Decimal   @default(0) @db.Decimal(10, 4)
+  // Shown in Resources, under Made by coaches
+  inResources Boolean   @default(false)
+  // private | waiting (for an admin to say yes) | shared (all teachers)
+  sharing     String    @default("private")
+  // The last time its owner presented it in a class
+  taughtAt    DateTime?
+  // The lesson this one is a copy of
+  copyOfId    String?
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @default(now()) @updatedAt
   // A deleted lesson keeps only its cost, for the monthly limit
@@ -1617,4 +1625,5 @@ model LessonDraft {
 
   @@index([deletedAt, createdAt])
   @@index([createdById])
+  @@index([sharing])
 }

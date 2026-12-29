@@ -21,6 +21,7 @@ export const ADMIN_ALERT_TYPES = Object.freeze({
   SYSTEM: "admin_system_alert",
   DAILY_DIGEST: "admin_daily_digest",
   LEAD: "admin_lead",
+  LESSON_WAITING: "admin_lesson_waiting",
 });
 
 const DEFAULT_DEDUPE_WINDOW_MS = 24 * 60 * 60 * 1000;
