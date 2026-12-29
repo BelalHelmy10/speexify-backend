@@ -57,6 +57,7 @@ const bookingInfo = {
   slot: { select: { startAt: true, endAt: true, bufferMin: true } },
 };
 const identity = { id: true, name: true, avatarUrl: true };
+const learnerFields = { id: true, name: true, email: true, role: true };
 const teacherFields = { ...identity, timezone: true };
 const availabilityFields = {
   id: true,
@@ -69,6 +70,13 @@ const availabilityFields = {
   timezone: true,
   updatedAt: true,
 };
+
+// Who a lesson is with: its owner and everyone booked on it, coaches left out.
+export function learnerNames(session) {
+  const people = [session.user, ...session.participants.map((p) => p.user)];
+  const learners = new Map(people.filter((u) => u && u.role !== "teacher").map((u) => [u.id, u]));
+  return [...learners.values()].map((u) => u.name?.trim() || u.email).join(", ") || null;
+}
 
 export async function readTeacherWeek(date, db = prisma) {
   const start = new Date(date);
@@ -109,17 +117,18 @@ export async function readTeacherWeek(date, db = prisma) {
         },
         select: {
           id: true,
+          title: true,
           isTrial: true,
           status: true,
           startAt: true,
           endAt: true,
           teacherId: true,
           teacher: { select: identity },
-          user: { select: { name: true } },
+          user: { select: learnerFields },
           trialBooking: { select: bookingInfo },
           participants: {
-            where: { user: { role: "teacher" }, status: { not: "canceled" } },
-            select: { userId: true },
+            where: { status: { not: "canceled" } },
+            select: { userId: true, user: { select: learnerFields } },
           },
         },
       }),
@@ -164,7 +173,9 @@ export async function readTeacherWeek(date, db = prisma) {
       startAt,
       endAt,
       kind: trial ? "trial" : "class",
-      name: trial ? session?.user?.name || booking?.name || null : null,
+      name: trial ? session?.user?.name || booking?.name || null : learnerNames(session),
+      title: session?.title || null,
+      sessionId: session?.id ?? null,
       status: booking?.status || session.status,
     });
   }
