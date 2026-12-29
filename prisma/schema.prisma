@@ -1610,7 +1610,7 @@ model LessonDraft {
   history     Json      @default("[]")
   error       String?
   costUsd     Decimal   @default(0) @db.Decimal(10, 4)
-  // Shown in Resources, under Made by coaches
+  // Not used anymore: every finished lesson is in Resources, under Made by coaches
   inResources Boolean   @default(false)
   // private | waiting (for an admin to say yes) | shared (all teachers)
   sharing     String    @default("private")

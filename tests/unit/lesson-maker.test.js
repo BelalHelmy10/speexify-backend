@@ -57,7 +57,7 @@ function fakePrisma() {
       update: async ({ where, data }) => { Object.assign(rows.get(where.id), copy(data)); return copy(rows.get(where.id)); },
       updateMany: async ({ where, data }) => { const row = rows.get(where.id); if (!row || row.deletedAt) return { count: 0 }; Object.assign(row, { ...data, plan: null }); return { count: 1 }; },
       findFirst: async ({ where }) => { const row = rows.get(where.id); return row && !row.deletedAt ? copy(row) : null; },
-      findMany: async ({ where }) => [...rows.values()].filter((r) => !r.deletedAt && (!where.createdById || r.createdById === where.createdById) && (!where.OR || (r.status === "ready" && (r.sharing === "shared" || (r.createdById === where.OR[1].createdById && r.inResources))))).map(copy),
+      findMany: async ({ where }) => [...rows.values()].filter((r) => !r.deletedAt && (!where.createdById || r.createdById === where.createdById) && (!where.OR || (r.status === "ready" && (r.sharing === "shared" || r.createdById === where.OR[1].createdById)))).map(copy),
       count: async ({ where }) => [...rows.values()].filter((r) => r.createdById === where.createdById && !r.copyOfId && r.createdAt >= where.createdAt.gte).length,
       aggregate: async () => ({ _sum: { costUsd: [...rows.values()].reduce((s, r) => s + Number(r.costUsd), 0) } }),
     },
@@ -232,8 +232,7 @@ test("teachers work on their own lessons, and share them after an admin says yes
   assert.equal((await maker.overview(OMAR)).lessons.length, 0);
   await assert.rejects(maker.get(id, OMAR), { code: "NOT_FOUND" });
   await assert.rejects(maker.copy(id, OMAR), { code: "NOT_FOUND" });
-  assert.equal((await maker.library(MONA)).length, 0);
-  await maker.save(id, { forAll: false }, MONA);
+  // It is in her Resources at once, without saving it first.
   assert.deepEqual((await maker.library(MONA)).map((l) => [l.id, l.mine, l.sharing]), [[id, true, "private"]]);
   assert.equal((await maker.library(OMAR)).length, 0);
 

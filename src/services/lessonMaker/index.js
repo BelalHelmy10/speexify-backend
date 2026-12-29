@@ -259,10 +259,10 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
         lessons: rows.map((r) => summary(live.get(r.id)?.row || r, who)),
       };
     },
-    /** The lessons in Resources, under Made by coaches: shared ones, and the teacher's own saved ones. */
+    /** The lessons in Resources, under Made by coaches: every finished lesson of one's own, and the shared ones. */
     async library(who) {
       const rows = await prisma.lessonDraft.findMany({
-        where: { deletedAt: null, status: "ready", OR: [{ sharing: "shared" }, { createdById: who.id, inResources: true }] },
+        where: { deletedAt: null, status: "ready", OR: [{ sharing: "shared" }, { createdById: who.id }] },
         orderBy: newestFirst, take: 300,
         select: { id: true, title: true, group: true, level: true, sharing: true, createdById: true, plan: true, slides: true },
       });
@@ -342,7 +342,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       changedBy(row, who);
       return store(row, who);
     },
-    /** Puts a finished lesson in Resources. For all teachers, an admin says yes first. */
+    /** Chooses who can use a finished lesson. For all teachers, an admin says yes first. */
     async save(id, { forAll }, who) {
       const row = idle(await findToChange(id, who));
       if (statusOf(row) !== "ready") throw new LessonMakerError("UNFINISHED", "Finish the lesson first.", 409);
