@@ -20,7 +20,7 @@ import { enqueueEmail } from "./emailService.js";
 import { bilingualLearnerEmail, chatMessageEmail, normalizeEmailLocale } from "./emailTemplates.js";
 import { getNotificationPreferences, notificationLanguage } from "../lib/notificationPreferences.js";
 import { CHAT_EMAIL_DELAY_MS, CHAT_EMAIL_EVENT, CHAT_EMAIL_REPEAT_MS } from "./chatEmailDelivery.js";
-import { CHAT_FILES_PER_MESSAGE, attachmentLine, serializeAttachment } from "./chatAttachments.js";
+import { CHAT_FILES_PER_MESSAGE, attachmentLine, serializeAttachment, signedFilePath } from "./chatAttachments.js";
 import { presenceView } from "./chatPresence.js";
 
 export const MESSAGE_MAX_LENGTH = 5000;
@@ -220,16 +220,24 @@ function lastReadFor(conversation, side) {
   return side === "teacher" ? conversation.teacherLastReadId : conversation.learnerLastReadId;
 }
 
+const SITE = "https://www.speexify.com";
+function fileLink(id) {
+  const path = signedFilePath(id);
+  return path ? `${SITE}/api${path}` : `${SITE}/dashboard/messages`;
+}
+
 /**
  * `files` says what the reader's program can do with attachments: "cookie"
  * (the website), "signed" (the learner app), or "none" (app versions from
  * before files existed, which get a line and a link instead of an empty bubble).
+ * That link opens the file itself, with no sign-in: a phone's browser is often
+ * signed out, or signed in as someone else.
  */
 function serializeMessage(message, viewerId, sessionsById = new Map(), files = "cookie") {
   const about = message.sessionId ? sessionsById.get(message.sessionId) : null;
   const attachments = message.attachments || [];
   const body = files === "none" && attachments.length
-    ? [message.body, ...attachments.map((a) => attachmentLine([a])), `https://www.speexify.com/dashboard/messages?c=${message.conversationId}`].filter(Boolean).join("\n")
+    ? [message.body, ...attachments.map((a) => `${attachmentLine([a])}\n${fileLink(a.id)}`)].filter(Boolean).join("\n\n")
     : message.body;
   return {
     id: message.id,

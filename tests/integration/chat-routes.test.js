@@ -596,7 +596,13 @@ test("the learner app gets links that open without its cookie; older versions ge
 
   const before = (await pages("")).body.items.find((m) => m.id === now.id);
   assert.deepEqual(before.attachments, []);
-  assert.match(before.body, /📎 الواجب 1\.pdf\nhttps:\/\/www\.speexify\.com\/dashboard\/messages\?c=1$/);
+  // Each file has its own link, and it opens the file with no sign-in at all.
+  const links = before.body.match(/https:\/\/www\.speexify\.com\/api\S+/g);
+  assert.equal(links.length, 2);
+  assert.match(before.body, /📎 الواجب 1\.pdf\nhttps:/);
+  const opened = await request(app).get(new URL(links[0]).pathname.replace(/^\/api/, ""));
+  assert.equal(opened.status, 200);
+  assert.equal(opened.headers["content-type"], "image/png");
 });
 
 test("only real pictures, PDFs, audio and Office files are taken, up to 10 MB", async () => {
