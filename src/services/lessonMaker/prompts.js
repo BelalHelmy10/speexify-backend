@@ -94,16 +94,16 @@ The whole plan. Your slides connect with the others and look different from all 
 ${outline(plan)}`;
 }
 
-export const slidesPrompt = (numbers) => `Now make slide${numbers.length > 1 ? "s" : ""} ${numbers.join(" and ")}, complete and ready to teach. Print every cue the learner needs and the short instruction for each round.`;
+export const slidesPrompt = (numbers) => `Now make slide${numbers.length > 1 ? "s" : ""} ${numbers.join(" and ")}, complete and ready to teach.${numbers.length > 2 ? " Give every slide the same care: the last one must be as rich and as well drawn as the first." : ""} Print every cue the learner needs and the short instruction for each round.`;
 
 const block = (s, n) => `===SLIDE ${n}===\ntitle: ${s.title}\nlogo: ${s.logo} ${s.tone}\nnote:\n${s.note}\nhtml:\n${s.html}\n===END===`;
 
-export const repairPrompt = (slide, n, problems) => `This slide has layout problems, measured in a browser on the 1280 by 720 stage:
-${problems.map((p) => `- ${p}`).join("\n")}
+/** `broken` is a list of { slide, n, problems }. */
+export const repairPrompt = (broken) => `${broken.length > 1 ? "These slides have" : "This slide has"} layout problems, measured in a browser on the 1280 by 720 stage.
 
-${block(slide, n)}
+${broken.map(({ slide, n, problems }) => `Slide ${n}:\n${problems.map((p) => `- ${p}`).join("\n")}\n\n${block(slide, n)}`).join("\n\n")}
 
-Repair them. Keep the idea, the practice and the look. Change sizes, positions or spacing, and shorten a sentence only if you must. Send slide ${n} again.`;
+Repair them. Keep the idea, the practice and the look. Change sizes, positions or spacing, and shorten a sentence only if you must. Send ${broken.map((b) => `slide ${b.n}`).join(", ")} again.`;
 
 export const changePrompt = (lesson, at, ask, talk) => `This is the finished lesson, as it is now:
 

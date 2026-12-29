@@ -6,7 +6,7 @@ import { requireAuth, requireAdmin } from "../../middleware/auth-helpers.js";
 import { validateRequest } from "../../middleware/validateRequest.js";
 import { logger } from "../../lib/logger.js";
 import { createLessonMaker } from "../../services/lessonMaker/index.js";
-import { LessonMakerError, MODELS } from "../../services/lessonMaker/claude.js";
+import { LessonMakerError, MODELS } from "../../services/lessonMaker/models.js";
 
 const Id = z.object({ id: z.string().regex(/^[a-z0-9]{10,40}$/) });
 const Key = z.string().regex(/^[a-f0-9]{10}$/);
@@ -17,7 +17,7 @@ const CreateBody = z.object({
   model: z.enum(Object.keys(MODELS)).optional(),
 }).strict();
 const ChangeBody = z.object({ at: z.number().int().min(0).max(40), ask: z.string().trim().min(2).max(4000) }).strict();
-const RepairBody = z.object({ key: Key, problems: z.array(z.string().max(240)).min(1).max(12) }).strict();
+const RepairBody = z.object({ slides: z.array(z.object({ key: Key, problems: z.array(z.string().max(240)).min(1).max(12) }).strict()).min(1).max(20) }).strict();
 
 export function lessonMakerRouter(maker) {
   const router = Router();

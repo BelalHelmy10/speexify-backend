@@ -1,7 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createLessonMaker } from "../../src/services/lessonMaker/index.js";
-import { LessonMakerError, costOf } from "../../src/services/lessonMaker/claude.js";
+import { costOf } from "../../src/services/lessonMaker/claude.js";
+import { askGemini, readFailure } from "../../src/services/lessonMaker/gemini.js";
+import { LessonMakerError, MODELS, standIns } from "../../src/services/lessonMaker/models.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "../../src/services/lessonMaker/rules.js";
 
 const TARGETS = ["I noticed that…", "I made sure…", "I reported it to…", "Since then, I…", "What I learned was…", "First I…, then I…"];
@@ -38,6 +40,7 @@ test("answers are read while they are written, and changes are put in place", ()
 test("cost follows the model's prices", () => {
   assert.equal(costOf("claude-opus-5-6", { input_tokens: 1e6, output_tokens: 1e6 }), 24);
   assert.equal(costOf("claude-sonnet-5-6", { cache_read_input_tokens: 1e6 }), 0.1);
+  assert.equal(costOf("gemini-helium", { input_tokens: 1e6 }), 0);
 });
 
 function fakePrisma() {
@@ -78,7 +81,7 @@ test("a lesson is planned, checked, made, changed, undone and deleted", async ()
     return `reply: Harder now.\n${slide(2, "<b>hard</b>")}`;
   };
   const maker = createLessonMaker({ prisma, ask, ready: () => true });
-  const first = await maker.create({ request: "A nurse with an interview", level: null, minutes: 45 }, 1);
+  const first = await maker.create({ request: "A nurse with an interview", level: null, minutes: 45, model: "claude-opus-5-6" }, 1);
   assert.equal(first.status, "planning");
   await assert.rejects(maker.undo(first.id), { code: "WORKING" });
   await maker.running(first.id);
@@ -106,12 +109,12 @@ test("a lesson is planned, checked, made, changed, undone and deleted", async ()
   assert.equal((await maker.undo(first.id)).slides[1].html, "<div>2</div>");
 
   const key = lesson.slides[2].key;
-  await maker.repair(first.id, { key, problems: ["cut"] });
+  await maker.repair(first.id, { slides: [{ key, problems: ["cut"] }] });
   await maker.running(first.id);
   const calls = asked.length;
   const repaired = (await maker.get(first.id)).slides[2];
   assert.equal(repaired.repaired, true);
-  await maker.repair(first.id, { key: repaired.key, problems: ["cut"] });
+  await maker.repair(first.id, { slides: [{ key: repaired.key, problems: ["cut"] }] });
   assert.equal(asked.length, calls, "a slide is repaired only once");
 
   assert.equal((await maker.removeSlide(first.id, repaired.key)).slides.length, 10);
@@ -125,13 +128,73 @@ test("a lesson is planned, checked, made, changed, undone and deleted", async ()
 
 test("no key, the monthly limit and a server restart are handled", async (t) => {
   const prisma = fakePrisma();
-  await assert.rejects(createLessonMaker({ prisma, ready: () => false }).create({ request: "x" }, 1), { code: "NO_KEY", status: 503 });
+  await assert.rejects(createLessonMaker({ prisma, ready: () => false }).create({ request: "x", model: "claude-opus-5-6" }, 1), { code: "NO_KEY", status: 503 });
   const row = await prisma.lessonDraft.create({ data: { request: "x", model: "claude-opus-5-6", status: "making", slides: [null], log: [], history: [], costUsd: 31 } });
   prisma.rows.get(row.id).updatedAt = new Date(Date.now() - 200_000);
   const maker = createLessonMaker({ prisma, ready: () => true, ask: async () => "" });
   assert.equal((await maker.get(row.id)).status, "unfinished");
-  await assert.rejects(maker.create({ request: "x" }, 1), { code: "LIMIT" });
+  await assert.rejects(maker.create({ request: "x", model: "claude-opus-5-6" }, 1), { code: "LIMIT" });
+  const free = await maker.create({ request: "x", model: "gemini-helium" }, 1); // free models don't count
+  await maker.running(free.id);
   t.after(() => { delete process.env.LESSON_MAKER_MONTHLY_USD; });
   process.env.LESSON_MAKER_MONTHLY_USD = "100";
   assert.equal((await maker.overview()).limitUsd, 100);
+});
+
+test("a used-up free model hands over to the next one", async () => {
+  const prisma = fakePrisma();
+  const used = [];
+  const ask = async ({ model, schema, prompt }) => {
+    used.push(model);
+    if (model === "gemini-helium" && !schema) throw new LessonMakerError("DAILY", "Used up");
+    if (schema) return JSON.stringify(goodPlan());
+    return prompt.match(/make slides? ([\d and]+),/)[1].split(" and ").map((n) => slide(Number(n))).join("\n");
+  };
+  const maker = createLessonMaker({ prisma, ask, ready: (id) => Boolean(MODELS[id]?.free) });
+  const overview = await maker.overview();
+  assert.equal(overview.defaultModel, "gemini-helium");
+  assert.ok(overview.models.every((m) => m.free));
+  const { id } = await maker.create({ request: "x" }, 1);
+  await maker.running(id);
+  const lesson = await maker.get(id);
+  assert.equal(lesson.status, "ready");
+  assert.equal(lesson.model, "Gemini 4 Hydrogen");
+  assert.equal(lesson.log.filter(([, text]) => /free limit for Gemini Helium/.test(text)).length, 1);
+  assert.equal(used.length, 6, "a plan, three requests for eleven slides, and two that were turned down");
+  assert.deepEqual(standIns("claude-opus-5-6"), []);
+});
+
+test("Google's failures are told apart", () => {
+  const code = (status, body) => { const f = readFailure(status, body); return `${f.error.code}${f.again ? " again" : ""}`; };
+  assert.equal(code(400, '[{"error":{"code":400,"message":"API key not valid.","details":[{"reason":"API_KEY_INVALID"}]}}]'), "KEY");
+  assert.equal(code(429, { error: { code: "quota_exceeded", message: "x" } }), "DAILY");
+  assert.equal(code(429, { error: { status: "RESOURCE_EXHAUSTED", details: [{ quotaId: "GenerateRequestsPerDayPerProjectPerModel-FreeTier" }] } }), "DAILY");
+  assert.equal(code(429, { error: { code: "rate_limit_exceeded", message: "x" } }), "BUSY again");
+  assert.equal(code(403, "FREE_TIER_VERIFICATION_REQUIRED"), "VERIFY");
+  assert.equal(code(503, ""), "BUSY again");
+  assert.equal(code(0, { error: { code: "safety" } }), "REFUSED");
+  assert.equal(code(400, "odd"), "FAILED");
+});
+
+test("Gemini is asked in its own format, and a busy minute is waited out", async (t) => {
+  const seen = [];
+  const events = (list) => new Response(list.map((e) => `event: ${e.event_type}\r\ndata: ${JSON.stringify(e)}\r\n\r\n`).join("") + "event: done\ndata: [DONE]\n\n", { status: 200 });
+  const answers = [
+    new Response('{"error":{"code":"rate_limit_exceeded","message":"slow"}}', { status: 429 }),
+    events([{ event_type: "interaction.created", interaction: { status: "in_progress" } }, { event_type: "step.delta", delta: { type: "thought_summary", content: { text: "hidden" } } }, { event_type: "step.delta", delta: { type: "text", text: "Hel" } }, { event_type: "step.delta", delta: { type: "text", text: "lo…" } }, { event_type: "interaction.completed", interaction: { status: "completed" } }]),
+    events([{ event_type: "step.delta", delta: { type: "text", text: "Half" } }, { event_type: "interaction.completed", interaction: { status: "incomplete" } }]),
+  ];
+  t.mock.method(globalThis, "fetch", async (url, options) => { seen.push([url, options]); return answers.shift(); });
+  process.env.GEMINI_API_KEY = "test-key";
+  t.after(() => { process.env.GEMINI_API_KEY = ""; });
+  const parts = [];
+  const options = { model: "gemini-helium", system: "S", context: "C", prompt: "P", schema: { type: "object" }, effort: "high", onText: (x) => parts.push(x), pauses: [1] };
+  assert.equal(await askGemini(options), "Hello…");
+  assert.deepEqual(parts, ["Hel", "Hello…"]);
+  assert.equal(seen.length, 2);
+  const [url, { headers, body }] = seen[1];
+  assert.match(url, /\/v1beta\/interactions\?alt=sse$/);
+  assert.equal(headers["x-goog-api-key"], "test-key");
+  assert.deepEqual(JSON.parse(body), { model: "gemini-helium", system_instruction: "S", input: "C\n\nP", generation_config: { max_output_tokens: 65536, thinking_level: "high" }, response_format: { type: "text", mime_type: "application/json", schema: { type: "object" } }, stream: true, store: false });
+  await assert.rejects(askGemini(options), { code: "CUT" });
 });

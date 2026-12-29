@@ -4,7 +4,9 @@
 import { randomBytes } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { logger } from "../../lib/logger.js";
-import { DEFAULT_MODEL, LessonMakerError, MODELS, askClaude, explain, hasKey } from "./claude.js";
+import { askClaude, explain } from "./claude.js";
+import { askGemini } from "./gemini.js";
+import { LessonMakerError, MODELS, isReady, standIns } from "./models.js";
 import { PLAN_SCHEMA, PLAN_SYSTEM, SLIDE_SYSTEM, changePrompt, lessonContext, planPrompt, repairPrompt, slidesPrompt } from "./prompts.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "./rules.js";
 
@@ -12,7 +14,9 @@ const HEARTBEAT_MS = 20_000;
 const STALE_MS = 90_000; // no heartbeat for this long: the server restarted
 const MAX_LESSONS_AT_ONCE = 2;
 const UNDO_STEPS = 5;
+const USED_UP_MS = 60 * 60_000; // then the model is tried again
 const WORKING = ["planning", "making", "changing"];
+const REPAIRS_AT_ONCE = 4;
 
 const newKey = () => randomBytes(5).toString("hex");
 const withKey = (slide) => ({ ...slide, key: newKey() });
@@ -26,8 +30,12 @@ export function monthlyLimit() {
   return Number.isFinite(value) && value > 0 ? value : 30;
 }
 
-export function createLessonMaker({ prisma, ask = askClaude, ready = hasKey }) {
+const askModel = (options) => (MODELS[options.model].company === "google" ? askGemini : askClaude)(options);
+
+export function createLessonMaker({ prisma, ask = askModel, ready = isReady }) {
   const live = new Map(); // lesson id → the lesson being worked on
+  const usedUp = new Map(); // free model → when it reported its daily limit
+  const isUsedUp = (model) => Date.now() - (usedUp.get(model) || 0) < USED_UP_MS;
 
   const isStale = (row) => WORKING.includes(row.status) && !live.has(row.id) && Date.now() - +row.updatedAt > STALE_MS;
   const statusOf = (row) => (isStale(row) ? "unfinished" : row.status);
@@ -35,7 +43,7 @@ export function createLessonMaker({ prisma, ask = askClaude, ready = hasKey }) {
   const publicSlide = (slide) => slide && { key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
   function summary(row) {
     return {
-      id: row.id, title: row.title, level: row.level, group: row.group, status: statusOf(row), model: MODELS[row.model]?.name || row.model,
+      id: row.id, title: row.title, level: row.level, group: row.group, status: statusOf(row), model: MODELS[row.model]?.name || row.model, free: Boolean(MODELS[row.model]?.free),
       costUsd: Number(row.costUsd), createdAt: row.createdAt, slideCount: row.slides.length, cover: publicSlide(row.slides.find(Boolean)) || null,
     };
   }
@@ -60,9 +68,11 @@ export function createLessonMaker({ prisma, ask = askClaude, ready = hasKey }) {
     const { _sum } = await prisma.lessonDraft.aggregate({ _sum: { costUsd: true }, where: { createdAt: { gte: monthStart() } } });
     return Number(_sum.costUsd || 0);
   }
-  async function mayStart() {
-    if (!ready()) throw new LessonMakerError("NO_KEY", "The Anthropic key isn’t set up yet.", 503);
+  const offered = () => Object.keys(MODELS).filter(ready);
+  async function mayStart(model) {
+    if (!ready(model)) throw new LessonMakerError("NO_KEY", `The key for ${MODELS[model]?.name || "this model"} isn’t set up yet.`, 503);
     if (live.size >= MAX_LESSONS_AT_ONCE) throw new LessonMakerError("BUSY", "Two lessons are being made already. Please wait for one to finish.", 429);
+    if (MODELS[model].free) return;
     const limit = monthlyLimit();
     if ((await spentThisMonth()) >= limit) throw new LessonMakerError("LIMIT", `This month’s limit of $${limit} has been reached.`, 429);
   }
@@ -75,14 +85,30 @@ export function createLessonMaker({ prisma, ask = askClaude, ready = hasKey }) {
     row.error = null;
     let queue = Promise.resolve();
     const save = () => {
-      const { status, title, group, level, minutes, plan, slides, log, history, error, costUsd } = row;
-      const data = { status, title, group, level, minutes, slides, log, history, error, costUsd: Number(costUsd), ...(plan ? { plan } : {}), updatedAt: new Date() };
+      const { status, model, title, group, level, minutes, plan, slides, log, history, error, costUsd } = row;
+      const data = { status, model, title, group, level, minutes, slides, log, history, error, costUsd: Number(costUsd), ...(plan ? { plan } : {}), updatedAt: new Date() };
       queue = queue.then(() => prisma.lessonDraft.update({ where: { id: row.id }, data })).catch((err) => logger.error({ err, lessonId: row.id }, "lesson maker save failed"));
       return queue;
     };
     const job = {
       row, ctl, save, signal: ctl.signal,
-      ask: (options) => ask({ model: row.model, signal: ctl.signal, onCost: (usd) => { row.costUsd = Number(row.costUsd) + usd; }, ...options }),
+      async ask(options) {
+        const onCost = (usd) => { row.costUsd = Number(row.costUsd) + usd; };
+        for (;;) {
+          const { model } = row;
+          try {
+            return await ask({ model, signal: ctl.signal, onCost, ...options });
+          } catch (err) {
+            if (err?.code !== "DAILY") throw err;
+            usedUp.set(model, Date.now());
+            // Two requests can run at once; the other one may have moved on already.
+            const next = row.model !== model ? row.model : standIns(model).find((id) => ready(id) && !isUsedUp(id));
+            if (!next) throw err;
+            if (row.model === model) row.log.push(["", `Today’s free limit for ${MODELS[model].name} is used up, so ${MODELS[next].name} is going on.`]);
+            row.model = next;
+          }
+        }
+      },
     };
     live.set(row.id, job);
     const beat = setInterval(save, HEARTBEAT_MS);
@@ -141,7 +167,7 @@ export function createLessonMaker({ prisma, ask = askClaude, ready = hasKey }) {
     const context = lessonContext(row.request, row.plan);
     const missing = row.slides.map((s, i) => (s ? 0 : i + 1)).filter(Boolean);
     const jobs = [];
-    while (missing.length) jobs.push(missing.splice(0, 2));
+    while (missing.length) jobs.push(missing.splice(0, MODELS[row.model].slidesPerRequest));
     let failure = null;
     const worker = async () => {
       for (let numbers; !failure && (numbers = jobs.shift()); ) {
@@ -180,23 +206,25 @@ export function createLessonMaker({ prisma, ask = askClaude, ready = hasKey }) {
         prisma.lessonDraft.findMany({ where: { deletedAt: null }, orderBy: { createdAt: "desc" }, take: 60 }),
         spentThisMonth(),
       ]);
-      return { ready: ready(), models: Object.entries(MODELS).map(([id, m]) => ({ id, name: m.name })), defaultModel: DEFAULT_MODEL, spentUsd, limitUsd: monthlyLimit(), lessons: rows.map((r) => summary(live.get(r.id)?.row || r)) };
+      const models = offered();
+      return { ready: models.length > 0, models: models.map((id) => ({ id, name: MODELS[id].name, free: Boolean(MODELS[id].free) })), defaultModel: models[0] || null, spentUsd, limitUsd: monthlyLimit(), lessons: rows.map((r) => summary(live.get(r.id)?.row || r)) };
     },
     get: async (id) => full(await find(id)),
-    async create({ request, level, minutes, model }, userId) {
-      await mayStart();
-      const row = await prisma.lessonDraft.create({ data: { createdById: userId, request, level: level || null, minutes: minutes || null, model: model || DEFAULT_MODEL, status: "planning", slides: [], log: [], history: [] } });
+    async create({ request, level, minutes, model: chosen }, userId) {
+      const model = chosen || offered()[0];
+      await mayStart(model);
+      const row = await prisma.lessonDraft.create({ data: { createdById: userId, request, level: level || null, minutes: minutes || null, model, status: "planning", slides: [], log: [], history: [] } });
       return start(row, "planning", async (job) => { await makePlan(job); await makeSlides(job); });
     },
     async finish(id) {
       const row = idle(await find(id));
-      await mayStart();
+      await mayStart(row.model);
       return start(row, row.plan ? "making" : "planning", async (job) => { if (!row.plan) await makePlan(job); await makeSlides(job); });
     },
     async change(id, { at, ask: words }) {
       const row = idle(await find(id));
       if (!row.slides.length || !row.slides.every(Boolean)) throw new LessonMakerError("UNFINISHED", "Finish the lesson first.", 409);
-      await mayStart();
+      await mayStart(row.model);
       const talk = row.log.slice(-6);
       row.log.push(["me", words]);
       return start(row, "changing", async ({ ask: request }) => {
@@ -215,17 +243,22 @@ export function createLessonMaker({ prisma, ask = askClaude, ready = hasKey }) {
         row.log.push(["", readReply(text) || (result ? "Done." : "I didn’t change anything.")]);
       });
     },
-    /** The page measured a slide and something doesn't fit. Each slide is repaired once. */
-    async repair(id, { key, problems }) {
+    /** The page measured the slides and some don't fit. Each slide is repaired once, several in one request. */
+    async repair(id, { slides }) {
       const row = idle(await find(id));
-      const i = row.slides.findIndex((s) => s?.key === key);
-      if (i < 0 || row.slides[i].repaired) return full(row);
-      await mayStart();
+      const broken = slides
+        .map(({ key, problems }) => ({ n: row.slides.findIndex((s) => s?.key === key) + 1, problems }))
+        .filter(({ n }) => n > 0 && !row.slides[n - 1].repaired)
+        .slice(0, REPAIRS_AT_ONCE)
+        .map((x) => ({ ...x, slide: row.slides[x.n - 1] }));
+      if (!broken.length) return full(row);
+      await mayStart(row.model);
       return start(row, "changing", async ({ ask: request }) => {
-        row.slides[i].repaired = true;
-        const text = await request({ system: SLIDE_SYSTEM, context: lessonContext(row.request, row.plan), prompt: repairPrompt(row.slides[i], i + 1, problems), effort: "low" });
-        const fixed = readSlides(text)[0]?.slide;
-        if (fixed) row.slides[i] = { ...withKey(fixed), repaired: true };
+        for (const { n } of broken) row.slides[n - 1] = { ...row.slides[n - 1], repaired: true };
+        const text = await request({ system: SLIDE_SYSTEM, context: lessonContext(row.request, row.plan), prompt: repairPrompt(broken), effort: "low" });
+        for (const { n, slide, isNew } of readSlides(text)) {
+          if (!isNew && broken.some((b) => b.n === n)) row.slides[n - 1] = { ...withKey(slide), repaired: true };
+        }
       });
     },
     async removeSlide(id, key) {

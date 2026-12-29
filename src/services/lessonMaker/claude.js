@@ -1,25 +1,11 @@
 // Talks to Claude for the lesson maker. Nothing about the learner is added to
 // a request: only what the coach wrote is sent.
 import Anthropic from "@anthropic-ai/sdk";
-
-// US dollars for a million tokens: input, output, written to the cache, read from it.
-export const MODELS = {
-  "claude-opus-5-6": { name: "Claude Opus 5.6", input: 4, output: 20, cacheWrite: 5, cacheRead: 0.2 },
-  "claude-sonnet-5-6": { name: "Claude Sonnet 5.6", input: 2, output: 10, cacheWrite: 2.5, cacheRead: 0.1 },
-};
-export const DEFAULT_MODEL = "claude-opus-5-6";
-
-export class LessonMakerError extends Error {
-  constructor(code, message, status = 400) {
-    super(message);
-    this.code = code;
-    this.status = status;
-  }
-}
+import { LessonMakerError, MODELS, keyOf } from "./models.js";
 
 export function costOf(model, usage) {
   const price = MODELS[model];
-  if (!price || !usage) return 0;
+  if (!price?.input || !usage) return 0;
   return ((usage.input_tokens || 0) * price.input + (usage.output_tokens || 0) * price.output
     + (usage.cache_creation_input_tokens || 0) * price.cacheWrite + (usage.cache_read_input_tokens || 0) * price.cacheRead) / 1e6;
 }
@@ -33,18 +19,17 @@ export function explain(err) {
   if (err instanceof Anthropic.RateLimitError) return new LessonMakerError("BUSY", "Anthropic’s speed limit for this account was reached. Wait a minute, then press Finish it.");
   if (err instanceof Anthropic.APIConnectionError) return new LessonMakerError("CONNECTION", "The connection to Claude was lost.");
   if (err instanceof Anthropic.APIError && err.status >= 500) return new LessonMakerError("BUSY", "Claude is very busy right now. Please try again in a few minutes.");
-  return new LessonMakerError("FAILED", "Claude couldn’t finish this. Please try again.");
+  return new LessonMakerError("FAILED", "This couldn’t be finished. Please try again.");
 }
 
 let client;
-export const hasKey = () => Boolean(process.env.ANTHROPIC_API_KEY?.trim());
 
 /**
  * One request. `context` is the part several requests share, so it is cached.
  * `onText` gets the whole answer so far. Always reports what was spent.
  */
 export async function askClaude({ model, system, context, prompt, schema, effort, onText, signal, onCost }) {
-  if (!hasKey()) throw new LessonMakerError("NO_KEY", "The Anthropic key isn’t set up yet.", 503);
+  if (!keyOf("anthropic")) throw new LessonMakerError("NO_KEY", "The Anthropic key isn’t set up yet.", 503);
   client ??= new Anthropic({ maxRetries: 4 });
   const cached = { cache_control: { type: "ephemeral" } };
   const stream = client.beta.messages.stream({
