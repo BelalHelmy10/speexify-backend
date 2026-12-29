@@ -97,6 +97,7 @@ model User {
   onboardingForms           OnboardingForm[]
   freeSessionRequest        FreeSessionRequest?
   followUps                 FollowUp[]
+  lessonDrafts              LessonDraft[]
   teachingSessions          Session[]              @relation("SessionTeacher")
   organizedTrainingSessions Session[]              @relation("TrainingOrganizer")
 
@@ -1550,4 +1551,34 @@ model TrialInvite {
   bookingId String? @unique
   booking   TrialBooking? @relation(fields: [bookingId], references: [id], onDelete: SetNull)
   @@index([createdAt])
+}
+
+// A lesson made by the lesson maker (/admin/lesson-maker): the request, the
+// plan, the slides and what it cost. See src/services/lessonMaker.
+model LessonDraft {
+  id          String    @id @default(cuid())
+  createdById Int?
+  createdBy   User?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  request     String
+  model       String
+  // planning | making | changing | ready | unfinished
+  status      String    @default("planning")
+  title       String    @default("New lesson")
+  group       String    @default("Other")
+  level       String?
+  minutes     Int?
+  plan        Json?
+  slides      Json      @default("[]")
+  log         Json      @default("[]")
+  // The slides before each of the last changes, for Undo
+  history     Json      @default("[]")
+  error       String?
+  costUsd     Decimal   @default(0) @db.Decimal(10, 4)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @default(now()) @updatedAt
+  // A deleted lesson keeps only its cost, for the monthly limit
+  deletedAt   DateTime?
+
+  @@index([deletedAt, createdAt])
+  @@index([createdById])
 }
