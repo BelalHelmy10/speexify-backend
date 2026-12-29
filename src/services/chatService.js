@@ -1,5 +1,5 @@
-// Trainer–learner messages outside the classroom (the "Messages" icon beside
-// the bell, on the website and in the learner app).
+// Trainer–learner messages outside the classroom (the Messages dock at the
+// bottom of the website, and Messages in the learner app).
 //
 // - One conversation per trainer–learner pair.
 // - A pair may start one once they have a booking together: a session that
@@ -19,13 +19,16 @@ import { pushConfiguration, sendDeviceNotification } from "./pushNotificationSer
 import { enqueueEmail } from "./emailService.js";
 import { bilingualLearnerEmail, chatMessageEmail, normalizeEmailLocale } from "./emailTemplates.js";
 import { getNotificationPreferences, notificationLanguage } from "../lib/notificationPreferences.js";
-import { CHAT_EMAIL_DELAY_MS, CHAT_EMAIL_EVENT } from "./chatEmailDelivery.js";
+import { CHAT_EMAIL_DELAY_MS, CHAT_EMAIL_EVENT, CHAT_EMAIL_REPEAT_MS } from "./chatEmailDelivery.js";
+import { CHAT_FILES_PER_MESSAGE, attachmentLine, serializeAttachment } from "./chatAttachments.js";
+import { presenceView } from "./chatPresence.js";
 
-export const MESSAGE_MAX_LENGTH = 2000;
+export const MESSAGE_MAX_LENGTH = 5000;
 const PREVIEW_LENGTH = 140;
 const PAGE_DEFAULT = 30;
 const PAGE_MAX = 100;
 const LIST_MAX = 200;
+const BROWSER_PUSH_TTL_S = 24 * 3600;
 
 export class ChatError extends Error {
   constructor(status, message, code) {
@@ -51,11 +54,24 @@ export function chatSide(role) {
 const otherSide = (side) => (side === "teacher" ? "learner" : "teacher");
 const sideKey = (side) => (side === "teacher" ? "teacherId" : "learnerId");
 
-const personSelect = { id: true, name: true, avatarUrl: true, role: true, isDisabled: true, deletedAt: true };
+const personSelect = {
+  id: true, name: true, avatarUrl: true, role: true, isDisabled: true, deletedAt: true,
+  chatPresence: { select: { seenAt: true } },
+};
+const withAttachments = { attachments: { orderBy: { createdAt: "asc" } } };
+const lastMessageSelect = {
+  id: true, body: true, senderId: true, createdAt: true,
+  attachments: { orderBy: { createdAt: "asc" }, select: { kind: true, name: true } },
+};
 
 function publicPerson(user) {
   if (!user) return null;
   return { id: user.id, name: user.name || null, avatarUrl: user.avatarUrl || null, role: user.role };
+}
+
+/** A person as the other side of a conversation sees them, with their green dot. */
+function chatPerson(user, now = Date.now()) {
+  return user ? { ...publicPerson(user), ...presenceView(user.chatPresence?.seenAt, now) } : null;
 }
 
 const canReach = (user) => Boolean(user && !user.isDisabled && !user.deletedAt);
@@ -77,6 +93,25 @@ export function cleanMessageBody(value) {
 export function previewOf(body, length = PREVIEW_LENGTH) {
   const flat = String(body || "").replace(/\s+/g, " ").trim();
   return flat.length > length ? `${flat.slice(0, length - 1).trimEnd()}…` : flat;
+}
+
+/** What a list, notification or email says about a message: its words, or its files. */
+export function messageLine(message, locale = "en") {
+  return previewOf(message.body) || attachmentLine(message.attachments, locale);
+}
+
+/** The newest message as a conversation list shows it. */
+function lastMessageView(message, viewerId) {
+  if (!message) return null;
+  const first = message.attachments?.[0];
+  return {
+    id: message.id,
+    body: messageLine(message),
+    // Lets the website and app say "Photo" in the reader's language.
+    file: !message.body && first ? { kind: first.kind, name: first.name, count: message.attachments.length } : null,
+    fromMe: viewerId != null && message.senderId === viewerId,
+    createdAt: new Date(message.createdAt).toISOString(),
+  };
 }
 
 // ─── who may talk to whom ───────────────────────────────────────────────────
@@ -185,11 +220,23 @@ function lastReadFor(conversation, side) {
   return side === "teacher" ? conversation.teacherLastReadId : conversation.learnerLastReadId;
 }
 
-function serializeMessage(message, viewerId, sessionsById = new Map()) {
+/**
+ * `files` says what the reader's program can do with attachments: "cookie"
+ * (the website), "signed" (the learner app), or "none" (app versions from
+ * before files existed, which get a line and a link instead of an empty bubble).
+ */
+function serializeMessage(message, viewerId, sessionsById = new Map(), files = "cookie") {
   const about = message.sessionId ? sessionsById.get(message.sessionId) : null;
+  const attachments = message.attachments || [];
+  const body = files === "none" && attachments.length
+    ? [message.body, ...attachments.map((a) => attachmentLine([a])), `https://www.speexify.com/dashboard/messages?c=${message.conversationId}`].filter(Boolean).join("\n")
+    : message.body;
   return {
     id: message.id,
-    body: message.body,
+    body,
+    attachments: files === "none" ? [] : attachments.map((a) => serializeAttachment(a, { signed: files === "signed" })),
+    // The sender's own id for it, so its "sending" copy is replaced, not doubled.
+    clientId: viewerId != null && message.senderId === viewerId ? message.clientId ?? null : null,
     senderId: message.senderId ?? null,
     fromMe: viewerId != null && message.senderId === viewerId,
     createdAt: new Date(message.createdAt).toISOString(),
@@ -231,7 +278,7 @@ export async function listConversations(user, { db = prisma, now = Date.now() } 
       include: {
         teacher: { select: personSelect },
         learner: { select: personSelect },
-        messages: { orderBy: { id: "desc" }, take: 1, select: { id: true, body: true, senderId: true, createdAt: true } },
+        messages: { orderBy: { id: "desc" }, take: 1, select: lastMessageSelect },
       },
     }),
     linkedPeople(user, { db, now }),
@@ -247,10 +294,8 @@ export async function listConversations(user, { db = prisma, now = Date.now() } 
     const sessions = linked.get(person.id) || { nextSession: null, lastSession: null };
     items.push({
       id: conversation.id,
-      person: publicPerson(person),
-      lastMessage: last
-        ? { id: last.id, body: previewOf(last.body), fromMe: last.senderId === user.id, createdAt: new Date(last.createdAt).toISOString() }
-        : null,
+      person: chatPerson(person, now),
+      lastMessage: lastMessageView(last, user.id),
       unread: unreadFor(conversation, side),
       otherLastReadId: lastReadFor(conversation, otherSide(side)),
       nextSession: sessions.nextSession,
@@ -267,7 +312,7 @@ export async function listConversations(user, { db = prisma, now = Date.now() } 
     });
     const fresh = people.map((person) => ({
       id: null,
-      person: publicPerson(person),
+      person: chatPerson(person, now),
       lastMessage: null,
       unread: 0,
       otherLastReadId: 0,
@@ -317,7 +362,7 @@ function conversationView(conversation, side) {
   const person = side === "teacher" ? conversation.learner : conversation.teacher;
   return {
     id: conversation.id,
-    person: publicPerson(person),
+    person: chatPerson(person),
     canSend: canReach(person),
     unread: unreadFor(conversation, side),
     otherLastReadId: lastReadFor(conversation, otherSide(side)),
@@ -328,7 +373,7 @@ function conversationView(conversation, side) {
  * One page of messages, oldest first. `before` loads older ones (scrolling
  * up); `after` loads newer ones (the app's polling while a thread is open).
  */
-export async function listMessages(viewer, conversationId, { before, after, limit, admin = false, db = prisma } = {}) {
+export async function listMessages(viewer, conversationId, { before, after, limit, admin = false, files = "cookie", db = prisma } = {}) {
   const { conversation, side } = await loadConversation(conversationId, viewer, { db, admin });
   const take = Math.min(Math.max(Number(limit) || PAGE_DEFAULT, 1), PAGE_MAX);
   const beforeId = Number(before);
@@ -340,6 +385,7 @@ export async function listMessages(viewer, conversationId, { before, after, limi
       where: { conversationId: conversation.id, id: { gt: afterId } },
       orderBy: { id: "asc" },
       take: take + 1,
+      include: withAttachments,
     });
     hasMore = rows.length > take;
     rows = rows.slice(0, take);
@@ -348,6 +394,7 @@ export async function listMessages(viewer, conversationId, { before, after, limi
       where: { conversationId: conversation.id, ...(Number.isSafeInteger(beforeId) && beforeId > 0 ? { id: { lt: beforeId } } : {}) },
       orderBy: { id: "desc" },
       take: take + 1,
+      include: withAttachments,
     });
     hasMore = rows.length > take;
     rows = rows.slice(0, take).reverse();
@@ -355,7 +402,7 @@ export async function listMessages(viewer, conversationId, { before, after, limi
   const sessions = await sessionsFor(rows, db);
   return {
     conversation: conversationView(conversation, side),
-    items: rows.map((row) => serializeMessage(row, admin ? null : viewer.id, sessions)),
+    items: rows.map((row) => serializeMessage(row, admin ? null : viewer.id, sessions, files)),
     hasMore,
   };
 }
@@ -422,6 +469,15 @@ export async function openConversation(viewer, { personId, sessionId } = {}, { d
   return conversationView(created, side);
 }
 
+/** A conversation this person can write in (to attach a file to), or a ChatError. */
+export async function openConversationFor(viewer, conversationId, { db = prisma } = {}) {
+  const { conversation, side } = await loadConversation(conversationId, viewer, { db });
+  if (!canReach(side === "teacher" ? conversation.learner : conversation.teacher)) {
+    throw new ChatError(403, "This account is no longer active", "inactive");
+  }
+  return conversation;
+}
+
 /** The session a message is "about" must be one of this pair's bookings. */
 async function checkAboutSession(sessionId, conversation, db) {
   if (sessionId == null || sessionId === "") return null;
@@ -434,13 +490,15 @@ async function checkAboutSession(sessionId, conversation, db) {
   return session ? session.id : null;
 }
 
-export async function sendMessage(viewer, conversationId, { body, clientId, sessionId } = {}, { db = prisma } = {}) {
+export async function sendMessage(viewer, conversationId, { body, clientId, sessionId, attachmentIds = [] } = {}, { db = prisma, files = "cookie" } = {}) {
   const { conversation, side } = await loadConversation(conversationId, viewer, { db });
   const recipient = side === "teacher" ? conversation.learner : conversation.teacher;
   if (!canReach(recipient)) throw new ChatError(403, "This account is no longer active", "inactive");
 
   const text = cleanMessageBody(body);
-  if (!text) throw new ChatError(400, "Write a message first", "empty");
+  const fileIds = [...new Set(attachmentIds)];
+  if (!text && !fileIds.length) throw new ChatError(400, "Write a message first", "empty");
+  if (fileIds.length > CHAT_FILES_PER_MESSAGE) throw new ChatError(400, `Send up to ${CHAT_FILES_PER_MESSAGE} files at a time`, "too_many_files");
   if (text.length > MESSAGE_MAX_LENGTH) throw new ChatError(400, `Messages can be up to ${MESSAGE_MAX_LENGTH} characters`, "too_long");
   const key = typeof clientId === "string" && /^[A-Za-z0-9_-]{8,64}$/.test(clientId) ? clientId : null;
   const aboutSessionId = await checkAboutSession(sessionId, conversation, db);
@@ -454,32 +512,42 @@ export async function sendMessage(viewer, conversationId, { body, clientId, sess
       const created = await tx.chatMessage.create({
         data: { conversationId: conversation.id, senderId: viewer.id, body: text, sessionId: aboutSessionId, clientId: key },
       });
+      if (fileIds.length) {
+        // Only the sender's own files, uploaded to this conversation and not sent before.
+        const { count } = await tx.chatAttachment.updateMany({
+          where: { id: { in: fileIds }, conversationId: conversation.id, uploaderId: viewer.id, messageId: null },
+          data: { messageId: created.id },
+        });
+        if (count !== fileIds.length) throw new ChatError(409, "A file is no longer available. Attach it again.", "file_gone");
+        created.attachments = await tx.chatAttachment.findMany({ where: { messageId: created.id }, orderBy: { createdAt: "asc" } });
+      }
       const next = await tx.chatConversation.update({
         where: { id: conversation.id },
-        data: {
-          lastMessageAt: created.createdAt,
-          [`${theirs}Unread`]: { increment: 1 },
-          // Writing means the sender has seen everything before it.
-          [`${mine}Unread`]: 0,
-          [`${mine}LastReadId`]: created.id,
-        },
+        data: { lastMessageAt: created.createdAt, [`${theirs}Unread`]: { increment: 1 } },
+      });
+      // Writing doesn't mean the sender has seen what came just before: with a
+      // dropped connection they may not have. Their screen says what it showed
+      // (markRead), so an unseen message keeps its badge and its email.
+      await tx.chatConversation.updateMany({
+        where: { id: conversation.id, [`${mine}Unread`]: 0 },
+        data: { [`${mine}LastReadId`]: created.id },
       });
       return [created, next];
     });
   } catch (error) {
     // The same message re-sent after a dropped connection.
     if (key && error?.code === "P2002") {
-      const again = await db.chatMessage.findFirst({ where: { conversationId: conversation.id, clientId: key } });
+      const again = await db.chatMessage.findFirst({ where: { conversationId: conversation.id, clientId: key }, include: withAttachments });
       if (again) {
         const sessions = await sessionsFor([again], db);
-        return { message: serializeMessage(again, viewer.id, sessions), duplicate: true };
+        return { message: serializeMessage(again, viewer.id, sessions, files), duplicate: true };
       }
     }
     throw error;
   }
 
   const sessions = await sessionsFor([message], db);
-  const view = serializeMessage(message, viewer.id, sessions);
+  const view = serializeMessage(message, viewer.id, sessions, files);
   const sender = side === "teacher" ? conversation.teacher : conversation.learner;
   void notifyNewMessage({
     conversation: updated,
@@ -493,26 +561,45 @@ export async function sendMessage(viewer, conversationId, { body, clientId, sess
   return { message: view, duplicate: false };
 }
 
-export async function markRead(viewer, conversationId, { db = prisma } = {}) {
+/**
+ * Marks messages read up to `upTo`, the newest one the reader's screen has
+ * shown. Anything newer stays unread, so it can't be missed. Without `upTo`
+ * (older app versions) everything counts as read.
+ */
+export async function markRead(viewer, conversationId, { upTo } = {}, { db = prisma } = {}) {
   const { conversation, side } = await loadConversation(conversationId, viewer, { db });
-  const latest = await db.chatMessage.findFirst({
-    where: { conversationId: conversation.id },
-    orderBy: { id: "desc" },
-    select: { id: true },
+  const result = await db.$transaction(async (tx) => {
+    // Hold the conversation while counting: a message sent at this very moment
+    // waits, then adds its own +1, instead of being wiped along with the rest.
+    await tx.$queryRaw`SELECT "id" FROM "ChatConversation" WHERE "id" = ${conversation.id} FOR UPDATE`;
+    const [now, latest] = [
+      await tx.chatConversation.findUnique({ where: { id: conversation.id } }),
+      await tx.chatMessage.findFirst({ where: { conversationId: conversation.id }, orderBy: { id: "desc" }, select: { id: true } }),
+    ];
+    const latestId = latest?.id || 0;
+    const shown = Number.isSafeInteger(upTo) && upTo >= 0 ? Math.min(upTo, latestId) : latestId;
+    const lastReadId = Math.max(shown, lastReadFor(now, side));
+    const unread = lastReadId >= latestId
+      ? 0
+      : await tx.chatMessage.count({
+          where: { conversationId: conversation.id, id: { gt: lastReadId }, senderId: conversation[sideKey(otherSide(side))] },
+        });
+    const changed = unreadFor(now, side) !== unread || lastReadFor(now, side) !== lastReadId;
+    if (changed) {
+      await tx.chatConversation.update({
+        where: { id: conversation.id },
+        data: { [`${side}Unread`]: unread, [`${side}LastReadId`]: lastReadId },
+      });
+    }
+    return { lastReadId, unread, changed };
   });
-  const lastReadId = Math.max(latest?.id || 0, lastReadFor(conversation, side));
-  if (unreadFor(conversation, side) === 0 && lastReadFor(conversation, side) === lastReadId) {
-    return { lastReadId, changed: false };
-  }
-  await db.chatConversation.update({
-    where: { id: conversation.id },
-    data: { [`${side}Unread`]: 0, [`${side}LastReadId`]: lastReadId },
-  });
-  const event = { kind: "read", conversationId: conversation.id, side, lastReadId };
+  if (!result.changed) return result;
+  const { lastReadId, unread } = result;
+  const event = { kind: "read", conversationId: conversation.id, side, lastReadId, unread };
   publishUserEvent(viewer.id, "chat", event);
   const other = side === "teacher" ? conversation.learnerId : conversation.teacherId;
   publishUserEvent(other, "chat", event);
-  return { lastReadId, changed: true };
+  return result;
 }
 
 // ─── telling the other person ───────────────────────────────────────────────
@@ -538,15 +625,15 @@ export async function notifyNewMessage({ conversation, message, sessions = new M
     kind: "message",
     conversationId: conversation.id,
     message: serializeMessage(message, recipient.id, sessions),
-    person: publicPerson(sender),
+    person: chatPerson(sender),
     unread: unreadFor(conversation, recipientSide),
   });
   publishUserEvent(sender.id, "chat", {
     kind: "message",
     conversationId: conversation.id,
     message: serializeMessage(message, sender.id, sessions),
-    person: publicPerson(recipient),
-    unread: 0,
+    person: chatPerson(recipient),
+    unread: unreadFor(conversation, otherSide(recipientSide)),
   });
 
   const [preferences, person] = await Promise.all([
@@ -556,7 +643,7 @@ export async function notifyNewMessage({ conversation, message, sessions = new M
   if (!person) return;
   // Learners' notifications follow their notification language; trainers' their website language.
   const locale = person.role === "learner" ? notificationLanguage(preferences) : normalizeEmailLocale(person.language);
-  const preview = previewOf(message.body);
+  const preview = messageLine(message, locale);
 
   const tasks = [];
   if (preferences.appChatNotices !== false) {
@@ -592,8 +679,9 @@ export async function notifyNewMessage({ conversation, message, sessions = new M
             userId: recipient.id,
             tag: `speexify-chat-${conversation.id}`,
             locale,
-            expiresAt: new Date(Date.now() + 120_000).toISOString(),
-          }, { ttl: 120 });
+            // Kept for a day, so a computer that was asleep still shows it.
+            expiresAt: new Date(Date.now() + BROWSER_PUSH_TTL_S * 1000).toISOString(),
+          }, { ttl: BROWSER_PUSH_TTL_S });
         } catch (error) {
           if ([404, 410].includes(error?.statusCode)) {
             await db.pushSubscription.deleteMany({ where: { id: subscription.id } }).catch(() => {});
@@ -605,10 +693,22 @@ export async function notifyNewMessage({ conversation, message, sessions = new M
     })());
   }
 
-  // One email per unread stretch: queued with the first unread message, sent
-  // only if it's still unread CHAT_EMAIL_DELAY_MS later.
-  if (preferences.emailChatMessages !== false && person.email && unreadFor(conversation, recipientSide) === 1) {
+  // An email with the first unread message, then at most one every
+  // CHAT_EMAIL_REPEAT_MS while newer ones keep waiting. Each is sent only if
+  // its message is still unread CHAT_EMAIL_DELAY_MS later.
+  if (preferences.emailChatMessages !== false && person.email) {
     tasks.push((async () => {
+      if (unreadFor(conversation, recipientSide) > 1) {
+        const recent = await db.notificationDelivery.findFirst({
+          where: {
+            userId: person.id, eventType: CHAT_EMAIL_EVENT, status: { not: "CANCELED" },
+            createdAt: { gt: new Date(Date.now() - CHAT_EMAIL_REPEAT_MS) },
+            payload: { path: ["conversationId"], equals: conversation.id },
+          },
+          select: { id: true },
+        });
+        if (recent) return;
+      }
       const content = person.role === "learner"
         ? bilingualLearnerEmail((l) => chatMessageEmail({ name: person.name, senderName, preview, conversationId: conversation.id, locale: l }))
         : chatMessageEmail({ name: person.name, senderName, preview, conversationId: conversation.id, locale });
@@ -654,7 +754,7 @@ export async function adminListConversations({ q = "", cursor = null, limit = 50
     include: {
       teacher: { select: { ...personSelect, email: true } },
       learner: { select: { ...personSelect, email: true } },
-      messages: { orderBy: { id: "desc" }, take: 1, select: { id: true, body: true, senderId: true, createdAt: true } },
+      messages: { orderBy: { id: "desc" }, take: 1, select: lastMessageSelect },
       _count: { select: { messages: true } },
     },
   });
@@ -667,7 +767,7 @@ export async function adminListConversations({ q = "", cursor = null, limit = 50
       messageCount: row._count?.messages || 0,
       lastMessage: row.messages?.[0]
         ? {
-            body: previewOf(row.messages[0].body),
+            body: messageLine(row.messages[0]),
             senderId: row.messages[0].senderId,
             createdAt: new Date(row.messages[0].createdAt).toISOString(),
           }

@@ -58,6 +58,15 @@ It does not substitute for a real account upload/scan/download verification.
 References: [Cloudinary authenticated assets](https://cloudinary.com/documentation/control_access_to_media),
 [Perception Point scanning](https://cloudinary.com/documentation/perception_point_malware_detection_addon).
 
+## Files in trainer–learner messages
+
+Messages use the same private storage and the same settings
+(`CLASSROOM_UPLOADS_ENABLED`), under `chat-files/`. PDFs and Office documents go
+through the malware scanner and share its 50 free scans a month with classroom
+PDFs; pictures and audio are checked by their contents only and use no scans.
+When the scanner has no quota left, PDFs and documents are refused and people
+can still send pictures, audio and text.
+
 ## No-card setup: Supabase Free
 
 Use a new Supabase project in a **Free** organization. Do not add a payment method

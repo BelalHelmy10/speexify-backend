@@ -2,6 +2,7 @@ import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { internationalPhone } from "../lib/phone.js";
 import { revokeAppleRefreshToken } from "./appleSignIn.js";
+import { deleteStoredFile } from "./chatAttachments.js";
 import bcrypt from "bcryptjs";
 import crypto from "node:crypto";
 import {
@@ -369,7 +370,8 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
     10
   );
 
-  return prisma.$transaction(async (tx) => {
+  const chatFiles = [];
+  const result = await prisma.$transaction(async (tx) => {
     const user = await tx.user.findUnique({
       where: { id: uid },
       select: {
@@ -509,6 +511,16 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       where: { assignment: { learnerId: uid } },
     });
 
+    // What they wrote and the files they sent in trainer–learner messages. The
+    // other person's side of the conversation stays.
+    const chatMessagesSanitized = await tx.chatMessage.updateMany({
+      where: { senderId: uid },
+      data: { body: PRIVACY_REDACTED_TEXT },
+    });
+    chatFiles.push(...await tx.chatAttachment.findMany({ where: { uploaderId: uid }, select: { id: true, storageKey: true } }));
+    const chatFilesDeleted = await tx.chatAttachment.deleteMany({ where: { uploaderId: uid } });
+    await tx.chatPresence.deleteMany({ where: { userId: uid } });
+
     // The learner's phones and browsers: Face ID sign-in keys and push tokens.
     const [signInKeysDeleted, appPushTokensDeleted, pushSubscriptionsDeleted] = await Promise.all([
       tx.appSignInKey.deleteMany({ where: { userId: uid } }),
@@ -548,9 +560,18 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
         followUpsDeleted: followUpsDeleted.count,
         journeyHomeworkSanitized: homeworkSanitized.count,
         homeworkRecordingsDeleted: recordingsDeleted.count,
+        chatMessagesSanitized: chatMessagesSanitized.count,
+        chatFilesDeleted: chatFilesDeleted.count,
       },
     };
   });
+
+  // Stored files go only once the database change is final.
+  for (const file of chatFiles) {
+    await deleteStoredFile(file.storageKey).catch((err) =>
+      logger.error({ err, attachmentId: file.id, userId: uid }, "privacy.delete chat file was not deleted"));
+  }
+  return result;
 }
 
 /**

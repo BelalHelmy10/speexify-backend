@@ -24,6 +24,12 @@ if (bucket && (!region || Boolean(accessKeyId) !== Boolean(secretAccessKey))) {
 
 let sdk;
 let client;
+/** The private bucket for lesson and message files, when one is set up. */
+export async function s3Storage() {
+  if (!bucket) return null;
+  const s3 = await storageClient();
+  return { s3, sdk, bucket };
+}
 async function storageClient() {
   if (!sdk) sdk = await import("@aws-sdk/client-s3");
   if (!client) client = new sdk.S3Client({
@@ -90,7 +96,7 @@ export function materialEtag(material) {
   return `"m-${material.id}-${material.size ?? 0}"`;
 }
 
-function matchesEtag(req, etag) {
+export function matchesEtag(req, etag) {
   const header = req.headers["if-none-match"];
   if (!header) return false;
   return String(header).split(",").map((value) => value.trim().replace(/^W\//, "")).includes(etag);

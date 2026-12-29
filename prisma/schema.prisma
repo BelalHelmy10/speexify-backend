@@ -134,6 +134,8 @@ model User {
   chatsAsTeacher ChatConversation[] @relation("ChatTeacher")
   chatsAsLearner ChatConversation[] @relation("ChatLearner")
   chatMessagesSent ChatMessage[]    @relation("ChatMessageSender")
+  chatAttachments ChatAttachment[] @relation("ChatAttachmentUploader")
+  chatPresence ChatPresence?
 
   // ✨ Support ticket assignment (admin can assign tickets to staff)
   assignedSupportTickets SupportTicket[] @relation("AssignedSupportTickets")
@@ -995,6 +997,7 @@ model ChatConversation {
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
   messages  ChatMessage[]
+  attachments ChatAttachment[]
 
   @@unique([teacherId, learnerId])
   @@index([teacherId, lastMessageAt])
@@ -1014,10 +1017,43 @@ model ChatMessage {
   // connection is stored once.
   clientId       String?
   createdAt      DateTime         @default(now())
+  attachments    ChatAttachment[]
 
   @@unique([conversationId, clientId])
   @@index([conversationId, id])
   @@index([senderId, createdAt])
+}
+
+// A file in a trainer–learner conversation. It is uploaded first and has no
+// message until the message is sent; leftovers are cleaned up after a day.
+model ChatAttachment {
+  id             String           @id
+  conversationId Int
+  conversation   ChatConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  messageId      Int?
+  message        ChatMessage?     @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  uploaderId     Int?
+  uploader       User?            @relation("ChatAttachmentUploader", fields: [uploaderId], references: [id], onDelete: SetNull)
+  // image | audio | pdf | document
+  kind           String
+  name           String
+  mime           String
+  size           Int
+  width          Int?
+  height         Int?
+  storageKey     String
+  createdAt      DateTime         @default(now())
+
+  @@index([messageId])
+  @@index([uploaderId, messageId, createdAt])
+  @@index([conversationId])
+}
+
+// When each person last had Speexify open (the green dot in Messages).
+model ChatPresence {
+  userId Int      @id
+  user   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  seenAt DateTime
 }
 
 model ClassroomAnnotation {

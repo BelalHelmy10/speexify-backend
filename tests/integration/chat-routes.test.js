@@ -8,6 +8,12 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import express from "express";
 import request from "supertest";
+import fs from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+
+process.env.UPLOAD_STORAGE_ROOT = await fs.mkdtemp(path.join(os.tmpdir(), "chat-test-"));
+process.env.SESSION_SECRET ||= "chat-test-secret";
 
 process.env.VAPID_PUBLIC_KEY = "test-public";
 process.env.VAPID_PRIVATE_KEY = "test-private";
@@ -19,6 +25,7 @@ const { pushTransport } = await import("../../src/services/pushNotificationServi
 const { subscribeNotificationStream } = await import("../../src/services/notificationStreamHub.js");
 const { checkChatEmailDelivery, CHAT_EMAIL_EVENT } = await import("../../src/services/chatEmailDelivery.js");
 const { cleanMessageBody } = await import("../../src/services/chatService.js");
+const { cleanFileName, cleanLeftoverFiles, detectChatFile, signedFilePath } = await import("../../src/services/chatAttachments.js");
 
 const ADMIN = 1;
 const TEACHER = 20;
@@ -59,6 +66,8 @@ const trials = [
   { id: "t2", trainerId: TRIAL_TEACHER, learnerId: null, status: "RESERVED", sessionId: null, slot: { startAt: inAWeek } },
 ];
 const conversations = [];
+const attachments = [];
+const presence = new Map();
 const messages = [];
 const emails = [];
 const appPushes = [];
@@ -69,7 +78,7 @@ const browserSubscriptions = [{ id: 1, userId: TEACHER, endpoint: "https://push.
 
 // ─── a small in-memory database for the queries the chat makes ─────────────
 
-const withAuthFields = (user) => user && { email: `${user.id}@example.test`, isDisabled: false, passwordChangedAt: null, deletedAt: null, avatarUrl: null, notificationPreferences: null, ...user };
+const withAuthFields = (user) => user && { chatPresence: presence.has(user.id) ? { seenAt: presence.get(user.id) } : null, email: `${user.id}@example.test`, isDisabled: false, passwordChangedAt: null, deletedAt: null, avatarUrl: null, notificationPreferences: null, ...user };
 const notCanceled = (value, cond) => (cond?.not ? value !== cond.not : true);
 const activeParticipants = (s) => s.participants.filter((p) => p.status !== "canceled");
 function matchesSession(s, where = {}) {
@@ -112,7 +121,7 @@ prisma.chatConversation.findMany = async ({ where }) => conversations
   .sort((a, b) => (b.lastMessageAt?.getTime() || 0) - (a.lastMessageAt?.getTime() || 0))
   .map((c) => ({
     ...withPeople(c),
-    messages: messages.filter((m) => m.conversationId === c.id).slice(-1),
+    messages: messages.filter((m) => m.conversationId === c.id).slice(-1).map(withFiles),
     _count: { messages: messages.filter((m) => m.conversationId === c.id).length },
   }));
 prisma.chatConversation.upsert = async ({ where, create }) => {
@@ -127,6 +136,39 @@ prisma.chatConversation.update = async ({ where, data }) => {
   for (const [key, value] of Object.entries(data)) row[key] = value?.increment ? row[key] + value.increment : value;
   return { ...row };
 };
+prisma.chatConversation.updateMany = async ({ where, data }) => {
+  const { id, ...rest } = where;
+  const row = conversations.find((c) => c.id === id && Object.entries(rest).every(([key, value]) => c[key] === value));
+  if (row) Object.assign(row, data);
+  return { count: row ? 1 : 0 };
+};
+prisma.$queryRaw = async () => [];
+prisma.chatPresence.upsert = async ({ where, update }) => { presence.set(where.userId, update.seenAt); };
+const withFiles = (m) => m && { ...m, attachments: attachments.filter((a) => a.messageId === m.id) };
+const matchesFile = (a, where) => Object.entries(where).every(([key, value]) => {
+  if (value?.in) return value.in.includes(a[key]);
+  if (value?.lt) return a[key] < value.lt;
+  if (value && typeof value === "object" && "not" in value) return a[key] !== value.not;
+  return a[key] === value;
+});
+prisma.chatAttachment.create = async ({ data }) => { const row = { messageId: null, width: null, height: null, createdAt: new Date(), ...data }; attachments.push(row); return row; };
+prisma.chatAttachment.findMany = async ({ where }) => attachments.filter((a) => matchesFile(a, where));
+prisma.chatAttachment.findFirst = async ({ where }) => attachments.find((a) => matchesFile(a, where)) || null;
+prisma.chatAttachment.findUnique = async ({ where }) => {
+  const row = attachments.find((a) => a.id === where.id);
+  return row ? { ...row, conversation: conversations.find((c) => c.id === row.conversationId) } : null;
+};
+prisma.chatAttachment.updateMany = async ({ where, data }) => {
+  const rows = attachments.filter((a) => matchesFile(a, where));
+  rows.forEach((row) => Object.assign(row, data));
+  return { count: rows.length };
+};
+prisma.chatAttachment.deleteMany = async ({ where }) => {
+  const rows = attachments.filter((a) => matchesFile(a, where));
+  rows.forEach((row) => attachments.splice(attachments.indexOf(row), 1));
+  return { count: rows.length };
+};
+prisma.chatMessage.count = async ({ where }) => messages.filter((m) => m.conversationId === where.conversationId && m.id > where.id.gt && m.senderId === where.senderId).length;
 prisma.chatConversation.aggregate = async ({ where, _sum }) => {
   const field = Object.keys(_sum)[0];
   const side = where.teacherId !== undefined ? "teacherId" : "learnerId";
@@ -146,13 +188,19 @@ prisma.chatMessage.findMany = async ({ where, orderBy, take }) => {
     && (where.id?.gt === undefined || m.id > where.id.gt)
     && (where.id?.lt === undefined || m.id < where.id.lt));
   rows = orderBy.id === "desc" ? [...rows].reverse() : rows;
-  return rows.slice(0, take);
+  return rows.slice(0, take).map(withFiles);
 };
 prisma.chatMessage.findFirst = async ({ where }) => {
   const rows = messages.filter((m) => m.conversationId === where.conversationId && (where.clientId === undefined || m.clientId === where.clientId));
-  return rows.at(-1) || null;
+  return withFiles(rows.at(-1)) || null;
 };
-prisma.$transaction = async (fn) => fn(prisma);
+// Like a real transaction: a failed one leaves no message behind.
+prisma.$transaction = async (fn) => {
+  const before = messages.length;
+  try { return await fn(prisma); } catch (error) { messages.length = before; throw error; }
+};
+prisma.notificationDelivery.findFirst = async ({ where }) => emails.find((e) => e.userId === where.userId
+  && e.payload.conversationId === where.payload.equals && (e.createdAt || new Date()) > where.createdAt.gt) || null;
 prisma.appPushToken.findMany = async ({ where }) => appTokens.filter((t) => t.userId === where.userId);
 prisma.pushSubscription.findMany = async ({ where }) => browserSubscriptions.filter((s) => s.userId === where.userId);
 prisma.emailSuppression.findMany = async () => [];
@@ -274,7 +322,8 @@ test("a message reaches the trainer live, in their browser, and by email if unre
   assert.match(emails[0].subject, /Sara Ali/);
 
   const badge = await as(TEACHER, request(app).get("/chat/unread"));
-  assert.deepEqual(badge.body, { enabled: true, unreadTotal: 1 });
+  assert.equal(badge.body.enabled, true);
+  assert.equal(badge.body.unreadTotal, 1);
 });
 
 test("a re-sent message is stored once, and a second unread one sends no second email", async () => {
@@ -301,7 +350,7 @@ test("reading clears the badge, tells the learner, and calls off the email", asy
   assert.equal(read.status, 200);
   assert.equal(conversations[0].teacherUnread, 0);
   assert.equal(conversations[0].teacherLastReadId, 2);
-  assert.deepEqual(learnerEvents.find((e) => e.event === "chat").data, { kind: "read", conversationId, side: "teacher", lastReadId: 2 });
+  assert.deepEqual(learnerEvents.find((e) => e.event === "chat").data, { kind: "read", conversationId, side: "teacher", lastReadId: 2, unread: 0 });
   const badge = await as(TEACHER, request(app).get("/chat/unread"));
   assert.equal(badge.body.unreadTotal, 0);
 
@@ -325,7 +374,6 @@ test("the trainer's reply reaches the learner's phone and opens the conversation
   const learnerEmail = emails.at(-1);
   assert.equal(learnerEmail.recipient, `${LEARNER}@example.test`);
   assert.match(learnerEmail.subject, /رسالة جديدة من Mona Adel \| new message from Mona Adel/);
-  // Writing means the trainer has seen everything before it.
   assert.equal(conversations[0].teacherUnread, 0);
   assert.equal(conversations[0].learnerUnread, 1);
 
@@ -349,7 +397,7 @@ test("messages must have something in them and stay under the limit", async () =
   const conversationId = conversations[0].id;
   const empty = await as(LEARNER, request(app).post(`/chat/conversations/${conversationId}/messages`).send({ body: " \n\t " }));
   assert.equal(empty.status, 400);
-  const long = await as(LEARNER, request(app).post(`/chat/conversations/${conversationId}/messages`).send({ body: "a".repeat(2001) }));
+  const long = await as(LEARNER, request(app).post(`/chat/conversations/${conversationId}/messages`).send({ body: "a".repeat(5001) }));
   assert.equal(long.status, 400);
   assert.equal(cleanMessageBody("a\u0000b\u0007c\r\nd"), "abc\nd");
 });
@@ -411,11 +459,184 @@ test("a disabled account can't be written to", async () => {
   }
 });
 
+// ─── nothing gets missed ────────────────────────────────────────────────────
+
+const lastId = () => messages.at(-1).id;
+const sendAs = (userId, body) => as(userId, request(app).post(`/chat/conversations/${conversations[0].id}/messages`).send(body));
+const readAs = (userId, body) => as(userId, request(app).post(`/chat/conversations/${conversations[0].id}/read`).send(body));
+
+test("replying doesn't mark an unseen message as read", async () => {
+  await readAs(LEARNER, { upTo: lastId() });
+  await sendAs(TEACHER, { body: "Bring your book tomorrow" });
+  const missed = lastId();
+  // The learner's connection dropped: they write without ever having seen it.
+  await sendAs(LEARNER, { body: "See you tomorrow!" });
+  assert.equal(conversations[0].learnerUnread, 1, "the badge stays");
+  assert.ok(conversations[0].learnerLastReadId < missed, "the trainer doesn't see a false Seen");
+});
+
+test("reading marks only what was on screen", async () => {
+  await readAs(LEARNER, { upTo: lastId() });
+  await sendAs(TEACHER, { body: "One" });
+  const shown = lastId();
+  await sendAs(TEACHER, { body: "Two" });
+  const read = await readAs(LEARNER, { upTo: shown });
+  assert.equal(read.body.lastReadId, shown);
+  assert.equal(conversations[0].learnerUnread, 1);
+  // Older app versions don't say what they showed: everything counts.
+  await readAs(LEARNER);
+  assert.equal(conversations[0].learnerUnread, 0);
+  assert.equal(conversations[0].learnerLastReadId, lastId());
+});
+
+test("messages that keep waiting are emailed again after half a day, not before", async () => {
+  emails.length = 0;
+  await sendAs(TEACHER, { body: "First" });
+  await settle();
+  await sendAs(TEACHER, { body: "Second, right after" });
+  await settle();
+  assert.equal(emails.length, 1);
+  emails[0].createdAt = new Date(Date.now() - 13 * 3600_000);
+  await sendAs(TEACHER, { body: "Third, the next day" });
+  await settle();
+  assert.equal(emails.length, 2);
+  assert.equal((await checkChatEmailDelivery({ payload: emails[1].payload })).allowed, true);
+  await readAs(LEARNER);
+});
+
+test("a browser notification waits a day for a sleeping computer", async () => {
+  browserPushes.length = 0;
+  await sendAs(LEARNER, { body: "Are you there?" });
+  await settle();
+  assert.ok(Date.parse(browserPushes[0].payload.expiresAt) > Date.now() + 23 * 3600_000);
+});
+
+test("people show as online while Speexify is open, and an admin viewing as them doesn't count", async () => {
+  const personFor = async (userId) => (await as(userId, request(app).get("/chat/conversations"))).body.items[0].person;
+  assert.equal((await personFor(LEARNER)).online, true);
+  presence.set(TEACHER, new Date(Date.now() - 10 * 60_000));
+  const away = await personFor(LEARNER);
+  assert.equal(away.online, false);
+  assert.equal(away.lastSeenAt, presence.get(TEACHER).toISOString());
+  await as(ADMIN, request(app).get("/chat/unread"), TEACHER);
+  assert.equal((await personFor(LEARNER)).online, false);
+});
+
+// ─── files ──────────────────────────────────────────────────────────────────
+
+const PNG = Buffer.concat([Buffer.from("\x89PNG\r\n\x1a\n", "latin1"), Buffer.alloc(64, 1)]);
+const PDF = Buffer.from("%PDF-1.7\nhello world\n%%EOF");
+const attach = (userId, bytes, name, viewAs) => as(userId, request(app)
+  .post(`/chat/conversations/${conversations[0].id}/attachments`).field("width", "640").field("height", "480").attach("file", bytes, name), viewAs);
+
+test("a pasted picture and a PDF are sent with a message and only the pair can open them", async () => {
+  const picture = await attach(TEACHER, PNG, "image.png");
+  assert.equal(picture.status, 201);
+  const { attachment } = picture.body;
+  assert.equal(attachment.kind, "image");
+  assert.equal(attachment.width, 640);
+  assert.equal(attachment.storageKey, undefined);
+  // Not sent yet: the learner can't open it.
+  assert.equal((await as(LEARNER, request(app).get(attachment.path))).status, 404);
+
+  const pdf = await attach(TEACHER, PDF, "الواجب 1.pdf");
+  assert.equal(pdf.body.attachment.name, "الواجب 1.pdf");
+
+  appPushes.length = 0;
+  const sent = await sendAs(TEACHER, { attachmentIds: [attachment.id, pdf.body.attachment.id], clientId: "with-files-1" });
+  assert.equal(sent.status, 201);
+  assert.deepEqual(sent.body.message.attachments.map((a) => a.kind), ["image", "pdf"]);
+  assert.equal(sent.body.message.clientId, "with-files-1");
+  await settle();
+  assert.equal(appPushes[0].body, "📷 صورة +1");
+
+  const opened = await as(LEARNER, request(app).get(attachment.path));
+  assert.equal(opened.status, 200);
+  assert.equal(opened.headers["content-type"], "image/png");
+  assert.equal(opened.headers["x-content-type-options"], "nosniff");
+  assert.deepEqual(opened.body, PNG);
+  const range = await as(LEARNER, request(app).get(pdf.body.attachment.path).set("Range", "bytes=0-4"));
+  assert.equal(range.status, 206);
+  const download = await as(LEARNER, request(app).get(`${pdf.body.attachment.path}?download=1`));
+  assert.match(download.headers["content-disposition"], /^attachment; .*filename\*=UTF-8''%D8/);
+  assert.equal((await as(LEARNER, request(app).get(attachment.path).set("If-None-Match", opened.headers.etag))).status, 304);
+  for (const outsider of [STRANGER, OTHER_TEACHER]) assert.equal((await as(outsider, request(app).get(attachment.path))).status, 404);
+  assert.equal((await as(ADMIN, request(app).get(attachment.path))).status, 200);
+
+  const list = await as(LEARNER, request(app).get("/chat/conversations"));
+  assert.deepEqual(list.body.items[0].lastMessage.file, { kind: "image", name: "image.png", count: 2 });
+
+  // A sent file can't be taken back or sent again, even by its sender.
+  await as(TEACHER, request(app).delete(attachment.path));
+  assert.ok(attachments.some((a) => a.id === attachment.id));
+  const count = messages.length;
+  const again = await sendAs(TEACHER, { body: "again", attachmentIds: [attachment.id] });
+  assert.equal(again.status, 409);
+  assert.equal(messages.length, count);
+});
+
+test("nobody can send someone else's upload", async () => {
+  const mine = await attach(LEARNER, PDF, "mine.pdf");
+  const stolen = await sendAs(TEACHER, { attachmentIds: [mine.body.attachment.id] });
+  assert.equal(stolen.status, 409);
+  const removed = await as(LEARNER, request(app).delete(mine.body.attachment.path));
+  assert.equal(removed.status, 200);
+  assert.ok(!attachments.some((a) => a.id === mine.body.attachment.id));
+});
+
+test("the learner app gets links that open without its cookie; older versions get a line and a link", async () => {
+  const pages = (query) => as(LEARNER, request(app).get(`/chat/conversations/${conversations[0].id}/messages${query}`).set("X-Speexify-Client", "app"));
+  const now = (await pages("?files=1")).body.items.find((m) => m.attachments.length === 2);
+  const link = now.attachments[1].path;
+  assert.match(link, /^\/chat\/files\//);
+  assert.equal((await request(app).get(link)).status, 200);
+  assert.equal((await request(app).get(`${link}x`)).status, 404);
+  const old = signedFilePath(now.attachments[1].id, Date.now() - 3 * 86400_000);
+  assert.equal((await request(app).get(old)).status, 404, "an old link has expired");
+
+  const before = (await pages("")).body.items.find((m) => m.id === now.id);
+  assert.deepEqual(before.attachments, []);
+  assert.match(before.body, /📎 الواجب 1\.pdf\nhttps:\/\/www\.speexify\.com\/dashboard\/messages\?c=1$/);
+});
+
+test("only real pictures, PDFs, audio and Office files are taken, up to 10 MB", async () => {
+  for (const [bytes, name] of [
+    [Buffer.from("<svg xmlns='http://www.w3.org/2000/svg'><script/></svg>"), "pic.svg"],
+    [Buffer.from("<html><script>alert(1)</script></html>"), "homework.pdf"],
+    [Buffer.from("MZ this is a program, not a picture"), "photo.png"],
+  ]) {
+    const response = await attach(TEACHER, bytes, name);
+    assert.equal(response.status, 415, name);
+  }
+  assert.equal((await attach(TEACHER, Buffer.concat([PDF, Buffer.alloc(10 * 1024 * 1024)]), "big.pdf")).body.code, "file_too_large");
+  assert.equal((await attach(ADMIN, PNG, "a.png", LEARNER)).status, 403);
+  assert.equal((await attach(STRANGER, PNG, "a.png")).status, 404);
+
+  const head = (...parts) => Buffer.concat([Buffer.concat(parts.map((p) => Buffer.from(p, "latin1"))), Buffer.alloc(32)]);
+  assert.equal(detectChatFile(head("ID3\x04"), "song.mp3").mime, "audio/mpeg");
+  assert.equal(detectChatFile(head("\xff\xfb\x90"), "song.mp3").kind, "audio");
+  assert.equal(detectChatFile(head("\0\0\0\x20ftypM4A "), "Recording.m4a").mime, "audio/mp4");
+  assert.equal(detectChatFile(head("\0\0\0\x20ftypisom"), "film.mp4"), null);
+  assert.equal(detectChatFile(head("PK\x03\x04"), "plan.docx").kind, "document");
+  assert.equal(detectChatFile(head("PK\x03\x04"), "stuff.zip"), null);
+  assert.equal(cleanFileName("../../etc/pass\u202ewd.exe", ".pdf"), "passwd.pdf");
+  assert.equal(cleanFileName("me.JPEG", ".jpg"), "me.jpeg");
+});
+
+test("a file that was never sent is deleted after a day", async () => {
+  const { body } = await attach(TEACHER, PNG, "forgotten.png");
+  assert.equal(await cleanLeftoverFiles(TEACHER), 0);
+  attachments.find((a) => a.id === body.attachment.id).createdAt = new Date(Date.now() - 25 * 3600_000);
+  assert.equal(await cleanLeftoverFiles(TEACHER), 1);
+});
+
 test("CHAT_ENABLED=false turns the chat off and hides the icon", async () => {
   process.env.CHAT_ENABLED = "false";
   try {
     const badge = await as(LEARNER, request(app).get("/chat/unread"));
-    assert.deepEqual(badge.body, { enabled: false, unreadTotal: 0 });
+    assert.equal(badge.body.enabled, false);
+    assert.equal(badge.body.unreadTotal, 0);
+    assert.equal(badge.body.files.enabled, false);
     const list = await as(LEARNER, request(app).get("/chat/conversations"));
     assert.equal(list.status, 404);
   } finally {
