@@ -123,6 +123,12 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
   }
   const startedToday = (who) => prisma.lessonDraft.count({ where: { createdById: who.id, copyOfId: null, createdAt: { gte: new Date(Date.now() - DAY_MS) } } });
 
+  /** When a teacher who reached the limit can make the next lesson: a day after the lesson that has to drop out of the count. */
+  async function nextLessonAt(who) {
+    const rows = await prisma.lessonDraft.findMany({ where: { createdById: who.id, copyOfId: null, createdAt: { gte: new Date(Date.now() - DAY_MS) } }, orderBy: newestFirst, take: teacherDailyLimit(), select: { createdAt: true } });
+    return rows.length < teacherDailyLimit() ? null : new Date(+rows.at(-1).createdAt + DAY_MS);
+  }
+
   async function spentThisMonth() {
     const { _sum } = await prisma.lessonDraft.aggregate({ _sum: { costUsd: true }, where: { createdAt: { gte: monthStart() } } });
     return Number(_sum.costUsd || 0);
@@ -542,7 +548,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       return {
         admin: who.admin, ready: models.length > 0, defaultModel: models[0] || null,
         models: models.map((id) => ({ id, name: MODELS[id].name, free: Boolean(MODELS[id].free) })),
-        ...(who.admin ? { spentUsd, limitUsd: monthlyLimit() } : { leftToday: Math.max(0, teacherDailyLimit() - today), dailyLimit: teacherDailyLimit() }),
+        ...(who.admin ? { spentUsd, limitUsd: monthlyLimit() } : { leftToday: Math.max(0, teacherDailyLimit() - today), dailyLimit: teacherDailyLimit(), nextAt: today >= teacherDailyLimit() ? await nextLessonAt(who) : null }),
         lessons: rows.map((r) => summary(live.get(r.id)?.row || r, who)),
       };
     },

@@ -616,6 +616,21 @@ test("the look: a whole lesson passes, and every rule catches its mistake", () =
   assert.match(bad(3, (s) => { s.html = "<div>My own design</div>"; }), /needs one layout/);
 });
 
+test("a teacher at the daily limit is told when the next lesson is possible", async () => {
+  const prisma = fakePrisma();
+  const hour = 3600_000;
+  const made = (ago) => ({ createdById: 7, copyOfId: null, createdAt: new Date(Date.now() - ago * hour) });
+  const all = [made(30), made(20), made(5), made(1)];
+  prisma.lessonDraft.findMany = async ({ where, take }) => (where.createdAt ? all.filter((r) => r.createdAt >= where.createdAt.gte).sort((a, b) => b.createdAt - a.createdAt).slice(0, take) : []);
+  prisma.lessonDraft.count = async ({ where }) => all.filter((r) => r.createdAt >= where.createdAt.gte).length;
+  const maker = createLessonMaker({ autoHomework: false, prisma, ask: async () => "", ready: () => true });
+  const full = await maker.overview(MONA);
+  assert.equal(full.leftToday, 0);
+  assert.ok(Math.abs(+full.nextAt - (Date.now() + 4 * hour)) < 5000, "a day after the oldest of the three");
+  all.pop();
+  assert.equal((await maker.overview(MONA)).nextAt, null);
+});
+
 test("the look: other code is thrown away, and near names find their drawing", () => {
   const { html } = tidy('<style>x{}</style><cards cols="2" style="color:red" onclick="x()"><card art="Medicine" class="y"><script>bad()</script>Tom & Jerry <b>now</b> or never<small>help</small></card><card art="email"/></cards><img src=x><rounds><round>One</round></rounds>');
   assert.equal(html.includes("style") || html.includes("onclick") || html.includes("<script") || html.includes("<img"), false);
