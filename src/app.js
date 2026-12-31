@@ -1,4 +1,5 @@
 import "./config/testIsolation.js"; // before anything that loads .env
+import { keyStatus } from "./services/lessonMaker/keys.js";
 import { serializePackageCredits } from "./services/packageCredits.js";
 // src/app.js
 
@@ -268,6 +269,7 @@ app.use("/api/webhooks", resendWebhooksRoutes);
 app.use("/api/internal/jibri", jibriRecordingsRoutes);
 
 app.get("/api/health", (_req, res) => {
+  res.set("X-Keys", keyStatus());
   if (process.env.RENDER_GIT_COMMIT) {
     res.set("X-Deploy-Revision", process.env.RENDER_GIT_COMMIT.slice(0, 12));
   }

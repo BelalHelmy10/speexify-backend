@@ -11,6 +11,7 @@ import { startSessionReminderScheduler } from "./src/jobs/sessionReminders.js";
 import { startPendingPaymentReconciliationLoop } from "./src/services/providerPaymentReconciliation.js";
 import { startAdminAlertScheduler } from "./src/services/adminAlertScheduler.js";
 import { startMeetLinkLoop } from "./src/services/meetLinks.js";
+import { checkKeys } from "./src/services/lessonMaker/keys.js";
 
 logger.info({ sessionStore: sessionStoreInfo }, "[boot] Session store configured");
 
@@ -37,6 +38,7 @@ server.listen(PORT, "0.0.0.0", () => {
     { port: PORT, sessionStore: sessionStoreInfo },
     "Server started with WebRTC signaling"
   );
+  void checkKeys();
 });
 
 function shutdown(signal) {
