@@ -5,8 +5,7 @@ import { prisma } from "../lib/prisma.js";
 import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import { logger } from "../lib/logger.js";
-import { createLessonMaker } from "../services/lessonMaker/index.js";
-import { lessonNews } from "../services/lessonMaker/news.js";
+import { lessonMaker } from "../services/lessonMaker/shared.js";
 import { LessonMakerError, MODELS } from "../services/lessonMaker/models.js";
 
 const Id = z.object({ id: z.string().regex(/^[a-z0-9]{10,40}$/) });
@@ -70,6 +69,8 @@ export function lessonMakerRouter(maker) {
   router.post(at("/:id/save"), one(z.object({ forAll: z.boolean() }).strict()), handle("save", send((req, who) => maker.save(req.params.id, req.body, who))));
   router.post(at("/:id/decide"), one(z.object({ share: z.boolean() }).strict()), handle("decide", send((req, who) => maker.decide(req.params.id, req.body, who))));
   router.post(at("/:id/copy"), one(), handle("copy", send((req, who) => maker.copy(req.params.id, who), 201)));
+  router.get(at("/:id/homework"), one(), handle("homework", async (req, res) => res.json({ homework: await maker.homework(req.params.id, req.lessonPerson) })));
+  router.post(at("/:id/homework"), one(z.object({ again: z.boolean().optional() }).strict()), handle("makeHomework", async (req, res) => res.status(202).json({ homework: await maker.makeHomework(req.params.id, req.body, req.lessonPerson) })));
   router.post(at("/:id/taught"), one(), handle("taught", async (req, res) => {
     await maker.taught(req.params.id, req.lessonPerson);
     return res.json({ ok: true });
@@ -81,4 +82,4 @@ export function lessonMakerRouter(maker) {
   return router;
 }
 
-export default lessonMakerRouter(createLessonMaker({ prisma, tell: lessonNews }));
+export default lessonMakerRouter(lessonMaker);

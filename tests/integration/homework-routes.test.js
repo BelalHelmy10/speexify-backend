@@ -443,6 +443,11 @@ test("Journey voice drafts, removal, submission, feedback and access stay scoped
     assert.deepEqual((await detail(20)).answers,{});
     await request(t.app).get(voice).set(t.as(20)).expect(403);
     await request(t.app).get(voice).set(t.as(10)).expect(200);
+    // Safari and iPhones play only what they can ask for in pieces.
+    const piece = await request(t.app).get(voice).set(t.as(10)).set("Range", "bytes=0-1").expect(206);
+    assert.match(piece.headers["content-range"], /^bytes 0-1\/\d+$/);
+    assert.equal(piece.headers["content-length"], "2");
+    await request(t.app).get(voice).set(t.as(10)).set("Range", "bytes=99999999-").expect(416);
     await request(t.app).patch(url+"/answers").set(t.as(10)).send({baseVersion:4,answers}).expect(200);
     const submitted = await request(t.app).post(url+"/submit").set(t.as(10)).send({baseVersion:5,answers}).expect(200);
     assert.equal(submitted.body.homework.autoScore.correct,18);
@@ -465,4 +470,27 @@ test("Journey voice drafts, removal, submission, feedback and access stay scoped
     prisma.homeworkRecording.findUnique = original.findUnique;
     t.restore();
   }
+});
+
+test("a lesson's three sets go out together, as one notice", async (t) => {
+  const { lessonMaker } = await import("../../src/services/lessonMaker/shared.js");
+  const real = lessonMaker.homeworkTemplate;
+  const asked = [];
+  lessonMaker.homeworkTemplate = async (id, who) => {
+    asked.push(who);
+    return id.startsWith("lesson-mine") ? { id, version: 1, title: id, topic: "x", level: "B1", tasks: [{ id: "t1", type: "journey", mode: "say", title: "Say it", instructions: "Now", example: "Hi" }] } : null;
+  };
+  const { app, sent, restore } = setup();
+  t.after(() => { lessonMaker.homeworkTemplate = real; restore(); });
+  const send = (body, user = 20) => request(app).post("/sessions/42/homework").set("x-user", String(user)).set("x-test-user", String(user)).send(body);
+  const ok = await send({ templateIds: ["lesson-mine-1", "lesson-mine-2", "lesson-mine-3"] });
+  assert.equal(ok.status, 201, JSON.stringify(ok.body));
+  assert.equal(ok.body.created.length, 3);
+  assert.equal(sent.assigned.length, 1);
+  assert.equal(sent.assigned[0].assignments.length, 3);
+  assert.deepEqual(asked[0], { id: 20, admin: false });
+  assert.equal((await send({ templateIds: ["lesson-mine-1"] })).body.skipped, 1);
+  assert.equal((await send({ templateIds: ["lesson-other-1"] })).status, 400);
+  assert.equal((await send({})).status, 400);
+  assert.equal((await send({ templateId: "a", templateIds: ["b"] })).status, 400);
 });

@@ -1616,6 +1616,11 @@ model LessonDraft {
   sharing     String    @default("private")
   // The last time its owner presented it in a class
   taughtAt    DateTime?
+  // Its homework: three lists of tasks (services/lessonMaker/homework.js)
+  homework      Json?
+  // When the homework that is being written was started, and why the last try failed
+  homeworkAt    DateTime?
+  homeworkError String?
   // The lesson this one is a copy of
   copyOfId    String?
   createdAt   DateTime  @default(now())

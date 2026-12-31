@@ -21,6 +21,7 @@ import { z } from "zod";
 import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { requireAuth } from "../middleware/auth-helpers.js";
+import { lessonMaker } from "../services/lessonMaker/shared.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import {
   MAX_ANSWERS_BYTES,
@@ -57,14 +58,18 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const SessionParams = z.object({ id: z.coerce.number().int().positive() });
 const HomeworkParams = z.object({ id: z.string().trim().min(1).max(64) });
 
+const TemplateId = z.string().trim().min(1).max(100);
 const AssignBody = z
   .object({
-    templateId: z.string().trim().min(1).max(100),
+    // One set, or several at once (a lesson from the lesson maker has three).
+    templateId: TemplateId.optional(),
+    templateIds: z.array(TemplateId).min(1).max(5).optional(),
     dueAt: z.union([z.string().datetime({ offset: true }), z.null()]).optional(),
     note: z.string().trim().max(1000).optional().default(""),
     learnerIds: z.array(z.number().int().positive()).max(50).optional(),
   })
-  .strict();
+  .strict()
+  .refine((body) => Boolean(body.templateId) !== Boolean(body.templateIds), "Choose the homework");
 
 const SkipBody = z
   .object({
@@ -104,6 +109,16 @@ const ReviewBody = z
 // ─── helpers ──────────────────────────────────────────────────────────────
 
 const isAdmin = (req) => req.user?.role === "admin";
+const lessonPerson = (req) => ({ id: req.user.id, admin: isAdmin(req) });
+
+/** The homework of the lessons teachers made. The course sets still work without it. */
+async function lessonTemplates(req) {
+  const sets = await lessonMaker.homeworkTemplates(lessonPerson(req)).catch((err) => {
+    logger.warn({ err }, "homework picker: lessons unavailable");
+    return [];
+  });
+  return sets.map((t) => ({ id: t.id, title: t.title, topic: t.topic, level: t.level, course: "lesson", band: null, unit: null, minutes: t.minutes, taskCount: t.tasks.length, resourceIds: [] }));
+}
 const isImpersonating = (req) => Boolean(req.session?.asUserId);
 const canTeach = (req, assignment) =>
   isAdmin(req) || (assignment.teacherId != null && assignment.teacherId === req.user.id);
@@ -220,6 +235,29 @@ router.get("/homework/templates", requireAuth, async (req, res) => {
   res.json({ templates: listHomeworkTemplates() });
 });
 
+/** The coach's classes that homework can go to now: started in the last week, newest first. */
+router.get("/homework/recent-classes", requireAuth, async (req, res) => {
+  if (!(isAdmin(req) || req.user.role === "teacher")) return res.status(403).json({ error: "Only teachers can assign homework" });
+  try {
+    const now = new Date();
+    const sessions = await prisma.session.findMany({
+      where: { teacherId: req.viewUserId, type: { not: "TRAINING" }, status: { not: "canceled" }, startAt: { lte: now, gte: new Date(now.getTime() - 7 * DAY_MS) } },
+      orderBy: { startAt: "desc" },
+      take: 12,
+      select: { id: true, title: true, startAt: true, user: { select: { id: true, name: true } }, participants: { where: { status: { not: "canceled" } }, select: { user: { select: { id: true, name: true } } } } },
+    });
+    res.set("Cache-Control", "private, no-store").json({
+      classes: sessions.map((s) => {
+        const people = new Map([s.user, ...s.participants.map((p) => p.user)].filter(Boolean).map((u) => [u.id, u.name || "Learner"]));
+        return { id: s.id, title: s.title, startAt: s.startAt, learners: [...people.values()] };
+      }).filter((s) => s.learners.length),
+    });
+  } catch (e) {
+    logger.error({ err: e }, "GET /homework/recent-classes error");
+    res.status(500).json({ error: "Couldn't load your classes" });
+  }
+});
+
 // ─── per session ──────────────────────────────────────────────────────────
 
 router.get(
@@ -254,7 +292,7 @@ router.get(
       const assignments = await prisma.homeworkAssignment.findMany({
         where: { sessionId: session.id, ...(teaching ? {} : { learnerId: req.viewUserId }) },
         select: summarySelect,
-        orderBy: { createdAt: "asc" },
+        orderBy: [{ createdAt: "asc" }, { title: "asc" }],
       });
 
       if (!teaching) return res.json({ assignments: assignments.map(toSummary) });
@@ -334,7 +372,7 @@ router.get(
         suggestedReason: openedInClass ? "class" : nextUnit ? "next" : null,
         defaultDueAt: defaultDueAt(nextSession?.startAt),
         nextSessionAt: nextSession?.startAt || null,
-        templates: listHomeworkTemplates(),
+        templates: [...listHomeworkTemplates(), ...(await lessonTemplates(req))],
       });
     } catch (e) {
       logger.error({ err: e }, "GET /sessions/:id/homework error");
@@ -377,8 +415,12 @@ router.post(
       }
 
       await refreshHomeworkTemplates();
-      const template = getHomeworkTemplate(req.body.templateId);
-      if (!template) return res.status(400).json({ error: "Unknown homework" });
+      const templates = [];
+      for (const id of new Set(req.body.templateIds || [req.body.templateId])) {
+        const template = getHomeworkTemplate(id) || (await lessonMaker.homeworkTemplate(id, lessonPerson(req)));
+        if (!template) return res.status(400).json({ error: "Unknown homework" });
+        templates.push(template);
+      }
 
       const sessionLearners = activeLearnerIds(session);
       const targets = req.body.learnerIds?.length ? req.body.learnerIds : sessionLearners;
@@ -387,10 +429,11 @@ router.post(
         return res.status(400).json({ error: "Homework can only go to learners in this session" });
       }
 
-      const content = buildAssignmentContent(template);
       const created = [];
       let skipped = 0;
-      for (const learnerId of targets) {
+      const createdAt = new Date(); // the same for sets given together, so lists keep them in order
+      for (const [learnerId, template] of targets.flatMap((id) => templates.map((t) => [id, t]))) {
+        const content = buildAssignmentContent(template);
         try {
           const assignment = await prisma.homeworkAssignment.create({
             data: {
@@ -405,6 +448,7 @@ router.post(
               note: req.body.note || null,
               dueAt: req.body.dueAt ? new Date(req.body.dueAt) : null,
               taskCount: template.tasks.length,
+              createdAt,
             },
             select: summarySelect,
           });
@@ -516,7 +560,7 @@ router.get("/homework", requireAuth, async (req, res) => {
     const assignments = await prisma.homeworkAssignment.findMany({
       where,
       select: summarySelect,
-      orderBy: [{ createdAt: "desc" }],
+      orderBy: [{ createdAt: "desc" }, { title: "asc" }],
       take: 200,
     });
     res.json({ viewer: teacherView ? "teacher" : "learner", assignments: assignments.map(toSummary) });
@@ -604,7 +648,16 @@ router.get("/homework/:id/voice/:taskId", requireAuth,
         where: { assignmentId_taskId: { assignmentId: a.id, taskId } },
       });
       if (!take || take.token !== token) return res.status(404).end();
-      res.set("Content-Type", take.mime).send(Buffer.from(take.audio));
+      const audio = Buffer.from(take.audio);
+      res.set({ "Content-Type": take.mime, "Accept-Ranges": "bytes" });
+      // iPhones and Safari ask for a recording piece by piece, and won't play it otherwise.
+      const part = req.range(audio.length);
+      if (part === -1) return res.status(416).set("Content-Range", `bytes */${audio.length}`).end();
+      if (Array.isArray(part) && part.type === "bytes" && part.length === 1) {
+        const [{ start, end }] = part;
+        return res.status(206).set("Content-Range", `bytes ${start}-${end}/${audio.length}`).send(audio.subarray(start, end + 1));
+      }
+      res.send(audio);
     } catch (e) {
       logger.error({ code: e.code }, "Homework voice playback failed");
       res.status(500).json({ error: "Could not load recording" });

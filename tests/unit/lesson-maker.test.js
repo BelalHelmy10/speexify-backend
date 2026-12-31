@@ -4,6 +4,7 @@ import { createLessonMaker } from "../../src/services/lessonMaker/index.js";
 import { costOf } from "../../src/services/lessonMaker/claude.js";
 import { askGemini, readFailure } from "../../src/services/lessonMaker/gemini.js";
 import { LessonMakerError, MODELS, standIns } from "../../src/services/lessonMaker/models.js";
+import { HOMEWORK_ID, homeworkPrompt, homeworkTemplate, readHomework, slideWords } from "../../src/services/lessonMaker/homework.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "../../src/services/lessonMaker/rules.js";
 
 const TARGETS = ["I noticed that…", "I made sure…", "I reported it to…", "Since then, I…", "What I learned was…", "First I…, then I…"];
@@ -54,7 +55,7 @@ function fakePrisma() {
     rows,
     lessonDraft: {
       create: async ({ data }) => { const row = { id: `lesson${String(++n).padStart(6, "0")}`, title: "New lesson", group: "Other", plan: null, error: null, costUsd: 0, createdAt: new Date(), updatedAt: new Date(), deletedAt: null, inResources: false, sharing: "private", taughtAt: null, copyOfId: null, ...copy(data), createdBy: { name: `User ${data.createdById}` } }; rows.set(row.id, row); return copy(row); },
-      update: async ({ where, data }) => { Object.assign(rows.get(where.id), copy(data)); return copy(rows.get(where.id)); },
+      update: async ({ where, data }) => { const { costUsd, ...rest } = data; const row = rows.get(where.id); Object.assign(row, copy(rest)); if (costUsd !== undefined) row.costUsd = typeof costUsd === "object" ? Number(row.costUsd) + costUsd.increment : costUsd; return copy(rows.get(where.id)); },
       updateMany: async ({ where, data }) => { const row = rows.get(where.id); if (!row || row.deletedAt) return { count: 0 }; Object.assign(row, { ...data, plan: null }); return { count: 1 }; },
       findFirst: async ({ where }) => { const row = rows.get(where.id); return row && !row.deletedAt ? copy(row) : null; },
       findMany: async ({ where }) => [...rows.values()].filter((r) => !r.deletedAt && (!where.createdById || r.createdById === where.createdById) && (!where.OR || (r.status === "ready" && (r.sharing === "shared" || r.createdById === where.OR[1].createdById)))).map(copy),
@@ -84,7 +85,7 @@ test("a lesson is planned, checked, made, changed, undone and deleted", async ()
     }
     return `reply: Harder now.\n${slide(2, "<b>hard</b>")}`;
   };
-  const maker = createLessonMaker({ prisma, ask, ready: () => true });
+  const maker = createLessonMaker({ autoHomework: false, prisma, ask, ready: () => true });
   const first = await maker.create({ request: "A nurse with an interview", level: null, minutes: 45, model: "claude-opus-5-6" }, ADMIN);
   assert.equal(first.status, "planning");
   await assert.rejects(maker.undo(first.id, ADMIN), { code: "WORKING" });
@@ -135,7 +136,7 @@ test("no key, the monthly limit and a server restart are handled", async (t) => 
   await assert.rejects(createLessonMaker({ prisma, ready: () => false }).create({ request: "x", model: "claude-opus-5-6" }, ADMIN), { code: "NO_KEY", status: 503 });
   const row = await prisma.lessonDraft.create({ data: { request: "x", model: "claude-opus-5-6", status: "making", slides: [null], log: [], history: [], costUsd: 31 } });
   prisma.rows.get(row.id).updatedAt = new Date(Date.now() - 200_000);
-  const maker = createLessonMaker({ prisma, ready: () => true, ask: async () => "" });
+  const maker = createLessonMaker({ autoHomework: false, prisma, ready: () => true, ask: async () => "" });
   assert.equal((await maker.get(row.id, ADMIN)).status, "unfinished");
   await assert.rejects(maker.create({ request: "x", model: "claude-opus-5-6" }, ADMIN), { code: "LIMIT" });
   const free = await maker.create({ request: "x", model: "gemini-helium" }, ADMIN); // free models don't count
@@ -154,7 +155,7 @@ test("a used-up free model hands over to the next one", async () => {
     if (schema) return JSON.stringify(goodPlan());
     return prompt.match(/make slides? ([\d and]+),/)[1].split(" and ").map((n) => slide(Number(n))).join("\n");
   };
-  const maker = createLessonMaker({ prisma, ask, ready: (id) => Boolean(MODELS[id]?.free) });
+  const maker = createLessonMaker({ autoHomework: false, prisma, ask, ready: (id) => Boolean(MODELS[id]?.free) });
   const overview = await maker.overview(ADMIN);
   assert.equal(overview.defaultModel, "gemini-helium");
   assert.ok(overview.models.every((m) => m.free));
@@ -212,7 +213,7 @@ test("teachers work on their own lessons, and share them after an admin says yes
     const numbers = prompt.match(/make slides? ([\d and]+),/)?.[1].split(" and ").map(Number);
     return numbers ? numbers.map((n) => slide(n)).join("\n") : `reply: Done.\n${slide(1, "<b>new</b>")}`;
   };
-  const maker = createLessonMaker({ prisma, ask, tell, ready: () => true });
+  const maker = createLessonMaker({ autoHomework: false, prisma, ask, tell, ready: () => true });
   const later = () => new Promise((done) => setImmediate(done));
 
   // A teacher can't choose a paid model, and is told when the lesson is ready.
@@ -275,4 +276,82 @@ test("teachers work on their own lessons, and share them after an admin says yes
   await assert.rejects(maker.create({ request: "one more" }, MONA), { code: "DAILY_LIMIT", status: 429 });
   await maker.remove(id, MONA);
   await assert.rejects(maker.create({ request: "one more" }, MONA), { code: "DAILY_LIMIT" }, "deleting doesn't give the day back");
+});
+
+const PLACES = ["ward", "desk", "phone", "lift", "door", "bed", "office", "car", "shop", "street", "school", "train", "bank", "hotel", "park", "gym", "farm", "port"];
+const goodHomework = () => ({
+  remember: PLACES.map((place, i) => (i < 12
+    ? { kind: "choose", skill: "Answering", question: `At the ${place}, someone asks what happened.`, answer: `I noticed it at the ${place}.`, wrong: [`I notice it since the ${place}.`, `I am noticed the ${place}.`] }
+    : { kind: "order", skill: "Order", question: `Say it about the ${place}.`, answer: `First I checked the ${place} carefully.`, wrong: [] })),
+  say: PLACES.slice(0, 16).map((place, i) => ({ skill: "Telling", title: `At the ${place}`, instructions: `Say what you noticed at the ${place}.`, example: `I noticed that the ${place} was empty.`, check: "Was it clear?", showExample: i < 6 })),
+  real: PLACES.slice(0, 10).map((place, i) => ({ skill: "Real life", title: `A call about the ${place}`, instructions: "Answer the caller.", example: "Thank you for calling.", check: "Calm?", seconds: i === 9 ? 500 : 40 })),
+});
+
+test("homework: read, cleaned, and turned into sets the player knows", () => {
+  const { sets, problems } = readHomework(goodHomework());
+  assert.deepEqual(problems, []);
+  assert.deepEqual(sets.map((s) => s.length), [18, 16, 10]);
+  assert.ok(sets.flat().filter((t) => t.mode === "say").length / 44 > 0.55, "most of it is spoken");
+  assert.equal(sets[2].at(-1).seconds, 90, "never longer than a recording can be");
+  assert.equal(sets[1].filter((t) => t.showModel).length, 6);
+  for (const task of sets[0].filter((t) => t.mode === "order")) assert.notEqual(task.options.join(" "), task.solution);
+  const lesson = { id: "cmy93ptqf0001qymamotcejzt", title: "Nurse interview", level: "B1", homework: sets };
+  for (const n of [1, 2, 3]) {
+    const template = homeworkTemplate(lesson, n);
+    assert.match(template.id, HOMEWORK_ID);
+    assert.equal(template.tasks.length, sets[n - 1].length);
+  }
+  assert.equal(homeworkTemplate({ ...lesson, homework: null }, 1), null);
+
+  const bad = goodHomework();
+  bad.remember[0].wrong = ["I noticed it at the ward"]; // the right answer again
+  bad.remember[13].answer = "the door and the door again now"; // a word twice
+  bad.say[1] = bad.say[0];
+  bad.real = bad.real.slice(0, 3);
+  const read = readHomework(bad);
+  assert.deepEqual(read.sets.map((s) => s.length), [16, 15, 3]);
+  assert.match(read.problems.join(), /"real" has only 3/);
+  assert.deepEqual(readHomework(null).sets, [[], [], []]);
+  assert.equal(slideWords("<style>.a{color:red}</style><p>Say&nbsp;it</p><b>now</b>"), "Say it now");
+  assert.match(homeworkPrompt({ ...lesson, request: "x", plan: goodPlan(), slides: [{ title: "One", html: "<p>Hi</p>" }] }, ["More"]), /1\. One: Hi[\s\S]*- More/);
+});
+
+test("every lesson gets its homework by itself, and a teacher can give it", async () => {
+  const prisma = fakePrisma();
+  let tries = 0;
+  let broken = true;
+  const ask = async ({ schema, prompt, onCost }) => {
+    onCost?.(0.05);
+    if (schema?.properties.remember) { tries += 1; return tries === 1 || broken === "all" ? "{" : JSON.stringify(goodHomework()); }
+    if (schema) return JSON.stringify(goodPlan());
+    return prompt.match(/make slides? ([\d and]+),/)[1].split(" and ").map((n) => slide(Number(n))).join("\n");
+  };
+  const maker = createLessonMaker({ prisma, ask, ready: () => true });
+  const { id } = await maker.create({ request: "x" }, MONA);
+  await maker.running(id);
+  assert.equal((await maker.homework(id, MONA)).state, "making");
+  await maker.writingHomework(id);
+  const made = await maker.homework(id, MONA);
+  assert.equal(tries, 2, "a broken answer is asked for once more");
+  assert.equal(made.state, "ready");
+  assert.deepEqual(made.sets.map((s) => [s.name, s.tasks.length]), [["Remember", 18], ["Say it", 16], ["Real life", 10]]);
+
+  // Only people who can see the lesson can read or give its homework.
+  await assert.rejects(maker.homework(id, OMAR), { code: "NOT_FOUND" });
+  assert.equal(await maker.homeworkTemplate(`lesson-${id}-1`, OMAR), null);
+  assert.equal((await maker.homeworkTemplate(`lesson-${id}-3`, MONA)).title, "3. Real life: Nurse interview");
+  assert.equal(await maker.homeworkTemplate("general-a0-01", MONA), null);
+  assert.equal((await maker.homeworkTemplates(MONA)).length, 3);
+  assert.equal((await maker.homeworkTemplates(OMAR)).length, 0);
+
+  // Again only when the owner asks; a failure keeps the old one.
+  assert.equal((await maker.makeHomework(id, {}, MONA)).state, "ready");
+  assert.equal(tries, 2);
+  broken = "all";
+  assert.equal((await maker.makeHomework(id, { again: true }, MONA)).state, "making");
+  await maker.writingHomework(id);
+  const after = await maker.homework(id, MONA);
+  assert.equal(after.state, "ready");
+  assert.match(after.error, /incomplete/);
+  assert.equal(after.sets[0].tasks.length, 18);
 });

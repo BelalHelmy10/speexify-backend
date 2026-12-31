@@ -1090,8 +1090,12 @@ export async function sendHomeworkAssignedNotifications({ assignments, teacherId
     }),
   ]);
   const teacherName = teacher?.name || "Your teacher";
+  // Several sets given together are one notice, not one each.
+  const byLearner = new Map();
+  for (const a of assignments) byLearner.set(a.learnerId, [...(byLearner.get(a.learnerId) || []), a]);
   await Promise.all(
-    assignments.map(async (assignment) => {
+    [...byLearner.values()].map(async (sets) => {
+      const [assignment] = sets;
       const learner = learners.find((l) => l.id === assignment.learnerId);
       if (!learner) return;
       await deliverHomeworkNotice({
@@ -1103,7 +1107,7 @@ export async function sendHomeworkAssignedNotifications({ assignments, teacherId
         email: { ...bilingualLearnerEmail((locale) => homeworkAssignedEmail({
           name: learner.name,
           teacherName,
-          title: assignment.title,
+          title: sets.map((a) => a.title).join(", "),
           dueLabel: assignment.dueAt ? formatEmailDate(assignment.dueAt, learner.timezone, locale) : null,
           note: assignment.note,
           assignmentId: assignment.id,
