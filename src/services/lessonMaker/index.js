@@ -54,7 +54,7 @@ const noNews = { finished() {}, waiting() {}, decided() {} };
  * lessons and can open, present and copy the ones shared with all teachers.
  * `tell` sends the notices: finished, waiting for an admin, and decided.
  */
-export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tell = noNews, autoHomework = true, history = createHistory(prisma), record = null }) {
+export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tell = noNews, autoHomework = true, history = createHistory(prisma), record = null, keepPhoto = null }) {
   const live = new Map(); // lesson id → the lesson being worked on
   const usedUp = new Map(); // free model → when it reported its daily limit
   const isUsedUp = (model) => Date.now() - (usedUp.get(model) || 0) < USED_UP_MS;
@@ -64,7 +64,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
 
   // In the new look the page prints where it is: the lesson, "3 of 11" and the stage.
   const place = (row, i) => ({ n: i + 1, total: row.slides.length, title: row.title, level: row.level, minutes: row.plan?.minutes || row.minutes, stages: row.plan?.stages || [] });
-  const publicSlide = (slide, i, row) => slide && { ...(slide.look ? { look: true, sub: slide.sub || "", stage: slide.stage || 1, at: place(row, i), photos: Object.fromEntries(Object.entries(slide.photos || {}).filter(([, p]) => p).map(([q, p]) => [q, { src: p.src, by: p.by, page: p.page, more: Boolean(p.others?.length) }])) } : {}), key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
+  const publicSlide = (slide, i, row) => slide && { ...(slide.look ? { look: true, sub: slide.sub || "", stage: slide.stage || 1, at: place(row, i), photos: Object.fromEntries(Object.entries(slide.photos || {}).filter(([, p]) => p).map(([q, p]) => [q, { src: `/api/lesson-maker/${row.id}/photo/${p.id}`, by: p.by, page: p.page, more: Boolean(p.others?.length) }])) } : {}), key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
   const isMine = (row, who) => row.createdById === who.id;
   const mayChange = (row, who) => who.admin || isMine(row, who);
   const maySee = (row, who) => mayChange(row, who) || (row.sharing === "shared" && row.status === "ready");
@@ -493,7 +493,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
   /** Real photos for the slides that ask for one. The coach sees the lesson only when they are in. */
   async function findPhotos({ row, save, signal }) {
     const look = (options) => askReader(row.model, { ...options, effort: "medium", signal, onCost: (usd) => { row.costUsd = Number(row.costUsd) + usd; } });
-    row.slides = await addPhotos(row.slides, look, { signal });
+    row.slides = await addPhotos(row.slides, look, (jpeg) => keepPhoto(row.id, jpeg), { signal });
     save();
   }
   const isWhole = (row) => row.slides.length > 0 && row.slides.every(Boolean);
@@ -599,11 +599,16 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
         changedBy(row, who);
       });
     },
+    /** Where our copy of a photo is, for someone who can see the lesson. */
+    async photoFile(id, photoId, who) {
+      const row = await find(id, who);
+      return row.slides.flatMap((s) => Object.values(s?.photos || {})).find((p) => p?.id === photoId)?.file || null;
+    },
     /** Another photo in this place, or the drawing. */
     async photo(id, { key, query, act }, who) {
       const row = idle(await findToChange(id, who));
       const slide = row.slides.find((s) => s?.key === key);
-      const photos = otherPhoto(slide?.photos, query, act);
+      const photos = await otherPhoto(slide?.photos, query, act, (jpeg) => keepPhoto(row.id, jpeg)).catch((err) => { logger.warn({ err, lessonId: row.id }, "another photo failed"); return null; });
       if (!photos) throw new LessonMakerError("NO_PHOTO", "There is no other good photo for this. You can use the drawing.", 409);
       remember(row);
       row.slides = row.slides.map((s) => (s === slide ? { ...s, photos } : s));

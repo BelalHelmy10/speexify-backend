@@ -210,7 +210,7 @@ ${Object.entries(DRAWINGS).map(([group, list]) => `  ${group}: ${names(list)}`).
 /** Added when photos can be found. */
 export const PHOTO_CRAFT = `Photos
 Real photos can take the place of a drawing. Use them only where seeing the real thing helps the learner speak: a real place, a job, a city, food, an object they need to name, people doing something to describe. Keep the drawings for ideas, feelings, questions and quick drills.
-- Add photo="…" beside art, who or scene, never in place of them: when no good photo is found, the drawing is shown. In 3 to 7 plain English words, say exactly what the photo shows, such as photo="receptionist helping a guest at hotel desk". No names, no brands, no words to be read in the photo.
+- Add photo="…" beside art, who or scene, never in place of them: when no good photo is found, the drawing is shown. In 2 to 4 plain English words, the most important first, say what the photo shows, such as photo="hotel reception desk" or photo="nurse with patient". Common words find the best photos. No names, no brands, no words to be read in the photo.
 - It works on <cover>, <look> and <role>, on every <card> when there are two or three cards, and on every <step> of a story. In one row, all have a photo or none, each a different one.
 - Three to six photos in the whole lesson are enough, and "look" is the best place for one. Never use a photo of a person for something bad, such as a thief or a lazy worker.
 - If the photo is what they talk about, write questions that fit any photo of it, because you don't see which one is chosen.`;

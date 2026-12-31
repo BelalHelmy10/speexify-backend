@@ -1,40 +1,63 @@
-// Real photos for lessons, from Pexels: free to use, also for a business, and
+// Real photos for lessons, from Pixabay: free to use, also for a business, and
 // asked for only where a real picture helps more than a drawing. The words the
 // AI wrote are searched, another AI looks at what was found, and only a photo
 // that fits and suits our learners is used. Otherwise the drawing stays.
 //
-// Pexels asks for a visible link and the photographer's name where possible:
-// the name is on the photo, and the lesson page links to it.
+// Pixabay asks us to say where a photo is from, to keep our own copy of one we
+// use, and to remember a search for a day.
+// (Pexels stopped giving new keys, and Unsplash has separate rules for AI use.)
 import { logger } from "../../lib/logger.js";
 import { photosIn } from "./look.js";
 
 const EACH = 4; // photos looked at for one place
 export const MOST_PHOTOS = 6; // in one lesson
-const MAX_BYTES = 400_000; // of one small photo
-const base = () => (process.env.PEXELS_BASE_URL || "https://api.pexels.com").replace(/\/+$/, "");
-const key = () => process.env.PEXELS_API_KEY?.trim() || "";
+const SMALL_BYTES = 400_000;
+const LARGE_BYTES = 3_000_000;
+const REMEMBER_MS = 23 * 60 * 60_000; // the addresses of the photos work for a day
+const base = () => (process.env.PIXABAY_BASE_URL || "https://pixabay.com").replace(/\/+$/, "");
+const key = () => process.env.PIXABAY_API_KEY?.trim() || "";
 export const photosReady = () => Boolean(key());
-const isPhoto = (url) => typeof url === "string" && url.startsWith("https://images.pexels.com/photos/");
-const isPage = (url) => typeof url === "string" && url.startsWith("https://www.pexels.com/");
+const isPhoto = (url) => typeof url === "string" && /^https:\/\/(?:cdn\.)?pixabay\.com\/(?:get|photo)\//.test(url);
+const isPage = (url) => typeof url === "string" && url.startsWith("https://pixabay.com/");
 
-/** Up to four photos for some words, the best match first. */
-export async function searchPhotos(query, { signal } = {}) {
-  const url = `${base()}/v1/search?${new URLSearchParams({ query, per_page: String(EACH), orientation: "landscape", locale: "en-US" })}`;
+const searches = new Map(); // what was asked → { at, hits }
+async function ask(params, signal) {
+  const asked = new URLSearchParams({ image_type: "photo", safesearch: "true", ...params }).toString();
+  const kept = searches.get(asked);
+  if (kept && Date.now() - kept.at < REMEMBER_MS) return kept.hits;
   const limit = AbortSignal.timeout(15_000);
-  const response = await fetch(url, { headers: { Authorization: key() }, signal: signal ? AbortSignal.any([signal, limit]) : limit });
-  if (!response.ok) throw new Error(`Pexels answered ${response.status}`);
-  const { photos = [] } = await response.json();
-  return photos.filter((p) => isPhoto(p?.src?.large) && isPhoto(p?.src?.medium)).slice(0, EACH).map((p) => ({
-    id: Number(p.id), src: p.src.large, small: p.src.medium, by: String(p.photographer || "").slice(0, 60), page: isPage(p.url) ? p.url : "https://www.pexels.com/", alt: String(p.alt || "").slice(0, 200),
+  const response = await fetch(`${base()}/api/?key=${encodeURIComponent(key())}&${asked}`, { signal: signal ? AbortSignal.any([signal, limit]) : limit });
+  // The address has the key in it, so it is never part of a message.
+  if (!response.ok) throw new Error(`Pixabay answered ${response.status}`);
+  const { hits = [] } = await response.json();
+  const photos = hits.filter((p) => isPhoto(p?.webformatURL) && isPhoto(p?.largeImageURL)).map((p) => ({
+    id: Number(p.id), large: p.largeImageURL, small: p.webformatURL, by: String(p.user || "").slice(0, 60), page: isPage(p.pageURL) ? p.pageURL : "https://pixabay.com/",
   }));
+  if (searches.size > 500) searches.delete(searches.keys().next().value);
+  searches.set(asked, { at: Date.now(), hits: photos });
+  return photos;
 }
 
-async function smallPhoto(url, signal) {
-  const limit = AbortSignal.timeout(15_000);
+const SMALL_WORDS = new Set(["a", "an", "the", "in", "on", "at", "of", "to", "with", "and", "for", "by", "from", "near", "their", "his", "her"]);
+/** Up to four photos for some words. Every word must match there, so with too few results the last words are left out. */
+export async function searchPhotos(query, { signal } = {}) {
+  const words = query.split(" ").filter((w) => !SMALL_WORDS.has(w));
+  const tries = [...new Set([words, words.slice(0, 3), words.slice(0, 2)].map((w) => w.join(" ")).filter(Boolean))];
+  let best = [];
+  for (const q of tries) {
+    const found = await ask({ q: q.slice(0, 100), orientation: "horizontal", min_width: "1000", per_page: "6" }, signal);
+    if (found.length > best.length) best = found;
+    if (best.length >= 3) break;
+  }
+  return best.slice(0, EACH);
+}
+
+async function fetchPhoto(url, most, signal) {
+  const limit = AbortSignal.timeout(20_000);
   const response = await fetch(url, { signal: signal ? AbortSignal.any([signal, limit]) : limit });
   const data = Buffer.from(await response.arrayBuffer());
-  if (!response.ok || data.length > MAX_BYTES || data[0] !== 0xff || data[1] !== 0xd8) throw new Error("not a small photo");
-  return data.toString("base64");
+  if (!response.ok || data.length > most || data[0] !== 0xff || data[1] !== 0xd8) throw new Error("not a photo we can use");
+  return data;
 }
 
 export const PHOTO_SYSTEM = `You choose photos for English lessons at Speexify. The learners are adults, most of them in Egypt and the Gulf, and the lesson is shown by a coach on a video call.
@@ -63,10 +86,11 @@ export function photoParts(places, seen) {
 /**
  * Finds the photos the slides ask for and don't have yet. `look` shows the
  * photos to the AI and returns its answer. Returns the slides, with
- * photos: { "hotel reception desk": { src, by, page, others } | null }.
+ * photos: { "hotel reception desk": { id, file, by, page, others } | null }.
+ * `keep(jpeg)` stores our own copy and returns where it is.
  * It never throws: without a photo there is always a drawing.
  */
-export async function addPhotos(slides, look, { signal } = {}) {
+export async function addPhotos(slides, look, keep, { signal } = {}) {
   if (!photosReady()) return slides;
   const had = slides.reduce((sum, s) => sum + Object.values(s?.photos || {}).filter(Boolean).length, 0);
   const places = slides.flatMap((slide, at) => (slide?.look ? photosIn(slide.html).filter((p) => slide.photos?.[p.query] === undefined).map((p) => ({ ...p, at, title: slide.title })) : [])).slice(0, Math.max(0, MOST_PHOTOS - had));
@@ -77,15 +101,17 @@ export async function addPhotos(slides, look, { signal } = {}) {
     await Promise.all(places.map(async (p) => { p.found = await searchPhotos(p.query, { signal }).catch((err) => { logger.warn({ err, query: p.query }, "photo search failed"); return []; }); }));
     const open = places.filter((p) => p.found.length);
     const seen = new Map();
-    await Promise.all(open.flatMap((p) => p.found).map(async (f) => { const data = await smallPhoto(f.small, signal).catch(() => null); if (data) seen.set(f.id, data); }));
+    await Promise.all(open.flatMap((p) => p.found).map(async (f) => { const data = await fetchPhoto(f.small, SMALL_BYTES, signal).catch(() => null); if (data) seen.set(f.id, data.toString("base64")); }));
     const answer = open.length && seen.size ? await look({ system: PHOTO_SYSTEM, schema: PHOTO_SCHEMA, prompt: 'In "good", list the numbers of the photos that may be used for each place, the best one first. An empty list is right when none of them fits.', parts: photoParts(open, seen) }) : { places: [] };
     for (const { place, good } of Array.isArray(answer?.places) ? answer.places : []) {
       const p = open[place - 1];
       const fits = (Array.isArray(good) ? good : []).map((n) => p?.found[n - 1]).filter((f) => f && seen.has(f.id) && !used.has(f.id));
       if (!fits.length) continue;
-      const [best, ...others] = fits.map(({ id, src, by, page }) => ({ id, src, by, page }));
+      const [best, ...others] = fits;
+      const file = await fetchPhoto(best.large, LARGE_BYTES, signal).then(keep).catch((err) => { logger.warn({ err }, "photo wasn't stored"); return null; });
+      if (!file) continue;
       used.add(best.id);
-      chosen.set(p, { ...best, others });
+      chosen.set(p, { id: best.id, file, by: best.by, page: best.page, others: others.map((o) => o.id) });
     }
   } catch (err) {
     logger.warn({ err }, "photos weren't chosen");
@@ -100,12 +126,19 @@ export async function addPhotos(slides, look, { signal } = {}) {
 }
 
 /** The coach wants another photo here, or the drawing. Returns the new photos of the slide, or null when nothing is left. */
-export function otherPhoto(photos, query, act) {
+export async function otherPhoto(photos, query, act, keep) {
   const now = photos?.[query];
   if (!now) return null;
   if (act === "remove") return { ...photos, [query]: null };
   const [next, ...others] = now.others || [];
   if (!next) return null;
+  // The first one comes round again. One we already have isn't fetched twice.
   const { others: _, ...old } = now;
-  return { ...photos, [query]: { ...next, others: [...others, old] } }; // the first one comes round again
+  if (typeof next === "object") return { ...photos, [query]: { ...next, others: [...others, old] } };
+  const [photo] = await ask({ id: String(next) });
+  if (!photo) return null;
+  const file = await keep(await fetchPhoto(photo.large, LARGE_BYTES));
+  return { ...photos, [query]: { id: photo.id, file, by: photo.by, page: photo.page, others: [...others, old] } };
 }
+/** Forgets what was searched, for tests. */
+export const forgetSearches = () => searches.clear();

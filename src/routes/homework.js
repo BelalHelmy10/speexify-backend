@@ -22,7 +22,7 @@ import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { requireAuth } from "../middleware/auth-helpers.js";
 import { lessonMaker } from "../services/lessonMaker/shared.js";
-import { sendSound } from "../services/lessonMaker/exam/sounds.js";
+import { sendFile } from "../services/lessonMaker/files.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import {
   MAX_ANSWERS_BYTES,
@@ -679,7 +679,7 @@ router.get("/homework/:id/test-sound/:n", requireAuth,
       const a = await loadAssignment(req.params.id);
       if (!a || !(isOwner(req, a) || canTeach(req, a))) return res.status(403).json({ error: "Recording unavailable" });
       const exam = a.content?.tasks?.find((t) => t.type === "exam")?.exam;
-      return await sendSound(req, res, exam?.parts.find((p) => p.n === Number(req.params.n))?.sound?.key);
+      return await sendFile(req, res, exam?.parts.find((p) => p.n === Number(req.params.n))?.sound?.key);
     } catch (e) {
       logger.error({ code: e.code, homeworkId: req.params.id }, "test recording failed");
       if (!res.headersSent) res.status(500).json({ error: "Could not load recording" });
