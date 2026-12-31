@@ -12,6 +12,7 @@ import { createHistory, isAlike } from "./had.js";
 import { HOMEWORK_ID, HOMEWORK_SCHEMA, HOMEWORK_SYSTEM, SETS, examReady, homeworkPrompt, homeworkTemplate, readHomework, setMinutes } from "./homework.js";
 import { isDrawable, lookProblems, mendPrompt, newKey, readLook } from "./look.js";
 import { LessonMakerError, MODELS, isReady, standIns } from "./models.js";
+import { addPhotos, otherPhoto } from "./photos.js";
 import { PLAN_SCHEMA, PLAN_SYSTEM, changePrompt, lessonContext, planPrompt, repairPrompt, slideSystem, slidesPrompt } from "./prompts.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "./rules.js";
 
@@ -63,7 +64,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
 
   // In the new look the page prints where it is: the lesson, "3 of 11" and the stage.
   const place = (row, i) => ({ n: i + 1, total: row.slides.length, title: row.title, level: row.level, minutes: row.plan?.minutes || row.minutes, stages: row.plan?.stages || [] });
-  const publicSlide = (slide, i, row) => slide && { ...(slide.look ? { look: true, sub: slide.sub || "", stage: slide.stage || 1, at: place(row, i) } : {}), key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
+  const publicSlide = (slide, i, row) => slide && { ...(slide.look ? { look: true, sub: slide.sub || "", stage: slide.stage || 1, at: place(row, i), photos: Object.fromEntries(Object.entries(slide.photos || {}).filter(([, p]) => p).map(([q, p]) => [q, { src: p.src, by: p.by, page: p.page, more: Boolean(p.others?.length) }])) } : {}), key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
   const isMine = (row, who) => row.createdById === who.id;
   const mayChange = (row, who) => who.admin || isMine(row, who);
   const maySee = (row, who) => mayChange(row, who) || (row.sharing === "shared" && row.status === "ready");
@@ -489,11 +490,17 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       return 0;
     }
   }
+  /** Real photos for the slides that ask for one. The coach sees the lesson only when they are in. */
+  async function findPhotos({ row, save, signal }) {
+    const look = (options) => askReader(row.model, { ...options, effort: "medium", signal, onCost: (usd) => { row.costUsd = Number(row.costUsd) + usd; } });
+    row.slides = await addPhotos(row.slides, look, { signal });
+    save();
+  }
   const isWhole = (row) => row.slides.length > 0 && row.slides.every(Boolean);
   async function makeAll(job) {
     if (!job.row.plan) await makePlan(job);
     await makeSlides(job);
-    const fixed = await readAgain(job);
+    const [fixed] = [await readAgain(job), await findPhotos(job)];
     job.row.log.push(["", `Your lesson is ready.${fixed ? ` I corrected ${fixed} small ${fixed === 1 ? "mistake" : "mistakes"} when I read it again.` : ""} Tell me what to change, in your own words.`]);
   }
 
@@ -509,7 +516,9 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
         if (old && check(x).length <= check(old).length) old.slide = x.slide;
       }
     }
-    return found.filter((x) => isDrawable(x.slide)).map((x) => ({ ...x, slide: { ...x.slide, stage: stageAt(x.n) } }));
+    // A photo that is still asked for stays.
+    const photosAt = (x) => (x.isNew ? undefined : row.slides[x.n - 1]?.photos);
+    return found.filter((x) => isDrawable(x.slide)).map((x) => ({ ...x, slide: { ...x.slide, stage: stageAt(x.n), ...(photosAt(x) ? { photos: photosAt(x) } : {}) } }));
   }
 
   const remember = (row) => { row.history = [...row.history, row.slides].slice(-UNDO_STEPS); };
@@ -586,8 +595,20 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
         row.log.push(["", readReply(text) || (result ? "Done." : "I didn’t change anything.")]);
         if (!result) return;
         await readAgain(job, row.slides.map((s) => s.key).filter((key) => !before.has(key)));
+        await findPhotos(job);
         changedBy(row, who);
       });
+    },
+    /** Another photo in this place, or the drawing. */
+    async photo(id, { key, query, act }, who) {
+      const row = idle(await findToChange(id, who));
+      const slide = row.slides.find((s) => s?.key === key);
+      const photos = otherPhoto(slide?.photos, query, act);
+      if (!photos) throw new LessonMakerError("NO_PHOTO", "There is no other good photo for this. You can use the drawing.", 409);
+      remember(row);
+      row.slides = row.slides.map((s) => (s === slide ? { ...s, photos } : s));
+      changedBy(row, who);
+      return store(row, who);
     },
     /** Reads a finished lesson again: one made before the check existed, or one whose check failed. */
     async check(id, who) {
@@ -657,7 +678,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
         const text = await request({ system: slideSystem(row.plan), context: lessonContext(row.request, row.plan), prompt: (look ? mendPrompt : repairPrompt)(broken), effort: "low" });
         for (const { n, slide, isNew } of look ? readLook(text) : readSlides(text)) {
           if (isNew || !broken.some((b) => b.n === n) || (look && !isDrawable(slide))) continue;
-          row.slides[n - 1] = { ...withKey(slide), ...(look ? { stage: row.slides[n - 1].stage } : {}), repaired: true };
+          row.slides[n - 1] = { ...withKey(slide), ...(look ? { stage: row.slides[n - 1].stage, photos: row.slides[n - 1].photos } : {}), repaired: true };
         }
       });
     },

@@ -6,7 +6,8 @@
 
 import { factsBlock } from "./facts.js";
 import { LEVEL_NAMES, levelGuide } from "./levels.js";
-import { LAYOUT_NAMES, LOOK_CRAFT, LOOK_FORMAT, LOOK_PLAN, lookBlock } from "./look.js";
+import { LAYOUT_NAMES, LOOK_CRAFT, LOOK_FORMAT, LOOK_PLAN, PHOTO_CRAFT, lookBlock } from "./look.js";
+import { photosReady } from "./photos.js";
 
 const COLORS = "navy #0d1b2a, coral #f25c2e, amber #eeba52, teal #0f766e, white #ffffff, paper #fefcfa, peach #fdf0eb, light teal #e7f3f1, light amber #fbf2dd, sand #f5f0ea";
 
@@ -63,7 +64,7 @@ export const PLAN_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${LOOK_PLAN}`;
 const LOOK_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${LOOK_CRAFT}\n\n${LOOK_FORMAT}`;
 const FREE_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${FREE_DESIGN}\n\n${CRAFT}\n\n${FORMAT}`;
 /** The instructions for a lesson's slides: the look, or the free design of an older lesson. */
-export const slideSystem = (plan) => (plan?.look ? LOOK_SYSTEM : FREE_SYSTEM);
+export const slideSystem = (plan) => (!plan?.look ? FREE_SYSTEM : photosReady() ? `${LOOK_SYSTEM}\n\n${PHOTO_CRAFT}` : LOOK_SYSTEM);
 
 // How many slides fit a lesson: enough to practice from, never a rush.
 export const LENGTHS = { 30: [7, 9], 45: [10, 12], 60: [13, 15] };

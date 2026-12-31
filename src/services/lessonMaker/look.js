@@ -3,7 +3,8 @@
 //  1. soft backgrounds, one color for each stage, and navy only at the end
 //  2. the logo, the page number and the title always in the same place
 //  3. white rounded cards, one question or one idea in each
-//  4. warm drawings, all from our own set, in one style
+//  4. warm drawings, all from our own set, in one style, and real photos where
+//     a real picture helps more (photos.js)
 //  5. navy for role-plays: who you are, who I am, and four things to do
 //  6. the coral line that grows along the bottom
 // The website draws 1, 2 and 6 itself (lib/lessonLook.mjs), so they can't go
@@ -40,7 +41,11 @@ const LAYOUTS = {
 };
 export const LAYOUT_NAMES = Object.keys(LAYOUTS);
 const NO_ROUNDS = ["cover", "fill"];
-const ATTRS = ["art", "who", "scene", "cols", "value", "unit"];
+const ATTRS = ["art", "who", "scene", "photo", "cols", "value", "unit"];
+// Where a photo is large enough to be useful. In a row of cards or pictures, all of them or none.
+const PHOTO_SELF = ["cover", "look", "role"];
+const PHOTO_ROW = { cards: "card", story: "step" };
+const photoWords = (value) => String(value || "").toLowerCase().replace(/[^a-z0-9 '-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 70);
 
 // ─── Reading the AI's tags ──────────────────────────────────────────────────
 const TOKEN = /<(\/?)([a-z][a-z0-9]*)((?:\s+[a-z-]+\s*=\s*(?:"[^"]*"|'[^']*'))*)\s*(\/?)>|([^<]+)|</gi;
@@ -88,9 +93,25 @@ export function tidy(html) {
     n.kids = n.kids.filter((k) => !["card"].includes(n.tag) || ["b", "small"].includes(k.tag));
     n.kids.forEach(fix);
   };
-  if (node) fix(node);
+  if (node) {
+    fix(node);
+    const row = node.kids.filter((k) => k.tag === PHOTO_ROW[node.tag]);
+    const inRow = row.length > 0 && !(node.tag === "cards" && row.length > 3) && row.every((k) => photoWords(k.attrs.photo)) && new Set(row.map((k) => photoWords(k.attrs.photo))).size === row.length;
+    const clean = (n) => {
+      if (n.attrs.photo && (n === node ? PHOTO_SELF.includes(n.tag) : inRow && row.includes(n)) && photoWords(n.attrs.photo)) n.attrs.photo = photoWords(n.attrs.photo);
+      else delete n.attrs.photo;
+      n.kids.forEach(clean);
+    };
+    clean(node);
+  }
   if (rounds) rounds.kids = rounds.kids.filter((k) => k.tag === "round");
   return { node, rounds, layout: node?.tag || null, html: node ? write(node) + (rounds?.kids.length && !NO_ROUNDS.includes(node.tag) ? write(rounds) : "") : "" };
+}
+
+/** The photos a slide asks for: { query, beside }, where `beside` is the text next to it. */
+export function photosIn(html) {
+  const { node } = tidy(html);
+  return node ? [node, ...node.kids].filter((n) => n.attrs.photo).map((n) => ({ query: n.attrs.photo, beside: n.text.replace(/\s+/g, " ").trim().slice(0, 160) })) : [];
 }
 
 // ─── The checks ─────────────────────────────────────────────────────────────
@@ -185,6 +206,14 @@ Rules
 - art="…" is one of these drawings, by its exact name, the one closest to the meaning, and never the same twice on one slide:
 ${Object.entries(DRAWINGS).map(([group, list]) => `  ${group}: ${names(list)}`).join("\n")}
 - who="…" is one of: ${names(PEOPLE)}. They can have any name in the text. Use who instead of art where a person fits better.`;
+
+/** Added when photos can be found. */
+export const PHOTO_CRAFT = `Photos
+Real photos can take the place of a drawing. Use them only where seeing the real thing helps the learner speak: a real place, a job, a city, food, an object they need to name, people doing something to describe. Keep the drawings for ideas, feelings, questions and quick drills.
+- Add photo="…" beside art, who or scene, never in place of them: when no good photo is found, the drawing is shown. In 3 to 7 plain English words, say exactly what the photo shows, such as photo="receptionist helping a guest at hotel desk". No names, no brands, no words to be read in the photo.
+- It works on <cover>, <look> and <role>, on every <card> when there are two or three cards, and on every <step> of a story. In one row, all have a photo or none, each a different one.
+- Three to six photos in the whole lesson are enough, and "look" is the best place for one. Never use a photo of a person for something bad, such as a thief or a lazy worker.
+- If the photo is what they talk about, write questions that fit any photo of it, because you don't see which one is chosen.`;
 
 export const LOOK_FORMAT = `Reply with only the slides, each in exactly this form:
 ===SLIDE 3===

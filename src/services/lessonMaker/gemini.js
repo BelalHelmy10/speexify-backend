@@ -67,12 +67,13 @@ async function once({ body, signal, onText }) {
 }
 
 /** One request. The same options as askClaude; the free tier costs nothing. */
-export async function askGemini({ model, system, context, prompt, schema, effort, onText, signal, pauses = PAUSES_MS }) {
+export async function askGemini({ model, system, context, prompt, schema, effort, onText, signal, parts = null, pauses = PAUSES_MS }) {
   if (!keyOf("google")) throw new LessonMakerError("NO_KEY", "The Google key isn’t set up yet.", 503);
   const body = {
     model,
     system_instruction: system,
-    input: [context, prompt].filter(Boolean).join("\n\n"),
+    // `parts` are pictures to look at, with words between them.
+    input: parts ? [{ type: "text", text: [context, prompt].filter(Boolean).join("\n\n") }, ...parts.map((p) => (p.image ? { type: "image", data: p.image, mime_type: "image/jpeg" } : { type: "text", text: p.text }))] : [context, prompt].filter(Boolean).join("\n\n"),
     generation_config: { max_output_tokens: 65536, thinking_level: effort },
     ...(schema ? { response_format: { type: "text", mime_type: "application/json", schema } } : {}),
     stream: true,

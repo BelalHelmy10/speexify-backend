@@ -28,7 +28,7 @@ let client;
  * One request. `context` is the part several requests share, so it is cached.
  * `onText` gets the whole answer so far. Always reports what was spent.
  */
-export async function askClaude({ model, system, context, prompt, schema, effort, onText, signal, onCost }) {
+export async function askClaude({ model, system, context, prompt, schema, effort, onText, signal, onCost, parts = null }) {
   if (!keyOf("anthropic")) throw new LessonMakerError("NO_KEY", "The Anthropic key isn’t set up yet.", 503);
   client ??= new Anthropic({ maxRetries: 4 });
   const cached = { cache_control: { type: "ephemeral" } };
@@ -36,7 +36,7 @@ export async function askClaude({ model, system, context, prompt, schema, effort
     model,
     max_tokens: 64000,
     system: [{ type: "text", text: system, ...cached }],
-    messages: [{ role: "user", content: [...(context ? [{ type: "text", text: context, ...cached }] : []), { type: "text", text: prompt }] }],
+    messages: [{ role: "user", content: [...(context ? [{ type: "text", text: context, ...cached }] : []), { type: "text", text: prompt }, ...(parts || []).map((p) => (p.image ? { type: "image", source: { type: "base64", media_type: "image/jpeg", data: p.image } } : { type: "text", text: p.text }))] }],
     thinking: { type: "adaptive" },
     output_config: { effort, ...(schema ? { format: { type: "json_schema", schema } } : {}) },
     // If a safety check declines by mistake, another Claude model answers.

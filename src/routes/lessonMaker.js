@@ -22,6 +22,7 @@ const CreateBody = z.object({
 }).strict();
 const ChangeBody = z.object({ at: z.number().int().min(0).max(40), ask: z.string().trim().min(2).max(4000) }).strict();
 const SettleBody = z.object({ item: Key, use: z.boolean() }).strict();
+const PhotoBody = z.object({ key: Key, query: z.string().min(1).max(70), act: z.enum(["next", "remove"]) }).strict();
 const RepairBody = z.object({ slides: z.array(z.object({ key: Key, problems: z.array(z.string().max(240)).min(1).max(12) }).strict()).min(1).max(20) }).strict();
 
 /**
@@ -75,6 +76,7 @@ export function lessonMakerRouter(maker) {
   router.post(at("/:id/settle"), one(SettleBody), handle("settle", send((req, who) => maker.settle(req.params.id, req.body, who))));
   router.post(at("/:id/homework/settle"), one(SettleBody), handle("settleHomework", async (req, res) => res.json({ homework: await maker.settleHomework(req.params.id, req.body, req.lessonPerson) })));
   router.get(at("/:id/repeats"), one(), handle("repeats", async (req, res) => res.json({ repeats: await maker.repeats(req.params.id, req.lessonPerson) })));
+  router.post(at("/:id/photo"), one(PhotoBody), handle("photo", send((req, who) => maker.photo(req.params.id, req.body, who))));
   router.post(at("/:id/repair"), one(RepairBody), handle("repair", send((req, who) => maker.repair(req.params.id, req.body, who), 202)));
   router.post(at("/:id/remove-slide"), one(z.object({ key: Key }).strict()), handle("removeSlide", send((req, who) => maker.removeSlide(req.params.id, req.body.key, who))));
   router.post(at("/:id/undo"), one(), handle("undo", send((req, who) => maker.undo(req.params.id, who))));
