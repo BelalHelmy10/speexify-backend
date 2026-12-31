@@ -15,6 +15,7 @@ import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, re
 import { LOOK_STAGES, lookSlides } from "../fixtures/lookLesson.js";
 import { isDrawable, lookPlanProblems, lookProblems, readLook, tidy } from "../../src/services/lessonMaker/look.js";
 
+process.env.LESSON_MAKER_TEACHER_DAILY = "3"; // a limit can still be set
 const TARGETS = ["I noticed that…", "I made sure…", "I reported it to…", "Since then, I…", "What I learned was…", "First I…, then I…"];
 const goodPlan = () => ({
   title: "Nurse interview", group: "Job interviews", level: "B1", minutes: 45, about: "Tell a true story.", assumed: "I chose B1.", stages: LOOK_STAGES, targets: TARGETS,
@@ -617,6 +618,7 @@ test("the look: a whole lesson passes, and every rule catches its mistake", () =
 });
 
 test("a teacher at the daily limit is told when the next lesson is possible", async () => {
+  process.env.LESSON_MAKER_TEACHER_DAILY = "3";
   const prisma = fakePrisma();
   const hour = 3600_000;
   const made = (ago) => ({ createdById: 7, copyOfId: null, createdAt: new Date(Date.now() - ago * hour) });
@@ -629,6 +631,18 @@ test("a teacher at the daily limit is told when the next lesson is possible", as
   assert.ok(Math.abs(+full.nextAt - (Date.now() + 4 * hour)) < 5000, "a day after the oldest of the three");
   all.pop();
   assert.equal((await maker.overview(MONA)).nextAt, null);
+});
+
+test("without a limit, teachers make as many lessons as they like", async (t) => {
+  delete process.env.LESSON_MAKER_TEACHER_DAILY;
+  t.after(() => { process.env.LESSON_MAKER_TEACHER_DAILY = "3"; });
+  const prisma = fakePrisma();
+  prisma.lessonDraft.count = async () => { throw new Error("nothing to count"); };
+  const maker = createLessonMaker({ autoHomework: false, prisma, ask: async () => "", ready: () => true });
+  const list = await maker.overview(MONA).catch(() => null);
+  assert.ok(list);
+  assert.deepEqual([list.leftToday, list.dailyLimit, list.nextAt], [undefined, undefined, undefined]);
+  for (let i = 0; i < 5; i += 1) await maker.running((await maker.create({ request: "x" }, MONA)).id);
 });
 
 test("the look: other code is thrown away, and near names find their drawing", () => {

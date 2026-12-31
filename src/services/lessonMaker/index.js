@@ -39,10 +39,14 @@ export function monthlyLimit() {
   return Number.isFinite(value) && value > 0 ? value : 30;
 }
 
-/** How many lessons a teacher may start in 24 hours. Everyone shares one free AI allowance. */
+/**
+ * How many lessons a teacher may start in 24 hours. No limit since January 1,
+ * 2027 (Belal's choice), unless LESSON_MAKER_TEACHER_DAILY sets one. Everyone
+ * shares one free AI allowance, so Google's own daily limit still applies.
+ */
 export function teacherDailyLimit() {
   const value = Number(process.env.LESSON_MAKER_TEACHER_DAILY);
-  return Number.isInteger(value) && value > 0 ? value : 3;
+  return Number.isInteger(value) && value > 0 ? value : Infinity;
 }
 
 const askModel = (options) => (MODELS[options.model].company === "google" ? askGemini : askClaude)(options);
@@ -125,6 +129,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
 
   /** When a teacher who reached the limit can make the next lesson: a day after the lesson that has to drop out of the count. */
   async function nextLessonAt(who) {
+    if (teacherDailyLimit() === Infinity) return null;
     const rows = await prisma.lessonDraft.findMany({ where: { createdById: who.id, copyOfId: null, createdAt: { gte: new Date(Date.now() - DAY_MS) } }, orderBy: newestFirst, take: teacherDailyLimit(), select: { createdAt: true } });
     return rows.length < teacherDailyLimit() ? null : new Date(+rows.at(-1).createdAt + DAY_MS);
   }
@@ -542,13 +547,13 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       const [rows, spentUsd, today] = await Promise.all([
         prisma.lessonDraft.findMany({ where, orderBy: newestFirst, take: 60, include: WITH_OWNER }),
         who.admin ? spentThisMonth() : 0,
-        who.admin ? 0 : startedToday(who),
+        who.admin || teacherDailyLimit() === Infinity ? 0 : startedToday(who),
       ]);
       const models = offered(who);
       return {
         admin: who.admin, ready: models.length > 0, defaultModel: models[0] || null,
         models: models.map((id) => ({ id, name: MODELS[id].name, free: Boolean(MODELS[id].free) })),
-        ...(who.admin ? { spentUsd, limitUsd: monthlyLimit() } : { leftToday: Math.max(0, teacherDailyLimit() - today), dailyLimit: teacherDailyLimit(), nextAt: today >= teacherDailyLimit() ? await nextLessonAt(who) : null }),
+        ...(who.admin ? { spentUsd, limitUsd: monthlyLimit() } : teacherDailyLimit() === Infinity ? {} : { leftToday: Math.max(0, teacherDailyLimit() - today), dailyLimit: teacherDailyLimit(), nextAt: today >= teacherDailyLimit() ? await nextLessonAt(who) : null }),
         lessons: rows.map((r) => summary(live.get(r.id)?.row || r, who)),
       };
     },
@@ -565,7 +570,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     async create({ request, level, minutes, model: chosen, learnerId = null }, who) {
       const model = who.admin && chosen ? chosen : offered(who)[0];
       if (!model) throw new LessonMakerError("NO_KEY", "The lesson maker isn’t ready yet. Please tell an admin.", 503);
-      if (!who.admin && (await startedToday(who)) >= teacherDailyLimit()) throw new LessonMakerError("DAILY_LIMIT", `You can make ${teacherDailyLimit()} new lessons a day. You can still change and teach the ones you have.`, 429);
+      if (!who.admin && teacherDailyLimit() !== Infinity && (await startedToday(who)) >= teacherDailyLimit()) throw new LessonMakerError("DAILY_LIMIT", `You can make ${teacherDailyLimit()} new lessons a day. You can still change and teach the ones you have.`, 429);
       if (learnerId && !(await history.learners(who)).some((l) => l.id === learnerId)) throw new LessonMakerError("LEARNER", "Choose one of your own learners.", 400);
       await mayStart(model);
       const row = await prisma.lessonDraft.create({ data: { createdById: who.id, ...(learnerId ? { learnerId } : {}), request, level: level || null, minutes: minutes || null, model, status: "planning", slides: [], log: [], history: [] }, include: WITH_OWNER });
