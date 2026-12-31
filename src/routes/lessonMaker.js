@@ -6,17 +6,21 @@ import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import { logger } from "../lib/logger.js";
 import { lessonMaker } from "../services/lessonMaker/shared.js";
+import { LEVEL_NAMES } from "../services/lessonMaker/levels.js";
 import { LessonMakerError, MODELS } from "../services/lessonMaker/models.js";
 
 const Id = z.object({ id: z.string().regex(/^[a-z0-9]{10,40}$/) });
 const Key = z.string().regex(/^[a-f0-9]{10}$/);
 const CreateBody = z.object({
   request: z.string().trim().min(8, "Write a few words about the lesson first").max(12000),
-  level: z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]).nullable().default(null),
+  level: z.enum(LEVEL_NAMES).nullable().default(null),
+  // Kept here only, to look up what they already had. The AI never gets who it is.
+  learnerId: z.number().int().positive().nullable().default(null),
   minutes: z.union([z.literal(30), z.literal(45), z.literal(60)]).nullable().default(null),
   model: z.enum(Object.keys(MODELS)).optional(),
 }).strict();
 const ChangeBody = z.object({ at: z.number().int().min(0).max(40), ask: z.string().trim().min(2).max(4000) }).strict();
+const SettleBody = z.object({ item: Key, use: z.boolean() }).strict();
 const RepairBody = z.object({ slides: z.array(z.object({ key: Key, problems: z.array(z.string().max(240)).min(1).max(12) }).strict()).min(1).max(20) }).strict();
 
 /**
@@ -59,9 +63,14 @@ export function lessonMakerRouter(maker) {
   router.get(base, handle("list", async (req, res) => res.json(await maker.overview(req.lessonPerson))));
   router.post(base, validateRequest({ body: CreateBody }), handle("create", send((req, who) => maker.create(req.body, who), 202)));
   router.get(at("/library"), handle("library", async (req, res) => res.json({ lessons: await maker.library(req.lessonPerson) })));
+  router.get(at("/learners"), handle("learners", async (req, res) => res.json({ learners: await maker.learners(req.lessonPerson) })));
   router.get(at("/:id"), one(), handle("get", send((req, who) => maker.get(req.params.id, who))));
   router.post(at("/:id/finish"), one(), handle("finish", send((req, who) => maker.finish(req.params.id, who), 202)));
   router.post(at("/:id/change"), one(ChangeBody), handle("change", send((req, who) => maker.change(req.params.id, req.body, who), 202)));
+  router.post(at("/:id/check"), one(), handle("check", send((req, who) => maker.check(req.params.id, who), 202)));
+  router.post(at("/:id/settle"), one(SettleBody), handle("settle", send((req, who) => maker.settle(req.params.id, req.body, who))));
+  router.post(at("/:id/homework/settle"), one(SettleBody), handle("settleHomework", async (req, res) => res.json({ homework: await maker.settleHomework(req.params.id, req.body, req.lessonPerson) })));
+  router.get(at("/:id/repeats"), one(), handle("repeats", async (req, res) => res.json({ repeats: await maker.repeats(req.params.id, req.lessonPerson) })));
   router.post(at("/:id/repair"), one(RepairBody), handle("repair", send((req, who) => maker.repair(req.params.id, req.body, who), 202)));
   router.post(at("/:id/remove-slide"), one(z.object({ key: Key }).strict()), handle("removeSlide", send((req, who) => maker.removeSlide(req.params.id, req.body.key, who))));
   router.post(at("/:id/undo"), one(), handle("undo", send((req, who) => maker.undo(req.params.id, who))));
@@ -70,7 +79,7 @@ export function lessonMakerRouter(maker) {
   router.post(at("/:id/decide"), one(z.object({ share: z.boolean() }).strict()), handle("decide", send((req, who) => maker.decide(req.params.id, req.body, who))));
   router.post(at("/:id/copy"), one(), handle("copy", send((req, who) => maker.copy(req.params.id, who), 201)));
   router.get(at("/:id/homework"), one(), handle("homework", async (req, res) => res.json({ homework: await maker.homework(req.params.id, req.lessonPerson) })));
-  router.post(at("/:id/homework"), one(z.object({ again: z.boolean().optional() }).strict()), handle("makeHomework", async (req, res) => res.status(202).json({ homework: await maker.makeHomework(req.params.id, req.body, req.lessonPerson) })));
+  router.post(at("/:id/homework"), one(z.object({ again: z.boolean().optional(), check: z.boolean().optional() }).strict()), handle("makeHomework", async (req, res) => res.status(202).json({ homework: await maker.makeHomework(req.params.id, req.body, req.lessonPerson) })));
   router.post(at("/:id/taught"), one(), handle("taught", async (req, res) => {
     await maker.taught(req.params.id, req.lessonPerson);
     return res.json({ ok: true });

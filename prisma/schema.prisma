@@ -97,7 +97,9 @@ model User {
   onboardingForms           OnboardingForm[]
   freeSessionRequest        FreeSessionRequest?
   followUps                 FollowUp[]
-  lessonDrafts              LessonDraft[]
+  lessonDrafts              LessonDraft[]          @relation("LessonsMade")
+  lessonsForMe              LessonDraft[]          @relation("LessonsForLearner")
+  lessonUses                LessonUse[]
   teachingSessions          Session[]              @relation("SessionTeacher")
   organizedTrainingSessions Session[]              @relation("TrainingOrganizer")
 
@@ -1594,7 +1596,7 @@ model TrialInvite {
 model LessonDraft {
   id          String    @id @default(cuid())
   createdById Int?
-  createdBy   User?     @relation(fields: [createdById], references: [id], onDelete: SetNull)
+  createdBy   User?     @relation("LessonsMade", fields: [createdById], references: [id], onDelete: SetNull)
   request     String
   model       String
   // planning | making | changing | ready | unfinished
@@ -1621,6 +1623,14 @@ model LessonDraft {
   // When the homework that is being written was started, and why the last try failed
   homeworkAt    DateTime?
   homeworkError String?
+  // What the second reader corrected and what it left for the teacher
+  // (services/lessonMaker/check.js): in the lesson, and in its homework
+  check         Json?
+  homeworkCheck Json?
+  // The learner it was made for, when the teacher said so. Never sent to the AI
+  learnerId     Int?
+  learner       User?     @relation("LessonsForLearner", fields: [learnerId], references: [id], onDelete: SetNull)
+  uses          LessonUse[]
   // The lesson this one is a copy of
   copyOfId    String?
   createdAt   DateTime  @default(now())
@@ -1631,4 +1641,18 @@ model LessonDraft {
   @@index([deletedAt, createdAt])
   @@index([createdById])
   @@index([sharing])
+}
+
+// A learner had this lesson: it was presented in their class, or they got its homework
+model LessonUse {
+  id        Int         @id @default(autoincrement())
+  lessonId  String
+  lesson    LessonDraft @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  learnerId Int
+  learner   User        @relation(fields: [learnerId], references: [id], onDelete: Cascade)
+  sessionId Int
+  usedAt    DateTime    @default(now())
+
+  @@unique([lessonId, learnerId, sessionId])
+  @@index([learnerId, usedAt])
 }

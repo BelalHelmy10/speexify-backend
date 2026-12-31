@@ -461,6 +461,7 @@ router.post(
       }
 
       if (created.length) {
+        await lessonMaker.given(templates.map((t) => t.id), targets, session.id).catch((err) => logger.warn({ err, sessionId: session.id }, "lesson use not remembered"));
         try {
           await homeworkNotifier.assigned({
             assignments: created,

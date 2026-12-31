@@ -6,7 +6,10 @@ const toOwner = (row, type, title, body) => row.createdById
   && createNotification({ userId: row.createdById, type, title, body, data: { lessonId: row.id } });
 
 export const lessonNews = {
-  finished: (row) => toOwner(row, "lesson_ready", "Your lesson is ready", `${row.title}, ${row.slides.length} slides`),
+  finished: (row) => {
+    const look = row.check?.open?.length || 0;
+    return toOwner(row, "lesson_ready", "Your lesson is ready", `${row.title}, ${row.slides.length} slides${look ? `. ${look} ${look === 1 ? "thing" : "things"} to look at first` : ""}`);
+  },
   waiting: (row) => notifyAdmins({
     type: ADMIN_ALERT_TYPES.LESSON_WAITING,
     title: "A lesson is waiting for you",

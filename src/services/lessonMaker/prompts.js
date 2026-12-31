@@ -2,6 +2,9 @@
 // Speexify's rule is "Speak it, don't study it": every slide is speaking
 // practice. Only the colors and the logo are fixed; each slide has its own design.
 
+import { factsBlock } from "./facts.js";
+import { LEVEL_NAMES, levelGuide } from "./levels.js";
+
 const COLORS = "navy #0d1b2a, coral #f25c2e, amber #eeba52, teal #0f766e, white #ffffff, paper #fefcfa, peach #fdf0eb, light teal #e7f3f1, light amber #fbf2dd, sand #f5f0ea";
 
 const WHO = `You make live one-to-one English lessons for Speexify, an online school whose motto is "Speak it, don't study it." Most learners are adults who speak Arabic. A coach shares the slides on a video call, and the learner speaks for most of the lesson.
@@ -61,10 +64,13 @@ export const SLIDE_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${CRAFT}\n\n${FORMAT}`;
 export const LENGTHS = { 30: [7, 9], 45: [10, 12], 60: [13, 15] };
 export const lengthFor = (minutes) => (minutes <= 35 ? 30 : minutes <= 50 ? 45 : 60);
 
-export function planPrompt({ request, level, minutes }) {
+export function planPrompt({ request, level, minutes, had = [] }) {
   const chosen = [level && `level ${level}`, minutes && `${minutes} minutes`].filter(Boolean);
   return `<request>\n${request}\n</request>
 ${chosen.length ? `The coach also chose: ${chosen.join(", ")}.` : ""}${chosen.length < 2 ? " Choose what fits best for anything they didn't say. The length must be 30, 45 or 60 minutes." : ""}
+${levelGuide(level)}
+${factsBlock(request)}
+${had.length ? `This learner already had these lessons. Don't repeat one: use new situations, new questions and mostly new phrases, even if the topic is the same.\n${had.slice(0, 20).map((h) => `- ${h.title}${h.targets?.length ? ` (${h.targets.join("; ")})` : ""}`).join("\n")}` : ""}
 
 Plan the lesson. Use as many slides as the practice needs: 7 to 9 for 30 minutes, 10 to 12 for 45, 13 to 15 for 60. Most slides take 3 to 6 minutes. Slide 1 takes 1 to 3 minutes and has the learner speaking at once.
 
@@ -75,7 +81,8 @@ For every slide give:
 - "speakingMinutes": how long the learner, not the coach, is speaking
 - "turns": about how many times the learner speaks
 - "kind": "text" for the one slide with a reading text, "real" for the full real-life performance, "practice" for the rest
-Fill "assumed" with what you had to guess, in one short sentence, or leave it empty. "group" is the library shelf in one to three words, such as Job interviews, IELTS or Business English.`;
+Fill "assumed" with what you had to guess, in one short sentence, or leave it empty. "group" is the library shelf in one to three words, such as Job interviews, IELTS or Business English.
+In "asked", list every separate thing the coach asked for, in their own words (the job or situation, the skill, the problem the learner has, the part of a test, anything they named), with the numbers of the slides that practice it. Nothing they asked for may be left out.`;
 }
 
 const outline = (plan) => plan.slides
@@ -87,6 +94,8 @@ export function lessonContext(request, plan) {
   return `<request>\n${request}\n</request>
 
 The lesson: ${plan.title}, level ${plan.level}, ${plan.minutes} minutes. ${plan.about}
+${levelGuide(plan.level)}
+${factsBlock(request, plan.title)}
 Display font: ${plan.display}
 Phrases and pattern to practice: ${plan.targets.join("; ")}
 
@@ -116,11 +125,11 @@ Begin with one line for the coach: "reply: " and what you changed, in one short 
 export const PLAN_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["title", "group", "level", "minutes", "about", "assumed", "display", "targets", "slides"],
+  required: ["title", "group", "level", "minutes", "about", "assumed", "display", "targets", "slides", "asked"],
   properties: {
     title: { type: "string" },
     group: { type: "string" },
-    level: { type: "string", enum: ["A1", "A2", "B1", "B2", "C1", "C2"] },
+    level: { type: "string", enum: LEVEL_NAMES },
     minutes: { type: "integer", enum: [30, 45, 60] },
     about: { type: "string", description: "One sentence: what the learner can say or do at the end" },
     assumed: { type: "string" },
@@ -145,6 +154,10 @@ export const PLAN_SCHEMA = {
           background: { type: "string" },
         },
       },
+    },
+    asked: {
+      type: "array",
+      items: { type: "object", additionalProperties: false, required: ["want", "slides"], properties: { want: { type: "string" }, slides: { type: "array", items: { type: "integer" } } } },
     },
   },
 };

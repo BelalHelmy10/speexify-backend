@@ -6,7 +6,9 @@ import { Prisma } from "@prisma/client";
 import { logger } from "../../lib/logger.js";
 import { askClaude, explain } from "./claude.js";
 import { askGemini } from "./gemini.js";
-import { HOMEWORK_ID, HOMEWORK_SCHEMA, HOMEWORK_SYSTEM, SETS, homeworkPrompt, homeworkTemplate, readHomework } from "./homework.js";
+import { CHECK_SYSTEM, HOMEWORK_CHECK_SCHEMA, LESSON_CHECK_SCHEMA, correct, correctTask, homeworkCheckPrompt, lessonCheckPrompt, useHomeworkCheck, useLessonCheck } from "./check.js";
+import { createHistory, isAlike } from "./had.js";
+import { HOMEWORK_ID, HOMEWORK_SCHEMA, HOMEWORK_SYSTEM, SETS, homeworkPrompt, homeworkTemplate, readHomework, setMinutes } from "./homework.js";
 import { LessonMakerError, MODELS, isReady, standIns } from "./models.js";
 import { PLAN_SCHEMA, PLAN_SYSTEM, SLIDE_SYSTEM, changePrompt, lessonContext, planPrompt, repairPrompt, slidesPrompt } from "./prompts.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "./rules.js";
@@ -49,7 +51,7 @@ const noNews = { finished() {}, waiting() {}, decided() {} };
  * lessons and can open, present and copy the ones shared with all teachers.
  * `tell` sends the notices: finished, waiting for an admin, and decided.
  */
-export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tell = noNews, autoHomework = true }) {
+export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tell = noNews, autoHomework = true, history = createHistory(prisma) }) {
   const live = new Map(); // lesson id → the lesson being worked on
   const usedUp = new Map(); // free model → when it reported its daily limit
   const isUsedUp = (model) => Date.now() - (usedUp.get(model) || 0) < USED_UP_MS;
@@ -73,6 +75,14 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       costUsd: Number(row.costUsd), createdAt: row.createdAt, slideCount: row.slides.length, cover: publicSlide(row.slides.find(Boolean)) || null,
     };
   }
+  /** What the second reader found, for the slides the lesson has now. */
+  function checkView(row) {
+    const { check } = row;
+    if (!check) return { state: "none", fixed: [], open: [], asked: [] };
+    const here = (item) => !item.key || row.slides.some((s) => s?.key === item.key);
+    const place = (item) => ({ ...item, slide: item.key ? row.slides.findIndex((s) => s?.key === item.key) + 1 : null });
+    return { state: check.state, fixed: check.fixed.filter(here).map(place), open: check.open.filter(here).map(place), asked: check.asked || [] };
+  }
   function full(row, who) {
     const plan = row.plan;
     const own = mayChange(row, who);
@@ -82,11 +92,12 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       about: plan?.about || "", targets: plan?.targets || [], numbers: practiceNumbers(plan),
       slides: row.slides.map(publicSlide),
       plan: (plan?.slides || []).map(({ title, task }) => ({ title, task })),
+      check: own ? checkView(row) : null, learner: own && row.learner ? { id: row.learnerId, name: row.learner.name || "Learner" } : null,
       log: own ? row.log : [], canUndo: own && row.history.length > 0,
     };
   }
 
-  const WITH_OWNER = { createdBy: { select: { name: true } } };
+  const WITH_OWNER = { createdBy: { select: { name: true } }, learner: { select: { name: true } } };
   async function find(id, who) {
     const row = live.get(id)?.row || (await prisma.lessonDraft.findFirst({ where: { id, deletedAt: null }, include: WITH_OWNER }));
     if (!row || !maySee(row, who)) throw notFound();
@@ -142,7 +153,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
   // ─── Homework: written after the lesson, one at a time, and kept beside it. ───
   const writing = new Map(); // lesson id → the homework being written
   let line = Promise.resolve();
-  const HOMEWORK_FIELDS = { id: true, title: true, level: true, request: true, plan: true, slides: true, model: true, status: true, sharing: true, createdById: true, homework: true, homeworkAt: true, homeworkError: true };
+  const HOMEWORK_FIELDS = { id: true, title: true, level: true, request: true, plan: true, slides: true, model: true, status: true, sharing: true, createdById: true, homework: true, homeworkAt: true, homeworkError: true, homeworkCheck: true };
 
   async function findHomework(id, who) {
     const row = await prisma.lessonDraft.findFirst({ where: { id, deletedAt: null }, select: HOMEWORK_FIELDS });
@@ -154,10 +165,35 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     return {
       lesson: { id: row.id, title: row.title, level: row.level }, canRemake: mayChange(row, who),
       state: busy ? "making" : row.homework ? "ready" : row.homeworkError ? "failed" : "none", error: row.homeworkError || null,
-      sets: (row.homework || []).map((tasks, i) => ({ id: `lesson-${row.id}-${i + 1}`, name: SETS[i].name, minutes: SETS[i].minutes, tasks })),
+      sets: (row.homework || []).map((tasks, i) => ({ id: `lesson-${row.id}-${i + 1}`, name: SETS[i].name, minutes: setMinutes(tasks), tasks })),
+      check: mayChange(row, who) ? { state: row.homeworkCheck?.state || "none", fixed: row.homeworkCheck?.fixed || [], open: row.homeworkCheck?.open || [] } : null,
     };
   }
-  function writeHomework(id) {
+  // The second reader is another model than the writer when there is one: it
+  // notices other mistakes, and it has its own free limit.
+  const readerOf = (model) => ({ model: standIns(model).find((id) => ready(id) && !isUsedUp(id)) || (ready(model) ? model : offered({ admin: false })[0]) });
+  async function askReader(model, options) {
+    const at = readerOf(model);
+    if (!at.model) throw new LessonMakerError("NO_KEY", "The AI isn’t set up yet.", 503);
+    try {
+      return JSON.parse(await askAny(at, { system: CHECK_SYSTEM, effort: "high", ...options }));
+    } catch (err) {
+      if (err instanceof SyntaxError) throw new LessonMakerError("CUT", "The check came back incomplete.");
+      throw err;
+    }
+  }
+  /** A check that can't be done never stops the homework: the page says it wasn't checked. */
+  async function checkHomework(row, sets, onCost) {
+    try {
+      const raw = await askReader(row.model, { prompt: homeworkCheckPrompt(row, sets), schema: HOMEWORK_CHECK_SCHEMA, onCost });
+      const used = useHomeworkCheck(row, sets, raw, SETS.map((s) => s.least));
+      return { sets: used.sets, check: { state: "done", ...used.check } };
+    } catch (err) {
+      logger.warn({ err, lessonId: row.id }, "lesson homework wasn't checked");
+      return { sets, check: { state: "failed", fixed: [], open: [] } };
+    }
+  }
+  function writeHomework(id, { checkOnly = false } = {}) {
     if (writing.has(id)) return writing.get(id);
     const work = async () => {
       let costUsd = 0;
@@ -170,15 +206,16 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
           const text = await askAny(at, { system: HOMEWORK_SYSTEM, prompt: homeworkPrompt(row, missing), schema: HOMEWORK_SCHEMA, effort: "medium", onCost: (usd) => { costUsd += usd; } });
           let raw = null;
           try { raw = JSON.parse(text); } catch { /* counted as an empty answer */ }
-          return readHomework(raw);
+          return readHomework(raw, row);
         };
-        let made = await write();
+        let made = checkOnly && row.homework ? { sets: row.homework, problems: [] } : await write();
         if (made.problems.length) {
           const second = await write(made.problems);
           if (second.problems.length <= made.problems.length) made = second;
         }
         if (made.sets.some((tasks) => tasks.length < 4)) throw new LessonMakerError("CUT", "The homework came back incomplete. Please try again.");
-        await prisma.lessonDraft.update({ where: { id }, data: { homework: made.sets, homeworkAt: null, homeworkError: null, costUsd: { increment: costUsd } } });
+        made = { ...made, ...(await checkHomework(row, made.sets, (usd) => { costUsd += usd; })) };
+        await prisma.lessonDraft.update({ where: { id }, data: { homework: made.sets, homeworkCheck: made.check, homeworkAt: null, homeworkError: null, costUsd: { increment: costUsd } } });
       } catch (err) {
         const known = explain(err);
         logger.error({ err, lessonId: id, code: known.code }, "lesson homework failed");
@@ -200,8 +237,8 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     row.error = null;
     let queue = Promise.resolve();
     const save = () => {
-      const { status, model, title, group, level, minutes, plan, slides, log, history, error, costUsd, sharing } = row;
-      const data = { sharing, status, model, title, group, level, minutes, slides, log, history, error, costUsd: Number(costUsd), ...(plan ? { plan } : {}), updatedAt: new Date() };
+      const { status, model, title, group, level, minutes, plan, slides, log, history, error, costUsd, sharing, check } = row;
+      const data = { sharing, status, model, title, group, level, minutes, slides, log, history, error, costUsd: Number(costUsd), ...(plan ? { plan } : {}), ...(check ? { check } : {}), updatedAt: new Date() };
       queue = queue.then(() => prisma.lessonDraft.update({ where: { id: row.id }, data })).catch((err) => logger.error({ err, lessonId: row.id }, "lesson maker save failed"));
       return queue;
     };
@@ -237,8 +274,10 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     return full(row, who);
   }
 
+  const hadBy = async (row) => (row.learnerId ? history.lessons(row.learnerId, { except: row.id }).catch((err) => { logger.warn({ err, lessonId: row.id }, "learner history unavailable"); return []; }) : []);
+
   async function makePlan({ row, ask: request, save }) {
-    const wanted = { request: row.request, level: row.level, minutes: row.minutes };
+    const wanted = { request: row.request, level: row.level, minutes: row.minutes, had: await hadBy(row) };
     const read = async (prompt) => {
       let plan;
       try {
@@ -293,7 +332,43 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     await Promise.all([worker(), worker()]);
     if (failure) throw failure;
     if (row.slides.some((s) => !s)) throw new LessonMakerError("CUT", "Some slides didn’t arrive. Press Finish it to make them.");
-    row.log.push(["", "Your lesson is ready. Tell me what to change, in your own words."]);
+  }
+
+  /** Reads the finished lesson again. `keys` are the slides that changed. Never stops the lesson. */
+  async function readAgain({ row, save, signal }, keys = null) {
+    // Something the coach asked for was missing: look at the whole lesson again.
+    const some = keys && row.check?.state === "done" && !row.check.open.some((i) => i.kind === "asked" || i.kind === "repeat") ? keys : null;
+    if (keys && !keys.length) return 0;
+    row.log.push(["", some ? "Checking what changed." : "Checking the English, the facts, the level and what you asked for."]);
+    const line = row.log.length - 1;
+    save();
+    try {
+      const had = some ? [] : await hadBy(row);
+      const raw = await askReader(row.model, { prompt: lessonCheckPrompt(row, { keys: some, had }), schema: LESSON_CHECK_SCHEMA, signal, onCost: (usd) => { row.costUsd = Number(row.costUsd) + usd; } });
+      const found = useLessonCheck(row, raw, { keys: some, had });
+      const known = new Set(found.open.map((i) => i.text));
+      const alike = had.filter((h) => !known.has(h.title) && isAlike({ id: row.id, copyOfId: row.copyOfId, title: row.title, targets: row.plan?.targets }, h)).slice(0, 3)
+        .map((h) => ({ id: newKey(), kind: "repeat", text: h.title, date: h.date, why: "It has mostly the same phrases." }));
+      // "It's fine" stays said, also when the lesson is read again.
+      const fine = row.check?.fine || [];
+      const open = [...alike, ...found.open].filter((i) => !fine.includes(`${i.kind}:${i.text}`));
+      const before = { fixed: [], open: [], asked: [], ...row.check };
+      row.check = { state: "done", fine, asked: some ? before.asked : found.asked, fixed: [...before.fixed, ...found.fixed].slice(-80), open: [...(some ? before.open : []), ...open].slice(-60) };
+      row.log.splice(line, 1);
+      return found.fixed.length;
+    } catch (err) {
+      logger.warn({ err, lessonId: row.id }, "lesson wasn't checked");
+      row.check = { fixed: [], open: [], asked: [], fine: [], ...row.check, state: "failed" };
+      row.log[line] = ["", "The check didn’t work this time. Press Check it now to try again."];
+      return 0;
+    }
+  }
+  const isWhole = (row) => row.slides.length > 0 && row.slides.every(Boolean);
+  async function makeAll(job) {
+    if (!job.row.plan) await makePlan(job);
+    await makeSlides(job);
+    const fixed = await readAgain(job);
+    job.row.log.push(["", `Your lesson is ready.${fixed ? ` I corrected ${fixed} small ${fixed === 1 ? "mistake" : "mistakes"} when I read it again.` : ""} Tell me what to change, in your own words.`]);
   }
 
   const remember = (row) => { row.history = [...row.history, row.slides].slice(-UNDO_STEPS); };
@@ -331,18 +406,19 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       return rows.map((row) => ({ id: row.id, title: row.title, group: row.group, level: row.level, sharing: row.sharing, mine: isMine(row, who), about: row.plan?.about || "", slideCount: row.slides.length }));
     },
     get: async (id, who) => full(await find(id, who), who),
-    async create({ request, level, minutes, model: chosen }, who) {
+    async create({ request, level, minutes, model: chosen, learnerId = null }, who) {
       const model = who.admin && chosen ? chosen : offered(who)[0];
       if (!model) throw new LessonMakerError("NO_KEY", "The lesson maker isn’t ready yet. Please tell an admin.", 503);
       if (!who.admin && (await startedToday(who)) >= teacherDailyLimit()) throw new LessonMakerError("DAILY_LIMIT", `You can make ${teacherDailyLimit()} new lessons a day. You can still change and teach the ones you have.`, 429);
+      if (learnerId && !(await history.learners(who)).some((l) => l.id === learnerId)) throw new LessonMakerError("LEARNER", "Choose one of your own learners.", 400);
       await mayStart(model);
-      const row = await prisma.lessonDraft.create({ data: { createdById: who.id, request, level: level || null, minutes: minutes || null, model, status: "planning", slides: [], log: [], history: [] }, include: WITH_OWNER });
-      return start(row, who, "planning", async (job) => { await makePlan(job); await makeSlides(job); });
+      const row = await prisma.lessonDraft.create({ data: { createdById: who.id, ...(learnerId ? { learnerId } : {}), request, level: level || null, minutes: minutes || null, model, status: "planning", slides: [], log: [], history: [] }, include: WITH_OWNER });
+      return start(row, who, "planning", makeAll);
     },
     async finish(id, who) {
       const row = idle(await findToChange(id, who));
       await mayStart(row.model);
-      return start(row, who, row.plan ? "making" : "planning", async (job) => { if (!row.plan) await makePlan(job); await makeSlides(job); });
+      return start(row, who, row.plan ? "making" : "planning", makeAll);
     },
     async change(id, { at, ask: words }, who) {
       const row = idle(await findToChange(id, who));
@@ -350,7 +426,9 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       await mayStart(row.model);
       const talk = row.log.slice(-6);
       row.log.push(["me", words]);
-      return start(row, who, "changing", async ({ ask: request }) => {
+      return start(row, who, "changing", async (job) => {
+        const { ask: request } = job;
+        const before = new Set(row.slides.map((s) => s.key));
         let text;
         try {
           text = await request({ system: SLIDE_SYSTEM, context: lessonContext(row.request, row.plan), prompt: changePrompt(row, Math.min(at, row.slides.length - 1), words, talk), effort: "medium" });
@@ -364,8 +442,62 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
           row.slides = result.slides;
         }
         row.log.push(["", readReply(text) || (result ? "Done." : "I didn’t change anything.")]);
-        if (result) changedBy(row, who);
+        if (!result) return;
+        await readAgain(job, row.slides.map((s) => s.key).filter((key) => !before.has(key)));
+        changedBy(row, who);
       });
+    },
+    /** Reads a finished lesson again: one made before the check existed, or one whose check failed. */
+    async check(id, who) {
+      const row = idle(await findToChange(id, who));
+      if (!isWhole(row)) throw new LessonMakerError("UNFINISHED", "Finish the lesson first.", 409);
+      await mayStart(readerOf(row.model).model || row.model);
+      return start(row, who, "changing", async (job) => {
+        const before = row.slides;
+        if ((await readAgain(job)) && row.slides !== before) row.history = [...row.history, before].slice(-UNDO_STEPS);
+      });
+    },
+    /** The coach decides about one thing the reader wasn't sure of: use its words, or leave it. */
+    async settle(id, { item: itemId, use }, who) {
+      const row = idle(await findToChange(id, who));
+      const item = row.check?.open.find((i) => i.id === itemId);
+      if (!item) return full(row, who);
+      const check = { ...row.check, open: row.check.open.filter((i) => i !== item) };
+      if (use) {
+        const before = row.slides;
+        if (!item.better || !correct(row, item)) throw new LessonMakerError("MOVED", "Those words aren’t on the slide anymore.", 409);
+        // Only one slide changed. Its new key has the page measure it again.
+        if (row.slides !== before) {
+          row.history = [...row.history, before].slice(-UNDO_STEPS);
+          if (item.at === "slide") {
+            const key = newKey();
+            const move = (i) => (i.key === item.key ? { ...i, key } : i);
+            row.slides = row.slides.map((s) => (s.key === item.key ? { ...s, key } : s));
+            check.open = check.open.map(move);
+            check.fixed = check.fixed.map(move);
+          }
+        }
+        changedBy(row, who);
+      } else check.fine = [...(check.fine || []), `${item.kind}:${item.text}`].slice(-60);
+      return update(row, { check, slides: row.slides, history: row.history, log: row.log, sharing: row.sharing, ...(row.plan ? { plan: row.plan } : {}) }, who);
+    },
+    /** The same for its homework. */
+    async settleHomework(id, { item: itemId, use }, who) {
+      const row = await findHomework(id, who);
+      if (!mayChange(row, who)) throw new LessonMakerError("NOT_YOURS", "Only the teacher who made this lesson can do this.", 403);
+      if (writing.has(id)) throw new LessonMakerError("WORKING", "The homework is being written.", 409);
+      const item = row.homeworkCheck?.open.find((i) => i.id === itemId);
+      if (!item) return homeworkView(row, who);
+      if (use) {
+        const tasks = row.homework[item.set - 1];
+        const n = tasks.findIndex((t) => t.id === item.task);
+        const next = item.kind !== "fit" && n >= 0 ? correctTask(tasks[n], item.text, item.better) : null;
+        if (n < 0 || (item.kind !== "fit" && !next) || (item.kind === "fit" && tasks.length < 5)) throw new LessonMakerError("MOVED", "This can’t be changed anymore.", 409);
+        row.homework[item.set - 1] = next ? tasks.map((t, i) => (i === n ? next : t)) : tasks.filter((_, i) => i !== n);
+      }
+      row.homeworkCheck = { ...row.homeworkCheck, open: row.homeworkCheck.open.filter((i) => i !== item) };
+      await prisma.lessonDraft.update({ where: { id }, data: { homework: row.homework, homeworkCheck: row.homeworkCheck } });
+      return homeworkView(row, who);
     },
     /** The page measured the slides and some don't fit. Each slide is repaired once, several in one request. */
     async repair(id, { slides }, who) {
@@ -428,12 +560,15 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       const row = await find(id, who);
       if (live.has(id) || statusOf(row) !== "ready") throw new LessonMakerError("UNFINISHED", "This lesson isn’t ready to copy yet.", 409);
       const own = mayChange(row, who);
+      const slides = row.slides.map(withKey).map((s) => ({ ...s, repaired: true }));
+      const moved = (items) => items.filter((i) => !i.key || row.slides.some((s) => s.key === i.key)).map((i) => (i.key ? { ...i, key: slides[row.slides.findIndex((s) => s.key === i.key)].key } : i));
+      const check = row.check && { ...row.check, fixed: moved(row.check.fixed), open: own ? moved(row.check.open).filter((i) => i.kind !== "repeat") : [] };
       const copy = await prisma.lessonDraft.create({
         data: {
           createdById: who.id, copyOfId: row.id, status: "ready", model: offered(who)[0] || row.model,
           request: own ? row.request : `A copy of the lesson “${row.title}”.`,
           title: `${row.title} (copy)`.slice(0, 160), group: row.group, level: row.level, minutes: row.minutes,
-          ...(row.plan ? { plan: row.plan } : {}), slides: row.slides.map(withKey).map((s) => ({ ...s, repaired: true })),
+          ...(row.plan ? { plan: row.plan } : {}), slides, ...(check ? { check } : {}),
           log: [["", "This is your own copy. Tell me what to change, for example: “the same lesson for a pharmacist, B2”."]], history: [],
         },
         include: WITH_OWNER,
@@ -443,16 +578,16 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     writingHomework: (id) => writing.get(id),
     homework: async (id, who) => homeworkView(await findHomework(id, who), who),
     /** Writes the homework if there is none yet, or again when its owner asks. */
-    async makeHomework(id, { again = false }, who) {
+    async makeHomework(id, { again = false, check = false }, who) {
       const row = await findHomework(id, who);
       if (row.status !== "ready") throw new LessonMakerError("UNFINISHED", "Finish the lesson first.", 409);
-      if (again && !mayChange(row, who)) throw new LessonMakerError("NOT_YOURS", "Only the teacher who made this lesson can do this.", 403);
+      if ((again || check) && !mayChange(row, who)) throw new LessonMakerError("NOT_YOURS", "Only the teacher who made this lesson can do this.", 403);
       const view = homeworkView(row, who);
-      if (view.state === "making" || (view.state === "ready" && !again)) return view;
+      if (view.state === "making" || (view.state === "ready" && !again && !check)) return view;
       row.homeworkAt = new Date();
       row.homeworkError = null;
       await prisma.lessonDraft.update({ where: { id }, data: { homeworkAt: row.homeworkAt, homeworkError: null } });
-      writeHomework(id);
+      writeHomework(id, { checkOnly: check && !again });
       return homeworkView(row, who);
     },
     /** The sets a teacher can give: from their own lessons and the shared ones. */
@@ -473,6 +608,29 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     async taught(id, who) {
       const row = await find(id, who);
       if (isMine(row, who) && !live.has(id)) await prisma.lessonDraft.update({ where: { id }, data: { taughtAt: new Date() } });
+      const now = await history.classNow(who, { ahead: 10 * 60_000 });
+      if (now) await history.remember(id, history.learnersOf(now), now.id);
+    },
+    /** Its homework was given in a class, so those learners have had the lesson. */
+    async given(templateIds, learnerIds, sessionId) {
+      const ids = [...new Set(templateIds.map((t) => HOMEWORK_ID.exec(t)?.[1]).filter(Boolean))];
+      for (const id of ids) await history.remember(id, learnerIds, sessionId);
+    },
+    learners: (who) => history.learners(who),
+    /** Before a class: has the learner in it had this lesson, or one very close to it? */
+    async repeats(id, who) {
+      const row = await find(id, who);
+      const next = await history.classNow(who, { ahead: 12 * 60 * 60_000 });
+      if (!next) return [];
+      const lesson = { id: row.id, copyOfId: row.copyOfId, title: row.title, targets: row.plan?.targets };
+      const people = await prisma.user.findMany({ where: { id: { in: history.learnersOf(next) } }, select: { id: true, name: true } });
+      const out = [];
+      for (const { id: learnerId, name } of people.slice(0, 12)) {
+        // Teaching it now is not a repeat of itself.
+        const had = (await history.lessons(learnerId)).find((h) => isAlike(lesson, h) && +new Date(h.date) < +new Date(next.startAt) - 30 * 60_000);
+        if (had) out.push({ learner: name || "Your learner", title: had.title, same: had.id === row.id, date: had.date });
+      }
+      return out;
     },
     async stop(id, who) {
       await findToChange(id, who);
@@ -485,7 +643,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       live.get(id)?.ctl.abort();
       await live.get(id)?.done;
       // Kept in the database without its content, so this month's cost and today's limit stay right.
-      const { count } = await prisma.lessonDraft.updateMany({ where: { id, deletedAt: null }, data: { deletedAt: new Date(), request: "", title: "Deleted lesson", plan: Prisma.DbNull, homework: Prisma.DbNull, homeworkAt: null, slides: [], history: [], log: [], inResources: false, sharing: "private" } });
+      const { count } = await prisma.lessonDraft.updateMany({ where: { id, deletedAt: null }, data: { deletedAt: new Date(), request: "", title: "Deleted lesson", plan: Prisma.DbNull, homework: Prisma.DbNull, homeworkAt: null, check: Prisma.DbNull, homeworkCheck: Prisma.DbNull, learnerId: null, slides: [], history: [], log: [], inResources: false, sharing: "private" } });
       if (!count) throw notFound();
     },
   };

@@ -1,4 +1,5 @@
 // The checks a planned lesson must pass, and how the AI's answers are read.
+import { isAlike } from "./had.js";
 import { LENGTHS, lengthFor } from "./prompts.js";
 
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -36,6 +37,9 @@ export function planProblems(plan, wanted = {}) {
   if (plan.targets.length < 5 || plan.targets.length > 11) out.push(`There are ${plan.targets.length} phrases to practice. Choose 6 to 9 and one pattern.`);
   const rare = plan.targets.filter((t) => slides.filter((s) => s.uses.some((u) => same(u, t))).length < 3);
   if (rare.length) out.push(`These come back on fewer than three slides: ${rare.join("; ")}.`);
+  if (!plan.asked?.length) out.push('"asked" is empty. List what the coach asked for and the slides that practice each thing.');
+  for (const { want, slides: at } of plan.asked || []) if (!at?.some((n) => slides[n - 1])) out.push(`The coach asked for this and no slide practices it: ${want}.`);
+  for (const lesson of (wanted.had || []).filter((h) => isAlike(plan, h)).slice(0, 3)) out.push(`It's too close to a lesson this learner already had, “${lesson.title}”. Keep what the coach asked for, with new situations and mostly new phrases.`);
   return out;
 }
 

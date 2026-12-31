@@ -520,6 +520,9 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
     chatFiles.push(...await tx.chatAttachment.findMany({ where: { uploaderId: uid }, select: { id: true, storageKey: true } }));
     const chatFilesDeleted = await tx.chatAttachment.deleteMany({ where: { uploaderId: uid } });
     await tx.chatPresence.deleteMany({ where: { userId: uid } });
+    // Which lessons they had, and that a lesson was made for them.
+    await tx.lessonUse.deleteMany({ where: { learnerId: uid } });
+    await tx.lessonDraft.updateMany({ where: { learnerId: uid }, data: { learnerId: null } });
 
     // The learner's phones and browsers: Face ID sign-in keys and push tokens.
     const [signInKeysDeleted, appPushTokensDeleted, pushSubscriptionsDeleted] = await Promise.all([
