@@ -1,9 +1,12 @@
 // What the AI is told when it makes a lesson (/admin/lesson-maker).
 // Speexify's rule is "Speak it, don't study it": every slide is speaking
-// practice. Only the colors and the logo are fixed; each slide has its own design.
+// practice. Every lesson has the look of the Speaking Placement (look.js).
+// Lessons made before December 31, 2026 had a design of their own on each
+// slide; the parts called "free" are only for changing those.
 
 import { factsBlock } from "./facts.js";
 import { LEVEL_NAMES, levelGuide } from "./levels.js";
+import { LAYOUT_NAMES, LOOK_CRAFT, LOOK_FORMAT, LOOK_PLAN, lookBlock } from "./look.js";
 
 const COLORS = "navy #0d1b2a, coral #f25c2e, amber #eeba52, teal #0f766e, white #ffffff, paper #fefcfa, peach #fdf0eb, light teal #e7f3f1, light amber #fbf2dd, sand #f5f0ea";
 
@@ -26,10 +29,9 @@ const PRACTICE = `Practice rules. These matter more than anything else.
 - Never put the learner's name or private details on a slide. Speak to "you".
 - Answers never appear on the slide. They go in the coach note.`;
 
-const DESIGN_PLAN = `Design rules
+const FREE_DESIGN = `Design rules
 - Each slide is its own piece of graphic design. No two slides in the lesson may share a layout, and nothing may look like a template with a title on top and boxes below.
 - Take each design from the real world of the topic: the objects, papers, screens, places and signs these people see. The practice lives inside it: cues are written on it, chosen from it, or missing from it. Also use pure typography, one large illustration, a path, a split scene, a dial, a diagram. Vary scale, density and direction.
-- Say in "design" exactly what is drawn, where the words sit and what fills the slide, in two or three sentences.
 - Change the background color from slide to slide, using only: ${COLORS}.`;
 
 const CRAFT = `How to build a slide
@@ -57,8 +59,11 @@ html:
 ===END===
 "logo" is the corner you leave free for the Speexify logo (tl, tr, bl or br) and its color (dark on a light background, light on a dark one). The page adds the logo itself, about 180 by 46 pixels, 36 pixels from the edges. Never draw or write it, and keep a clear, calm area of 230 by 95 pixels in that corner. Vary the corner.`;
 
-export const PLAN_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${DESIGN_PLAN}`;
-export const SLIDE_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${CRAFT}\n\n${FORMAT}`;
+export const PLAN_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${LOOK_PLAN}`;
+const LOOK_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${LOOK_CRAFT}\n\n${LOOK_FORMAT}`;
+const FREE_SYSTEM = `${WHO}\n\n${PRACTICE}\n\n${FREE_DESIGN}\n\n${CRAFT}\n\n${FORMAT}`;
+/** The instructions for a lesson's slides: the look, or the free design of an older lesson. */
+export const slideSystem = (plan) => (plan?.look ? LOOK_SYSTEM : FREE_SYSTEM);
 
 // How many slides fit a lesson: enough to practice from, never a rush.
 export const LENGTHS = { 30: [7, 9], 45: [10, 12], 60: [13, 15] };
@@ -87,7 +92,7 @@ In "asked", list every separate thing the coach asked for, in their own words (t
 }
 
 const outline = (plan) => plan.slides
-  .map((s, i) => `${i + 1}. ${s.title} (${s.minutes} min, background ${s.background})\nTask: ${s.task}\nRounds: ${s.rounds.join(" / ")}\nBrings back: ${s.uses.join("; ") || "nothing yet"}\nDesign: ${s.design}`)
+  .map((s, i) => `${i + 1}. ${s.title} (${s.minutes} min, ${plan.look ? `layout ${s.layout}, stage ${s.stage}` : `background ${s.background}`})\nTask: ${s.task}\nRounds: ${s.rounds.join(" / ")}\nBrings back: ${s.uses.join("; ") || "nothing yet"}${s.design ? `\nDesign: ${s.design}` : ""}`)
   .join("\n\n");
 
 /** The part every call about one lesson shares, so it can be cached. */
@@ -97,16 +102,16 @@ export function lessonContext(request, plan) {
 The lesson: ${plan.title}, level ${plan.level}, ${plan.minutes} minutes. ${plan.about}
 ${levelGuide(plan.level)}
 ${factsBlock(request, plan.title)}
-Display font: ${plan.display}
+${plan.look ? `Stages: ${(plan.stages || []).join(", ")}` : `Display font: ${plan.display}`}
 Phrases and pattern to practice: ${plan.targets.join("; ")}
 
-The whole plan. Your slides connect with the others and look different from all of them:
+The whole plan. Your slides connect with the others${plan.look ? " and use the layout given for each" : " and look different from all of them"}:
 ${outline(plan)}`;
 }
 
-export const slidesPrompt = (numbers) => `Now make slide${numbers.length > 1 ? "s" : ""} ${numbers.join(" and ")}, complete and ready to teach.${numbers.length > 2 ? " Give every slide the same care: the last one must be as rich and as well drawn as the first." : ""} Print every cue the learner needs and the short instruction for each round.`;
+export const slidesPrompt = (numbers) => `Now make slide${numbers.length > 1 ? "s" : ""} ${numbers.join(" and ")}, complete and ready to teach.${numbers.length > 2 ? " Give every slide the same care: the last one must be as rich as the first." : ""} Print every cue the learner needs and the short instruction for each round.`;
 
-const block = (s, n) => `===SLIDE ${n}===\ntitle: ${s.title}\nlogo: ${s.logo} ${s.tone}\nnote:\n${s.note}\nhtml:\n${s.html}\n===END===`;
+const block = (s, n) => (s.look ? lookBlock(s, n) : `===SLIDE ${n}===\ntitle: ${s.title}\nlogo: ${s.logo} ${s.tone}\nnote:\n${s.note}\nhtml:\n${s.html}\n===END===`);
 
 /** `broken` is a list of { slide, n, problems }. */
 export const repairPrompt = (broken) => `${broken.length > 1 ? "These slides have" : "This slide has"} layout problems, measured in a browser on the 1280 by 720 stage.
@@ -126,7 +131,7 @@ Begin with one line for the coach: "reply: " and what you changed, in one short 
 export const PLAN_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["title", "group", "level", "minutes", "about", "assumed", "display", "targets", "slides", "asked", "exam"],
+  required: ["title", "group", "level", "minutes", "about", "assumed", "stages", "targets", "slides", "asked", "exam"],
   properties: {
     title: { type: "string" },
     group: { type: "string" },
@@ -134,14 +139,14 @@ export const PLAN_SCHEMA = {
     minutes: { type: "integer", enum: [30, 45, 60] },
     about: { type: "string", description: "One sentence: what the learner can say or do at the end" },
     assumed: { type: "string" },
-    display: { type: "string", enum: ["Outfit", "Anton", "Fraunces", "Syne"] },
+    stages: { type: "array", items: { type: "string" }, description: "3 or 4 short names" },
     targets: { type: "array", items: { type: "string" }, description: "6 to 9 phrases and one sentence pattern" },
     slides: {
       type: "array",
       items: {
         type: "object",
         additionalProperties: false,
-        required: ["title", "kind", "minutes", "speakingMinutes", "turns", "task", "rounds", "uses", "design", "background"],
+        required: ["title", "kind", "stage", "layout", "minutes", "speakingMinutes", "turns", "task", "rounds", "uses"],
         properties: {
           title: { type: "string" },
           kind: { type: "string", enum: ["practice", "text", "real"] },
@@ -151,8 +156,8 @@ export const PLAN_SCHEMA = {
           task: { type: "string" },
           rounds: { type: "array", items: { type: "string" } },
           uses: { type: "array", items: { type: "string" } },
-          design: { type: "string" },
-          background: { type: "string" },
+          stage: { type: "integer" },
+          layout: { type: "string", enum: LAYOUT_NAMES },
         },
       },
     },

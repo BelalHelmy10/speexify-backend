@@ -1,7 +1,6 @@
 // Lesson maker (/admin/lesson-maker): a coach's request in, a lesson of
 // practice slides out. Making one takes minutes, so it runs in the background
 // and every finished slide is saved at once; the page asks for news.
-import { randomBytes } from "node:crypto";
 import { Prisma } from "@prisma/client";
 import { logger } from "../../lib/logger.js";
 import { askClaude, explain } from "./claude.js";
@@ -11,8 +10,9 @@ import { EXAM_SYSTEM, PART_SCHEMA, SOLVE_SCHEMA, SOLVE_SYSTEM, examMinutes, exam
 import { markExam } from "./exam/marking.js";
 import { createHistory, isAlike } from "./had.js";
 import { HOMEWORK_ID, HOMEWORK_SCHEMA, HOMEWORK_SYSTEM, SETS, examReady, homeworkPrompt, homeworkTemplate, readHomework, setMinutes } from "./homework.js";
+import { isDrawable, lookProblems, mendPrompt, newKey, readLook } from "./look.js";
 import { LessonMakerError, MODELS, isReady, standIns } from "./models.js";
-import { PLAN_SCHEMA, PLAN_SYSTEM, SLIDE_SYSTEM, changePrompt, lessonContext, planPrompt, repairPrompt, slidesPrompt } from "./prompts.js";
+import { PLAN_SCHEMA, PLAN_SYSTEM, changePrompt, lessonContext, planPrompt, repairPrompt, slideSystem, slidesPrompt } from "./prompts.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "./rules.js";
 
 const HEARTBEAT_MS = 20_000;
@@ -25,7 +25,6 @@ const USED_UP_MS = 60 * 60_000; // then the model is tried again
 const WORKING = ["planning", "making", "changing"];
 const REPAIRS_AT_ONCE = 4;
 
-const newKey = () => randomBytes(5).toString("hex");
 const withKey = (slide) => ({ ...slide, key: newKey() });
 const DAY_MS = 24 * 60 * 60_000;
 const newestFirst = { createdAt: "desc" };
@@ -62,7 +61,9 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
   const isStale = (row) => WORKING.includes(row.status) && !live.has(row.id) && Date.now() - +row.updatedAt > STALE_MS;
   const statusOf = (row) => (isStale(row) ? "unfinished" : row.status);
 
-  const publicSlide = (slide) => slide && { key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
+  // In the new look the page prints where it is: the lesson, "3 of 11" and the stage.
+  const place = (row, i) => ({ n: i + 1, total: row.slides.length, title: row.title, level: row.level, minutes: row.plan?.minutes || row.minutes, stages: row.plan?.stages || [] });
+  const publicSlide = (slide, i, row) => slide && { ...(slide.look ? { look: true, sub: slide.sub || "", stage: slide.stage || 1, at: place(row, i) } : {}), key: slide.key, title: slide.title, logo: slide.logo, tone: slide.tone, note: slide.note, html: slide.html, repaired: Boolean(slide.repaired) };
   const isMine = (row, who) => row.createdById === who.id;
   const mayChange = (row, who) => who.admin || isMine(row, who);
   const maySee = (row, who) => mayChange(row, who) || (row.sharing === "shared" && row.status === "ready");
@@ -75,7 +76,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       mine: isMine(row, who), canChange: mayChange(row, who), by: row.createdBy?.name || null,
       inResources: row.inResources, sharing: row.sharing, taughtAt: row.taughtAt,
       id: row.id, title: row.title, level: row.level, group: row.group, status: statusOf(row), model: MODELS[row.model]?.name || row.model, free: Boolean(MODELS[row.model]?.free),
-      costUsd: Number(row.costUsd), createdAt: row.createdAt, slideCount: row.slides.length, cover: publicSlide(row.slides.find(Boolean)) || null,
+      costUsd: Number(row.costUsd), createdAt: row.createdAt, slideCount: row.slides.length, cover: publicSlide(row.slides.find(Boolean), 0, row) || null,
     };
   }
   /** What the second reader found, for the slides the lesson has now. */
@@ -93,7 +94,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       // What a teacher wrote about their learner stays with them and the admins.
       ...summary(row, who), request: own ? row.request : "", minutes: row.minutes, error: isStale(row) ? "The server restarted before this was finished." : row.error,
       exam: examView(row, who), about: plan?.about || "", targets: plan?.targets || [], numbers: practiceNumbers(plan),
-      slides: row.slides.map(publicSlide),
+      slides: row.slides.map((s, i) => publicSlide(s, i, row)),
       plan: (plan?.slides || []).map(({ title, task }) => ({ title, task })),
       check: own ? checkView(row) : null, learner: own && row.learner ? { id: row.learnerId, name: row.learner.name || "Learner" } : null,
       log: own ? row.log : [], canUndo: own && row.history.length > 0,
@@ -414,7 +415,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       }
     }
     plan.slides = plan.slides.slice(0, 16);
-    Object.assign(row, { plan: { ...plan, problems }, title: plan.title.slice(0, 160), group: plan.group.slice(0, 60), level: plan.level, minutes: plan.minutes, slides: plan.slides.map(() => null), status: "making" });
+    Object.assign(row, { plan: { ...plan, look: true, problems }, title: plan.title.slice(0, 160), group: plan.group.slice(0, 60), level: plan.level, minutes: plan.minutes, slides: plan.slides.map(() => null), status: "making" });
     row.log.push(["", `I’m making ${plan.slides.length} slides. Each one appears as soon as it’s ready.`]);
     if (plan.assumed) row.log.push(["", plan.assumed.slice(0, 400)]);
     await save();
@@ -426,17 +427,29 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     const jobs = [];
     while (missing.length) jobs.push(missing.splice(0, MODELS[row.model].slidesPerRequest));
     let failure = null;
+    const total = row.slides.length;
     const worker = async () => {
       for (let numbers; !failure && (numbers = jobs.shift()); ) {
+        const { look } = row.plan;
+        const broken = new Map(); // number → a slide that breaks a rule of the look
+        const put = (n, slide) => { row.slides[n - 1] = withKey(look ? { ...slide, stage: row.plan.slides[n - 1].stage } : slide); save(); };
         const take = (text) => {
-          for (const { n, slide, isNew } of readSlides(text)) {
+          for (const { n, slide, isNew } of look ? readLook(text) : readSlides(text)) {
             if (isNew || !numbers.includes(n) || row.slides[n - 1]) continue;
-            row.slides[n - 1] = withKey(slide);
-            save();
+            const problems = look ? lookProblems(slide, { n, total }) : [];
+            if (!problems.length) put(n, slide);
+            else if (!broken.has(n) || problems.length <= broken.get(n).problems.length) broken.set(n, { n, slide, problems });
           }
         };
         try {
-          take(await request({ system: SLIDE_SYSTEM, context, prompt: slidesPrompt(numbers), effort: "medium", onText: take }));
+          take(await request({ system: slideSystem(row.plan), context, prompt: slidesPrompt(numbers), effort: "medium", onText: take }));
+          // The slides that break a rule are sent back once, together.
+          const left = () => [...broken.values()].filter(({ n }) => !row.slides[n - 1]);
+          if (left().length) take(await request({ system: slideSystem(row.plan), context, prompt: mendPrompt(left()), effort: "low", onText: take }));
+          for (const { n, slide, problems } of left()) {
+            logger.warn({ lessonId: row.id, slide: n, problems }, "slide keeps a small problem with the look");
+            if (isDrawable(slide)) put(n, slide);
+          }
         } catch (err) {
           failure = err;
         }
@@ -482,6 +495,21 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     await makeSlides(job);
     const fixed = await readAgain(job);
     job.row.log.push(["", `Your lesson is ready.${fixed ? ` I corrected ${fixed} small ${fixed === 1 ? "mistake" : "mistakes"} when I read it again.` : ""} Tell me what to change, in your own words.`]);
+  }
+
+  /** Changed slides keep their stage and follow the look. One that can't be drawn is left as it was. */
+  async function inLook({ row, ask: request }, found) {
+    const stageAt = (n) => row.slides[Math.min(n, row.slides.length) - 1]?.stage || 1;
+    const check = (x) => lookProblems(x.slide, x.isNew ? {} : { n: x.n === 1 ? 1 : 0 });
+    const bad = found.map((x) => ({ ...x, problems: check(x) })).filter((x) => x.problems.length && !x.isNew);
+    if (bad.length) {
+      const again = readLook(await request({ system: slideSystem(row.plan), context: lessonContext(row.request, row.plan), prompt: mendPrompt(bad), effort: "low" }));
+      for (const x of again) {
+        const old = found.find((y) => !x.isNew && !y.isNew && y.n === x.n);
+        if (old && check(x).length <= check(old).length) old.slide = x.slide;
+      }
+    }
+    return found.filter((x) => isDrawable(x.slide)).map((x) => ({ ...x, slide: { ...x.slide, stage: stageAt(x.n) } }));
   }
 
   const remember = (row) => { row.history = [...row.history, row.slides].slice(-UNDO_STEPS); };
@@ -544,12 +572,13 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
         const before = new Set(row.slides.map((s) => s.key));
         let text;
         try {
-          text = await request({ system: SLIDE_SYSTEM, context: lessonContext(row.request, row.plan), prompt: changePrompt(row, Math.min(at, row.slides.length - 1), words, talk), effort: "medium" });
+          text = await request({ system: slideSystem(row.plan), context: lessonContext(row.request, row.plan), prompt: changePrompt(row, Math.min(at, row.slides.length - 1), words, talk), effort: "medium" });
         } catch (err) {
           row.log.push(["", explain(err).message]);
           throw err;
         }
-        const result = applyChange(row.slides, readSlides(text).map((x) => ({ ...x, slide: withKey(x.slide) })), readRemovals(text));
+        const found = row.plan?.look ? await inLook(job, readLook(text)) : readSlides(text);
+        const result = applyChange(row.slides, found.map((x) => ({ ...x, slide: withKey(x.slide) })), readRemovals(text));
         if (result) {
           remember(row);
           row.slides = result.slides;
@@ -624,9 +653,11 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       await mayStart(row.model);
       return start(row, who, "changing", async ({ ask: request }) => {
         for (const { n } of broken) row.slides[n - 1] = { ...row.slides[n - 1], repaired: true };
-        const text = await request({ system: SLIDE_SYSTEM, context: lessonContext(row.request, row.plan), prompt: repairPrompt(broken), effort: "low" });
-        for (const { n, slide, isNew } of readSlides(text)) {
-          if (!isNew && broken.some((b) => b.n === n)) row.slides[n - 1] = { ...withKey(slide), repaired: true };
+        const { look } = row.plan || {};
+        const text = await request({ system: slideSystem(row.plan), context: lessonContext(row.request, row.plan), prompt: (look ? mendPrompt : repairPrompt)(broken), effort: "low" });
+        for (const { n, slide, isNew } of look ? readLook(text) : readSlides(text)) {
+          if (isNew || !broken.some((b) => b.n === n) || (look && !isDrawable(slide))) continue;
+          row.slides[n - 1] = { ...withKey(slide), ...(look ? { stage: row.slides[n - 1].stage } : {}), repaired: true };
         }
       });
     },

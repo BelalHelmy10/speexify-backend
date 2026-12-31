@@ -50,6 +50,9 @@ const isTag = (part) => part.startsWith("<");
 export const slideLines = (html) => String(html || "").split(PARTS).filter((p) => p && !isTag(p))
   .map((p) => decode(p).replace(/\s+/g, " ").trim()).filter(Boolean).join(" | ").slice(0, 4000);
 
+/** Everything a learner reads on a slide, with the title and the line under it in the new look. */
+export const slideText = (slide) => [slide?.look && !slide.html?.startsWith("<cover") ? slide.title : "", slide?.look ? slide.sub : "", slideLines(slide?.html)].filter(Boolean).join(" | ");
+
 const QUOTES = { "'": "['’‘]", "’": "['’‘]", "‘": "['’‘]", '"': '["“”]', "“": '["“”]', "”": '["“”]' };
 function finder(text) {
   const words = text.trim().split(/\s+/).map((word) => [...word].map((c) => QUOTES[c] || c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join(""));
@@ -92,7 +95,7 @@ ${factsBlock(row.request, row.title) || "No official facts were given. If the ma
 export function lessonCheckPrompt(row, { keys = null, had = [] } = {}) {
   const later = row.log.filter(([who]) => who === "me").map(([, words]) => words).slice(-8);
   const slides = row.slides.map((s, i) => ({ ...s, n: i + 1 })).filter((s) => !keys || keys.includes(s.key));
-  const lines = slides.map((s) => [`slide ${s.n}`, slideLines(s.html)]);
+  const lines = slides.map((s) => [`slide ${s.n}`, slideText(s)]);
   return `${frame(row)}
 ${later.length ? `Later the coach also asked:\n${later.map((w) => `- ${w}`).join("\n")}\n` : ""}
 <material>
@@ -125,9 +128,14 @@ export function correct(row, { at, key, text: from, better }) {
   const n = row.slides.findIndex((s) => s?.key === key);
   if (n < 0) return false;
   const slide = row.slides[n];
-  const next = at === "note" ? swapWords(slide.note, from, better) : swapInSlide(slide.html, from, better);
+  // The words are in the content, or in the title or the line under it.
+  let field = at === "note" ? "note" : "html";
+  let next = field === "note" ? swapWords(slide.note, from, better) : swapInSlide(slide.html, from, better);
+  for (const other of field === "html" && slide.look ? ["title", "sub"] : []) {
+    if (next === null) { field = other; next = swapWords(slide[other], from, better); }
+  }
   if (next === null) return false;
-  row.slides = row.slides.map((s, i) => (i === n ? { ...s, [at === "note" ? "note" : "html"]: next } : s));
+  row.slides = row.slides.map((s, i) => (i === n ? { ...s, [field]: next } : s));
   return true;
 }
 
@@ -141,7 +149,7 @@ export function useLessonCheck(row, raw, { keys = null, had = [] } = {}) {
     if (!what || (what !== "phrases" && !slide) || issue.kind === "fit") continue;
     if (keys && slide && !keys.includes(slide.key)) continue;
     const item = { id: id(), kind: issue.kind, at: what, ...(slide && what !== "phrases" ? { key: slide.key } : {}), text: issue.text, better: issue.better, why: issue.why };
-    const words = what === "phrases" ? (row.plan?.targets || []).join(" | ") : what === "note" ? slide.note : slideLines(slide.html);
+    const words = what === "phrases" ? (row.plan?.targets || []).join(" | ") : what === "note" ? slide.note : slideText(slide);
     if (issue.sure && issue.better && sameLength(issue) && correct(row, item)) fixed.push(item);
     // Something the reader imagined, or that another correction already took care of.
     else if (words.match(finder(issue.text))) open.push(item);

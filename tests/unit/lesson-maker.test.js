@@ -12,16 +12,22 @@ import { LEVELS, levelGuide, longSentences } from "../../src/services/lessonMake
 import { planPrompt } from "../../src/services/lessonMaker/prompts.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "../../src/services/lessonMaker/rules.js";
 
+import { LOOK_STAGES, lookSlides } from "../fixtures/lookLesson.js";
+import { isDrawable, lookPlanProblems, lookProblems, readLook, tidy } from "../../src/services/lessonMaker/look.js";
+
 const TARGETS = ["I noticed that…", "I made sure…", "I reported it to…", "Since then, I…", "What I learned was…", "First I…, then I…"];
 const goodPlan = () => ({
-  title: "Nurse interview", group: "Job interviews", level: "B1", minutes: 45, about: "Tell a true story.", assumed: "I chose B1.", display: "Anton", targets: TARGETS,
-  slides: Array.from({ length: 11 }, (_, i) => ({ title: `Slide ${i + 1}`, kind: i === 9 ? "real" : i === 3 ? "text" : "practice", minutes: i ? 4.2 : 2, speakingMinutes: i ? 3.4 : 1.5, turns: 12, task: "Say it", rounds: ["with words", "without"], uses: TARGETS, design: "A badge", background: "#f25c2e" })),
+  title: "Nurse interview", group: "Job interviews", level: "B1", minutes: 45, about: "Tell a true story.", assumed: "I chose B1.", stages: LOOK_STAGES, targets: TARGETS,
+  slides: Array.from({ length: 11 }, (_, i) => ({ title: `Slide ${i + 1}`, kind: i === 9 ? "real" : i === 3 ? "text" : "practice", minutes: i ? 4.2 : 2, speakingMinutes: i ? 3.4 : 1.5, turns: 12, task: "Say it", rounds: ["with words", "without"], uses: TARGETS, stage: lookSlides[i].stage, layout: tidy(lookSlides[i].html).layout })),
   asked: [{ want: "a nurse", slides: [1, 2] }],
 });
 const ADMIN = { id: 1, admin: true };
 const MONA = { id: 7, admin: false };
 const OMAR = { id: 8, admin: false };
-const slide = (n, html = `<div>${n}</div>`, head = `SLIDE ${n}`) => `===${head}===\ntitle: Slide ${n}\nlogo: tl dark\nnote:\nDo: say it\nAnswers: a, b\nhtml:\n${html}\n===END===`;
+// A slide of an older lesson, with a design of its own.
+const freeSlide = (n, html = `<div>${n}</div>`, head = `SLIDE ${n}`) => `===${head}===\ntitle: Slide ${n}\nlogo: tl dark\nnote:\nDo: say it\nAnswers: a, b\nhtml:\n${html}\n===END===`;
+// A slide in the look. `words` go in the line under the title.
+const slide = (n, words = "", head = `SLIDE ${n}`, html = lookSlides[n - 1].html) => `===${head}===\ntitle: Slide ${n}\nsub: ${words}\nnote:\nDo: say it\nAnswers: a, b\ncontent:\n${html}\n===END===`;
 
 test("a plan full of practice passes; a thin one is described", () => {
   assert.deepEqual(planProblems(goodPlan(), { minutes: 45, level: "B1" }), []);
@@ -34,7 +40,7 @@ test("a plan full of practice passes; a thin one is described", () => {
 });
 
 test("answers are read while they are written, and changes are put in place", () => {
-  const text = `reply: I made two changes.\n${slide(2)}\n${slide(2, "<p>new</p>", "NEW AFTER 2")}\n===REMOVE 1===\n===SLIDE 3===\ntitle: Half`;
+  const text = `reply: I made two changes.\n${freeSlide(2)}\n${freeSlide(2, "<p>new</p>", "NEW AFTER 2")}\n===REMOVE 1===\n===SLIDE 3===\ntitle: Half`;
   const found = readSlides(text);
   assert.deepEqual(found.map((f) => [f.n, f.isNew, f.slide.html]), [[2, false, "<div>2</div>"], [2, true, "<p>new</p>"]]);
   assert.equal(found[0].slide.note, "Do: say it\nAnswers: a, b");
@@ -96,7 +102,7 @@ test("a lesson is planned, checked, made, changed, undone and deleted", async ()
       onText(slide(numbers[0]));
       return numbers.map((n) => slide(n)).join("\n");
     }
-    return `reply: Harder now.\n${slide(2, "<b>hard</b>")}`;
+    return `reply: Harder now.\n${slide(2, "Harder")}`;
   };
   const maker = createLessonMaker({ autoHomework: false, prisma, ask, ready: () => true });
   const first = await maker.create({ request: "A nurse with an interview", level: null, minutes: 45, model: "claude-opus-5-6" }, ADMIN);
@@ -122,9 +128,10 @@ test("a lesson is planned, checked, made, changed, undone and deleted", async ()
   await maker.change(first.id, { at: 1, ask: "make this harder" }, ADMIN);
   await maker.running(first.id);
   lesson = await maker.get(first.id, ADMIN);
-  assert.equal(lesson.slides[1].html, "<b>hard</b>");
+  assert.equal(lesson.slides[1].sub, "Harder");
+  assert.deepEqual([lesson.slides[1].stage, lesson.slides[1].at.n, lesson.slides[1].at.total], [1, 2, 11]);
   assert.equal(lesson.log.at(-1)[1], "Harder now.");
-  assert.equal((await maker.undo(first.id, ADMIN)).slides[1].html, "<div>2</div>");
+  assert.equal((await maker.undo(first.id, ADMIN)).slides[1].sub, "");
 
   const key = lesson.slides[2].key;
   await maker.repair(first.id, { slides: [{ key, problems: ["cut"] }] }, ADMIN);
@@ -224,7 +231,7 @@ test("teachers work on their own lessons, and share them after an admin says yes
   const ask = async ({ schema, prompt }) => {
     if (schema) return JSON.stringify(goodPlan());
     const numbers = prompt.match(/make slides? ([\d and]+),/)?.[1].split(" and ").map(Number);
-    return numbers ? numbers.map((n) => slide(n)).join("\n") : `reply: Done.\n${slide(1, "<b>new</b>")}`;
+    return numbers ? numbers.map((n) => slide(n)).join("\n") : `reply: Done.\n${slide(1, "New")}`;
   };
   const maker = createLessonMaker({ autoHomework: false, prisma, ask, tell, ready: () => true });
   const later = () => new Promise((done) => setImmediate(done));
@@ -506,8 +513,8 @@ test("a lesson is read again before it's ready; the coach settles the rest; a re
     if (schema?.properties.issues) { readers.push([model, prompt]); if (answer === "fail") throw new LessonMakerError("BUSY", "Busy"); return JSON.stringify(answer); }
     if (schema) return JSON.stringify(goodPlan());
     const numbers = prompt.match(/make slides? ([\d and]+),/)?.[1].split(" and ").map(Number);
-    const words = { 1: "<p>He go home</p>", 2: "<p>I procure milk</p>" };
-    return numbers ? numbers.map((n) => slide(n, words[n])).join("\n") : `reply: Done.\n${slide(1, "<p>He go out</p>")}`;
+    const words = { 1: "He go home", 2: "I procure milk" };
+    return numbers ? numbers.map((n) => slide(n, words[n])).join("\n") : `reply: Done.\n${slide(1, "He go out")}`;
   };
   const now = Date.now();
   let sessions = [{ id: 5, userId: 70, participants: [], startAt: new Date(now - 30 * 60_000), endAt: new Date(now + 30 * 60_000), resourcesUsed: [], resourcesUsedAt: {} }];
@@ -521,7 +528,7 @@ test("a lesson is read again before it's ready; the coach settles the rest; a re
   await new Promise((done) => setImmediate(done));
   let lesson = await maker.get(id, MONA);
   assert.equal(readers[0][0], "gemini-4-hydrogen", "another model than the writer");
-  assert.equal(lesson.slides[0].html, "<p>He goes home</p>");
+  assert.equal(lesson.slides[0].sub, "He goes home");
   assert.equal(lesson.check.state, "done");
   assert.deepEqual(lesson.check.open.map((i) => [i.slide, i.text]), [[2, "procure"], [3, "say it"]]);
   assert.deepEqual(heard, [2]);
@@ -530,7 +537,7 @@ test("a lesson is read again before it's ready; the coach settles the rest; a re
   // Use the reader's words, or leave them.
   const [level, fact] = lesson.check.open;
   lesson = await maker.settle(id, { item: level.id, use: true }, MONA);
-  assert.equal(lesson.slides[1].html, "<p>I buy milk</p>");
+  assert.equal(lesson.slides[1].sub, "I buy milk");
   assert.equal(lesson.canUndo, true);
   await assert.rejects(maker.settle(id, { item: fact.id, use: true }, OMAR), { code: "NOT_FOUND" });
   lesson = await maker.settle(id, { item: fact.id, use: false }, MONA);
@@ -540,7 +547,7 @@ test("a lesson is read again before it's ready; the coach settles the rest; a re
   await maker.change(id, { at: 0, ask: "He goes out" }, MONA);
   await maker.running(id);
   lesson = await maker.get(id, MONA);
-  assert.equal(lesson.slides[0].html, "<p>He goes out</p>");
+  assert.equal(lesson.slides[0].sub, "He goes out");
   assert.ok(!/slide 2:/.test(readers.at(-1)[1]));
 
   // What the coach called fine isn't shown again, and a failed check can be tried again.
@@ -587,4 +594,75 @@ test("what a learner had: lessons made here, and course lessons opened in class"
   const prisma = fakePrisma();
   prisma.session.list = () => [{ startAt: new Date(), resourcesUsed: [{ id: "r1", title: "At the airport" }, { id: "r1", title: "At the airport" }, { id: "r2" }], resourcesUsedAt: {} }];
   assert.deepEqual((await createHistory(prisma).lessons(70)).map((l) => l.title), ["At the airport"]);
+});
+
+test("the look: a whole lesson passes, and every rule catches its mistake", () => {
+  lookSlides.forEach((s, i) => assert.deepEqual(lookProblems(s, { n: i + 1, total: 11 }), [], s.title));
+  const of = (n) => ({ ...lookSlides[n - 1] });
+  const bad = (n, change, at = { n, total: 11 }) => { const s = of(n); change(s); return lookProblems(s, at).join("\n"); };
+  const swap = (a, b) => (s) => { assert.ok(s.html.includes(a), a); s.html = s.html.replace(a, b); };
+  assert.match(bad(2, () => {}, { n: 1, total: 11 }), /Slide 1 must use the "cover"/);
+  assert.match(bad(2, () => {}, { n: 11, total: 11 }), /last slide must use the "fill"/);
+  assert.match(bad(2, (s) => { s.title = "x".repeat(60); }), /title must have at most 44/);
+  assert.match(bad(2, swap("When were you last late? What happened?", "word ".repeat(40))), /Too long for one <card>/);
+  assert.match(bad(2, swap('art="clock"', 'art="dragon"')), /no drawing called "dragon"/);
+  assert.match(bad(2, swap(' art="clock"', "")), /Every <card> needs a drawing/);
+  assert.match(bad(2, swap('art="clock"', 'art="keys"')), /drawing is used twice/);
+  assert.match(bad(2, (s) => { s.html = s.html.replace(/<rounds>.*/, ""); }), /needs <rounds>/);
+  assert.match(bad(10, swap("<do>Greet me and introduce yourself.</do>", "")), /"role" needs 4 <do>, not 3/);
+  assert.match(bad(10, swap("<me>I’m the head nurse. I interview five people today.</me>", "")), /"role" needs 1 <me>, not 0/);
+  assert.match(bad(9, swap('who="grace"', 'who="batman"')), /exactly two people from the list/);
+  assert.match(bad(8, swap('value="46"', 'value="many"')), /needs value/);
+  assert.match(bad(3, (s) => { s.html = "<div>My own design</div>"; }), /needs one layout/);
+});
+
+test("the look: other code is thrown away, and near names find their drawing", () => {
+  const { html } = tidy('<style>x{}</style><cards cols="2" style="color:red" onclick="x()"><card art="Medicine" class="y"><script>bad()</script>Tom & Jerry <b>now</b> or never<small>help</small></card><card art="email"/></cards><img src=x><rounds><round>One</round></rounds>');
+  assert.equal(html.includes("style") || html.includes("onclick") || html.includes("<script") || html.includes("<img"), false);
+  assert.match(html, /<card art="pills">/);
+  assert.match(html, /<card art="envelope">/);
+  assert.match(html, /Tom &amp; Jerry <b>now<\/b> or never/);
+  assert.equal(isDrawable({ html: "<p>Hi</p>" }), false);
+  const [one] = readLook(slide(3, "Say it", "NEW AFTER 2"));
+  assert.deepEqual([one.isNew, one.n, one.slide.look, one.slide.sub], [true, 2, true, "Say it"]);
+});
+
+test("the look: a plan needs stages in order, a role-play and different layouts", () => {
+  const plan = (change) => { const p = goodPlan(); change(p); return lookPlanProblems(p).join("\n"); };
+  assert.equal(plan(() => {}), "");
+  assert.match(plan((p) => { p.slides[9].layout = "talk"; }), /no "role" slide/);
+  assert.match(plan((p) => { p.slides[4].stage = 1; }), /never back/);
+  assert.match(plan((p) => { p.slides.forEach((s, i) => { if (i && i < 9) s.layout = "cards"; }); }), /same layout[\s\S]*four different layouts/);
+  assert.match(plan((p) => { p.stages = ["One"]; }), /"stages" needs/);
+});
+
+test("a slide that breaks a rule is sent back once, and an older lesson keeps its own design", async () => {
+  const prisma = fakePrisma();
+  const asked = [];
+  const ask = async ({ schema, prompt, system }) => {
+    if (schema) return JSON.stringify(schema.properties.issues ? {} : goodPlan());
+    asked.push([system, prompt]);
+    if (/break the rules of the look/.test(prompt)) return slide(2, "Fixed");
+    const numbers = prompt.match(/make slides? ([\d and]+),/)?.[1].split(" and ").map(Number);
+    if (numbers) return numbers.map((n) => (n === 2 ? slide(2, "", "SLIDE 2", "<cards><card>No drawing</card></cards>") : slide(n))).join("\n");
+    return `reply: Done.\n${asked[0][0] === system ? slide(2, "Changed") : freeSlide(1, "<i>new</i>")}`;
+  };
+  const maker = createLessonMaker({ autoHomework: false, prisma, ask, ready: (id) => Boolean(MODELS[id]?.free) });
+  const { id } = await maker.create({ request: "x" }, MONA);
+  await maker.running(id);
+  const lesson = await maker.get(id, MONA);
+  assert.equal(lesson.status, "ready");
+  assert.equal(lesson.slides[1].sub, "Fixed");
+  assert.equal(lesson.slides[1].stage, 1);
+  assert.match(asked.find(([, p]) => /break the rules/.test(p))[1], /Slide 2:\n[\s\S]*needs 2 to 6 <card>, not 1/);
+  assert.match(asked[0][0], /How to write a slide/);
+
+  // A lesson from before: its plan has no look, so its slides are changed the old way.
+  await prisma.lessonDraft.update({ where: { id }, data: { plan: { ...goodPlan(), display: "Anton", slides: goodPlan().slides.map((s) => ({ ...s, design: "A badge", background: "#f25c2e" })) }, slides: [{ key: "aaaaaaaaaa", title: "Old", logo: "tl", tone: "dark", note: "", html: "<b>old</b>" }, { key: "bbbbbbbbbb", title: "Old 2", logo: "tl", tone: "dark", note: "", html: "<b>two</b>" }] } });
+  await maker.change(id, { at: 0, ask: "new please" }, MONA);
+  await maker.running(id);
+  const old = await maker.get(id, MONA);
+  assert.match(asked.at(-1)[0], /How to build a slide/);
+  assert.equal(old.slides[0].html, "<i>new</i>");
+  assert.equal(old.slides[0].look, undefined);
 });

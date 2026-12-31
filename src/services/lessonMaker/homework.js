@@ -5,7 +5,7 @@
 // The AI writes the words. This file checks them and turns them into the same
 // homework sets the CMS has, so the website, the app and the marking know them.
 import { homeworkProblem } from "../homeworkCms.js";
-import { slideLines } from "./check.js";
+import { slideText } from "./check.js";
 import { examMinutes, examName } from "./exam/format.js";
 import { factsBlock } from "./facts.js";
 import { levelGuide, longSentences } from "./levels.js";
@@ -60,7 +60,7 @@ ${factsBlock(lesson.request, lesson.title)}
 Phrases and pattern to practice:
 ${(plan?.targets || []).map((t) => `- ${t}`).join("\n")}
 What the slides say:
-${lesson.slides.map((s, i) => `${i + 1}. ${s.title}: ${slideLines(s.html).slice(0, 900)}`).join("\n")}
+${lesson.slides.map((s, i) => `${i + 1}. ${s.title}: ${slideText(s).slice(0, 900)}`).join("\n")}
 
 Write its homework:
 - "remember": ${SETS[0].wanted} quick questions. 12 of kind "choose": "question" is a small situation or a sentence with one gap written as ___, "answer" is the right choice and "wrong" has 2 or 3 others. 6 of kind "order": "question" says what to say, "answer" is one sentence of 5 to 9 words in which no word comes twice, and "wrong" is empty.
@@ -114,7 +114,7 @@ function fitProblems(raw, sets, lesson) {
   const given = ["remember", "say", "real"].flatMap((key) => (Array.isArray(raw?.[key]) ? raw[key] : [])).map((item) => plain(item?.phrase));
   const rare = (lesson.plan?.targets || []).filter((t) => plain(t) && given.filter((g) => g === plain(t)).length < TIMES_BACK);
   if (rare.length) out.push(`These phrases of the lesson are in fewer than ${TIMES_BACK} tasks: ${rare.join("; ")}.`);
-  const printed = new Set((lesson.slides || []).flatMap((s) => slideLines(s?.html).split(/ \| |(?<=[.!?])\s+/)).map(plain).filter((s) => s.split(" ").length >= 6));
+  const printed = new Set((lesson.slides || []).flatMap((s) => slideText(s).split(/ \| |(?<=[.!?])\s+/)).map(plain).filter((s) => s.split(" ").length >= 6));
   const said = sets.flat().map((t) => t.example || t.solution);
   const copied = [...new Set(said.flatMap((s) => s.split(/(?<=[.!?])\s+/)).filter((s) => printed.has(plain(s))))];
   if (copied.length > 2) out.push(`These sentences are copied from the slides. Write new situations: ${copied.slice(0, 8).join(" / ")}`);

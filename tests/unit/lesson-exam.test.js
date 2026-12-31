@@ -7,6 +7,7 @@ import { contentForLearner, isTaskComplete, markAll, sanitizeAnswers } from "../
 import { createLessonMaker } from "../../src/services/lessonMaker/index.js";
 import { examTemplate } from "../../src/services/lessonMaker/homework.js";
 import { LessonMakerError } from "../../src/services/lessonMaker/models.js";
+import { lookSlides } from "../fixtures/lookLesson.js";
 import { listening1, reading1, speaking, writing1 } from "../fixtures/ielts.js";
 
 const L1 = { skill: "listening", module: "academic", n: 1 };
@@ -179,7 +180,7 @@ test("a lesson about IELTS gets its exercise by itself, checked by another AI", 
     }
     if (is("remember") || is("issues")) return "{}";
     if (schema) return JSON.stringify(plan);
-    return "===SLIDE 1===\ntitle: One\nlogo: tl dark\nnote:\nDo: x\nhtml:\n<p>Hi</p>\n===END===";
+    return `===SLIDE 1===\ntitle: One\nsub: \nnote:\nDo: x\ncontent:\n${lookSlides[0].html}\n===END===`;
   };
   const record = async () => { if (voices) throw new LessonMakerError(voices, "Used up"); return { key: "local:x", seconds: 390, accents: ["British"] }; };
   const maker = createLessonMaker({ prisma, ask, record, ready: (id) => id.startsWith("gemini"), history: { lessons: async () => [], learners: async () => [] } });

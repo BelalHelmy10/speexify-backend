@@ -1,5 +1,6 @@
 // The checks a planned lesson must pass, and how the AI's answers are read.
 import { isAlike } from "./had.js";
+import { lookPlanProblems } from "./look.js";
 import { LENGTHS, lengthFor } from "./prompts.js";
 
 const same = (a, b) => a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -28,8 +29,8 @@ export function planProblems(plan, wanted = {}) {
   slides.forEach((s, i) => {
     const name = `Slide ${i + 1} (${s.title})`;
     if (s.speakingMinutes > s.minutes) out.push(`${name}: the speaking time is longer than the slide.`);
-    if (s.rounds.length < 2) out.push(`${name} has no second, harder round.`);
-    if (i > 0 && s.turns < 4 && s.speakingMinutes < 3) out.push(`${name} gives the learner too little to say.`);
+    if (s.rounds.length < 2 && !["cover", "fill"].includes(s.layout)) out.push(`${name} has no second, harder round.`);
+    if (i > 0 && s.layout !== "fill" && s.turns < 4 && s.speakingMinutes < 3) out.push(`${name} gives the learner too little to say.`);
   });
   if (slides[0]?.minutes > 3) out.push("Slide 1 is too long. The learner should be speaking within a minute.");
   if (slides.filter((s) => s.kind === "text").length > 1) out.push("There is more than one reading text.");
@@ -37,6 +38,7 @@ export function planProblems(plan, wanted = {}) {
   if (plan.targets.length < 5 || plan.targets.length > 11) out.push(`There are ${plan.targets.length} phrases to practice. Choose 6 to 9 and one pattern.`);
   const rare = plan.targets.filter((t) => slides.filter((s) => s.uses.some((u) => same(u, t))).length < 3);
   if (rare.length) out.push(`These come back on fewer than three slides: ${rare.join("; ")}.`);
+  out.push(...lookPlanProblems(plan));
   if (!plan.asked?.length) out.push('"asked" is empty. List what the coach asked for and the slides that practice each thing.');
   for (const { want, slides: at } of plan.asked || []) if (!at?.some((n) => slides[n - 1])) out.push(`The coach asked for this and no slide practices it: ${want}.`);
   for (const lesson of (wanted.had || []).filter((h) => isAlike(plan, h)).slice(0, 3)) out.push(`It's too close to a lesson this learner already had, “${lesson.title}”. Keep what the coach asked for, with new situations and mostly new phrases.`);
