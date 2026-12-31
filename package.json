@@ -74,6 +74,7 @@
     "prisma": "^6.19.3",
     "redis": "^5.10.0",
     "resend": "^6.12.4",
+    "wasm-media-encoders": "^0.7.0",
     "web-push": "^4.0.0",
     "ws": "^8.21.0",
     "zod": "^4.1.12"

@@ -6,6 +6,7 @@ import { requireAuth, requireAdmin } from "../middleware/auth-helpers.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import { logger } from "../lib/logger.js";
 import { lessonMaker } from "../services/lessonMaker/shared.js";
+import { sendSound } from "../services/lessonMaker/exam/sounds.js";
 import { LEVEL_NAMES } from "../services/lessonMaker/levels.js";
 import { LessonMakerError, MODELS } from "../services/lessonMaker/models.js";
 
@@ -67,6 +68,9 @@ export function lessonMakerRouter(maker) {
   router.get(at("/:id"), one(), handle("get", send((req, who) => maker.get(req.params.id, who))));
   router.post(at("/:id/finish"), one(), handle("finish", send((req, who) => maker.finish(req.params.id, who), 202)));
   router.post(at("/:id/change"), one(ChangeBody), handle("change", send((req, who) => maker.change(req.params.id, req.body, who), 202)));
+  router.get(at("/:id/exam"), one(), handle("exam", async (req, res) => res.json({ exam: await maker.exam(req.params.id, req.lessonPerson) })));
+  router.post(at("/:id/exam"), one(z.object({ again: z.boolean().optional() }).strict()), handle("makeExam", async (req, res) => res.status(202).json({ exam: await maker.makeExam(req.params.id, req.body, req.lessonPerson) })));
+  router.get(at("/:id/exam/sound/:n"), validateRequest({ params: Id.extend({ n: z.coerce.number().int().min(1).max(4) }) }), handle("examSound", async (req, res) => sendSound(req, res, await maker.examSound(req.params.id, Number(req.params.n), req.lessonPerson))));
   router.post(at("/:id/check"), one(), handle("check", send((req, who) => maker.check(req.params.id, who), 202)));
   router.post(at("/:id/settle"), one(SettleBody), handle("settle", send((req, who) => maker.settle(req.params.id, req.body, who))));
   router.post(at("/:id/homework/settle"), one(SettleBody), handle("settleHomework", async (req, res) => res.json({ homework: await maker.settleHomework(req.params.id, req.body, req.lessonPerson) })));

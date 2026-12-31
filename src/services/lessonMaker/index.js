@@ -7,8 +7,10 @@ import { logger } from "../../lib/logger.js";
 import { askClaude, explain } from "./claude.js";
 import { askGemini } from "./gemini.js";
 import { CHECK_SYSTEM, HOMEWORK_CHECK_SCHEMA, LESSON_CHECK_SCHEMA, correct, correctTask, homeworkCheckPrompt, lessonCheckPrompt, useHomeworkCheck, useLessonCheck } from "./check.js";
+import { EXAM_SYSTEM, PART_SCHEMA, SOLVE_SCHEMA, SOLVE_SYSTEM, examMinutes, examName, examWanted, numbersOf, partPrompt, readPart, solvePrompt } from "./exam/format.js";
+import { markExam } from "./exam/marking.js";
 import { createHistory, isAlike } from "./had.js";
-import { HOMEWORK_ID, HOMEWORK_SCHEMA, HOMEWORK_SYSTEM, SETS, homeworkPrompt, homeworkTemplate, readHomework, setMinutes } from "./homework.js";
+import { HOMEWORK_ID, HOMEWORK_SCHEMA, HOMEWORK_SYSTEM, SETS, examReady, homeworkPrompt, homeworkTemplate, readHomework, setMinutes } from "./homework.js";
 import { LessonMakerError, MODELS, isReady, standIns } from "./models.js";
 import { PLAN_SCHEMA, PLAN_SYSTEM, SLIDE_SYSTEM, changePrompt, lessonContext, planPrompt, repairPrompt, slidesPrompt } from "./prompts.js";
 import { applyChange, planProblems, practiceNumbers, readRemovals, readReply, readSlides } from "./rules.js";
@@ -17,6 +19,7 @@ const HEARTBEAT_MS = 20_000;
 const STALE_MS = 90_000; // no heartbeat for this long: the server restarted
 const MAX_LESSONS_AT_ONCE = 2;
 const UNDO_STEPS = 5;
+const EXAM_STALE_MS = 25 * 60_000; // several parts with voices take a while
 const HOMEWORK_STALE_MS = 6 * 60_000; // longer than this: the server restarted
 const USED_UP_MS = 60 * 60_000; // then the model is tried again
 const WORKING = ["planning", "making", "changing"];
@@ -51,7 +54,7 @@ const noNews = { finished() {}, waiting() {}, decided() {} };
  * lessons and can open, present and copy the ones shared with all teachers.
  * `tell` sends the notices: finished, waiting for an admin, and decided.
  */
-export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tell = noNews, autoHomework = true, history = createHistory(prisma) }) {
+export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tell = noNews, autoHomework = true, history = createHistory(prisma), record = null }) {
   const live = new Map(); // lesson id → the lesson being worked on
   const usedUp = new Map(); // free model → when it reported its daily limit
   const isUsedUp = (model) => Date.now() - (usedUp.get(model) || 0) < USED_UP_MS;
@@ -89,7 +92,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     return {
       // What a teacher wrote about their learner stays with them and the admins.
       ...summary(row, who), request: own ? row.request : "", minutes: row.minutes, error: isStale(row) ? "The server restarted before this was finished." : row.error,
-      about: plan?.about || "", targets: plan?.targets || [], numbers: practiceNumbers(plan),
+      exam: examView(row, who), about: plan?.about || "", targets: plan?.targets || [], numbers: practiceNumbers(plan),
       slides: row.slides.map(publicSlide),
       plan: (plan?.slides || []).map(({ title, task }) => ({ title, task })),
       check: own ? checkView(row) : null, learner: own && row.learner ? { id: row.learnerId, name: row.learner.name || "Learner" } : null,
@@ -153,7 +156,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
   // ─── Homework: written after the lesson, one at a time, and kept beside it. ───
   const writing = new Map(); // lesson id → the homework being written
   let line = Promise.resolve();
-  const HOMEWORK_FIELDS = { id: true, title: true, level: true, request: true, plan: true, slides: true, model: true, status: true, sharing: true, createdById: true, homework: true, homeworkAt: true, homeworkError: true, homeworkCheck: true };
+  const HOMEWORK_FIELDS = { id: true, title: true, level: true, request: true, plan: true, slides: true, model: true, status: true, sharing: true, createdById: true, homework: true, homeworkAt: true, homeworkError: true, homeworkCheck: true, exam: true, examAt: true, examError: true };
 
   async function findHomework(id, who) {
     const row = await prisma.lessonDraft.findFirst({ where: { id, deletedAt: null }, select: HOMEWORK_FIELDS });
@@ -164,6 +167,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     const busy = writing.has(row.id) || (row.homeworkAt && Date.now() - +row.homeworkAt < HOMEWORK_STALE_MS);
     return {
       lesson: { id: row.id, title: row.title, level: row.level }, canRemake: mayChange(row, who),
+      exam: row.exam && row.exam.skill !== "speaking" ? examView(row, who) : null,
       state: busy ? "making" : row.homework ? "ready" : row.homeworkError ? "failed" : "none", error: row.homeworkError || null,
       sets: (row.homework || []).map((tasks, i) => ({ id: `lesson-${row.id}-${i + 1}`, name: SETS[i].name, minutes: setMinutes(tasks), tasks })),
       check: mayChange(row, who) ? { state: row.homeworkCheck?.state || "none", fixed: row.homeworkCheck?.fixed || [], open: row.homeworkCheck?.open || [] } : null,
@@ -193,6 +197,114 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       return { sets, check: { state: "failed", fixed: [], open: [] } };
     }
   }
+  // ─── The real test exercise of an IELTS lesson. For admins first. ───
+  const testing = new Map(); // lesson id → the exercise being made
+  const voicesUsedUp = new Map();
+  const mayExam = (who) => who.admin;
+  const EXAM_FIELDS = { id: true, title: true, level: true, request: true, plan: true, model: true, status: true, sharing: true, createdById: true, exam: true, examAt: true, examError: true };
+  async function findExam(id, who) {
+    const row = await prisma.lessonDraft.findFirst({ where: { id, deletedAt: null }, select: EXAM_FIELDS });
+    if (!row || !maySee(row, who)) throw notFound();
+    return row;
+  }
+  function examView(row, who) {
+    const wanted = mayExam(who) || row.exam ? examWanted(row.plan, row.request) : null;
+    if (!wanted) return null;
+    const busy = testing.has(row.id) || (row.examAt && Date.now() - +row.examAt < EXAM_STALE_MS);
+    const exam = row.exam || { ...wanted, parts: [] };
+    const ready = examReady(row.exam);
+    return {
+      id: `lesson-${row.id}-4`, name: examName(exam), skill: exam.skill, canRemake: mayExam(who) && mayChange(row, who),
+      state: busy ? "making" : ready ? "ready" : row.examError ? "failed" : row.exam ? "part" : "none", error: row.examError || null,
+      done: exam.parts.length, recorded: exam.parts.filter((p) => p.sound).length, total: exam.numbers.length, minutes: ready ? examMinutes(exam) : null,
+      doubts: exam.parts.flatMap((p) => (p.doubts || [])),
+    };
+  }
+
+  /** Writes one part, has another AI take it, and mends what the two don't agree on. */
+  async function makePart(row, exam, n, onCost) {
+    const at = { model: ready(row.model) ? row.model : offered({ admin: false })[0] };
+    if (!at.model) throw new LessonMakerError("NO_KEY", "The AI isn’t set up yet.", 503);
+    const wanted = { skill: exam.skill, module: exam.module, n, request: row.request, level: row.level, others: exam.parts.map((p) => p.topic).filter(Boolean) };
+    const write = async (problems, last) => {
+      const text = await askAny(at, { system: EXAM_SYSTEM, prompt: partPrompt(wanted, problems, last), schema: PART_SCHEMA[exam.skill], effort: "high", onCost });
+      let raw = null;
+      try { raw = JSON.parse(text); } catch { /* counted as an empty answer */ }
+      return { raw, ...readPart(raw, wanted) };
+    };
+    let made = await write();
+    for (let tries = 0; made.problems.length && tries < 2; tries += 1) {
+      const next = await write(made.problems, made.raw);
+      if (next.problems.length <= made.problems.length) made = next;
+    }
+    if (made.problems.length) {
+      logger.warn({ lessonId: row.id, skill: exam.skill, part: n, problems: made.problems }, "test part isn't right");
+      throw new LessonMakerError("CUT", "A part of the test didn’t come out exactly right, so it wasn’t kept. Please try again.");
+    }
+    if (!["listening", "reading"].includes(exam.skill)) return made.part;
+    const doubtsOf = async (part) => {
+      const raw = await askReader(row.model, { system: SOLVE_SYSTEM, prompt: solvePrompt(part, exam.skill), schema: SOLVE_SCHEMA, onCost });
+      const given = Object.fromEntries((raw.answers || []).map((a) => [`q${a.n}`, String(a.answer ?? "")]));
+      const marks = markExam({ parts: [part] }, given);
+      const unclear = new Map((raw.unclear || []).map((u) => [Number(u.n), String(u.why || "").slice(0, 300)]));
+      return numbersOf(part).filter((q) => !marks[`q${q}`] || unclear.has(q)).map((q) => ({ n: q, given: (given[`q${q}`] || "").slice(0, 80), key: part.answers.find((a) => a.n === q)?.accept[0], why: unclear.get(q) || "" }));
+    };
+    try {
+      let doubts = await doubtsOf(made.part);
+      if (doubts.length) {
+        const next = await write(doubts.map((d) => `Question ${d.n}: a careful reader answered "${d.given || "nothing"}" and your answer is "${d.key}".${d.why ? ` They say: ${d.why}` : ""} Make sure exactly one answer is right and can be proved.`), made.raw);
+        if (!next.problems.length) {
+          const left = await doubtsOf(next.part);
+          if (left.length <= doubts.length) { made = next; doubts = left; }
+        }
+      }
+      return { ...made.part, doubts };
+    } catch (err) {
+      logger.warn({ err, lessonId: row.id }, "nobody could take the test part");
+      return { ...made.part, doubts: [{ n: null, why: "Nobody else has tried these questions yet." }] };
+    }
+  }
+
+  /** Goes on where it stopped: writes the missing parts, then records the ones without sound. */
+  function writeExam(id, { again = false } = {}) {
+    if (testing.has(id)) return testing.get(id);
+    const work = async () => {
+      let costUsd = 0;
+      const onCost = (usd) => { costUsd += usd; };
+      const keep = (data) => prisma.lessonDraft.update({ where: { id }, data });
+      try {
+        const row = await prisma.lessonDraft.findFirst({ where: { id, deletedAt: null }, select: EXAM_FIELDS });
+        const wanted = row && examWanted(row.plan, row.request);
+        if (!wanted) return;
+        const exam = row.exam && !again ? row.exam : { ...wanted, parts: [] };
+        for (const n of exam.skill === "speaking" ? [0] : exam.numbers) {
+          if (exam.skill === "speaking" ? exam.speaking : exam.parts.some((p) => p.n === n)) continue;
+          const part = await makePart(row, exam, n, onCost);
+          if (exam.skill === "speaking") Object.assign(exam, { speaking: part, parts: exam.numbers.map((x) => ({ n: x })) });
+          else exam.parts = [...exam.parts, part].sort((a, b) => a.n - b.n);
+          await keep({ exam, examAt: new Date() });
+        }
+        if (exam.skill === "listening") {
+          for (const part of exam.parts) {
+            if (part.sound) continue;
+            part.sound = await record(id, part, { usedUp: voicesUsedUp });
+            await keep({ exam, examAt: new Date() });
+          }
+        }
+        await keep({ exam, examAt: null, examError: null, costUsd: { increment: costUsd } });
+      } catch (err) {
+        const known = explain(err);
+        logger.error({ err, lessonId: id, code: known.code }, "lesson test failed");
+        await keep({ examAt: null, examError: known.message, costUsd: { increment: costUsd } }).catch(() => {});
+      } finally {
+        testing.delete(id);
+      }
+    };
+    line = line.then(work);
+    testing.set(id, line);
+    return line;
+  }
+
   function writeHomework(id, { checkOnly = false } = {}) {
     if (writing.has(id)) return writing.get(id);
     const work = async () => {
@@ -267,6 +379,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
         live.delete(row.id);
         if (row.status === "ready" && status !== "changing") {
           news("finished", row);
+          if (autoHomework && mayExam(who) && examWanted(row.plan, row.request)) writeExam(row.id);
           if (autoHomework) writeHomework(row.id);
         }
       }
@@ -401,9 +514,9 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       const rows = await prisma.lessonDraft.findMany({
         where: { deletedAt: null, status: "ready", OR: [{ sharing: "shared" }, { createdById: who.id }] },
         orderBy: newestFirst, take: 300,
-        select: { id: true, title: true, group: true, level: true, sharing: true, createdById: true, plan: true, slides: true },
+        select: { id: true, title: true, group: true, level: true, sharing: true, createdById: true, plan: true, slides: true, request: true, status: true, exam: true, examAt: true, examError: true },
       });
-      return rows.map((row) => ({ id: row.id, title: row.title, group: row.group, level: row.level, sharing: row.sharing, mine: isMine(row, who), about: row.plan?.about || "", slideCount: row.slides.length }));
+      return rows.map((row) => ({ id: row.id, title: row.title, group: row.group, level: row.level, sharing: row.sharing, mine: isMine(row, who), about: row.plan?.about || "", slideCount: row.slides.length, exam: examView(row, who)?.name || null }));
     },
     get: async (id, who) => full(await find(id, who), who),
     async create({ request, level, minutes, model: chosen, learnerId = null }, who) {
@@ -575,6 +688,31 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       });
       return full(copy, who);
     },
+    makingExam: (id) => testing.get(id),
+    /** The whole exercise, for the coach. */
+    async exam(id, who) {
+      const row = await findExam(id, who);
+      const view = examView(row, who);
+      if (!view) throw new LessonMakerError("NO_EXAM", "This lesson has no IELTS test exercise.", 404);
+      return { ...view, lesson: { id: row.id, title: row.title, level: row.level }, exam: row.exam ? { ...row.exam, parts: row.exam.parts.map((p) => (p.sound ? { ...p, sound: { seconds: p.sound.seconds, accents: p.sound.accents } } : p)) } : null };
+    },
+    /** Makes the exercise, goes on with one that stopped, or makes a new one. */
+    async makeExam(id, { again = false }, who) {
+      const row = await findExam(id, who);
+      if (!mayExam(who) || !mayChange(row, who)) throw new LessonMakerError("NOT_YOURS", "You can’t make a test for this lesson.", 403);
+      if (row.status !== "ready") throw new LessonMakerError("UNFINISHED", "Finish the lesson first.", 409);
+      const view = examView(row, who);
+      if (!view) throw new LessonMakerError("NO_EXAM", "This lesson isn’t about IELTS.", 409);
+      if (view.state !== "making" && (view.state !== "ready" || again)) {
+        await prisma.lessonDraft.update({ where: { id }, data: { examAt: new Date(), examError: null } });
+        writeExam(id, { again });
+      }
+      return this.exam(id, who);
+    },
+    async examSound(id, n, who) {
+      const row = await findExam(id, who);
+      return row.exam?.parts.find((p) => p.n === n)?.sound?.key || null;
+    },
     writingHomework: (id) => writing.get(id),
     homework: async (id, who) => homeworkView(await findHomework(id, who), who),
     /** Writes the homework if there is none yet, or again when its owner asks. */
@@ -594,14 +732,14 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
     async homeworkTemplates(who) {
       const rows = await prisma.lessonDraft.findMany({
         where: { deletedAt: null, status: "ready", OR: [{ sharing: "shared" }, { createdById: who.id }] },
-        orderBy: newestFirst, take: 100, select: { id: true, title: true, level: true, homework: true },
+        orderBy: newestFirst, take: 100, select: { id: true, title: true, level: true, homework: true, exam: true },
       });
-      return rows.flatMap((row) => [1, 2, 3].map((n) => homeworkTemplate(row, n)).filter(Boolean));
+      return rows.flatMap((row) => [1, 2, 3, 4].map((n) => homeworkTemplate(row, n)).filter(Boolean));
     },
     async homeworkTemplate(templateId, who) {
       const [, id, n] = HOMEWORK_ID.exec(templateId) || [];
       if (!id) return null;
-      const row = await findHomework(id, who).catch((err) => { if (err instanceof LessonMakerError) return null; throw err; });
+      const row = await (Number(n) === 4 ? findExam : findHomework)(id, who).catch((err) => { if (err instanceof LessonMakerError) return null; throw err; });
       return row && homeworkTemplate(row, Number(n));
     },
     /** The teacher started presenting. */
@@ -643,7 +781,7 @@ export function createLessonMaker({ prisma, ask = askModel, ready = isReady, tel
       live.get(id)?.ctl.abort();
       await live.get(id)?.done;
       // Kept in the database without its content, so this month's cost and today's limit stay right.
-      const { count } = await prisma.lessonDraft.updateMany({ where: { id, deletedAt: null }, data: { deletedAt: new Date(), request: "", title: "Deleted lesson", plan: Prisma.DbNull, homework: Prisma.DbNull, homeworkAt: null, check: Prisma.DbNull, homeworkCheck: Prisma.DbNull, learnerId: null, slides: [], history: [], log: [], inResources: false, sharing: "private" } });
+      const { count } = await prisma.lessonDraft.updateMany({ where: { id, deletedAt: null }, data: { deletedAt: new Date(), request: "", title: "Deleted lesson", plan: Prisma.DbNull, homework: Prisma.DbNull, homeworkAt: null, check: Prisma.DbNull, homeworkCheck: Prisma.DbNull, exam: Prisma.DbNull, examAt: null, learnerId: null, slides: [], history: [], log: [], inResources: false, sharing: "private" } });
       if (!count) throw notFound();
     },
   };

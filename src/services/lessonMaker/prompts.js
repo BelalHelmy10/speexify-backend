@@ -82,7 +82,8 @@ For every slide give:
 - "turns": about how many times the learner speaks
 - "kind": "text" for the one slide with a reading text, "real" for the full real-life performance, "practice" for the rest
 Fill "assumed" with what you had to guess, in one short sentence, or leave it empty. "group" is the library shelf in one to three words, such as Job interviews, IELTS or Business English.
-In "asked", list every separate thing the coach asked for, in their own words (the job or situation, the skill, the problem the learner has, the part of a test, anything they named), with the numbers of the slides that practice it. Nothing they asked for may be left out.`;
+In "asked", list every separate thing the coach asked for, in their own words (the job or situation, the skill, the problem the learner has, the part of a test, anything they named), with the numbers of the slides that practice it. Nothing they asked for may be left out.
+"exam" is only for IELTS; for anything else "skill" is "none" and "parts" is empty. For IELTS, "skill" is the section they ask about, or the one that fits the learner's problem. "module" is "general" only when they say General Training. "parts" are the parts, passages or tasks they name; all of them when they ask for a full or whole test or section; otherwise the one that fits best. From it, a real test exercise with the exact format of the test is made separately, and the learner does it on their own screen. So don't put a copy of a test on the slides: use the slides to practice out loud what that section needs, before and after it.`;
 }
 
 const outline = (plan) => plan.slides
@@ -125,7 +126,7 @@ Begin with one line for the coach: "reply: " and what you changed, in one short 
 export const PLAN_SCHEMA = {
   type: "object",
   additionalProperties: false,
-  required: ["title", "group", "level", "minutes", "about", "assumed", "display", "targets", "slides", "asked"],
+  required: ["title", "group", "level", "minutes", "about", "assumed", "display", "targets", "slides", "asked", "exam"],
   properties: {
     title: { type: "string" },
     group: { type: "string" },
@@ -153,6 +154,14 @@ export const PLAN_SCHEMA = {
           design: { type: "string" },
           background: { type: "string" },
         },
+      },
+    },
+    exam: {
+      type: "object", additionalProperties: false, required: ["skill", "module", "parts"],
+      properties: {
+        skill: { type: "string", enum: ["none", "listening", "reading", "writing", "speaking"] },
+        module: { type: "string", enum: ["academic", "general"] },
+        parts: { type: "array", items: { type: "integer" } },
       },
     },
     asked: {

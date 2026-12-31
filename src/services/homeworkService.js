@@ -14,6 +14,7 @@
 //   writing  : { [partId]: "text", "check.<i>": true }
 //   checklist: { "step.<i>": true, "check.<i>": true, reflection: "text" }
 
+import { examFields, examForLearner, markExam } from "./lessonMaker/exam/marking.js";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -161,6 +162,8 @@ export function suggestTemplateId(resourcesUsed) {
 /** Every field the learner can fill in for a task, with whether it is required. */
 export function taskFields(task) {
   switch (task.type) {
+    case "exam":
+      return examFields(task.exam);
     case "journey":
       return [
         { key: "reply", kind: "text" },
@@ -293,6 +296,7 @@ export function isAcceptedAnswer(given, accepted = []) {
 
 /** Whether a task has answers the system can mark on its own. */
 export function isAutoMarked(task) {
+  if (task.type === "exam") return ["listening", "reading"].includes(task.exam?.skill);
   if (task.type === "journey") return task.mode !== "say";
   if (task.type === "match" || task.type === "gaps") return true;
   if (task.type === "rewrite") return task.items.some((i) => Array.isArray(i.answer) && i.answer.length);
@@ -306,7 +310,9 @@ export function isAutoMarked(task) {
 export function markTask(task, taskAnswers = {}) {
   if (!isAutoMarked(task)) return null;
   const fields = {};
-  if (task.type === "journey") {
+  if (task.type === "exam") {
+    Object.assign(fields, markExam(task.exam, taskAnswers));
+  } else if (task.type === "journey") {
     fields.reply = isAcceptedAnswer(taskAnswers.reply, [task.solution]);
   } else if (task.type === "match" || task.type === "rewrite") {
     for (const item of task.items) {
@@ -346,12 +352,14 @@ export function markAll(content, answers = {}) {
 // ─── What each role is allowed to see ─────────────────────────────────────
 
 /** Remove answer keys and model answers before sending content to a learner. */
-export function contentForLearner(content) {
+export function contentForLearner(content, { submitted = false } = {}) {
   return {
     ...content,
     tasks: (content?.tasks || []).map((task) => {
       const { models, solution, ...fields } = task;
       // `checkable` tells the page whether to offer "Check my answers".
+      // The test is marked when it is handed in, never before.
+      if (task.type === "exam") return { ...fields, checkable: false, exam: examForLearner(task.exam, { finished: submitted }) };
       const rest = { ...fields, checkable: isAutoMarked(task) };
       if (task.type === "match" || task.type === "rewrite") {
         return { ...rest, items: task.items.map(({ answer, ...item }) => item) };

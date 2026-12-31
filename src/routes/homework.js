@@ -22,6 +22,7 @@ import { prisma } from "../lib/prisma.js";
 import { logger } from "../lib/logger.js";
 import { requireAuth } from "../middleware/auth-helpers.js";
 import { lessonMaker } from "../services/lessonMaker/shared.js";
+import { sendSound } from "../services/lessonMaker/exam/sounds.js";
 import { validateRequest } from "../middleware/validateRequest.js";
 import {
   MAX_ANSWERS_BYTES,
@@ -179,6 +180,12 @@ function toSummary(a) {
 }
 
 /** Shape one assignment for the person asking. Learners never get answer keys. */
+/** A coach sees everything but where a recording is kept. */
+const contentForTeacher = (content) => ({
+  ...content,
+  tasks: (content?.tasks || []).map((t) => (t.type === "exam" ? { ...t, exam: { ...t.exam, parts: t.exam.parts.map((p) => (p.sound ? { ...p, sound: { seconds: p.sound.seconds } } : p)) } } : t)),
+});
+
 function toDetail(a, { asTeacher }) {
   const base = toSummary(a);
   const submitted = a.status === "SUBMITTED" || a.status === "REVIEWED";
@@ -196,7 +203,7 @@ function toDetail(a, { asTeacher }) {
   }
   return {
     ...base,
-    content: asTeacher ? a.content : contentForLearner(a.content),
+    content: asTeacher ? contentForTeacher(a.content) : contentForLearner(a.content, { submitted }),
     answers: a.answers || {},
     answersVersion: a.answersVersion,
     marks: { byTask: marks, fields: fieldMarks },
@@ -662,6 +669,20 @@ router.get("/homework/:id/voice/:taskId", requireAuth,
     } catch (e) {
       logger.error({ code: e.code }, "Homework voice playback failed");
       res.status(500).json({ error: "Could not load recording" });
+    }
+  });
+
+/** The recording of a Listening test, for the learner who got it and their coach. */
+router.get("/homework/:id/test-sound/:n", requireAuth,
+  validateRequest({ params: HomeworkParams.extend({ n: z.coerce.number().int().min(1).max(4) }) }), async (req, res) => {
+    try {
+      const a = await loadAssignment(req.params.id);
+      if (!a || !(isOwner(req, a) || canTeach(req, a))) return res.status(403).json({ error: "Recording unavailable" });
+      const exam = a.content?.tasks?.find((t) => t.type === "exam")?.exam;
+      return await sendSound(req, res, exam?.parts.find((p) => p.n === Number(req.params.n))?.sound?.key);
+    } catch (e) {
+      logger.error({ code: e.code, homeworkId: req.params.id }, "test recording failed");
+      if (!res.headersSent) res.status(500).json({ error: "Could not load recording" });
     }
   });
 

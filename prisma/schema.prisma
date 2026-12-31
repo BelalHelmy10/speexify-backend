@@ -1627,6 +1627,10 @@ model LessonDraft {
   // (services/lessonMaker/check.js): in the lesson, and in its homework
   check         Json?
   homeworkCheck Json?
+  // The real test exercise of an IELTS lesson (services/lessonMaker/exam)
+  exam          Json?
+  examAt        DateTime?
+  examError     String?
   // The learner it was made for, when the teacher said so. Never sent to the AI
   learnerId     Int?
   learner       User?     @relation("LessonsForLearner", fields: [learnerId], references: [id], onDelete: SetNull)
@@ -1641,6 +1645,13 @@ model LessonDraft {
   @@index([deletedAt, createdAt])
   @@index([createdById])
   @@index([sharing])
+}
+
+// What the narrator of a Listening test always says the same way, kept as sound
+model VoiceLine {
+  id        String   @id
+  sound     Bytes
+  createdAt DateTime @default(now())
 }
 
 // A learner had this lesson: it was presented in their class, or they got its homework

@@ -6,6 +6,7 @@
 // homework sets the CMS has, so the website, the app and the marking know them.
 import { homeworkProblem } from "../homeworkCms.js";
 import { slideLines } from "./check.js";
+import { examMinutes, examName } from "./exam/format.js";
 import { factsBlock } from "./facts.js";
 import { levelGuide, longSentences } from "./levels.js";
 
@@ -20,7 +21,7 @@ const TIMES_BACK = 2; // each of the lesson's phrases, at least
 /** About how long a set takes: reading, thinking, recording and listening back. */
 export const setMinutes = (tasks) => Math.max(1, Math.round(tasks.reduce((sum, t) => sum + (t.mode === "pick" ? 0.4 : t.mode === "order" ? 0.6 : t.showModel ? 0.6 : t.seconds > 30 ? 0.25 + t.seconds / 45 : 0.85), 0)));
 
-export const HOMEWORK_ID = /^lesson-([a-z0-9]{10,40})-([123])$/;
+export const HOMEWORK_ID = /^lesson-([a-z0-9]{10,40})-([1234])$/;
 
 export const HOMEWORK_SYSTEM = `You write homework for Speexify, an online English school whose motto is "Speak it, don't study it." Learners are adults, and most speak Arabic. They do it alone, on a phone, in short sittings, between two live lessons.
 
@@ -152,8 +153,22 @@ export function readHomework(raw, lesson = {}, random = Math.random) {
   return { sets, problems };
 }
 
+/** The real test exercise as homework: one task, done on the test screen. Speaking needs an examiner, so it isn't given. */
+export function examTemplate(lesson) {
+  const { exam } = lesson;
+  if (!exam || exam.skill === "speaking" || !examReady(exam)) return null;
+  const name = examName(exam);
+  return {
+    id: `lesson-${lesson.id}-4`, version: 1, title: `${name}: ${lesson.title}`, topic: lesson.title, level: lesson.level || "B2", minutes: examMinutes(exam), resourceIds: [],
+    tasks: [{ id: "t1", type: "exam", title: name, minutes: examMinutes(exam), exam }],
+  };
+}
+/** Every part is written, and every Listening part has its recording. */
+export const examReady = (exam) => Boolean(exam) && exam.parts.length === exam.numbers.length && (exam.skill !== "listening" || exam.parts.every((p) => p.sound));
+
 /** One set as a homework template, the shape the CMS sets have. Null when it isn't sound. */
 export function homeworkTemplate(lesson, n) {
+  if (n === 4) return examTemplate(lesson);
   const tasks = lesson.homework?.[n - 1];
   if (!tasks?.length) return null;
   const set = SETS[n - 1];
