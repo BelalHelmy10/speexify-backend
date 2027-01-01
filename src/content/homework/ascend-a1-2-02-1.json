@@ -1,0 +1,318 @@
+{
+  "id": "ascend-a1-2-02-1",
+  "version": 1,
+  "title": "1 · What’s in the room?",
+  "topic": "Speexify Ascend · A1.2 · Unit 2 · Neat or messy?",
+  "level": "A1",
+  "minutes": 17,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-2-02-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Singular and plural",
+      "title": "One …, two bags.",
+      "picture": "bag",
+      "solution": "bag",
+      "options": [
+        "bag",
+        "bags",
+        "bages"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A bag"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Singular and plural",
+      "title": "One box, three …",
+      "picture": "box",
+      "solution": "boxes",
+      "options": [
+        "boxs",
+        "box",
+        "boxes"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A box"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Singular and plural",
+      "title": "Two … on the hook.",
+      "picture": "key",
+      "solution": "keys",
+      "options": [
+        "key",
+        "keys",
+        "keyes"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Singular and plural",
+      "title": "There’s … old cup by the window.",
+      "picture": "cup",
+      "solution": "an",
+      "options": [
+        "an",
+        "a",
+        "two"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A cup"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Singular and plural",
+      "title": "I have … blue bag.",
+      "picture": "bag",
+      "solution": "a",
+      "options": [
+        "an",
+        "two",
+        "a"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A bag"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Singular and plural",
+      "title": "Those … my shoes.",
+      "picture": "shoes",
+      "solution": "are",
+      "options": [
+        "am",
+        "are",
+        "is"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "Shoes"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Singular and plural",
+      "title": "This list names one thing.",
+      "picture": "key",
+      "solution": "a key",
+      "options": [
+        "a key",
+        "some keys",
+        "two keys"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Singular and plural",
+      "title": "Ask about a single box.",
+      "picture": "box",
+      "solution": "Is this your box?",
+      "options": [
+        "this",
+        "box?",
+        "your",
+        "Is"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A box"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Singular and plural",
+      "title": "Point to some cups.",
+      "picture": "cup",
+      "solution": "Those cups are clean.",
+      "options": [
+        "cups",
+        "clean.",
+        "are",
+        "Those"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A cup"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Where things are",
+      "title": "Say where your keys are.",
+      "picture": "key",
+      "solution": "My keys are by the window.",
+      "options": [
+        "keys",
+        "by",
+        "window.",
+        "the",
+        "are",
+        "My"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Where things are",
+      "title": "Talk about the floor.",
+      "picture": "box",
+      "solution": "Two boxes are on the floor.",
+      "options": [
+        "boxes",
+        "on",
+        "floor.",
+        "the",
+        "are",
+        "Two"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A box"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Where things are",
+      "title": "The bag is below the desk.",
+      "picture": "bag",
+      "solution": "It’s under the desk.",
+      "options": [
+        "It’s on the desk.",
+        "It’s by the door.",
+        "It’s under the desk."
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A bag"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Where things are",
+      "title": "The shoes are just beside the door.",
+      "picture": "shoes",
+      "solution": "They’re next to the door.",
+      "options": [
+        "They’re on the door.",
+        "They’re next to the door.",
+        "They’re under the door."
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "Shoes"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Where things are",
+      "title": "Next to what?",
+      "picture": "key",
+      "instructions": "Pick up one thing. Put it somewhere new. Say where it is.",
+      "example": "The key is next to my cup.",
+      "selfCheck": "Did I name both things?",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Where things are",
+      "title": "Two cups",
+      "picture": "cup",
+      "instructions": "Imagine two cups in different places. Tell someone how to find both.",
+      "example": "One cup is on the desk. The other is by the window.",
+      "selfCheck": "Did I give two different places?",
+      "pictureAlt": "A cup"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Singular and plural",
+      "title": "One or more?",
+      "picture": "shoes",
+      "instructions": "Name three things near you. Say how many you can see.",
+      "example": "I see one box, two shoes and three pens.",
+      "selfCheck": "Did I say the plural endings?",
+      "pictureAlt": "Shoes"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Where things are",
+      "title": "Lost keys",
+      "picture": "key",
+      "instructions": "Play both roles. Ask where the keys are, answer and ask one follow-up question.",
+      "example": "Where are the keys? They’re by the door. Next to the shoes?",
+      "selfCheck": "Did I ask a follow-up?",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speaking mission",
+      "title": "Describe this room",
+      "picture": "room",
+      "instructions": "Speak for 45 seconds about a room you know. Include four things and three places.",
+      "example": "In my room, two bags are by the door. A light is next to the bed.",
+      "selfCheck": "Did I reach 45 seconds?",
+      "pictureAlt": "A room with a table and chairs"
+    }
+  ],
+  "media": {
+    "sounds": {},
+    "pictures": {
+      "bag": "https://cdn.sanity.io/files/rdg57gpl/production/e2f2209d48864004342785394e492e743bbd5690.jpg",
+      "box": "https://cdn.sanity.io/files/rdg57gpl/production/dd12a366c84e9a49bb5dfdd73740e8dc88049577.jpg",
+      "key": "https://cdn.sanity.io/files/rdg57gpl/production/51e537cd233e7f10863ad513b17749b8a168e680.jpg",
+      "cup": "https://cdn.sanity.io/files/rdg57gpl/production/3387d1421d79c6a82cb3990d2ad924138984dc7b.jpg",
+      "shoes": "https://cdn.sanity.io/files/rdg57gpl/production/635ffc54d53194ba3b35394d70cc186d7a69f7d6.jpg",
+      "room": "https://cdn.sanity.io/files/rdg57gpl/production/b26f942762e749785d45a8f9b7fb83b25b2c7ec4.jpg"
+    }
+  }
+}

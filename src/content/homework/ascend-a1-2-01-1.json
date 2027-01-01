@@ -1,0 +1,561 @@
+{
+  "id": "ascend-a1-2-01-1",
+  "version": 1,
+  "title": "1 · Who’s who?",
+  "topic": "Speexify Ascend · A1.2 · Unit 1 · Welcome back",
+  "level": "A1",
+  "minutes": 26,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-2-01-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Meeting people",
+      "title": "“Good to meet you!”",
+      "picture": "laugh",
+      "options": [
+        "You, too!",
+        "Yes, I am.",
+        "It’s nine o’clock."
+      ],
+      "solution": "You, too!",
+      "instructions": "What do you say?",
+      "pictureAlt": "A woman and a man laugh over coffee"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Meeting people",
+      "title": "“Hi! How’s it going?”",
+      "picture": "bench",
+      "options": [
+        "I’m going to work.",
+        "It’s a bus.",
+        "Pretty good, thanks. And you?"
+      ],
+      "solution": "Pretty good, thanks. And you?",
+      "instructions": "What do you say?",
+      "pictureAlt": "Two friends on a bench in a forest"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Meeting people",
+      "title": "“Is this seat free?”",
+      "picture": "room",
+      "options": [
+        "No, they aren’t.",
+        "Yes, it is. Please!",
+        "Yes, I am."
+      ],
+      "solution": "Yes, it is. Please!",
+      "instructions": "What do you say?",
+      "pictureAlt": "A meeting room"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Meeting people",
+      "title": "You want to introduce Adam. What do you say?",
+      "picture": "bunt",
+      "options": [
+        "This is my neighbor, Adam.",
+        "He is this Adam my neighbor.",
+        "I’m Adam, my neighbor."
+      ],
+      "solution": "This is my neighbor, Adam.",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A group of people talk and laugh"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Meeting people",
+      "title": "Ask a new classmate",
+      "picture": "yellow",
+      "solution": "Is it your first day here, too?",
+      "options": [
+        "it",
+        "first",
+        "here,",
+        "too?",
+        "day",
+        "your",
+        "Is"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "New friends at a café table"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "am, is, are",
+      "title": "My sisters … in Alexandria today.",
+      "picture": "phone",
+      "options": [
+        "is",
+        "am",
+        "are"
+      ],
+      "solution": "are",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A phone"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "am, is, are",
+      "title": "Your coffee … cold!",
+      "picture": "clock",
+      "options": [
+        "am",
+        "is",
+        "are"
+      ],
+      "solution": "is",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A clock"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "am, is, are",
+      "title": "Adam and I … neighbors.",
+      "picture": "bench",
+      "options": [
+        "are",
+        "am",
+        "is"
+      ],
+      "solution": "are",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "Two friends on a bench in a forest"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "am, is, are",
+      "title": "“Are you tired?”",
+      "picture": "clock",
+      "options": [
+        "Yes, I’m.",
+        "Yes, you are.",
+        "Yes, I am."
+      ],
+      "solution": "Yes, I am.",
+      "instructions": "Choose the right short answer.",
+      "pictureAlt": "A clock"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "am, is, are",
+      "title": "“Is your brother at home?”",
+      "picture": "phone",
+      "options": [
+        "No, he not.",
+        "No, he isn’t.",
+        "No, it isn’t."
+      ],
+      "solution": "No, he isn’t.",
+      "instructions": "Choose the right short answer.",
+      "pictureAlt": "A phone"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "am, is, are",
+      "title": "“Are the shops open?”",
+      "picture": "city",
+      "options": [
+        "No, they aren’t.",
+        "No, it isn’t.",
+        "No, there aren’t."
+      ],
+      "solution": "No, they aren’t.",
+      "instructions": "Choose the right short answer.",
+      "pictureAlt": "New York"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "am, is, are",
+      "title": "Ask about two people",
+      "picture": "laugh",
+      "solution": "Are Hana and Nadine from the same city?",
+      "options": [
+        "Hana",
+        "Nadine",
+        "the",
+        "city?",
+        "same",
+        "from",
+        "and",
+        "Are"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A woman and a man laugh over coffee"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "am, is, are",
+      "title": "Say no, then fix it",
+      "picture": "city",
+      "solution": "No, I’m not from Cairo. My city is Giza!",
+      "options": [
+        "I’m",
+        "from",
+        "My",
+        "is",
+        "Giza!",
+        "city",
+        "Cairo.",
+        "not",
+        "No,"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "New York"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "am, is, are",
+      "title": "Not me!",
+      "picture": "mic",
+      "instructions": "Say four things that are NOT true about you. Then say the truth.",
+      "example": "I’m not a pilot. I’m an accountant. I’m not from Italy. I’m from Mansoura!",
+      "selfCheck": "Is NOT strong?",
+      "pictureAlt": "A microphone"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "his, her, their",
+      "title": "This man has a dog. What do you say?",
+      "picture": "man",
+      "options": [
+        "Her dog is very old.",
+        "He dog is very old.",
+        "His dog is very old."
+      ],
+      "solution": "His dog is very old.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A man with glasses"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "his, her, their",
+      "title": "This woman has a brother. What do you say?",
+      "picture": "crown",
+      "options": [
+        "She brother is a chef.",
+        "Her brother is a chef.",
+        "His brother is a chef."
+      ],
+      "solution": "Her brother is a chef.",
+      "instructions": "Look at the picture. Choose and say it.",
+      "pictureAlt": "A woman laughs"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "his, her, their",
+      "title": "Omar and … sister are twins.",
+      "picture": "school",
+      "options": [
+        "his",
+        "her",
+        "he’s"
+      ],
+      "solution": "his",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A school"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "his, her, their",
+      "title": "Heba and … husband are doctors.",
+      "picture": "hand",
+      "options": [
+        "his",
+        "she’s",
+        "her"
+      ],
+      "solution": "her",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A person with a hand up"
+    },
+    {
+      "id": "t19",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "his, her, their",
+      "title": "We love … street. It’s quiet.",
+      "picture": "city",
+      "options": [
+        "us",
+        "our",
+        "we’re"
+      ],
+      "solution": "our",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "New York"
+    },
+    {
+      "id": "t20",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "his, her, their",
+      "title": "My parents are here, and … car is outside.",
+      "picture": "city",
+      "options": [
+        "their",
+        "they’re",
+        "there"
+      ],
+      "solution": "their",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "New York"
+    },
+    {
+      "id": "t21",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "his, her, their",
+      "title": "The cat is happy with … new bed.",
+      "picture": "cat",
+      "options": [
+        "it’s",
+        "he’s",
+        "its"
+      ],
+      "solution": "its",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A cat"
+    },
+    {
+      "id": "t22",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "his, her, their",
+      "title": "Talk about a friend",
+      "picture": "plaid",
+      "solution": "He’s a cook, and his food is amazing.",
+      "options": [
+        "a",
+        "and",
+        "food",
+        "amazing.",
+        "is",
+        "his",
+        "cook,",
+        "He’s"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A man in a red shirt in a forest"
+    },
+    {
+      "id": "t23",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "his, her, their",
+      "title": "Talk about a neighbor",
+      "picture": "hat",
+      "solution": "Her name is Dalia, and she’s very funny.",
+      "options": [
+        "name",
+        "Dalia,",
+        "she’s",
+        "funny.",
+        "very",
+        "and",
+        "is",
+        "Her"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A smiling woman"
+    },
+    {
+      "id": "t24",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "his, her, their",
+      "title": "Three people",
+      "picture": "bench",
+      "instructions": "Talk about three people you love. Say a name, a job and one fun thing for each.",
+      "example": "This is my uncle Samir. His job is hard, but he’s always happy. This is my sister. Her name’s Heba. Her cat is the boss!",
+      "selfCheck": "his for a man, her for a woman?",
+      "pictureAlt": "Two friends on a bench in a forest"
+    },
+    {
+      "id": "t25",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Find the mistake",
+      "title": "Which sentence is right?",
+      "picture": "write",
+      "options": [
+        "My brother he engineer.",
+        "My brother is an engineer.",
+        "My brother is engineer."
+      ],
+      "solution": "My brother is an engineer.",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A hand writes in a notebook"
+    },
+    {
+      "id": "t26",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Find the mistake",
+      "title": "And now? Which one is right?",
+      "picture": "write",
+      "options": [
+        "We both like coffee.",
+        "We are both like coffee.",
+        "We both likes coffee."
+      ],
+      "solution": "We both like coffee.",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A hand writes in a notebook"
+    },
+    {
+      "id": "t27",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Find the mistake",
+      "title": "Last one! Which is right?",
+      "picture": "write",
+      "options": [
+        "Their from Tanta.",
+        "They from Tanta.",
+        "They’re from Tanta."
+      ],
+      "solution": "They’re from Tanta.",
+      "instructions": "Choose. Then say it aloud.",
+      "pictureAlt": "A hand writes in a notebook"
+    },
+    {
+      "id": "t28",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Build it",
+      "title": "Tell a small secret",
+      "picture": "mic",
+      "solution": "My real name is Mohamed, but everybody calls me Mido.",
+      "options": [
+        "real",
+        "is",
+        "but",
+        "calls",
+        "Mido.",
+        "me",
+        "everybody",
+        "Mohamed,",
+        "name",
+        "My"
+      ],
+      "instructions": "Tap the words. Then say the sentence.",
+      "pictureAlt": "A microphone"
+    },
+    {
+      "id": "t29",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Two people meet",
+      "picture": "laugh",
+      "instructions": "Your friend and your neighbor meet for the first time. Introduce them. Say one thing they both like.",
+      "example": "Karim, this is Nadine. She’s my neighbor. Nadine, this is Karim. You’re both football fans!",
+      "selfCheck": "this is, he’s, she’s, both?",
+      "pictureAlt": "A woman and a man laugh over coffee"
+    },
+    {
+      "id": "t30",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speak",
+      "title": "Day one",
+      "picture": "yellow",
+      "instructions": "You are in a new class. Say who you are. Don’t stop for 30 seconds!",
+      "example": "Hi, everybody! I’m Nour. I’m from Ismailia, and I’m a pharmacist. I’m here because my new job is in English. I’m a little shy, but I’m happy to be here!",
+      "selfCheck": "Did you talk for 30 seconds?",
+      "pictureAlt": "New friends at a café table"
+    }
+  ],
+  "media": {
+    "sounds": {},
+    "pictures": {
+      "laugh": "https://cdn.sanity.io/files/rdg57gpl/production/f67e91b5dd75e9895dc366ed446352b50515402b.jpg",
+      "bench": "https://cdn.sanity.io/files/rdg57gpl/production/45f5f890dad7461ab140140508cfd8eaa33ce0b5.jpg",
+      "room": "https://cdn.sanity.io/files/rdg57gpl/production/a12d5be801f86f936a6d342dc50d329d632c36d1.jpg",
+      "bunt": "https://cdn.sanity.io/files/rdg57gpl/production/6fc36e1331e4ef5d491be257f048f8bcfe53c312.jpg",
+      "yellow": "https://cdn.sanity.io/files/rdg57gpl/production/9f4718dd1faa88e839ba41f1ca62dfeae7f62cfd.jpg",
+      "phone": "https://cdn.sanity.io/files/rdg57gpl/production/50f795e9f1b37ce6cd8f94595ed0e5ae9c346001.jpg",
+      "clock": "https://cdn.sanity.io/files/rdg57gpl/production/b6743b13857814bb45b3ab917439e136da2f6015.jpg",
+      "city": "https://cdn.sanity.io/files/rdg57gpl/production/0ebed44dbc4856d3f43d1cf3a8baf7c8a9b781e1.jpg",
+      "mic": "https://cdn.sanity.io/files/rdg57gpl/production/5fd545c4c6fc7deb35a58c96ce23ab2631ce1c48.jpg",
+      "man": "https://cdn.sanity.io/files/rdg57gpl/production/7142412fd32eb53c5adfad7a3e1de6593c1d38cd.jpg",
+      "crown": "https://cdn.sanity.io/files/rdg57gpl/production/58ec94e25bb852617d7bec8cf24175e7d2500e13.jpg",
+      "school": "https://cdn.sanity.io/files/rdg57gpl/production/d39db0860f1987fa2215f56c032d1f3dab380783.jpg",
+      "hand": "https://cdn.sanity.io/files/rdg57gpl/production/29385092d56203b6fbaa664e08e1b6ead4aa7934.jpg",
+      "cat": "https://cdn.sanity.io/files/rdg57gpl/production/868f4c23d511f5f0f571bda6a6c1ad8095d9eaca.jpg",
+      "plaid": "https://cdn.sanity.io/files/rdg57gpl/production/1d477101df484cc46545a76e003439e08c33653e.jpg",
+      "hat": "https://cdn.sanity.io/files/rdg57gpl/production/2b8069037863925d52d7cbf1e071b0310eac5647.jpg",
+      "write": "https://cdn.sanity.io/files/rdg57gpl/production/8230d268290f3d9e47395b50bbc9fbe9f4ae552c.jpg"
+    }
+  }
+}

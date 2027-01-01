@@ -1,0 +1,319 @@
+{
+  "id": "ascend-a1-2-02-2",
+  "version": 1,
+  "title": "2 · Say the detail",
+  "topic": "Speexify Ascend · A1.2 · Unit 2 · Neat or messy?",
+  "level": "A1",
+  "minutes": 20,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-2-02-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Plural endings",
+      "title": "Say “cups.” Which ending do you hear?",
+      "picture": "cup",
+      "solution": "/s/",
+      "options": [
+        "/s/",
+        "/z/",
+        "/ɪz/"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A cup"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Plural endings",
+      "title": "Say “keys.” Which ending do you hear?",
+      "picture": "key",
+      "solution": "/z/",
+      "options": [
+        "/s/",
+        "/ɪz/",
+        "/z/"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Plural endings",
+      "title": "Which plural adds an extra beat?",
+      "picture": "box",
+      "solution": "boxes",
+      "options": [
+        "bags",
+        "boxes",
+        "keys"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A box"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Describing things",
+      "title": "Choose the natural phrase.",
+      "picture": "bag",
+      "solution": "a small black bag",
+      "options": [
+        "a small black bag",
+        "a black bag small",
+        "a bag small black"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A bag"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Describing things",
+      "title": "How do you describe more than one cup?",
+      "picture": "cup",
+      "solution": "two clean cups",
+      "options": [
+        "two cleans cups",
+        "two cups cleans",
+        "two clean cups"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A cup"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Describing things",
+      "title": "The light is hard to see. It isn’t …",
+      "picture": "light",
+      "solution": "bright",
+      "options": [
+        "closed",
+        "bright",
+        "dirty"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A light"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Describing things",
+      "title": "Describe what’s in the kitchen.",
+      "picture": "cup",
+      "solution": "Three clean cups are in the kitchen.",
+      "options": [
+        "clean",
+        "are",
+        "the",
+        "kitchen.",
+        "in",
+        "cups",
+        "Three"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A cup"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Describing things",
+      "title": "Talk about footwear.",
+      "picture": "shoes",
+      "solution": "Those old shoes are mine.",
+      "options": [
+        "old",
+        "are",
+        "mine.",
+        "shoes",
+        "Those"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "Shoes"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Describing things",
+      "title": "Find the right bag.",
+      "picture": "bag",
+      "solution": "Is that the large black bag?",
+      "options": [
+        "that",
+        "large",
+        "bag?",
+        "black",
+        "the",
+        "Is"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A bag"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Describing things",
+      "title": "Describe an open window.",
+      "picture": "window",
+      "solution": "The small window is open.",
+      "options": [
+        "small",
+        "is",
+        "open.",
+        "window",
+        "The"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A window"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Plural endings",
+      "title": "Cups and bags",
+      "picture": "cup",
+      "instructions": "Say “two cups and two bags” three times. Change the numbers on the third try.",
+      "example": "Four cups and three bags.",
+      "selfCheck": "Can I hear both final sounds?",
+      "pictureAlt": "A cup",
+      "showModel": true
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Plural endings",
+      "title": "Give boxes one more beat",
+      "picture": "box",
+      "instructions": "Say “box, boxes.” Then give an instruction with two boxes.",
+      "example": "Put the two boxes by the door.",
+      "selfCheck": "Does “boxes” have two beats?",
+      "pictureAlt": "A box",
+      "showModel": true
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Plural endings",
+      "title": "Keys, cups, boxes",
+      "picture": "key",
+      "instructions": "Record the three words slowly, then say a sentence with all three.",
+      "example": "The keys, cups and boxes are on the desk.",
+      "selfCheck": "Are the three endings different?",
+      "pictureAlt": "A key",
+      "showModel": true
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Describing things",
+      "title": "Two different bags",
+      "picture": "bag",
+      "instructions": "Make up two bags. Use a size and a color for each.",
+      "example": "This is a small red bag. That’s a big green bag.",
+      "selfCheck": "Did size come before color?",
+      "pictureAlt": "A bag",
+      "showModel": true
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Describing things",
+      "title": "A better desk",
+      "picture": "room",
+      "instructions": "Compare your desk with one you would like. Give three details.",
+      "example": "My desk is small. I want a big desk and a bright light.",
+      "selfCheck": "Did I describe both desks?",
+      "pictureAlt": "A room with a table and chairs",
+      "showModel": true
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Describing things",
+      "title": "Guess the object",
+      "picture": "light",
+      "instructions": "Describe one object without saying its name. Give a color, size and place.",
+      "example": "It’s small and white. It’s between my books and the window.",
+      "selfCheck": "Did I give three clues?",
+      "pictureAlt": "A light",
+      "showModel": true
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Describing things",
+      "title": "Correct three things",
+      "picture": "shoes",
+      "instructions": "Imagine someone says your shoes are blue, new and by the door. Change all three details.",
+      "example": "They’re black, they’re old, and they’re under my desk.",
+      "selfCheck": "Did I correct all three details?",
+      "pictureAlt": "Shoes",
+      "showModel": true
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speaking mission",
+      "title": "Show the difference",
+      "picture": "room",
+      "instructions": "Describe a neat room and a messy room. Give two examples for each.",
+      "example": "The cups are clean in this room. In the other room, the dirty cups are on the floor.",
+      "selfCheck": "Could someone picture both rooms?",
+      "pictureAlt": "A room with a table and chairs",
+      "showModel": true
+    }
+  ],
+  "media": {
+    "sounds": {},
+    "pictures": {
+      "cup": "https://cdn.sanity.io/files/rdg57gpl/production/3387d1421d79c6a82cb3990d2ad924138984dc7b.jpg",
+      "key": "https://cdn.sanity.io/files/rdg57gpl/production/51e537cd233e7f10863ad513b17749b8a168e680.jpg",
+      "box": "https://cdn.sanity.io/files/rdg57gpl/production/dd12a366c84e9a49bb5dfdd73740e8dc88049577.jpg",
+      "bag": "https://cdn.sanity.io/files/rdg57gpl/production/e2f2209d48864004342785394e492e743bbd5690.jpg",
+      "light": "https://cdn.sanity.io/files/rdg57gpl/production/ef222eace5e3253d9921b0fced76117a08079483.jpg",
+      "shoes": "https://cdn.sanity.io/files/rdg57gpl/production/635ffc54d53194ba3b35394d70cc186d7a69f7d6.jpg",
+      "window": "https://cdn.sanity.io/files/rdg57gpl/production/2e40c24edbc592ac7c5e3b2987979b95e45da64d.jpg",
+      "room": "https://cdn.sanity.io/files/rdg57gpl/production/b26f942762e749785d45a8f9b7fb83b25b2c7ec4.jpg"
+    }
+  }
+}

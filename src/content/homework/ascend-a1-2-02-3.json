@@ -1,0 +1,328 @@
+{
+  "id": "ascend-a1-2-02-3",
+  "version": 1,
+  "title": "3 · Get the room ready",
+  "topic": "Speexify Ascend · A1.2 · Unit 2 · Neat or messy?",
+  "level": "A1",
+  "minutes": 19,
+  "resourceIds": [
+    "resource-speexify-ascend-a1-2-02-lesson"
+  ],
+  "tasks": [
+    {
+      "id": "t1",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Making suggestions",
+      "title": "The room is dark. What could you say?",
+      "picture": "light",
+      "solution": "Let’s turn on the light.",
+      "options": [
+        "Let’s turn on the light.",
+        "Let’s closing the light.",
+        "Let’s turned on the light."
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A light"
+    },
+    {
+      "id": "t2",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Making suggestions",
+      "title": "The air feels cold. What could you say?",
+      "picture": "window",
+      "solution": "Let’s close the window.",
+      "options": [
+        "Let’s close the shoes.",
+        "Let’s opens the window.",
+        "Let’s close the window."
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A window"
+    },
+    {
+      "id": "t3",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Responding to a suggestion",
+      "title": "“Let’s put the shoes by the door.” You agree.",
+      "picture": "shoes",
+      "solution": "Good idea.",
+      "options": [
+        "These are dirty.",
+        "Good idea.",
+        "Where are my keys?"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "Shoes"
+    },
+    {
+      "id": "t4",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Responding to a suggestion",
+      "title": "“Let’s open the window.” There’s a lot of noise outside.",
+      "picture": "window",
+      "solution": "It’s noisy. Let’s keep it closed.",
+      "options": [
+        "It’s noisy. Let’s keep it closed.",
+        "Good idea. Let’s open it.",
+        "It’s blue."
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A window"
+    },
+    {
+      "id": "t5",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Making suggestions",
+      "title": "“Let’s … the large box first.”",
+      "picture": "box",
+      "solution": "move",
+      "options": [
+        "moves",
+        "moving",
+        "move"
+      ],
+      "instructions": "Choose the answer. Say the complete phrase aloud.",
+      "pictureAlt": "A box"
+    },
+    {
+      "id": "t6",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen and respond",
+      "title": "Where do they decide to put the black bag?",
+      "picture": "bag",
+      "solution": "By the door.",
+      "options": [
+        "On the desk.",
+        "By the door.",
+        "By the window."
+      ],
+      "instructions": "Listen once. Choose the place and say it in a complete sentence.",
+      "pictureAlt": "A bag",
+      "sound": "guest"
+    },
+    {
+      "id": "t7",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen and respond",
+      "title": "Why doesn’t the second speaker want the window open?",
+      "picture": "window",
+      "solution": "It’s cold outside.",
+      "options": [
+        "It’s cold outside.",
+        "The light is off.",
+        "The bag is in the way."
+      ],
+      "instructions": "Listen for the reason. Then say what they decide.",
+      "pictureAlt": "A window",
+      "sound": "guest"
+    },
+    {
+      "id": "t8",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "pick",
+      "skill": "Listen and respond",
+      "title": "What do they do with the dirty cups?",
+      "picture": "cup",
+      "solution": "Put them in the kitchen.",
+      "options": [
+        "Put them by the window.",
+        "Leave them next to the keys.",
+        "Put them in the kitchen."
+      ],
+      "instructions": "Listen until you hear the suggestion. Tell someone the plan.",
+      "pictureAlt": "A cup",
+      "sound": "desk"
+    },
+    {
+      "id": "t9",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Making suggestions",
+      "title": "Make space for a visitor.",
+      "picture": "room",
+      "solution": "Let’s move the big chair.",
+      "options": [
+        "move",
+        "big",
+        "chair.",
+        "the",
+        "Let’s"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A room with a table and chairs"
+    },
+    {
+      "id": "t10",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Making suggestions",
+      "title": "Choose a place for the keys.",
+      "picture": "key",
+      "solution": "Let’s put my keys by the door.",
+      "options": [
+        "put",
+        "keys",
+        "the",
+        "door.",
+        "by",
+        "my",
+        "Let’s"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A key"
+    },
+    {
+      "id": "t11",
+      "type": "journey",
+      "minutes": 1,
+      "mode": "order",
+      "skill": "Responding to a suggestion",
+      "title": "Agree and add a suggestion.",
+      "picture": "box",
+      "solution": "Good idea. Let’s move this box too.",
+      "options": [
+        "idea.",
+        "move",
+        "box",
+        "too.",
+        "this",
+        "Let’s",
+        "Good"
+      ],
+      "instructions": "Put the words in order. Then say the sentence aloud.",
+      "pictureAlt": "A box"
+    },
+    {
+      "id": "t12",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Responding to a suggestion",
+      "title": "Yes, and one more thing",
+      "picture": "light",
+      "instructions": "Agree to turn on the light. Add one more suggestion for the room.",
+      "example": "Good idea. Let’s open the window too.",
+      "selfCheck": "Did I agree and add an idea?",
+      "pictureAlt": "A light"
+    },
+    {
+      "id": "t13",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Responding to a suggestion",
+      "title": "A different idea",
+      "picture": "window",
+      "instructions": "Someone wants to open a window. Give a reason to keep it closed. Offer another change.",
+      "example": "It’s raining. Let’s keep it closed and turn on the light.",
+      "selfCheck": "Did I offer a reason and a new idea?",
+      "pictureAlt": "A window"
+    },
+    {
+      "id": "t14",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Making suggestions",
+      "title": "Two things to move",
+      "picture": "shoes",
+      "instructions": "Make two suggestions. Say where the things should go.",
+      "example": "Let’s move the shoes by the door. Let’s put the box under the desk.",
+      "selfCheck": "Did I say where both items go?",
+      "pictureAlt": "Shoes"
+    },
+    {
+      "id": "t15",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Responding to a suggestion",
+      "title": "Which one do you mean?",
+      "picture": "box",
+      "instructions": "Ask which boxes to move. Then answer with a size and a place.",
+      "example": "Which boxes? The two small boxes by the window.",
+      "selfCheck": "Did I ask and answer clearly?",
+      "pictureAlt": "A box"
+    },
+    {
+      "id": "t16",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speaking mission",
+      "title": "Plan for a visitor",
+      "picture": "room",
+      "instructions": "Imagine a guest is coming to work in your room. Give three suggestions that make it easier for them.",
+      "example": "Let’s move the cups. Let’s turn on the light. Let’s put a chair by the desk.",
+      "selfCheck": "Did I give three different ideas?",
+      "pictureAlt": "A room with a table and chairs"
+    },
+    {
+      "id": "t17",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speaking mission",
+      "title": "The guest has a suitcase",
+      "picture": "bag",
+      "instructions": "Your guest arrives with a big suitcase. Change your plan and explain why.",
+      "example": "The suitcase is big. Let’s move the boxes and put it next to the door.",
+      "selfCheck": "Did I explain the change?",
+      "pictureAlt": "A bag"
+    },
+    {
+      "id": "t18",
+      "type": "journey",
+      "minutes": 2,
+      "mode": "say",
+      "skill": "Speaking mission",
+      "title": "Leave a room tour",
+      "picture": "room",
+      "instructions": "Record a 45-second message for the guest. Include where three things are and one suggestion.",
+      "example": "Your bag is by the door. The light is next to the desk. Let’s keep the window closed.",
+      "selfCheck": "Did I give directions and a suggestion?",
+      "pictureAlt": "A room with a table and chairs"
+    }
+  ],
+  "media": {
+    "sounds": {
+      "guest": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/832e9abcc016499223fdccfa47d6d188f283c659.mp3",
+        "from": 0,
+        "to": 14.47
+      },
+      "desk": {
+        "url": "https://cdn.sanity.io/files/rdg57gpl/production/60283360e9fbd394de975ab650d4daba3e09cd7c.mp3",
+        "from": 0,
+        "to": 15.69
+      }
+    },
+    "pictures": {
+      "light": "https://cdn.sanity.io/files/rdg57gpl/production/ef222eace5e3253d9921b0fced76117a08079483.jpg",
+      "window": "https://cdn.sanity.io/files/rdg57gpl/production/2e40c24edbc592ac7c5e3b2987979b95e45da64d.jpg",
+      "shoes": "https://cdn.sanity.io/files/rdg57gpl/production/635ffc54d53194ba3b35394d70cc186d7a69f7d6.jpg",
+      "box": "https://cdn.sanity.io/files/rdg57gpl/production/dd12a366c84e9a49bb5dfdd73740e8dc88049577.jpg",
+      "bag": "https://cdn.sanity.io/files/rdg57gpl/production/e2f2209d48864004342785394e492e743bbd5690.jpg",
+      "cup": "https://cdn.sanity.io/files/rdg57gpl/production/3387d1421d79c6a82cb3990d2ad924138984dc7b.jpg",
+      "room": "https://cdn.sanity.io/files/rdg57gpl/production/b26f942762e749785d45a8f9b7fb83b25b2c7ec4.jpg",
+      "key": "https://cdn.sanity.io/files/rdg57gpl/production/51e537cd233e7f10863ad513b17749b8a168e680.jpg"
+    }
+  }
+}
