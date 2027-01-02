@@ -39,6 +39,7 @@ import meetLinkRoutes from "./routes/meetLinks.js";
 import { LESSON_MEETING, withLessonCall } from "./lib/lessonCall.js";
 import packagesRoutes from "./routes/packages.js";
 import adminRoutes from "./routes/admin.js";
+import learnerViewsRoutes from "./routes/learnerViews.js";
 import onboardingAssessmentRoutes from "./routes/onboarding-assessment.js";
 import {
   finalizeExpiredSessionsForUser,
@@ -311,6 +312,7 @@ app.use("/api", meetLinkRoutes); // admin: lessons on Google Meet
 app.use("/api", sessionsRoutes);
 app.use("/api", packagesRoutes); // FIX: packages route handles /api/packages
 app.use("/api", adminRoutes);
+app.use("/api", learnerViewsRoutes); // the learner profile for trainers and learners
 app.use("/api", onboardingAssessmentRoutes);
 app.use("/api", notificationsRoutes);
 app.use("/api", chatRoutes); // trainer–learner messages (not the classroom chat)

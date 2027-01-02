@@ -1453,9 +1453,11 @@ model FollowUpEntry {
   @@index([followUpId, at])
 }
 
-// What the team knows about a learner, typed in on their profile
-// (/admin/learners/<id>). Admins only: the learner never sees it. Everything
-// else on that page is worked out from their sessions, packages and homework.
+// What is known about a learner, typed in on their profile (/admin/learners/<id>).
+// The learner reads and edits goal, job and interests on their own page; their
+// trainers also read focus, goodToKnow and livesIn; the rest is for admins (see
+// src/services/learnerViews.js). Everything else on the page is worked out from
+// their sessions, packages and homework.
 model LearnerProfile {
   userId      Int       @id
   user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)

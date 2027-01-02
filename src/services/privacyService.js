@@ -647,6 +647,7 @@ export async function buildUserPrivacyExport(userId) {
     supportTickets,
     supportMessages,
     placementReports,
+    aboutMe,
   ] = await Promise.all([
     prisma.userPackage.findMany({
       where: { userId: uid },
@@ -757,6 +758,10 @@ export async function buildUserPrivacyExport(userId) {
       orderBy: { publishedAt: "desc" },
       select: { id: true, band: true, content: true, publishedAt: true },
     }),
+    prisma.learnerProfile.findUnique({
+      where: { userId: uid },
+      select: { goal: true, job: true, interests: true },
+    }),
   ]);
 
   return {
@@ -775,6 +780,7 @@ export async function buildUserPrivacyExport(userId) {
       supportTickets,
       supportMessages,
       placementReports,
+      aboutMe,
     },
   };
 }

@@ -3,6 +3,8 @@
 //
 // Almost everything here is worked out from records that already exist. Only
 // LearnerProfile (the "About" card and tags) and LearnerNote are typed in.
+// This is the admin's version; trainers and learners get less of it, see
+// learnerViews.js.
 //
 // How a session counts for a learner (sessionOutcome):
 //   attended     marked present, or the session was completed and nobody
@@ -254,6 +256,7 @@ async function loadSessions(db, id, now) {
       absence: absent ? { note: seat.absenceNote || "", markedAt: seat.absenceMarkedAt, toReview: Boolean(seat.absenceMarkedAt && !seat.absenceReviewedAt) } : null,
       feedbackWritten: feedbackHasContent(feedback),
       messageToLearner: feedback.messageToLearner.trim() || null,
+      futureSteps: feedback.futureSteps.trim() || null,
       homeworkCount: s.homeworkAssignments.length,
       rating: rating && {
         stars: rating.rating,
@@ -281,6 +284,7 @@ const isDone = (h) => h.status === "SUBMITTED" || h.status === "REVIEWED";
 function summarizeHomework(rows, now) {
   const items = rows.map((h) => ({
     id: h.id,
+    teacherId: h.teacherId,
     title: h.title,
     level: h.level,
     status: h.status,
@@ -360,7 +364,7 @@ export async function loadLearnerProfile(db, id, now = new Date()) {
     }),
     db.homeworkAssignment.findMany({
       where: { learnerId: id }, orderBy: { createdAt: "desc" }, take: 300,
-      select: { id: true, title: true, level: true, status: true, dueAt: true, createdAt: true, submittedAt: true, completedTasks: true, taskCount: true, autoScore: true },
+      select: { id: true, teacherId: true, title: true, level: true, status: true, dueAt: true, createdAt: true, submittedAt: true, completedTasks: true, taskCount: true, autoScore: true },
     }),
     db.onboardingForm.findMany({ where: { userId: id }, orderBy: { createdAt: "desc" }, take: 10, select: { id: true, answers: true, createdAt: true } }),
     db.assessmentSubmission.findMany({
@@ -452,10 +456,12 @@ export async function loadLearnerProfile(db, id, now = new Date()) {
 
 // ─── The list ─────────────────────────────────────────────────────────────
 
-export async function listLearners(db, now = new Date()) {
+/** Every learner, or only those in `ids`. */
+export async function listLearners(db, now = new Date(), { ids } = {}) {
+  const some = ids ? { in: ids } : undefined;
   const [users, sessions, packs, reports] = await Promise.all([
     db.user.findMany({
-      where: { role: "learner", deletedAt: null, NOT: { email: { endsWith: "@deleted.speexify.local" } } },
+      where: { ...(some ? { id: some } : {}), role: "learner", deletedAt: null, NOT: { email: { endsWith: "@deleted.speexify.local" } } },
       orderBy: { id: "desc" },
       select: {
         id: true, name: true, email: true, phone: true, avatarUrl: true, isDisabled: true, createdAt: true,
@@ -463,15 +469,15 @@ export async function listLearners(db, now = new Date()) {
       },
     }),
     db.session.findMany({
-      where: { type: { not: "TRAINING" } },
+      where: { type: { not: "TRAINING" }, ...(some ? { OR: [{ userId: some }, { participants: { some: { userId: some } } }] } : {}) },
       select: {
         id: true, type: true, isTrial: true, status: true, startAt: true, endAt: true, userId: true,
         teacher: { select: { id: true, name: true, email: true } },
         participants: { select: { userId: true, status: true } },
       },
     }),
-    db.userPackage.findMany({ select: { userId: true, status: true, expiresAt: true, minutesPerSession: true, sessionsTotal: true, sessionsUsed: true, partialMinutesUsed: true } }),
-    db.placementReport.findMany({ where: { status: "published" }, orderBy: [{ publishedAt: "asc" }, { id: "asc" }], select: { learnerId: true, band: true } }),
+    db.userPackage.findMany({ where: some ? { userId: some } : {}, select: { userId: true, status: true, expiresAt: true, minutesPerSession: true, sessionsTotal: true, sessionsUsed: true, partialMinutesUsed: true } }),
+    db.placementReport.findMany({ where: { status: "published", ...(some ? { learnerId: some } : {}) }, orderBy: [{ publishedAt: "asc" }, { id: "asc" }], select: { learnerId: true, band: true } }),
   ]);
 
   const sessionsOf = new Map();

@@ -147,3 +147,84 @@ test("learner profiles: the page, the list, notes, cancellations and privacy on 
   assert.equal(await prisma.learnerProfile.count({ where: { userId: sara.id } }), 0);
   assert.ok(!(await send("get", "/admin/learner-profiles")).body.items.some((l) => l.id === sara.id));
 });
+
+test("learner pages for trainers and learners: who can open what, on real PostgreSQL", { skip: !disposableDatabase() }, async (t) => {
+  const { prisma } = await import("../../src/lib/prisma.js");
+  const { default: router } = await import("../../src/routes/learnerViews.js");
+  const { buildUserPrivacyExport } = await import("../../src/services/privacyService.js");
+  const userIds = [], slotIds = [];
+  t.after(async () => {
+    await prisma.trialBooking.deleteMany({ where: { slotId: { in: slotIds } } });
+    await prisma.trialSlot.deleteMany({ where: { id: { in: slotIds } } });
+    await prisma.session.deleteMany({ where: { teacherId: { in: userIds } } });
+    await prisma.audit.deleteMany({ where: { actorId: { in: userIds } } });
+    await prisma.user.deleteMany({ where: { id: { in: userIds } } });
+    await prisma.$disconnect();
+  });
+  const days = (n) => new Date(Date.now() + n * 86400000);
+  const makeUser = async (role, name, over = {}) => {
+    const user = await prisma.user.create({ data: { role, name, email: `${randomBytes(8).toString("hex")}@example.test`, hashedPassword: "test-only", ...over } });
+    userIds.push(user.id);
+    return user;
+  };
+  const [admin, mona, karim] = [await makeUser("admin", "Admin"), await makeUser("teacher", "Mona"), await makeUser("teacher", "Karim")];
+  const names = ["now", "ahead", "old", "cancelled", "leftover", "missedOnly", "group", "groupGone", "trial", "trialUnlinked", "karims"];
+  const L = {};
+  for (const name of names) L[name] = await makeUser("learner", name, { phone: "+201001234567" });
+  const lesson = (day, teacher, over, seats) => prisma.session.create({ data: { title: "Lesson", startAt: days(day), endAt: new Date(+days(day) + 3600000), status: day > 0 ? "scheduled" : "completed", teacherId: teacher.id, ...over, participants: { create: seats } } });
+  const own = (day, who, teacher = mona, over = {}, seat = "booked") => lesson(day, teacher, { userId: who.id, ...over }, [{ userId: who.id, status: seat }]);
+  await own(-5, L.now); await own(3, L.ahead); await own(-120, L.old); await own(-5, L.cancelled, mona, { status: "canceled" });
+  await own(-5, L.missedOnly, mona, {}, "no_show"); await own(-5, L.karims, karim);
+  await lesson(-5, mona, { userId: L.now.id }, [{ userId: L.leftover.id }]);
+  await lesson(-5, mona, { type: "GROUP" }, [{ userId: L.group.id }, { userId: L.groupGone.id, status: "canceled" }]);
+  await lesson(-5, mona, { type: "TRAINING" }, [{ userId: L.karims.id }]);
+  for (const [who, learnerId] of [[L.trial, L.trial.id], [L.trialUnlinked, null]]) {
+    const slot = await prisma.trialSlot.create({ data: { startAt: days(-4 - slotIds.length), endAt: new Date(+days(-4 - slotIds.length) + 1800000) } });
+    slotIds.push(slot.id);
+    await prisma.trialBooking.create({ data: { tokenHash: randomBytes(16).toString("hex"), slotId: slot.id, name: who.name, phone: who.phone, status: "COMPLETED", trainerId: mona.id, learnerId } });
+  }
+  // The learner Mona and Karim share: Karim's rating is not Mona's to read.
+  const shared = await own(-8, L.now, karim);
+  await prisma.learnerSessionFeedback.create({ data: { sessionId: shared.id, learnerId: L.now.id, rating: 1, improvements: "private words" } });
+  await prisma.learnerNote.create({ data: { learnerId: L.now.id, body: "private note" } });
+  await prisma.learnerProfile.create({ data: { userId: L.now.id, goodToKnow: "starts shy", tags: ["private tag"] } });
+
+  const app = express();
+  app.use(express.json());
+  app.use((req, _res, next) => { req.session = { user: { id: Number(req.headers["x-test-user"]) }, asUserId: Number(req.headers["x-view-as"]) || undefined, destroy: (cb) => cb?.() }; next(); });
+  app.use(router);
+  const send = (method, url, user, body, as) => request(app)[method](url).set("x-test-user", String(user.id)).set("x-view-as", String(as?.id || "")).send(body);
+
+  const open = [];
+  for (const name of names) if ((await send("get", `/teaching/learners/${L[name].id}`, mona)).status === 200) open.push(name);
+  assert.deepEqual(open, ["now", "ahead", "missedOnly", "group", "trial"]);
+  const list = (await send("get", "/teaching/learners", mona)).body.items;
+  assert.deepEqual(list.map((l) => l.name).sort(), [...open].sort());
+  assert.doesNotMatch(JSON.stringify(list), /@example|\+2010|stage|sessionsLeft|tags/);
+  // An account that doesn't exist gets the same answer as someone else's learner.
+  const [denied, missing] = [await send("get", `/teaching/learners/${L.karims.id}`, mona), await send("get", "/teaching/learners/999999999", mona)];
+  assert.deepEqual([denied.status, denied.body], [missing.status, missing.body]);
+  assert.equal(denied.status, 403);
+  for (const who of [admin, L.now]) assert.equal((await send("get", "/teaching/learners", who)).status, 403);
+
+  const page = JSON.stringify((await send("get", `/teaching/learners/${L.now.id}`, mona)).body);
+  assert.match(page, /starts shy/);
+  assert.doesNotMatch(page, /private|@example|\+2010/);
+  // The learner's own page, and what they may change on it.
+  const me = (await send("get", "/me/journey", L.now)).body;
+  assert.equal(me.learner.name, "now");
+  assert.doesNotMatch(JSON.stringify(me), /private|starts shy|@example|\+2010/);
+  assert.equal((await send("patch", "/me/journey/about", L.now, { goal: " Travel " })).body.about.goal, "Travel");
+  for (const bad of [{ goodToKnow: "x" }, { tags: ["x"] }, { focus: "x" }, {}]) assert.equal((await send("patch", "/me/journey/about", L.now, bad)).status, 400);
+  const kept = await prisma.learnerProfile.findUnique({ where: { userId: L.now.id } });
+  assert.deepEqual([kept.goal, kept.goodToKnow, kept.tags], ["Travel", "starts shy", ["private tag"]]);
+  for (const who of [mona, admin]) assert.equal((await send("get", "/me/journey", who)).status, 403);
+  // Their export has their own words, not the team's.
+  const mine = JSON.stringify((await buildUserPrivacyExport(L.now.id)).datasets.aboutMe);
+  assert.equal(mine, JSON.stringify({ goal: "Travel", job: null, interests: null }));
+
+  // An admin viewing as them sees their version, and can't change it.
+  assert.equal((await send("get", "/me/journey", admin, undefined, L.now)).status, 200);
+  assert.equal((await send("patch", "/me/journey/about", admin, { goal: "x" }, L.now)).status, 403);
+  assert.equal((await send("get", "/teaching/learners", admin, undefined, mona)).body.items.length, 5);
+});
