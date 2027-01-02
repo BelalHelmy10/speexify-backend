@@ -57,7 +57,7 @@ const cases = [
   ["booking", () => sendBookingNotifications(sessionArgs), "/dashboard/sessions/42"],
   ["rescheduling", () => sendSessionUpdatedNotifications({ ...sessionArgs, previousStartAt: new Date("2026-12-07T16:00:00Z") }), "/dashboard/sessions/42"],
   ["cancellation", () => sendCancellationNotifications({ ...sessionArgs, refunded: true, canceledBy: 30 }), "/dashboard/sessions/42"],
-  ["feedback", () => sendFeedbackNotifications({ ...sessionArgs, feedback: { messageToLearner: "<script>alert(1)</script>" } }), "/dashboard/sessions/42#lesson"],
+  ["feedback", () => sendFeedbackNotifications({ ...sessionArgs, feedback: { messageToLearner: "<script>alert(1)</script>" } }), "/dashboard/feedback/42"],
   ["homework assignment", () => sendHomeworkAssignedNotifications({ assignments: [assignment], teacherId: 20 }), "/dashboard/homework/hw-7"],
   ["homework review", () => sendHomeworkReviewedNotification({ assignment, overall: "<script>alert(1)</script>" }), "/dashboard/homework/hw-7"],
 ];
@@ -116,7 +116,7 @@ test("mixed training audiences change only learner messages", async (t) => {
   for (const email of learnerEmails) {
     assert.match(email.bodyHtml, /lang="ar" dir="rtl"/);
     assert.match(email.bodyHtml, /lang="en" dir="ltr"/);
-    assert.match(email.bodyHtml, /\/ar\/dashboard\/sessions\/42/);
+    assert.match(email.bodyHtml, /\/ar\/dashboard\/(sessions|feedback)\/42/);
   }
   for (const email of emails.filter((email) => email.userId !== 10)) {
     assert.doesNotMatch(email.bodyHtml, /lang="ar"/);

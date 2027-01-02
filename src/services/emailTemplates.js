@@ -44,8 +44,8 @@ const COPY = {
     messageFrom: (teacher) => `Message from ${teacher}:`,
     viewDashboard: "View in Dashboard",
     feedbackNote: "Log in and go to your past sessions to view the full feedback.",
-    openLessonRecap: "Open your lesson recap",
-    lessonRecapNote: "Your recap has the corrections from the lesson, practice made from them, and any homework.",
+    openFeedback: "Open your feedback",
+    feedbackPageNote: "You’ll find your corrections, new words and pronunciation from the session, and the way to its practice and homework.",
     feedbackTip: "💡 Reviewing feedback helps you track your progress and prepare for future sessions.",
     homeworkAssignedSubject: (teacher) => `Speexify: new homework from ${teacher} 📝`,
     homeworkAssignedTitle: "📝 You have new homework",
@@ -129,8 +129,8 @@ const COPY = {
     messageFrom: (teacher) => `رسالة من ${teacher}:`,
     viewDashboard: "عرضها في لوحة التحكم",
     feedbackNote: "سجّل الدخول وافتح جلساتك السابقة لعرض الملاحظات كاملة.",
-    openLessonRecap: "افتح ملخص الجلسة",
-    lessonRecapNote: "ستجد في الملخص تصحيحات الجلسة، وتمارين مبنية عليها، والواجب إن وُجد.",
+    openFeedback: "افتح ملاحظاتك",
+    feedbackPageNote: "ستجد تصحيحاتك وكلماتك الجديدة والنطق من الجلسة، ومنها تصل إلى التمارين والواجب إن وُجد.",
     feedbackTip: "💡 مراجعة الملاحظات تساعدك على متابعة تقدمك والاستعداد للجلسات القادمة.",
     homeworkAssignedSubject: (teacher) => `Speexify: واجب جديد من ${teacher} 📝`,
     homeworkAssignedTitle: "📝 لديك واجب جديد",
@@ -503,12 +503,12 @@ export function sessionDetailsUrl(sessionId, locale) {
   return `${siteUrl()}${prefix}/dashboard/sessions/${encodeURIComponent(sessionId)}`;
 }
 
-// The lesson page is where the learner reads the report, practises it and
-// opens the homework, so the email links there.
-export function lessonRecapUrl(sessionId, locale) {
+// Each session's feedback has its own page, which leads on to its practice and
+// homework, so the email links there.
+export function sessionFeedbackUrl(sessionId, locale) {
   const prefix = normalizeEmailLocale(locale) === "ar" ? "/ar" : "";
   return sessionId
-    ? `${siteUrl()}${prefix}/dashboard/sessions/${encodeURIComponent(sessionId)}#lesson`
+    ? `${siteUrl()}${prefix}/dashboard/feedback/${encodeURIComponent(sessionId)}`
     : `${siteUrl()}${prefix}/dashboard`;
 }
 
@@ -520,8 +520,8 @@ export function feedbackEmail({ name, teacherName, sessionTitle, messagePreview,
       <p>${emailCopy(l, "hi")}${name ? ` ${escapeHtml(name)}` : ""},</p>
       <p>${escapeHtml(emailCopy(l, "feedbackIntro", teacherName, sessionTitle))}</p>
       ${messagePreview ? `<div style="background:#f0fdf4;border-left:4px solid #22c55e;border-radius:8px;padding:16px;margin:20px 0;"><p style="font-weight:600;color:#166534;">${escapeHtml(emailCopy(l, "messageFrom", teacherName))}</p><p dir="auto" style="font-style:italic;">“${escapeHtml(messagePreview)}”</p></div>` : ""}
-      ${emailButton(lessonRecapUrl(sessionId, l), emailCopy(l, "openLessonRecap"))}
-      <p style="color:#64748b;font-size:13px;">${emailCopy(l, "lessonRecapNote")}</p>
+      ${emailButton(sessionFeedbackUrl(sessionId, l), emailCopy(l, "openFeedback"))}
+      <p style="color:#64748b;font-size:13px;">${emailCopy(l, "feedbackPageNote")}</p>
       <p style="color:#64748b;font-size:13px;">${emailCopy(l, "feedbackTip")}</p>
     `),
   };

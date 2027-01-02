@@ -5,7 +5,7 @@ import request from "supertest";
 import router from "../../src/routes/lessonProgress.js";
 import { prisma } from "../../src/lib/prisma.js";
 import { computeLessonSteps, countPracticeItems, parseReportItems } from "../../src/lib/lessonSteps.js";
-import { lessonRecapUrl } from "../../src/services/emailTemplates.js";
+import { sessionFeedbackUrl } from "../../src/services/emailTemplates.js";
 
 // Users: 10 learner, 11 other learner, 20 teacher, 21 other teacher, 30 admin
 const USERS = {
@@ -227,10 +227,10 @@ test("the feedback email opens the lesson page in the learner's language", () =>
   const saved = process.env.FRONTEND_URL;
   try {
     delete process.env.FRONTEND_URL;
-    assert.equal(lessonRecapUrl(42, "en"), "https://speexify.com/dashboard/sessions/42#lesson");
-    assert.equal(lessonRecapUrl(42, "ar"), "https://speexify.com/ar/dashboard/sessions/42#lesson");
+    assert.equal(sessionFeedbackUrl(42, "en"), "https://speexify.com/dashboard/feedback/42");
+    assert.equal(sessionFeedbackUrl(42, "ar"), "https://speexify.com/ar/dashboard/feedback/42");
     process.env.FRONTEND_URL = "https://www.speexify.com/";
-    assert.equal(lessonRecapUrl(42, "en"), "https://www.speexify.com/dashboard/sessions/42#lesson");
+    assert.equal(sessionFeedbackUrl(42, "en"), "https://www.speexify.com/dashboard/feedback/42");
   } finally {
     if (saved === undefined) delete process.env.FRONTEND_URL;
     else process.env.FRONTEND_URL = saved;

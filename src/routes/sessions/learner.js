@@ -1114,6 +1114,15 @@ router.get("/me/feedback", requireAuth, async (req, res) => {
             }),
         ]);
 
+        // When the learner read each one, so new feedback can stand out.
+        const progress = feedbacks.length
+            ? await prisma.lessonProgress.findMany({
+                where: { learnerId: userId, sessionId: { in: feedbacks.map((s) => s.id) } },
+                select: { sessionId: true, reviewedAt: true },
+            })
+            : [];
+        const reviewedAt = new Map(progress.map((row) => [row.sessionId, row.reviewedAt]));
+
         const shaped = feedbacks.map((s) => {
             const fb = s.feedback;
             const messageToLearner =
@@ -1131,6 +1140,7 @@ router.get("/me/feedback", requireAuth, async (req, res) => {
                 type: s.type,
                 status: s.status,
                 teacher: s.teacher,
+                reviewedAt: reviewedAt.get(s.id) || null,
                 feedback: {
                     id: fb?.id || null,
                     messageToLearner,
