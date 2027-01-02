@@ -41,6 +41,7 @@ export function publicFollowUp(row) {
     language: row.language,
     source: row.source,
     planDiscussed: row.planDiscussed,
+    learnerId: row.learnerId,
     createdAt: row.createdAt,
     entries: row.entries.map(({ id, kind, note, at }) => ({ id, kind, note, at })),
   };

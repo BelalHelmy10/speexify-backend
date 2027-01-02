@@ -538,6 +538,10 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
       where: { OR: [{ learnerId: uid }, ...(phone ? [{ phone }] : [])] },
     });
 
+    // Their profile on /admin/learners: what the team wrote about them.
+    await tx.learnerProfile.deleteMany({ where: { userId: uid } });
+    const learnerNotesDeleted = await tx.learnerNote.deleteMany({ where: { learnerId: uid } });
+
     return {
       processed: true,
       userId: uid,
@@ -561,6 +565,7 @@ export async function anonymizeUserForPrivacyDeletion({ userId }) {
         appPushTokensDeleted: appPushTokensDeleted.count,
         pushSubscriptionsDeleted: pushSubscriptionsDeleted.count,
         followUpsDeleted: followUpsDeleted.count,
+        learnerNotesDeleted: learnerNotesDeleted.count,
         journeyHomeworkSanitized: homeworkSanitized.count,
         homeworkRecordingsDeleted: recordingsDeleted.count,
         chatMessagesSanitized: chatMessagesSanitized.count,

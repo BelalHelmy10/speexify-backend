@@ -22,6 +22,7 @@ import {
     abandonIdempotentRequest,
 } from "../../services/idempotencyService.js";
 import { z } from "zod";
+import { audit } from "../admin/shared.js";
 import { validateRequest } from "../../middleware/validateRequest.js";
 import {
     completeSessionWithTeacherEarningOutbox,
@@ -236,6 +237,8 @@ router.post(
         if (["GROUP", "TRAINING"].includes(sessionRow.type) && isLearner && !isAdmin && !isTeacher) {
             const cancellation = await cancelBooking(sessionRow.id, {userId: viewerId, refund: refundableByLearner});
             const refunded = cancellation.refundResults.some(r => r.refunded);
+            // Who cancelled and when, for the learner's profile (/admin/learners).
+            if (!cancellation.alreadyCanceled) await audit(req.user.id, "session_cancel", "Session", sessionRow.id, { userId: viewerId, refunded });
 
             // ✅ Send cancellation notifications (in-app + email)
             try {
@@ -277,6 +280,7 @@ router.post(
         const cancellation = await cancelBooking(sessionRow.id, {refund: refundableWholeSession, force: isAdmin});
         const updated = cancellation.session;
         const refundResults = cancellation.refundResults;
+        if (!cancellation.alreadyCanceled) await audit(req.user.id, "session_cancel", "Session", sessionRow.id, { refunded: refundResults.some(r => r.refunded) });
 
         // ✅ Determine recipients
         const learnerIds = [];

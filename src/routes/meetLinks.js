@@ -73,7 +73,7 @@ async function overview() {
       select: {
         id: true, title: true, type: true, startAt: true, joinUrl: true,
         teacher: { select: { name: true, email: true, googleMeetEmail: true, callsOnMeet: true, isDisabled: true } },
-        user: { select: { name: true } },
+        user: { select: { id: true, name: true } },
         meeting: { select: { url: true, active: true, status: true, movedBackAt: true, lastError: true, attempts: true } },
       },
       orderBy: { startAt: "asc" }, take: 500,
@@ -81,7 +81,7 @@ async function overview() {
   ]);
   const lessons = sessions.map((session) => ({
     id: session.id, title: session.title, startAt: session.startAt,
-    coachName: session.teacher?.name || null, learnerName: session.user?.name || null,
+    coachName: session.teacher?.name || null, learnerName: session.user?.name || null, learnerId: session.user?.id || null,
     state: lessonState(session, mode),
     url: session.meeting?.active ? session.meeting.url : null,
     error: session.meeting?.status === "failed" ? session.meeting.lastError : null,

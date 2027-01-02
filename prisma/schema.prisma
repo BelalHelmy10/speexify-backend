@@ -97,6 +97,9 @@ model User {
   onboardingForms           OnboardingForm[]
   freeSessionRequest        FreeSessionRequest?
   followUps                 FollowUp[]
+  learnerProfile            LearnerProfile?
+  learnerNotes              LearnerNote[]          @relation("LearnerNoteLearner")
+  learnerNotesWritten       LearnerNote[]          @relation("LearnerNoteAuthor")
   lessonDrafts              LessonDraft[]          @relation("LessonsMade")
   lessonsForMe              LessonDraft[]          @relation("LessonsForLearner")
   lessonUses                LessonUse[]
@@ -1448,6 +1451,41 @@ model FollowUpEntry {
   at         DateTime @default(now())
 
   @@index([followUpId, at])
+}
+
+// What the team knows about a learner, typed in on their profile
+// (/admin/learners/<id>). Admins only: the learner never sees it. Everything
+// else on that page is worked out from their sessions, packages and homework.
+model LearnerProfile {
+  userId      Int       @id
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  job         String?
+  goal        String?
+  focus       String?
+  interests   String?
+  goodToKnow  String?
+  livesIn     String?
+  foundUs     String?
+  birthday    DateTime? @db.Date
+  tags        String[]  @default([])
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+// The team's private notes about a learner, newest first on their profile.
+model LearnerNote {
+  id        Int      @id @default(autoincrement())
+  learnerId Int
+  learner   User     @relation("LearnerNoteLearner", fields: [learnerId], references: [id], onDelete: Cascade)
+  authorId  Int?
+  author    User?    @relation("LearnerNoteAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+  kind      String   @default("note") // note | call | concern | win
+  body      String
+  pinned    Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([learnerId, createdAt])
 }
 
 model AssessmentSubmission {
